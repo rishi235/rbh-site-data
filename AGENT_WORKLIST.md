@@ -24259,6 +24259,54 @@ Pharmacy First wording to the NHS service description.
   alongside the Q148 push-credential gap rather than fixed here, since
   deleting them is exactly the operation this mount refuses.
   Done 2026-11-24
+  Quality pass 2026-11-28 (thirtieth, Cowork scheduled run, hybrid Cowork
+  sandbox + native Windows PowerShell channel): re-selected as lowest item
+  number in the remaining 2026-11-24 tied-oldest rotation pool
+  {4.1-4.15, 5.1-5.3, 6.2} once today's six 3.x items (3.6, 3.9, 3.10, 3.11,
+  3.12, 3.13) had already been taken off it by earlier runs (6.3 excluded,
+  its only in-section date being the known non-genuine 2026-12-28
+  artefact). BASELINE: branches.json sha256
+  a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 and the
+  pack's own sha256
+  7592bad3e7a4ba0f50b7ef997b927eb65f52ac9e1ae1d6d97e63f6a9c2de3e30 both
+  unchanged since the sixth pass (2026-08-30) - not one character of the
+  pack edited across 29 prior passes. Full 37-checker suite (including
+  check-live-hours.js, network reachable this run) run individually against
+  the tracked repo: 37/37 clean. Regeneration check done via git-tracked
+  diff rather than a hand snapshot: ran build-service-pages.js,
+  build-switch-pages.js and build-branch-landing-pages.js directly against
+  the tracked repo, then `git status --porcelain modules/` - zero tracked
+  diffs (one pre-existing untracked debris file from an earlier run only).
+  Pack re-verified fact by fact against the fishlocks_ainsdale entry in
+  branches.json: name, 17 Station Road, Ainsdale, Southport PR8 3HN, phone
+  01704 575478, review link, hours Mon-Fri 8:45am-6:00pm with Sat/Sun
+  closed, catchment order Ainsdale/Birkdale/Southport, app mention earned
+  on hasApp true, no em dash, no emoji. All match. NO IN-REPO DEFECT FOUND.
+  FRESH ANGLE: tools/check-weebly-furniture-freshness.js, never previously
+  proven by direct injection against this specific item in 29 prior passes
+  (only ever exercised repo-wide as part of the baseline suite, where
+  nothing had drifted). On a /tmp git-archive scratch copy (tracked repo
+  never opened for writing; /sessions mount reported 0 bytes free at
+  pickup), changed fishlocks_ainsdale's phone from "01704 575478" to
+  "01704 999999" in the scratch branches.json and left
+  WEEBLY_FURNITURE_CHECKLIST.md untouched - CAUGHT cleanly, first attempt,
+  FAIL naming "Fishlocks Chemist Ainsdale (fishlocks_ainsdale)"'s table and
+  quoting both the stale and fresh Phone values. NEGATIVE CONTROL: restored
+  branches.json (sha256-reconfirmed), then changed shortCode (confirmed
+  unread by the generator) - clean, exit 0, no cross-fire. Scratch copy
+  restored and sha256-reconfirmed identical; tracked repo confirmed
+  untouched throughout (git status --porcelain branches.json clean via
+  native PowerShell). LIVE HALF (Claude in Chrome, read-only, single tab,
+  nothing clicked/typed/submitted, closed after use): re-fetched
+  https://www.fishlockpharmacy.co.uk/pharmacy-fishlocks-ainsdale.html -
+  still a live 404, unchanged standing Q35 state. QUESTIONS STATUS CHECK:
+  QUESTIONS.json holds exactly 1 open question (Q149, item 2.2, unrelated);
+  portal feedback endpoint fetched cleanly, newest audit-answer entry still
+  Q52 (2026-09-01), nothing new for this item. No in-repo defect found, no
+  fix applied, no new question raised. Item stays `[x]` (quality pass, not
+  a state change). See
+  audits/fishlocks-ainsdale-item-4.1-weebly-furniture-freshness-2026-11-28.txt.
+  Done 2026-11-28
 - [x] 4.2 Cherry Lane pack. Done 2026-08-04 (Cowork session). gbp-packs/
       cherry-lane-walton.md. Posts B, C and D flagged: check those pages are
       live before posting - Cherry Lane build (2.3) is still pending.

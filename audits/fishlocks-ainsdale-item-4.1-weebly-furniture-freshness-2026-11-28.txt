@@ -1,0 +1,103 @@
+Item 4.1 (Fishlocks Chemist Ainsdale GBP pack) - quality pass (thirtieth), 2026-11-28
+Cowork scheduled run (audit-backlog-worker), hybrid Cowork sandbox + native Windows PowerShell channel
+
+SELECTION
+Worklist's 3 unchecked lines (5.8/Q16, 6.4/Q60, 6.5/Q60) all confirmed still [BLOCKED], no
+pickable item. Quality-pass fallback. Candidate rotation pool after excluding the two
+standing out-of-rotation items (2.2, 5.7) and today's six already-picked 3.x items
+(3.6, 3.9, 3.10, 3.11, 3.12, 3.13): items 4.1-4.15, 5.1-5.3, 6.2 all tied oldest at
+2026-11-24 (6.3 excluded - its only in-section date, 2026-12-28, is the known
+impossible/non-genuine artefact prior passes have already documented). Picked 4.1,
+lowest item number in the tied set, per the standing tie-break convention.
+
+BASELINE
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+gbp-packs/fishlocks-ainsdale.md sha256: 7592bad3e7a4ba0f50b7ef997b927eb65f52ac9e1ae1d6d97e63f6a9c2de3e30
+(pack sha256 unchanged since the sixth pass, 2026-08-30 - not one character of the pack
+has been edited across 29 prior passes)
+
+Full 37-checker non-network-plus-live suite run fresh against the tracked repo, each
+checker invoked individually: 37/37 exit 0 (check-address-region, check-app-membership,
+check-booking-routes, check-branch-identity, check-branch-links, check-brand-spelling,
+check-cdn-pins, check-contraception-copy, check-editor-snapshot, check-em-dashes,
+check-fragment-targets, check-gbp-packs, check-gbp-pharmacy-first, check-jsonld,
+check-live-hours, check-map-embeds, check-nap, check-opening-hours, check-page-coverage,
+check-pharmacy-first-cost, check-pharmacy-first-eligibility,
+check-pharmacy-first-safety-net, check-pharmacy-first-symptoms, check-postcodes,
+check-seo-keywords, check-seo-lengths, check-seo-pattern, check-seo-sheets,
+check-service-links, check-switch-copy, check-travel-clinic-copy, check-uk-spelling,
+check-url-scheme, check-weebly-furniture-freshness, check-weight-loss-copy,
+check-whatsapp-route, check-widget-diaries). check-live-hours.js included this run
+(network/browser reachable).
+
+Regeneration check: ran build-service-pages.js, build-switch-pages.js and
+build-branch-landing-pages.js directly against the tracked repo (all six generators'
+output is git-tracked, so `git status --porcelain modules/` after regeneration is the
+proof, rather than a hand-rolled before/after snapshot which this pass's own first
+attempt at a flat `cp -r modules/*/pages` snapshot bungled by collapsing three distinct
+pages/ directories into one - abandoned in favour of the git-tracked check). Result:
+`git status --porcelain modules/` after all three regenerations showed only one
+pre-existing untracked debris file (modules/service/pages/pharmacy-first-mccanns-
+sandringham.html.goldenbak, left by an earlier run, not touched by this one) - zero
+tracked-file diffs. All 216 generated pages, the three Fishlocks Ainsdale pages
+included, are byte-identical to what the generators produce today.
+
+PACK RE-VERIFIED FACT BY FACT against the fishlocks_ainsdale entry in branches.json:
+name (Fishlocks Chemist Ainsdale), 17 Station Road, Ainsdale, Southport PR8 3HN
+(post-town convention), phone 01704 575478, review link
+https://g.page/r/Cfl0iMf3cgGaEAE/review, hours Monday to Friday 8:45am-6:00pm with
+Saturday and Sunday stated closed, catchment order Ainsdale/Birkdale/Southport, the
+app mention it earns on hasApp:true. No em dash, no emoji detected. All match. NO
+IN-REPO DEFECT FOUND.
+
+FRESH ANGLE: tools/check-weebly-furniture-freshness.js, never previously proven by
+direct injection against this specific item across 29 prior passes (it has appeared
+only as part of the repo-wide baseline suite, where it was already clean because
+nothing had drifted). This checker diffs the checked-in WEEBLY_FURNITURE_CHECKLIST.md
+byte-for-byte against what tools/build-weebly-furniture-checklist.js's buildMarkdown()
+would produce right now from branches.json - it exists to catch exactly the class of
+fault this item's own history already flags for GBP packs (a fact changes in
+branches.json, nobody regenerates the dependent file, every other checker stays green
+because branches.json is internally consistent, but a human is then handed a stale
+"correct value" to type into Weebly).
+
+Method: scratch copy via `git archive HEAD` extracted to /tmp (the /sessions mount
+reported 0 bytes free at pickup, same condition several recent passes have recorded;
+tracked repo never opened for writing). Baseline run on the scratch copy: clean,
+WEEBLY_FURNITURE_CHECKLIST.md byte-identical to a fresh build (325/325 lines, matches
+tracked repo exactly, branches.json sha256 confirmed a547c26f... on both sides before
+injection).
+
+INJECTION: changed fishlocks_ainsdale's phone in the scratch branches.json from
+"01704 575478" to "01704 999999", left WEEBLY_FURNITURE_CHECKLIST.md untouched (the
+exact "branches.json moved on, checklist did not" scenario this checker exists for).
+CAUGHT cleanly, first attempt: FAIL naming "Fishlocks Chemist Ainsdale
+(fishlocks_ainsdale)"'s table specifically, quoting both the stale checked-in value
+(01704 575478) and the fresh-build value (01704 999999) on the Phone row.
+
+NEGATIVE CONTROL: restored branches.json (sha256-reconfirmed a547c26f... before and
+after), then changed fishlocks_ainsdale's shortCode from "AIN" to "FA-TEST-CONTROL" -
+a field confirmed by direct read of tools/build-weebly-furniture-checklist.js to be
+unread by buildMarkdown(). Result: clean, exit 0, confirming no cross-fire - the
+checker fires on content the checklist actually states, not on any branches.json edit
+regardless of relevance.
+
+Scratch copy's branches.json restored and sha256-reconfirmed identical
+(a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9) after both
+injections. Tracked repo confirmed untouched throughout (git status --porcelain
+branches.json clean via native PowerShell; sha256 of the tracked file re-checked
+identical before and after this pass's work).
+
+LIVE HALF (Claude in Chrome, read-only, single tab, nothing clicked/typed/submitted,
+closed after use): re-fetched
+https://www.fishlockpharmacy.co.uk/pharmacy-fishlocks-ainsdale.html - still a live 404,
+unchanged standing Q35 state (answered 2026-08-10, not yet applied - needs a Weebly
+paste session outside this worker's write scope).
+
+QUESTIONS STATUS CHECK: QUESTIONS.json holds exactly 1 open question (Q149, item 2.2,
+open since 2026-11-24, unrelated to this item). Portal feedback endpoint fetched
+cleanly this run (Cloudflare Access session held); newest audit-answer entry is still
+Q52 (2026-09-01) - no "AUDIT ANSWER Q149" found. Nothing new for this item.
+
+RESULT: no in-repo defect found, no fix applied, no new question raised. Item stays
+[x] (quality pass, not a state change).
