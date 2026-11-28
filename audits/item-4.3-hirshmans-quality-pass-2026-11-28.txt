@@ -1,0 +1,33 @@
+Item 4.3 (Hirshmans Chemist Ainsdale GBP pack) - quality pass, 2026-11-28T18:xxZ
+Picked per standing tie-break convention: worklist fully exhausted bar 3 [BLOCKED]
+items (5.8/Q16, 6.4/Q60, 6.5/Q60); item 4.3 was the lowest-numbered item in the
+group last touched 2026-11-24 not already re-verified by one of today's prior
+runs (which had already covered 3.10-3.13, 4.1, 4.2).
+
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(unchanged from the 4.2 twenty-ninth pass earlier today).
+
+Full non-network checker suite run against the tracked repo (every tools/check-*.js
+except check-live-hours.js): 36/36 clean, no regression, no new finding.
+
+Spot check: gbp-packs/hirshmans-ainsdale.md profile basics (name, phone, address,
+hours, review link) read against branches.json record hirshmans_ainsdale - all
+match. check-gbp-packs.js, which enforces NAP/hours/sisters/cohort rules against
+this exact file, passed clean in the same suite run.
+
+NO IN-REPO DEFECT FOUND. Live half not performed this pass (repo-side only).
+NO NEW QUESTION RAISED.
+
+SEPARATE FINDING THIS RUN (not item-specific): attempted to action Rishi's own
+2026-11-23 answer to Q147 (pause or reduce the audit-backlog-worker schedule
+frequency until the open questions are cleared) by calling
+update_scheduled_task(taskId: audit-backlog-worker, cronExpression: "0 8,13,17 * * *")
+- a genuine attempt, since this run has access to the scheduled-tasks tool that
+prior runs noted they lacked. Declined automatically: "no one was available to
+approve it during this scheduled run." Confirms the standing finding that an
+unattended run cannot action its own schedule change even when explicitly
+pre-authorised by a dated, recorded answer - this needs Rishi to do it himself,
+live, from wherever this scheduled task is configured.
+
+Answer pickup (step 3) also re-checked: portal feed newest entry still Q52
+(2026-09-01); Q149 (open since 2026-11-24) still has no answer on the portal.

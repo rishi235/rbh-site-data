@@ -26515,6 +26515,15 @@ Done 2026-11-28
       Q148 infrastructure, Q149 live-only cost-claim wording). Evidence:
       audits/hirshmans-ainsdale-item-4.3-postcode-pack-injection-
       2026-11-24-twentysixth.txt. Done 2026-11-24
+      Quality pass 2026-11-28 (repo-side only): branches.json sha256
+      unchanged (a547c26f...2360b9). Full non-network checker suite
+      (every tools/check-*.js except check-live-hours.js) run clean,
+      36/36, no regression. Profile basics in gbp-packs/
+      hirshmans-ainsdale.md (name, phone, address, hours, review link)
+      re-read against branches.json record hirshmans_ainsdale - all
+      match. NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Evidence:
+      audits/item-4.3-hirshmans-quality-pass-2026-11-28.txt. Done
+      2026-11-28
 - [x] 4.4 Scorah Chemists Bramhall pack. Done 2026-08-04. gbp-packs/
       scorah-bramhall.md. Facts from branches.json; services drawn from the
       branch widget set (BP checks, contraception, PF, weight loss, travel).
