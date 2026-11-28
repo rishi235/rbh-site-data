@@ -27515,6 +27515,117 @@ QUALITY PASS 2026-11-24 (unattended scheduled run, first run of this new
       No new in-repo or live defect found, no new question raised;
       QUESTIONS.json unchanged at 148 total, 0 open. Files changed:
       AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md (this run's entry).
+QUALITY PASS 2026-11-28 (unattended scheduled run, twenty-seventh pass on
+      this item): BASELINE, tracked repo: all 36 non-network checkers (every
+      tools/check-*.js except check-live-hours.js) run individually, 36/36
+      clean; branches.json sha256 unchanged (a547c26f...2360b9) from the
+      2026-11-24 pass, matching today's own earlier passes on 3.6-4.3.
+      ITEM SELECTION: out-of-rotation items excluded (1.1, 1.4, 2.2, 5.6, 5.7,
+      6.7, 6.8), blocked lines excluded (5.8/Q16, 6.4/Q60, 6.5/Q60). The
+      latest calendar-valid date inside every remaining item's own section
+      text was extracted programmatically (regex over "- [x] N.N" to next
+      header, every 20YY-MM-DD token, excluding out-of-range false matches).
+      Seventeen items tied as stalest at 2026-11-24 (4.4-4.15, 5.1-5.3, 6.2,
+      6.3); lowest-numbered tiebreak per this item's own established
+      practice: 4.4 (Scorah Chemists Bramhall pack), same item as the
+      2026-11-24 pass, since every other item in that tied group has since
+      been touched by a later 2026-11-2[5-8] pass except this one and its
+      tied siblings not yet reached this cycle.
+      FRESH ANGLE: of the 37 checkers in tools/, 22 had already been proven
+      by direct injection against this specific branch across the first
+      twenty-six passes (21 named in the 2026-11-24 pass plus
+      check-branch-identity.js counted in that total). check-seo-pattern.js
+      had never been injection-tested against this branch specifically,
+      despite CLAUDE.md naming the Scorah pair (Bramhall/Hazel Grove) as one
+      of the three shared-domain cases its cross-town ABSENCE rule exists to
+      guard, alongside Fishlocks (Ainsdale/Eccleston) and McCanns
+      (Aigburth/St Michael's). Picked it as the highest-value unproven angle.
+      Proved by injection on a disposable scratch copy, built via
+      `git archive HEAD | tar -x` into the outputs scratchpad mount (same
+      standing workaround as every prior pass on this item; the tracked
+      repo was never opened for writing). Scratch branches.json sha256
+      matched the tracked repo exactly before any edit
+      (a547c26f...2360b9). Target page:
+      modules/service/pages/sore-throat-treatment-scorah-bramhall.html.
+      Four cases, each restored and sha256-reconfirmed byte-identical to the
+      original (59fdf924...6cfbe40) before the next: (1) TITLE - the
+      "Weebly page SEO title:" build-comment line's "Bramhall" changed to
+      "Aintree" (a live branch's seoTown, not in this branch's
+      serviceAreaList) - CAUGHT first attempt, naming the page, the missing
+      own-town, and both live branches ("clearchemist_aintree" and
+      "tiffenbergs_longmoor") that own "Aintree" as their seoTown; (2) H1 -
+      the page's own h1 "Bramhall" changed to "Walton" - CAUGHT first
+      attempt, naming the page, the missing own-town, and the two live
+      branches ("colemanleigh_liverpool" and "cherrylane_liverpool") that
+      own "Walton"; (3) DESCRIPTION - the SEO description line's "Bramhall"
+      changed to "Eccleston" - CAUGHT first attempt, naming the missing
+      own-town and the live branch ("fishlocks_eccleston") that owns
+      "Eccleston"; (4) CONTROL - a benign double-space edit inside a
+      body `<div class="hero-help-row">` line, touching no title, H1 or
+      description text - passed clean (0 failures), confirming the three
+      catches were genuine rule hits and not noise from the scratch method.
+      All four fired or passed on the intended rule, first attempt. A first
+      attempt at case (1) mistakenly targeted the page's build-comment
+      HEADER line (a second, near-duplicate copy of the title string inside
+      the HTML comment block) rather than the "Weebly page SEO title:" line
+      the checker actually parses; that miss passed clean as expected (build
+      comments are blanked before parsing, per CLAUDE.md), was recognised
+      immediately as a wrong target rather than a checker gap, and the case
+      was re-run against the correct line with no file left unrestored in
+      between. Final sha256 of the target file reconfirmed identical to
+      baseline after all four cases; full 35-checker non-network suite
+      (excl. check-cdn-pins.js, excluded for the same git-archive artefact
+      reason recorded on every prior scratch-copy pass on this item: no
+      .git directory in a `git archive` export, so every pin-ref lookup
+      fails regardless of content) re-run clean on the scratch copy after
+      restore, 0 failures. Scratch directory deleted from the outputs mount
+      after use (succeeded this run, no debris left). Tracked repo confirmed
+      untouched throughout and after (`git status --porcelain -- branches.json
+      tools modules gbp-packs` showed only the same single pre-existing,
+      unrelated untracked debris file already on record,
+      modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak,
+      not anything touched this pass). No checker logic, generator, page,
+      pack or branches.json content changed in the tracked repo. Guard
+      coverage for item 4.4 now 23 of 37 checkers proven by injection
+      against this specific branch (up from 22; check-seo-pattern.js and
+      check-branch-identity.js both now counted explicitly).
+      SEPARATE OBSERVATION, not a defect and not actioned this pass:
+      CLAUDE.md's "seoTown - the word the pages claim as the catchment"
+      section states "Five entries carry that excuse today: Scorah both
+      ways, McCanns Sandringham to Aigburth, and Clear Chemist to Walton and
+      Bootle" as branches whose serviceAreaList names their sister branch's
+      seoTown. Checked directly against branches.json this pass:
+      scorah_bramhall's serviceAreaList is ["Bramhall", "Cheadle Hulme",
+      "Handforth", "Poynton"] and scorah_hazel's is ["Hazel Grove",
+      "Offerton", "Great Moor", "Poynton"] - neither names the other's
+      seoTown. Both generated pages' own text was checked too: neither
+      Bramhall's nor Hazel Grove's generated pages currently mention the
+      sister town anywhere in title, H1, description or body copy, so
+      check-seo-pattern.js's cross-town rule is not actually exercised by a
+      real exemption for this pair today, only by the injected cases above.
+      Not raised as a new question and no file changed: this is a
+      documentation-vs-data discrepancy in CLAUDE.md's own narrative
+      (possibly stale since whenever that paragraph was written, or
+      describing a state that was later tidied away), not a page defect,
+      not a live patient-facing fault, and not something this run's time
+      budget covers fixing in CLAUDE.md itself without risking
+      understating/overstating a history this run did not fully trace.
+      Worth a future pass checking the other two named pairs (McCanns
+      Sandringham/Aigburth, Clear Chemist Walton/Bootle) the same way and,
+      if the pattern holds across all three, correcting that CLAUDE.md
+      paragraph in one pass rather than piecemeal.
+      ANSWER PICKUP cross-check (this run): QUESTIONS.json confirmed 150
+      total, 1 open (Q149, item 2.2, unchanged since 2026-11-24); portal
+      feedback feed was already re-read this run's own step 3 (see this
+      run's AGENT_LOG.md entry) - no answer found for Q149.
+      LIVE HALF: not attempted this pass - time budget went to the fresh
+      repo-side injection angle above; live-read coverage for this branch
+      and the standing Q43 live-copy gap stand unchanged from the
+      2026-11-22 pass.
+      No new in-repo defect found, no new question raised; QUESTIONS.json
+      unchanged at 150 total, 1 open (Q149, unrelated to this item). Files
+      changed: AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md (this run's
+      entry).
 - [x] 4.5 Scorah Chemists Hazel Grove pack. Done 2026-08-04. gbp-packs/
       scorah-hazel-grove.md. Facts from branches.json; same service set as
       Bramhall (BP checks, contraception, PF, weight loss, travel). Paster
