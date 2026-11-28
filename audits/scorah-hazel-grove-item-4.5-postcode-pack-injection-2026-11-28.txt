@@ -1,0 +1,97 @@
+Item 4.5 (Scorah Chemists Hazel Grove GBP pack) - thirty-first quality pass
+Unattended scheduled run (audit-backlog-worker), 2026-11-28T22:12Z pickup
+
+FRESH ANGLE: tools/check-postcodes.js, never individually proven by injection
+against gbp-packs/scorah-hazel-grove.md specifically across thirty prior
+passes of this item, despite being proven against seven OTHER packs
+(hirshmans-ainsdale, mccanns-sandringham, fishlocks-eccleston,
+tiffenbergs-aintree, gordon-short-crosby, smartts-bootle, clear-aintree) in
+the wider audit history. This pass closes that one gap for this branch.
+
+BASELINE (tracked repo, before any work):
+  branches.json sha256:                a547c26f...2360b9 (unchanged)
+  gbp-packs/scorah-hazel-grove.md sha256: a9f6deb4...e105d84 (unchanged)
+  tools/check-postcodes.js sha256:     2f1af3f9...7682b2
+  node tools/check-postcodes.js: 0 failures, 3 warnings (all three are the
+    standing UNOWNED template/INDEX/SEO.md warnings, unrelated to this
+    branch and present before this pass started).
+
+METHOD: isolated git-archive scratch copy (`git archive HEAD | tar -x`) made
+into the outputs mount, which has space (the session's own working
+directory and /tmp are both at 100% disk use this run, consistent with the
+"No space left on device" condition the 2026-11-24 pass recorded). The
+scratch copy's branches.json and the pack file were sha256-confirmed
+byte-identical to the tracked repo before any edit. The tracked repo was
+never opened for writing at any point in this pass.
+
+TEST 1 (RULE 1, UNKNOWN): replaced the pack's own real postcode SK7 6BG
+with a fabricated, non-branch postcode, ZZ93 3ZZ (checked beforehand: not
+used anywhere else in tools/check-postcodes.js, AGENT_LOG.md or
+AGENT_WORKLIST.md - a genuinely new value, not a repeat of any of the
+thirty-plus narrative postcodes already on record).
+  Result: CAUGHT.
+  "UNKNOWN  gbp-packs/scorah-hazel-grove.md: postcode ZZ93 3ZZ is in no
+  branches.json entry"
+  1 failure(s), 3 warnings (the pre-existing three, unchanged).
+
+Restored by byte copy (`cp` from the tracked repo, not `git checkout`) and
+sha256-reconfirmed identical before the next test.
+
+TEST 2 (RULE 3, FOREIGN): replaced the same postcode with Scorah Chemists
+Bramhall's own real, valid postcode, SK7 3LQ - the sister branch on the same
+brandLabel, chosen because it is exactly the McCanns-Sandringham failure
+shape the rule exists to catch (a real, valid postcode on the wrong
+branch), and because SK7 3LQ did not already appear anywhere in this pack
+before the injection (checked first).
+  Result: CAUGHT.
+  "FOREIGN  gbp-packs/scorah-hazel-grove.md: owned by scorah_hazel (SK7 6BG)
+  but carries SK7 3LQ (scorah_bramhall)"
+  1 failure(s), 3 warnings (unchanged).
+
+Restored by byte copy and sha256-reconfirmed identical again.
+
+CONTROL: an unrelated wording tweak (appended "Pharmacy" to the business
+name on its first occurrence), no postcode touched.
+  Result: 0 failures, 3 warnings (the pre-existing three only) - confirms
+  rules 1 and 3 fired on postcode content specifically, not on the fact of
+  any edit to the file.
+
+Scratch copy restored a final time by byte copy, sha256-reconfirmed
+identical to the tracked repo, then the whole scratch directory deleted
+(rm succeeded; it is on the outputs mount, not the session-local mount
+where the standing unlink restriction applies - see
+INCIDENT-2026-11-16-sandbox-unlink-blocked.md).
+
+POST-TEST VERIFICATION: tracked repo's gbp-packs/scorah-hazel-grove.md and
+branches.json sha256-reconfirmed unchanged throughout and after. git status
+--porcelain on modules, core, branches.json, gbp-packs, tools, compliance
+clean bar one pre-existing, unrelated untracked debris file
+(modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak,
+present before this pass started, not created or touched by it). Full
+35-checker non-network suite (excl. check-cdn-pins.js, check-live-hours.js)
+re-run against the tracked repo: 35/35 exit 0.
+
+NO IN-REPO DEFECT FOUND. Guard coverage for item 4.5 now extends to
+tools/check-postcodes.js by direct injection (both the UNKNOWN and FOREIGN
+rules), the first time this specific pack has been proven against this
+checker rather than only against the branch's generated pages (which have
+had postcode-focused injections in earlier passes via check-jsonld.js and
+check-map-embeds.js, a different checker).
+
+LIVE HALF: not attempted this pass (unattended run). Live state stands as
+last recorded 2026-11-22/2026-11-24 (shared-footer "Scorah Chemist"
+singular drift and the Bramhall contact block's "Cheshire SK7 3LQ" vs
+branches.json's Greater Manchester, both standing, neither re-raised here).
+
+No generator, page, pack, checker or branches.json content changed. One
+repo change made: tools/check-postcodes.js's NARRATIVE_POSTCODES list gains
+one entry, "ZZ93 3ZZ", registered in the same commit as this write-up,
+because this write-up quotes the injected value (per the checker's own
+rule 1 exemption mechanism and the standing lesson recorded against CH1
+2AB: a value quoted in committed prose that is not pre-registered fails
+the next run's own baseline). No new question. QUESTIONS.json unchanged:
+150 total, 1 open (Q149, unchanged since 2026-11-24; Chrome browser
+pickup for Q149 was attempted this pass per step 3 and found unavailable -
+the extension did not respond / was not connected, so no new answer could
+be fetched; no other pickup route was tried, per the task's own
+instruction not to try another route on a failed fetch).

@@ -28577,6 +28577,44 @@ Quality pass 2026-11-24 (thirtieth, unattended scheduled run): FRESH ANGLE,
       changed. No new question. Evidence: audits/scorah-hazel-grove-item-4.5-
       em-dashes-injection-2026-11-24.txt.
       Done 2026-11-24.
+Quality pass 2026-11-28 (thirty-first, unattended scheduled run): FRESH
+      ANGLE, tools/check-postcodes.js, never individually proven by injection
+      against gbp-packs/scorah-hazel-grove.md specifically across thirty
+      prior passes, though proven against seven other packs in the wider
+      audit. BASELINE: branches.json sha256 a547c26f...2360b9, the pack's own
+      sha256 a9f6deb4...e105d84, both unchanged; full 35-checker non-network
+      suite clean on the tracked repo (35/35 exit 0). On an isolated
+      git-archive scratch copy (tracked repo never opened for writing): TEST
+      1 replaced the pack's own real SK7 6BG with a fabricated, non-branch
+      postcode, ZZ93 3ZZ - CAUGHT by RULE 1 (UNKNOWN). TEST 2 replaced the
+      same slot with Scorah Bramhall's own real SK7 3LQ (the sister branch,
+      not previously present in this pack) - CAUGHT by RULE 3 (FOREIGN),
+      naming both branches, the same failure shape as the original McCanns
+      Sandringham error this checker exists to catch. CONTROL: an unrelated
+      wording tweak with no postcode touched stayed clean (0 failures),
+      confirming both rules fired on postcode content specifically. Scratch
+      copy restored by byte copy and sha256-reconfirmed identical after each
+      test and a final time before deletion; tracked repo confirmed
+      unchanged throughout (git status clean bar one pre-existing, unrelated
+      debris file). Full 35-checker suite re-run clean afterwards. NO
+      IN-REPO DEFECT FOUND. One repo change made: ZZ93 3ZZ registered in
+      tools/check-postcodes.js's NARRATIVE_POSTCODES in this same commit,
+      since this write-up quotes it - the standing lesson recorded against
+      CH1 2AB (left unregistered for 24+ runs) applied immediately this
+      time rather than left for a later pass to catch. Guard coverage for
+      item 4.5 now extends to check-postcodes.js by direct injection (both
+      UNKNOWN and FOREIGN rules), the first time this pack has been proven
+      against this checker rather than only via check-jsonld.js/
+      check-map-embeds.js on the branch's generated pages. LIVE HALF: not
+      attempted this pass (unattended run); state stands as last recorded
+      2026-11-22/2026-11-24. Chrome browser pickup for Q149 (step 3)
+      attempted and found unavailable this pass - the extension did not
+      respond/was not connected; no other pickup route tried, per the
+      task's own instruction. No generator, page, pack or branches.json
+      content changed. No new question; QUESTIONS.json unchanged, 150
+      total, 1 open (Q149, unchanged since 2026-11-24). Evidence:
+      audits/scorah-hazel-grove-item-4.5-postcode-pack-injection-2026-11-28.txt.
+      Done 2026-11-28.
 
 - [x] 4.6 McCanns Chemist Aigburth pack. Done 2026-08-04.
       Quality pass 2026-08-10: the pack verified fact by fact against
