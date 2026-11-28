@@ -25324,6 +25324,38 @@ schedule mutation needs - a structural block, not something retrying will
 fix. Flagging again rather than re-attempting the same call. Q148 (git push
 credential missing in this bash sandbox) also reconfirmed unchanged this
 run - see this run's AGENT_LOG.md entry.
+Quality pass 2026-11-28 (twenty-ninth, unattended Cowork scheduled run):
+worklist still 47/50 complete, same 3 items [BLOCKED] (5.8/Q16, 6.4/Q60,
+6.5/Q60); QUESTIONS.json re-confirmed at pickup with exactly 1 open question
+(Q149, item 2.2, open since 2026-11-24), Q147's recommendation to pause or
+reduce this schedule remains unactioned for the same structural reason
+(an unattended run cannot supply the live approval a schedule mutation
+needs). branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 unchanged
+from the twenty-eighth pass. Full 36-checker non-network suite (all
+tools/check-*.js except check-live-hours.js) run directly against the
+tracked repo: 36/36 clean, no new failure, no regression. FRESH ANGLE:
+tools/check-map-embeds.js had never been proved by direct injection against
+this branch across the prior 28 passes (21 of 37 checkers proven before this
+pass). Isolated /tmp scratch copy via `git archive HEAD`, tracked repo never
+opened for writing. INJECTION: cherrylane_liverpool's postalCode changed from
+"L4 8SG" to "L4 9ZZ" in the scratch copy, branch-landing generator rebuilt
+there - CAUGHT cleanly, 12 failures naming every Cherry Lane page (service,
+switch, contraception, travel clinic, weight loss) and quoting both the stale
+and new addresses. NEGATIVE CONTROL: a fresh, independent scratch copy with
+only the branch's email field case-changed (a field this checker does not
+read) ran clean, exit 0, confirming the catch was a genuine hit and not a
+harness artefact. Tracked repo's branches.json sha256 reconfirmed identical
+throughout; git status showed no diff to branches.json, modules/, tools/ or
+gbp-packs/ at any point. NO IN-REPO DEFECT - check-map-embeds.js already
+protects Cherry Lane's map iframe and directions button correctly, now
+proven by direct injection for the first time. Guard coverage for item 4.2
+now 22 of 37 checkers proven by injection against this specific pack/branch
+(up from 21). Live half not performed this pass (repo-side only). No
+checker logic, generator, page, pack or branches.json content changed; no
+new question raised. Evidence:
+audits/cherry-lane-item-4.2-map-embeds-injection-2026-11-28-twentyninth.txt.
+Done 2026-11-28
 - [x] 4.3 Hirshmans pack. Done 2026-08-04 (Cowork session). gbp-packs/
       hirshmans-ainsdale.md. Includes note to check the live Hirshmans GBP
       description for POM medicine names when pasting (see Q4).

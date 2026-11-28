@@ -1,0 +1,57 @@
+Item 4.2 (Cherry Lane Pharmacy, Walton) - twenty-ninth quality pass
+Run: Cowork scheduled run, audit-backlog-worker, 2026-11-28T17:42Z pickup
+
+BASELINE
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(matches the twenty-eighth pass's recorded baseline, no drift)
+Full 36-checker non-network suite (all tools/check-*.js except check-live-hours.js,
+network-dependent) run directly against the tracked repo: 36/36 clean, no new
+failure, no regression against standing KNOWN warnings.
+
+FRESH ANGLE
+tools/check-map-embeds.js had never been proved by direct injection against
+Cherry Lane Pharmacy (cherrylane_liverpool) across the prior 28 passes (confirmed
+by grepping item 4.2's own AGENT_WORKLIST.md block for check-*.js filenames: 21 of
+37 checkers proven by injection before this pass).
+
+Isolated scratch copy via `git archive HEAD | tar -x`, extracted to /tmp (outside
+the tracked repo and outside any connected folder). Tracked repo's branches.json
+confirmed sha256-unchanged throughout (re-checked after every step below).
+
+INJECTION: in the scratch copy only, cherrylane_liverpool's postalCode changed
+from "L4 8SG" to "L4 9ZZ" in branches.json, then the branch-landing generator
+(build-branch-landing-pages.js) was rebuilt in the scratch copy so the generated
+pages' own contact-card text would also disagree in a different way. Ran
+check-map-embeds.js against the scratch copy:
+
+  CAUGHT - 12 failures, naming every Cherry Lane page by filename (6 service
+  pages regenerated this pass still carrying the old postcode in their map
+  iframe query, plus the untouched contraception, travel-clinic, weight-loss
+  and switch pages for the same branch), each failure quoting both the stale
+  map-query address and the new branches.json address and stating the mismatch
+  rule by name ("the address").
+
+NEGATIVE CONTROL: on a second, independent scratch copy (fresh `git archive`
+extraction, nothing carried over from the first), only cherrylane_liverpool's
+email field was case-changed (uppercased), a field check-map-embeds.js does not
+read. Ran check-map-embeds.js against this copy:
+
+  CLEAN - exit 0, "every map and directions link matches its branch address,
+  0 known exception(s)" - confirming the injection above was a genuine Rule 3/4
+  hit and not a harness artefact or a check that fires on any branches.json edit.
+
+RESTORE
+Both scratch copies were disposable /tmp extractions, never written back to the
+tracked repo. Tracked repo's branches.json sha256 reconfirmed identical
+(a547c26f...2360b9) before, during and after this test; `git status --porcelain`
+against branches.json, modules/, tools/, gbp-packs/ showed no diff at any point.
+
+RESULT
+No in-repo defect. check-map-embeds.js already protects Cherry Lane Pharmacy's
+map iframe and directions-button address correctly; this is now proven by direct
+injection for the first time rather than assumed from its coverage of the rest
+of the estate. Guard coverage for item 4.2 is now 22 of 37 checkers proven by
+injection against this specific pack/branch (up from 21).
+
+No checker logic, generator, page, pack or branches.json content changed by this
+pass. No new question raised.
