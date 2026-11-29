@@ -1,0 +1,148 @@
+Item 4.15 (Tiffenbergs Chemist Aintree GBP pack, branch id tiffenbergs_longmoor)
+Quality pass 2026-11-29 (twenty-eighth re-verification, Cowork scheduled run,
+native PowerShell/Windows-MCP channel).
+
+FRESH ANGLE: tools/check-nap.js had never been named against this item across
+27 prior passes (17 distinct checkers had been proven here: check-app-
+membership, check-branch-identity, check-brand-spelling, check-cdn-pins,
+check-contraception-copy, check-em-dashes, check-gbp-packs, check-gbp-
+pharmacy-first, check-jsonld, check-live-hours, check-map-embeds, check-
+pharmacy-first-cost, check-pharmacy-first-eligibility, check-postcodes,
+check-travel-clinic-copy, check-uk-spelling, check-url-scheme), despite NAP
+facts (address, phone) having been manually re-matched against branches.json
+in nearly every one of those 27 passes. Manually confirming a fact and
+injection-proving the checker that is supposed to catch a wrong one are not
+the same thing, the same distinction item 2.2's thirteenth pass drew for
+check-brand-spelling.js. check-nap.js is the single most-documented checker
+in CLAUDE.md (five dated sections record its phone/postcode/email/name/
+street sweeps being widened after each was found to have a blind spot), so
+it was a conspicuous gap.
+
+BASELINE: branches.json sha256
+A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9 (matches the
+standing anchor recorded in the prior run's lock note). Full 35-checker
+non-network suite (check-live-hours.js excluded per standing convention) run
+individually against the tracked repo before any work: 35/35 exit 0.
+
+METHOD: scratch copy built via `git archive HEAD -o repo.tar` into a
+disposable %TEMP% directory (C:\Users\Admin\AppData\Local\Temp\rbh_scratch_415_<timestamp>),
+extracted with `tar -xf`; the tracked working tree was never opened for
+writing while building or first exercising it. branches.json sha256 in the
+scratch copy reconfirmed identical to the tracked anchor above.
+earache-treatment-tiffenbergs-aintree.html sha256 in the scratch copy
+(E536EDB3D11B0882BE1D9021D166FA8C606B5610A0AA38CCDB1AB8FCE8CFD030) matches
+the value recorded by item 4.15's own 2026-11-24 pass, confirming the file
+has not moved since. check-nap.js was run from within the scratch root
+(`node tools\check-nap.js`) so its __dirname-relative ROOT resolved inside
+the scratch copy, not the tracked tree.
+
+BASELINE RUN (scratch, before injection): 177 pages and 4 paste block(s)
+checked, 0 mismatches, 1 warning (the standing KNOWN_EMAIL Q111 entry for
+modules/emar/weebly, unrelated to this item).
+
+FOUR CASES, each a distinct rule of check-nap.js never previously exercised
+against this branch's own pages, each mutated then restored from the
+original archive before the next full run:
+
+(1) PHONE SWEEP: in switch-prescriptions-tiffenbergs-aintree.html's FAQ body
+    ("Call us on 0151 525 3462, request a callback..."), replaced
+    Tiffenbergs' own phone with Scorah Chemists Bramhall's (0161 439 3744).
+    This is the exact "Call us on" shape check-nap.js's own file header
+    documents as the historical blind spot (found 2026-08-11 on the switch
+    pages generally, never specifically proven on this branch's own page).
+
+(2) NAME SWEEP + (3) STREET SWEEP (full form), combined in one injected
+    sentence on earache-treatment-tiffenbergs-aintree.html, mirroring the
+    checker's own documented proof shape: inserted
+    "You can also visit McCanns Chemist at 112 Aigburth Road for this
+    service." (McCanns Aigburth's own brandLabel and street, in body copy,
+    no postcode present so this exercises the street sweep rather than the
+    postcode sweep).
+
+(4) STREET SWEEP (abbreviated form) + NAME SWEEP, on a third page,
+    insect-bite-treatment-tiffenbergs-aintree.html: inserted
+    "Our friends at Smartts Chemist, 42 Fernhill Rd, can also help with
+    this." using the ROAD -> RD abbreviation the checker's own
+    streetPattern() function is documented to accept.
+
+RESULT: single `node tools\check-nap.js` run against the scratch copy with
+all three files mutated caught every injected fact, each correctly naming
+the file, the wrong fact and the owning branch:
+  MISMATCH earache-treatment-tiffenbergs-aintree.html: names another
+    pharmacy "McCanns Chemist" (mccanns_aigburth)
+  MISMATCH earache-treatment-tiffenbergs-aintree.html: names another
+    pharmacy "McCanns Chemist" (mccanns_sandringham) -- correctly reported
+    twice, because both McCanns branches share the brandLabel "McCanns
+    Chemist" and the name sweep iterates every branch whose brandLabel
+    differs from the PAGE's own (Tiffenbergs), not from each other; this is
+    the checker behaving exactly as designed, not a double-count bug
+  MISMATCH earache-treatment-tiffenbergs-aintree.html: carries another
+    branch's street address "112 Aigburth Road" (mccanns_aigburth)
+  MISMATCH insect-bite-treatment-tiffenbergs-aintree.html: names another
+    pharmacy "Smartts Chemist" (smartts_bootle)
+  MISMATCH insect-bite-treatment-tiffenbergs-aintree.html: carries another
+    branch's street address "42 Fernhill Road" (smartts_bootle) -- caught
+    despite the page itself reading the abbreviated "42 Fernhill Rd",
+    confirming streetPattern()'s abbreviation matching works against this
+    branch's own pages, not only the Cherry Lane page the rule was proved
+    on when written
+  MISMATCH switch-prescriptions-tiffenbergs-aintree.html: phone
+    "0161 439 3744" belongs to Scorah Chemists Bramhall
+  (plus the same standing KNOWN_EMAIL Q111 warning)
+Total: 6 mismatch(es), 1 warning(s), exit code 1. All four cases caught on
+the first attempt.
+
+NEGATIVE CONTROL: after restoring all three mutated files from the archive
+(sha256-reconfirmed byte-identical to the tracked repo's own copies before
+proceeding), a benign cosmetic sentence touching no NAP fact -- "We are here
+to help your family feel better, fast." -- was inserted into
+earache-treatment-tiffenbergs-aintree.html at the same anchor point. Re-ran
+check-nap.js: 0 mismatches, 1 warning (same standing KNOWN_EMAIL entry),
+exit code 0. The control stayed clean, confirming the four catches above are
+not an artefact of an overly broad match.
+
+RESTORATION: earache-treatment-tiffenbergs-aintree.html restored a second
+time from the archive; all three touched files reconfirmed sha256-identical
+to both the scratch copy's own pre-mutation state and the tracked repo's
+live copies:
+  earache-treatment-tiffenbergs-aintree.html:
+    E536EDB3D11B0882BE1D9021D166FA8C606B5610A0AA38CCDB1AB8FCE8CFD030
+  insect-bite-treatment-tiffenbergs-aintree.html:
+    33A4F5736D1E74152282FBDE619FF58E290E540C1D77221083173A62141A3E1C
+  switch-prescriptions-tiffenbergs-aintree.html:
+    BF76160FBACB67FBF5443546401704A1690926D4E1B4B043A99CC33515637BFC
+Final check-nap.js re-run on the scratch copy after all restores: back to 0
+mismatches, 1 warning. Scratch directory deleted cleanly afterwards (native
+Windows PowerShell `Remove-Item -Recurse -Force`; no EPERM, unlike the
+sandbox-channel unlink quirk recorded elsewhere in this repo).
+
+TRACKED REPO: confirmed untouched throughout. `git status --porcelain
+modules branches.json tools gbp-packs compliance` showed only the
+pre-existing untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris file, same as every prior pass. branches.json sha256 unchanged
+(A547C26F...2360B9). Full 35-checker non-network suite re-run individually
+against the tracked repo after this pass: 35/35 exit 0.
+
+NO IN-REPO DEFECT FOUND. check-nap.js is now proven by direct injection
+against this branch's own generated pages across five of its distinct rules
+(phone sweep, name sweep, street sweep full form, street sweep abbreviated
+form, and the negative control confirming no false positive); check-nap.js
+itself was not changed this pass.
+
+LIVE HALF: not attempted. Claude in Chrome: list_connected_browsers returned
+an empty list, no browser connected this run. QUESTIONS.json read directly:
+150 total, 1 open (Q149, item 2.2, unchanged since 2026-11-24, a live-only
+Fishlocks Pharmacy First page gap needing a supervised Weebly session, not
+actionable by this worker). No new question raised.
+
+FORWARD NOTE for the next pass on this item: of the 35 non-network
+checkers, the following have still never been named against item 4.15
+specifically: check-address-region.js, check-booking-routes.js,
+check-branch-links.js, check-editor-snapshot.js, check-fragment-targets.js,
+check-opening-hours.js, check-page-coverage.js,
+check-pharmacy-first-safety-net.js, check-pharmacy-first-symptoms.js,
+check-seo-keywords.js, check-seo-lengths.js, check-seo-pattern.js,
+check-seo-sheets.js, check-service-links.js, check-switch-copy.js,
+check-weebly-furniture-freshness.js, check-weight-loss-copy.js,
+check-whatsapp-route.js, check-widget-diaries.js.

@@ -41116,6 +41116,53 @@ appended to the line. Do not move them; the status page reads them in place.
       portal fetch attempted. NO IN-REPO DEFECT FOUND. NO NEW QUESTION
       RAISED. Evidence:
       audits/tiffenbergs-aintree-item-4.15-jsonld-injection-2026-11-24.txt.
+      Quality pass 2026-11-29 (twenty-eighth re-verification, Cowork
+      scheduled run, native PowerShell/Windows-MCP channel): baseline
+      confirmed (branches.json sha256
+      A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9
+      matching the standing anchor; full 35-checker non-network suite
+      35/35 clean beforehand). Fresh angle: tools/check-nap.js, never
+      previously named against this item across 27 prior passes despite
+      being the single most-widened checker in CLAUDE.md's own history and
+      despite NAP facts being manually re-matched against branches.json in
+      nearly every pass - manually confirming a fact and injection-proving
+      the checker that catches a wrong one are not the same thing. Scratch
+      copy via `git archive HEAD` into a disposable %TEMP% directory,
+      never touching the tracked working tree; branches.json and
+      earache-treatment-tiffenbergs-aintree.html sha256-confirmed
+      identical to the tracked anchor and to the 2026-11-24 pass's own
+      recorded value before mutating anything. FOUR CASES, each a distinct
+      check-nap.js rule never exercised against this branch's own pages:
+      (1) PHONE SWEEP - Tiffenbergs' own number in switch-prescriptions-
+      tiffenbergs-aintree.html's FAQ ("Call us on ...") replaced with
+      Scorah Chemists Bramhall's - CAUGHT, named the wrong and correct
+      branch; (2) NAME SWEEP + (3) STREET SWEEP (full form), one sentence
+      on earache-treatment-tiffenbergs-aintree.html naming McCanns
+      Chemist's brandLabel and McCanns Aigburth's own street - CAUGHT both
+      ways, the name sweep correctly firing twice since both McCanns
+      branches share that brandLabel; (4) STREET SWEEP (abbreviated form)
+      + NAME SWEEP on insect-bite-treatment-tiffenbergs-aintree.html,
+      naming Smartts Chemist and "42 Fernhill Rd" - CAUGHT, proving
+      streetPattern()'s Road/Rd abbreviation match works against this
+      branch's own pages too. All four caught on the first attempt: 6
+      mismatches, 1 standing KNOWN_EMAIL warning (Q111, unrelated),
+      exit 1. NEGATIVE CONTROL: after restoring all three files
+      (sha256-reconfirmed), a benign cosmetic sentence touching no NAP
+      fact stayed clean - 0 mismatches, exit 0. All three files restored
+      a second time and sha256-reconfirmed byte-identical to the tracked
+      repo's own copies; scratch directory deleted cleanly (native
+      PowerShell, no EPERM). Full 35-checker suite re-run against the
+      tracked repo afterwards: 35/35 exit 0; branches.json sha256
+      unchanged; `git status --porcelain` showed only the standing
+      untracked pharmacy-first-mccanns-sandringham.html.goldenbak debris.
+      NO IN-REPO DEFECT FOUND; check-nap.js unchanged. LIVE HALF: not
+      attempted, Claude in Chrome had no connected browser this run.
+      QUESTIONS.json unchanged: 150 total, 1 open (Q149, item 2.2,
+      unchanged since 2026-11-24). NO NEW QUESTION RAISED. Evidence:
+      audits/tiffenbergs-aintree-item-4.15-nap-injection-2026-11-29.txt.
+      Forward note: of the 35 non-network checkers, 19 have still never
+      been named against this item - see the evidence file's own forward
+      note for the full list.
 - [x] 1.3 Sweep all pages for the McCanns Sandringham postcode error
       (CH49 1SX appearing anywhere; correct is L17 4JP). Done 2026-08-04.
       Repo, repo history and live site all clean; correct L17 4JP throughout.
