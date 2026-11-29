@@ -2422,5 +2422,20 @@
     "status": "open",
     "answer": null,
     "note": "Does not block item 2.2's own completion criterion (publishing the two generated branch landing pages, Q35). Found by the same mechanism as the 2026-10-20 pass's blood-pressure-page finding: a live sitemap re-read turned up a page this repo does not own. No in-repo defect, no file changed, no page clicked, typed or submitted."
+  },
+  {
+    "id": "Q151",
+    "date": "2026-11-29",
+    "item": "6.1",
+    "question": "Decision needed: Clear Chemist's live website (clearchemist.co.uk) publishes a sitemap with a real duplication defect that this repo cannot fix, because Clear runs on a separate e-commerce platform with no generator of any kind in this repo (modules/ holds only branch, emar, service and switch - nothing for Clear's e-commerce side). During the item 6.1 fourth quality pass, sitemap coverage was extended to all 13 estate domains for the first time (the prior three passes covered only 5 of 13). The other 12 domains are clean. Clear's own /sitemap.xml is a sitemapindex over two sub-sitemaps; the second one (sitemap-1-2.xml, 8,968 <loc> entries) has only 5,854 unique URLs - 14 distinct article URLs are each repeated between 2 and 373 times, 13 of them truncated to exactly 131 characters mid-word (e.g. a jellyfish-sting article URL appears 368 times, a brain-injury article 373 times). This points to a fixed-length slug-truncation bug in whatever generates Clear's sitemap, which does not check for uniqueness after truncation. Every truncated URL still resolves 200 OK, so nothing is broken for a visitor, but a sitemap this bloated with duplicate entries (roughly 3,100 of the file's 8,968 entries are repeats) is the kind of symptom Ahrefs Site Audit flags as \"Page in multiple sitemaps\" or similar duplication warnings, and item 6.1's own brief names Ahrefs flagging this on at least 8 of 16 projects - Clear is very plausibly one of them. Full counts, verification method and the HTTP status check are in audits/sitemap-duplication-item-6.1-quality-pass-2026-11-29-fourth.txt.",
+    "options": [
+      "Forward this finding to whoever administers Clear's e-commerce platform (Dave Drewry is named as Clear's Ecommerce and Ops Lead in this repo's standing context) to fix the slug-truncation bug in its sitemap generator and republish a clean sitemap-1-2.xml - addresses the root cause, lowest ongoing risk, but needs a person with access to that platform, not this repo",
+      "Check whether Clear is one of the flagged Ahrefs projects for the \"Page in multiple sitemaps\" issue and, if so, close out that part of Ahrefs' finding as explained-by-this-defect rather than chasing a cross-sitemap cause that does not exist here - cheap, but does not fix the live defect itself",
+      "Leave as is for now: nothing 404s and no patient-facing claim is affected, so there is no urgency beyond eventual SEO hygiene - lowest effort, but the duplication will keep recurring on every future Ahrefs crawl and in Google Search Console until the generator is fixed"
+    ],
+    "recommended": 0,
+    "status": "open",
+    "answer": null,
+    "note": "Not raised as blocking item 6.1's own completion criterion (item 6.1 itself has no generated-page or repo-data remedy to apply; a live-only platform defect outside this repo). This repo and this worker have no access to Clear's e-commerce platform or its sitemap generator, so nothing was changed. No in-repo defect found on any of the 13 estate domains' own generators or data; branches.json unchanged."
   }
 ]

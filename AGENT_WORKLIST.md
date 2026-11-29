@@ -49280,6 +49280,51 @@ under item 4.10's own entry above.
       unchanged, matching the standing anchor. No generator, page, pack or data
       field touched, so no regeneration needed and none done. NO IN-REPO OR LIVE
       DEFECT FOUND. NO NEW QUESTION RAISED. Rotation pool for the next run: {6.6}.
+      RECONFIRMED 2026-11-29 (Cowork scheduled run, fourth quality pass; item
+      independently re-derived as the sole oldest non-excluded item, date
+      2026-11-25, no tie this time). No browser connected this run (Claude in
+      Chrome list_connected_browsers returned empty), so live sitemap.xml and
+      robots.txt for every remaining domain were fetched by direct HTTP GET
+      from the native PowerShell channel instead (read-only, no browser tool
+      involved at all). This closed the last gap in domain coverage: the 7
+      domains not yet exact-matched - Coleman and Leighs, Fishlocks, Gordon
+      Short Crosby, Hirshmans, head office, Smartts, Tiffenbergs - all matched
+      the established pattern exactly (single Weebly sitemap.xml, zero
+      duplicate loc entries, exactly 28/28, 40/40, 28/28, 28/28, 6/6, 30/30,
+      28/28 respectively, one robots.txt Sitemap line each). Exact-match
+      sitemap coverage now stands at 13 of 13 estate domains for the first
+      time. The 13th domain, Clear (clearchemist.co.uk), is different: its
+      sitemap.xml is a genuine sitemapindex over two sub-sitemaps (18,669 and
+      8,968 loc entries), which is expected since Clear runs a separate
+      e-commerce platform this repo does not generate a sitemap for. Cross-file
+      duplication (the literal Ahrefs symptom) is clean: zero of the 8,968
+      entries in the second sub-sitemap also appear in the first. But the
+      second sub-sitemap carries a genuine within-file duplication defect never
+      checked before (Clear was not yet exact-matched): 8,968 total loc entries
+      collapse to only 5,854 unique, because 14 distinct URLs are each repeated
+      between 2 and 373 times, 13 of them truncated to exactly 131 characters
+      mid-word, consistent with a fixed-length slug-truncation bug in Clear's
+      own sitemap generator that does not check post-truncation uniqueness.
+      Every truncated URL still resolves 200 OK (platform routing does not
+      depend on the full slug), so this is a sitemap-hygiene defect rather than
+      a broken-link one, but it is real and verified twice over (Group-Object
+      counts matched an independent IndexOf-loop recount exactly on all 14
+      entries, and sitemap-1-1.xml confirmed to have zero internal duplicates
+      by the same method, ruling out a blanket tooling artefact). This repo has
+      no generator for any of Clear's three sitemap files - modules/ holds only
+      branch, emar, service and switch, nothing for Clear's e-commerce platform
+      - so it cannot be fixed here. Full detail, exact counts and the HTTP
+      status check in
+      audits/sitemap-duplication-item-6.1-quality-pass-2026-11-29-fourth.txt.
+      Baseline and verification: branches.json sha256
+      A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9
+      unchanged, full 36-checker non-network suite 36/36 clean both before and
+      after. NO IN-REPO DEFECT FOUND on this repo's own generators or data; the
+      Clear live defect is logged as Q151 rather than actioned, since it sits
+      on a platform this repo does not own or generate. Rotation pool for the
+      next run: the 2026-11-27 cluster (1.2, 1.3, 3.1, 3.4, 3.5, 2.3, 6.6) -
+      the next run should independently re-derive rather than trust this note
+      alone, per standing practice.
 - [x] 6.2 Broken internal links: "Page has links to broken page" is the Done 2026-08-11
       single most common top issue across nearly every branch site in Site
       Audit. Run a full estate-wide broken-internal-link sweep (Site Audit
