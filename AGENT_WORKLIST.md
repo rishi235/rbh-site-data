@@ -3906,6 +3906,45 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       page/occasion, still waiting on Rishi's own Weebly sweep per Q36's
       answer - no repo action is possible against it. NO IN-REPO DEFECT
       FOUND, NO NEW QUESTION RAISED. Done 2026-11-27.]
+      [Thirty-fifth quality pass, 2026-11-29 (Cowork scheduled run,
+      audit-backlog-worker, 22:25Z pickup): before this item's own work, used
+      mcp__Windows-MCP__PowerShell (per Q148's own recorded recommendation,
+      since this run's bash sandbox had no git credential) to push the
+      previous run's commit (638c3d0, item 1.3's thirty-second pass), which
+      had been stuck unpushed on the standing infrastructure gap - confirmed
+      clean by git fetch afterwards. BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      (matches the standing anchor); full 35-checker non-network suite run
+      individually against the tracked repo: 35/35 exit 0. FRESH ANGLE: of
+      the 11 checkers the 2026-11-27 pass recorded as never named against
+      this item, chose check-pharmacy-first-cost.js, both because it had
+      never been proven against this branch and because it is topically
+      close to Q149 (a live-only prescription-charge caveat gap found on a
+      Fishlocks page under item 2.2). METHOD: scratch copy via git archive
+      HEAD, tracked repo never opened for writing; branches.json and the
+      target page's sha256 both confirmed identical beforehand; baseline on
+      the scratch copy clean. INJECTION: dropped the NHS prescription-charge
+      caveat sentence from the page's own "Is Pharmacy First really free?"
+      FAQ answer, leaving the free claim itself untouched - CAUGHT, first
+      attempt, rule 3 ("caveat"), naming the file exactly, exit 1. RESTORED
+      via byte copy from the tracked repo; sha256 reconfirmed identical;
+      re-run clean. NEGATIVE CONTROL: a benign reword of an unrelated
+      sentence on the same page ran clean, confirming the catch was
+      content-specific. Scratch copy restored a second time and deleted.
+      VERIFICATION: tracked repo untouched throughout (git status --porcelain
+      showed only the standing untracked .goldenbak debris); full
+      35-checker suite re-run clean; branches.json sha256 unchanged. NO IN-
+      REPO DEFECT FOUND - a proof gap closed, not a live breach. Guard
+      coverage for item 2.3 now extends to check-pharmacy-first-cost.js; 10
+      checkers remain never-named against this item: check-editor-
+      snapshot.js, check-fragment-targets.js, check-gbp-pharmacy-first.js,
+      check-live-hours.js, check-opening-hours.js, check-pharmacy-first-
+      safety-net.js, check-seo-keywords.js, check-service-links.js, check-
+      weebly-furniture-freshness.js, check-widget-diaries.js. LIVE HALF:
+      not attempted - no Chrome browser connected this run
+      (list_connected_browsers returned an empty list). Full detail in
+      audits/cherry-lane-walton-item-2.3-pharmacy-first-cost-quality-pass-
+      2026-11-29-thirtyfifth.txt. NO NEW QUESTION RAISED. Done 2026-11-29.]
 
 ## Phase 3 - Town and service words in titles and headings (all pages)
 The core position fix from the audit. Work brand by brand, one item per run.
