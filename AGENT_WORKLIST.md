@@ -2175,6 +2175,61 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       [x] (quality pass, not a state change). Evidence:
       audits/fishlocks-ainsdale-item-2.1-quality-pass-2026-11-25-thirtyfifth.txt.
       Done 2026-11-25.
+      QUALITY PASS 2026-11-29 (thirty-sixth, fallback rotation pick - all
+      worklist items either checked or [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60,
+      confirmed by direct grep), so step 5's quality-pass fallback applied.
+      Rotation pool re-derived independently (block-bounded date-extraction
+      sweep over all 47 checked item headers), excluding the standing
+      out-of-rotation set (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the 3
+      blocked lines. Four items tied oldest at 2026-11-25: 2.1, 5.4, 5.5,
+      6.1. Lowest item number wins: 2.1, this item's own thirty-sixth pass.
+      Baseline: branches.json sha256
+      A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9
+      unchanged, matching the standing anchor; full 36-checker non-network
+      suite re-run fresh, 36/36 clean. Closed another of the five
+      previously never-named checkers against this item:
+      check-widget-diaries.js, specifically its RULE 4 (sharedservice).
+      Injection on a scratch copy only (git archive HEAD into the real
+      machine's own %TEMP% folder, tracked repo never opened for writing):
+      fishlocks_ainsdale.widgets.contraception replaced with
+      fishlocks_eccleston.widgets.bloodPressure's own value, chosen so the
+      collision sits between two branches of the SAME brand under two
+      DIFFERENT service keys, isolating rule 4 from rule 2 (needs a
+      different brandKey) and rule 3 (contraception stays per-site both
+      before and after) - FAILED cleanly, first attempt, one line naming
+      both branches and both service keys exactly. Restored by binary
+      Copy-Item of the tracked repo's own working-tree branches.json (a
+      first restoration attempt via git show HEAD:branches.json |
+      Out-File was caught by its own sha256 mismatch before anything was
+      committed, the same PowerShell-text-round-trip risk this repo's own
+      CLAUDE.md already flags, and corrected); sha256 reconfirmed
+      A547C26F...2360B9. Negative control (fishlocks_ainsdale.widgets.
+      bloodPressure replaced with a freshly-constructed, format-valid,
+      estate-wide-unique id colliding with nothing) ran clean, 0 failures,
+      confirming the catch is not an artefact of an overly broad match.
+      Restored a second time via the same binary-copy method; sha256
+      reconfirmed again. Scratch directory deleted cleanly afterwards
+      (Remove-Item -Recurse -Force, no EPERM on this native
+      PowerShell/Windows-MCP channel) and the full 36-checker suite re-run
+      clean on the tracked repo. Tracked repo confirmed untouched
+      throughout (git status --porcelain showed only the pre-existing
+      untracked pharmacy-first-mccanns-sandringham.html.goldenbak debris,
+      unrelated; branches.json sha256 unchanged). NO IN-REPO DEFECT FOUND
+      - a proof gap closed, not a live breach; check-widget-diaries.js
+      itself was not changed this pass (read only). Guard coverage for
+      item 2.1 now extends to check-widget-diaries.js; 4 checkers remain
+      never-named against this item: check-gbp-pharmacy-first.js,
+      check-pharmacy-first-safety-net.js, check-pharmacy-first-symptoms.js,
+      check-uk-spelling.js. LIVE: not attempted this pass - Claude in
+      Chrome reported no connected browser (list_connected_browsers
+      returned empty); the standing live-only findings (Q37 legal-footer
+      brand name; Q35 landing-page 404) are unchanged with nothing new to
+      add. No generator, page, pack, checker content or branches.json
+      content changed. QUESTIONS.json unchanged, 150 total, 1 open (Q149).
+      No new question raised. Item 2.1 stays [x] (quality pass, not a
+      state change). Evidence:
+      audits/fishlocks-ainsdale-item-2.1-quality-pass-2026-11-29-thirtysixth.txt.
+      Done 2026-11-29.
 - [x] 2.2 Fishlocks shared-domain split: branch-specific landing pages so
       Ainsdale and Eccleston each have their own local target page. Done 2026-08-04.
       New tools/build-branch-landing-pages.js generates modules/branch/pages/
