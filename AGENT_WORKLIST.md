@@ -5223,6 +5223,74 @@ Quality pass 2026-11-27 (thirty-third, 21:42Z pickup): clean, no defect found.
       2026-11-24 - confirmed again this pickup via the feedback API, newest
       "Audit answer" entry still Q52 from 2026-09-01). Item 3.1 stays `[x]`
       (quality pass, not a state change). Done 2026-11-27.
+Quality pass 2026-11-29 (thirty-fourth, unattended scheduled run,
+      audit-backlog-worker, Cowork sandbox): clean, no in-repo defect found.
+      Rotation pool re-derived directly from AGENT_WORKLIST.md's own dated
+      lines (seven standing out-of-rotation items and the three permanently
+      [BLOCKED] lines excluded); items 1.3 and 2.3 had moved to today's date
+      by two earlier runs today, leaving four items tied oldest at
+      2026-11-27 (3.1, 3.4, 3.5, 6.6); lowest-numbered tiebreak gives 3.1
+      again. Baseline: full 35-checker non-network suite clean on the
+      tracked repo (35/35 exit 0); branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged. FRESH ANGLE: tools/check-uk-spelling.js, confirmed never
+      previously named against item 3.1 across 33 prior passes (the pattern
+      checker, check-seo-lengths.js, check-seo-keywords.js,
+      check-address-region.js, check-brand-spelling.js and
+      check-branch-identity.js were the six already used). Scratch copy via
+      `git archive HEAD | tar -x` under the repo's own .scratch_tmp/,
+      confirmed byte-identical first. INJECTION: planted a US spelling
+      ("Organized") into the Page Title bullet of
+      modules/service/pages/SEO.md for earache-treatment-fishlocks-ainsdale
+      only - CAUGHT, exit 1, naming the exact file, line and word
+      ("SEO.md:127: reads 'Organized'. UK English is 'organised'"), proving
+      the checker reads the Page Title field itself rather than only the
+      Page Description field a prior pass (29th, check-seo-keywords.js) had
+      already exercised. Cross-checked against the other checkers on the
+      same single-file edit: check-seo-sheets.js also failed, but on its
+      own unrelated "title drift" rule (the edited sheet now disagreed with
+      the page's untouched build-comment title), while check-seo-pattern.js
+      stayed clean (it never opens SEO.md's Page Title text at all) - so
+      check-uk-spelling's catch is independent, not riding on the drift
+      rule. A second round synced the page's own build-comment title to
+      match (removing the drift as a variable): check-seo-sheets.js then
+      failed instead against a second sheet, INDEX.md, and
+      check-seo-pattern.js failed too (it does read the build-comment
+      title), while check-uk-spelling.js still failed on the same single
+      SEO.md line as before, confirming its catch does not depend on any
+      drift between the three surfaces. NEGATIVE CONTROL: a benign,
+      non-US-spelling edit to the same Page Title line left
+      check-uk-spelling.js clean (exit 0). Both files restored by byte copy
+      from tracked HEAD, sha256-reconfirmed identical
+      (SEO.md: 2d04b0440e976254070085325703e1a1928d9f5a0320e379fd332905b4628ee5;
+      the page:
+      c1ba5cea1ba7d80837646ed17e7fcd9cb8dcccd20b16fec966f45b31c640f25b);
+      check-uk-spelling.js re-run clean on the restored scratch copy.
+      Scratch directory discarded (renamed, not deleted, the established
+      workaround for this mount's unlink restriction). Tracked repo
+      re-confirmed untouched throughout: `git status --porcelain -- modules
+      core branches.json gbp-packs tools compliance` empty bar the one
+      pre-existing `.goldenbak` debris file; branches.json sha256
+      unchanged; full 35-checker suite re-run clean afterwards (35/35). A
+      stray 0-byte .git/index.lock appeared after one git status call (the
+      same standing unlink-after-use sandbox limitation prior runs have
+      logged); confirmed under the 1-hour staleness threshold and not
+      blocking further reads, so left in place per the lock-handling rule.
+      LIVE HALF not attempted: the finding concerns a paste-sheet field, not
+      a live page, and the thirty-third pass already sampled a fresh live
+      page for this item two days ago with no new finding. NO IN-REPO
+      DEFECT FOUND, NO NEW QUESTION RAISED. Item 3.1 stays `[x]` (quality
+      pass, not a state change). QUESTIONS.json: 151 total, 2 open (Q149
+      item 2.2, Q151 item 6.1, both unrelated to this item, unchanged;
+      portal answer pickup unavailable this run - Claude in Chrome reported
+      not connected on two attempts, logged per the task's own instruction,
+      no alternative route tried). Guard coverage for item 3.1 now spans
+      check-seo-pattern.js, check-seo-lengths.js, check-seo-keywords.js,
+      check-address-region.js, check-brand-spelling.js,
+      check-branch-identity.js and check-uk-spelling.js across its 34
+      passes. Evidence in
+      audits/item-3.1-quality-pass-check-uk-spelling-2026-11-29-thirtyfourth.txt.
+      Done 2026-11-29.
 - [x] 3.2 Scorah Chemists (Bramhall and Hazel Grove): put the town and
       service words into every page title, description and heading,
       regenerate, check the result. Done 2026-08-04. check-seo-pattern:

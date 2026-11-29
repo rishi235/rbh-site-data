@@ -1,0 +1,147 @@
+Item 3.1 quality pass (thirty-fourth), 2026-11-29 (unattended scheduled run,
+audit-backlog-worker, Cowork sandbox bash used for all file and checker work;
+git push expected to go via mcp__Windows-MCP__PowerShell per Q148's standing
+recommendation).
+
+ROTATION SELECTION
+All three unchecked worklist lines (5.8/Q16, 6.4/Q60, 6.5/Q60) confirmed still
+[BLOCKED] by direct grep. Pool re-derived independently by a Python regex pass
+over every "- [x]"/"- [ ]" item block in AGENT_WORKLIST.md, extracting each
+block's own maximum valid YYYY-MM-DD date not exceeding today and excluding the
+seven standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and
+the three permanently-blocked lines. Oldest tied date in the pool: 2026-11-27,
+held by four items (3.1, 3.4, 3.5, 6.6) - items 1.3 and 2.3, tied at
+2026-11-27 as of the previous two runs today, had already moved to
+2026-11-29 by the time this pass started. Lowest item number wins: 3.1,
+picked for its thirty-fourth quality pass.
+
+BASELINE
+Full 35-checker non-network suite (every tools/check-*.js except
+check-cdn-pins.js and check-live-hours.js) run directly against the tracked
+repo before any work began: 35/35 exit 0. branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, matching the
+standing anchor recorded by every recent pass. Tracked repo HEAD 542d06d.
+
+FRESH ANGLE
+tools/check-uk-spelling.js, confirmed by grep across every "Quality pass"
+entry in item 3.1's own block (thirty-three prior passes) never previously
+named against this item. Checkers already exercised against 3.1: its own
+check-seo-pattern.js, check-seo-lengths.js (sixth pass, fitTitle rescue),
+check-seo-keywords.js (twenty-ninth pass), check-address-region.js
+(thirtieth pass), check-brand-spelling.js (thirty-first pass),
+check-branch-identity.js (thirty-second pass). check-uk-spelling.js is a
+natural next angle: item 3.1 is specifically about the TITLE/H1 text the
+estate composes and publishes, and this checker is the one guard holding
+that text to UK English, reading it from the paste sheets (SEO.md "Page
+Title" line among them) rather than from the generator's own self-consistency
+check.
+
+METHOD
+Scratch copy built via `git archive HEAD | tar -x` under the repo's own
+.scratch_tmp/ (git-ignored), confirmed byte-identical to tracked HEAD first
+(branches.json sha256 matched). Baseline on the scratch copy: check-uk-spelling.js
+clean (167 US spellings held, floor 120; 198 page/paste/banner files, 28
+pack/sheet files, 4 live scripts, 3 stylesheets, 1 data file read; copy read
+counts all non-zero). check-seo-pattern.js clean, 177/0/0.
+
+INJECTION 1 (title field specifically): edited only
+modules/service/pages/SEO.md's "Page Title" line for
+earache-treatment-fishlocks-ainsdale from "Earache treatment in Ainsdale -
+Fishlocks Chemist" to "...Fishlocks Chemist (Organized care)". CAUGHT:
+check-uk-spelling.js exit 1, naming the exact file and line (SEO.md:127) and
+the exact word ("reads 'Organized'. UK English is 'organised'"). This proves
+the checker reads the Page Title bullet in the paste sheet, not merely the
+Page Description line a prior pass (check-seo-keywords, 2026-11-21) already
+exercised for a different field.
+
+Checked what the other checkers made of the same single-file edit:
+check-seo-sheets.js also failed, but for an unrelated reason - "title drift"
+against the generated page's own build-comment title, which this edit had
+not touched, so it caught a MISMATCH, not the spelling. check-seo-pattern.js
+stayed clean (it validates the generated page's own title/H1 against
+tools/seo-pattern.js's pick() output, and never opens SEO.md's Page Title
+text at all). So check-uk-spelling.js's catch was not riding on
+check-seo-sheets.js's drift rule; it is an independent read of the same
+field for a different fault class.
+
+INJECTION 2 (removing the drift as a separate variable): also edited the
+matching "Weebly page SEO title:" line inside
+earache-treatment-fishlocks-ainsdale.html's own build comment to carry the
+same "(Organized care)" suffix, so the page and SEO.md sheet would agree and
+check-seo-sheets.js's drift rule would have nothing to catch. Re-ran:
+check-seo-sheets.js then failed instead against INDEX.md (a second sheet this
+item had not touched, drift the other way), and check-seo-pattern.js failed
+too (the build comment's title is itself read by that checker's own
+one-line/exact-match legs against the composed pattern), while
+check-uk-spelling.js still failed on exactly the same single line in SEO.md
+as injection 1 (the build comment itself is blanked by check-uk-spelling's
+own HTML-comment stripper, so no second hit came from the .html file; the
+catch remained solely the SEO.md line). This is a side-finding worth noting
+rather than a new defect: achieving "no drift" across SEO.md, INDEX.md and
+the page's own build comment needs all three edited consistently, which
+confirms those three surfaces are genuinely cross-checked against each other
+(check-seo-sheets.js, check-seo-pattern.js) independently of whatever
+check-uk-spelling.js is doing with the same text. No file left in this state;
+reverted immediately after the check (see RESTORE).
+
+NEGATIVE CONTROL: with SEO.md restored to tracked HEAD, the same Page Title
+line was given a different, benign edit with no US spelling ("...Fishlocks
+Chemist" -> "...Fishlocks Chemist Pharmacy") and check-uk-spelling.js re-run:
+clean, exit 0, confirming the injection 1/2 catches were specific to the
+planted US spelling and not an artefact of editing that line at all.
+
+RESTORE
+modules/service/pages/SEO.md and modules/service/pages/
+earache-treatment-fishlocks-ainsdale.html both restored by byte copy from
+tracked HEAD (`git show HEAD:<path>`), sha256-reconfirmed identical to the
+tracked repo's own current files immediately after
+(2d04b0440e976254070085325703e1a1928d9f5a0320e379fd332905b4628ee5 and
+c1ba5cea1ba7d80837646ed17e7fcd9cb8dcccd20b16fec966f45b31c640f25b
+respectively). check-uk-spelling.js re-run clean on the restored scratch
+copy (same 167/198/28/4/3/1 counts as the original baseline). Scratch
+directory then discarded (renamed with a DISCARDED-<timestamp> suffix, the
+established workaround for this sandbox mount's unlink restriction, rather
+than deleted).
+
+TRACKED REPO VERIFICATION
+Throughout and afterwards: `git status --porcelain -- modules core
+branches.json gbp-packs tools compliance` showed only the one pre-existing
+untracked `.goldenbak` debris file this and every recent pass has left
+alone; branches.json sha256 unchanged
+(a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9). Full
+35-checker non-network suite re-run directly against the tracked repo after
+all scratch work: 35/35 exit 0.
+
+A stray 0-byte .git/index.lock appeared after one of the git status calls on
+this mount (the same standing unlink-after-use limitation this sandbox has
+shown on every recent run per INCIDENT-2026-11-16-sandbox-unlink-blocked.md);
+confirmed under the 1-hour staleness threshold and confirmed not to block
+further git status reads, so left in place per the lock-handling rule (only
+a .git/index.lock older than 1 hour, or one blocking an actual operation, is
+cleared).
+
+LIVE HALF
+Not attempted this pass. The finding concerns a paste-sheet field
+(SEO.md's Page Title line) that is not itself fetched live - the live page
+carries the generated title once pasted, and the 2026-11-27 (thirty-third)
+pass already sampled a fresh live page for this item within the last two
+days with no new finding (earache-treatment-fishlocks-ainsdale.html's own
+live title and H1, in fact, matching verbatim). No new live claim made.
+
+RESULT
+Zero in-repo defects found. One genuinely untested checker proved against
+item 3.1 for the first time across its 34-pass history: check-uk-spelling.js
+reads the paste sheets' Page Title field independently of the drift and
+self-consistency checks that already cover that field, and does not fire on
+a benign edit to the same line. No page, generator, checker, branches.json
+or paste-sheet entry left changed. No new question raised.
+
+ANSWER PICKUP (recorded here for completeness; full detail in AGENT_LOG.md):
+QUESTIONS.json read directly: 151 total, 2 open (Q149 item 2.2, Q151 item
+6.1, both unchanged since raised). mcp__claude-in-chrome__navigate to
+https://data.rbhealth.co.uk/api/feedback returned "Claude in Chrome is not
+connected" on two attempts; logged as unavailable per the task's own
+instruction, no alternative route tried, no login attempted.
+
+AUTONOMOUS WINDOW: no "Standing authorisation - autonomous window" section
+present at the top of AGENT_LOG.md this run; normal rules applied.
