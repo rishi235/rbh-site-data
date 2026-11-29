@@ -42206,6 +42206,72 @@ appended to the line. Do not move them; the status page reads them in place.
       human decision on retiring or re-scoping this item's place in the
       rotation, or the schedule's frequency generally, rather than
       continuing indefinite re-verification. Done 2026-11-27.
+      Quality pass 2026-11-29 (22:20Z Cowork scheduled run, thirty-second
+      pass): data clean again, no new finding, no in-repo defect. Picked as
+      the lowest-numbered item among the genuinely least-recently-verified
+      in-rotation items this run (independently re-derived via the same
+      per-block max-date extraction the 2026-11-27 pass used, excluding the
+      standing out-of-rotation set 1.1/1.4/2.2/5.6/5.7/6.7/6.8 and the three
+      permanently [BLOCKED] lines 5.8/6.4/6.5; item 1.2 had moved to today's
+      date from its own thirtieth pass earlier in this rotation, leaving six
+      items tied oldest at 2026-11-27 - 1.3, 2.3, 3.1, 3.4, 3.5, 6.6 - of
+      which 1.3 is lowest-numbered). BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9,
+      unchanged from the 2026-11-27 pass's recorded anchor. mccanns_sandringham
+      field check direct from branches.json: postalCode "L17 4JP",
+      streetAddress "1b Aigburth Road", addressLocality "Liverpool", phone
+      "0151 727 3076" - correct, unchanged. Direct grep for "CH49 1SX" across
+      modules/, core/, gbp-packs/, compliance/, tools/, branches.json,
+      status/ and QUESTIONS.json: confined to tools/check-postcodes.js's own
+      NARRATIVE_POSTCODES registration, as every prior pass since 2026-08-13
+      has found. Full 35-checker non-network suite (all tools/check-*.js
+      except check-cdn-pins.js and check-live-hours.js) run directly: 35/35
+      exit 0, no failures.
+      FRESH ANGLE: the prior thirty-one passes have exhaustively proved every
+      numbered checker rule by scratch-copy injection and re-read the live
+      Weebly page, homepage and Google Business Profile listing several times
+      in the last fortnight alone; none had examined this repo's own GIT
+      HISTORY rather than its current working tree. This pass ran
+      `git log -S"CH49" -- branches.json` across the full commit history of
+      the data file (32 commits total touch branches.json): zero hits,
+      meaning CH49 1SX has never existed in any committed version of
+      branches.json, not merely absent from today's tree. The first commit
+      to touch branches.json (f73dbf01) does not contain a mccanns_
+      sandringham entry at all - the branch was added in a later commit
+      already carrying the correct postcode - confirming the original
+      2026-08-04 fix was never undone and the wrong postcode was never
+      captured in version control to begin with. A repo-wide
+      `git log --all -S"CH49"` (all branches, all commits, not file-scoped)
+      returned only commits whose own MESSAGE narrates this audit item's
+      findings (checker edits, prior quality-pass commits) before the
+      command hit the sandbox's 120-second timeout partway through; no
+      commit seen anywhere in this repo's history added "CH49" to a tracked
+      file's content outside the checker's own registration string and this
+      audit's self-narration. The file-scoped search on branches.json
+      completed cleanly within its own timeout before the all-branches
+      search was attempted.
+      LIVE HALF NOT ATTEMPTED, NOT BY CHOICE: Claude in Chrome reported not
+      connected this run (checked at session start and retried once; both
+      calls returned "not connected" rather than a login wall), so no fresh
+      read of the Weebly page, homepage or GBP listing was possible this
+      pass - logged per the task's own instruction rather than worked
+      around. Separately, an Ahrefs site-explorer-crawled-pages lookup
+      against mccannspharmacy.co.uk (intended as a second, genuinely new
+      third-party-crawl verification surface alongside the git-history
+      angle) was declined automatically: "no one was available to approve
+      it during this scheduled run." Neither gap changes this pass's
+      conclusion, since the live surfaces were independently re-verified as
+      recently as 2026-11-23 and 2026-11-24 with no finding, but both are
+      flagged here for Rishi in case either tool should be pre-approved for
+      this unattended schedule going forward.
+      QUESTIONS.json: 151 total, 2 open (Q149 item 2.2, Q151 item 6.1), both
+      unrelated to this item, unchanged. No new question raised. NO IN-REPO
+      DEFECT FOUND. Repeating the standing forward note on file since
+      2026-11-24: this item has had thirty-two passes since 2026-08-04 with
+      no new finding since the checker-hardening work completed by
+      2026-08-13 - worth a human decision on retiring or re-scoping this
+      item's place in the rotation, or the schedule's frequency generally.
+      Done 2026-11-29.
 - [x] 1.2 Verify Hirshmans address reads "56-62 Sherwood House, Station Road,
       Ainsdale" everywhere on the site. Done 2026-08-04. Repo and live site
       both verified correct; no changes needed. One cosmetic note logged
