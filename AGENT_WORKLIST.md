@@ -51784,6 +51784,51 @@ under item 4.10's own entry above.
       implicitly by every live run reusing cached pages correctly, never by
       a dedicated unit test proving the short-circuit itself fires and does
       not re-fetch. Done 2026-11-24.
+      Quality pass 2026-11-29 (twenty-fourth): closed the twenty-third pass's
+      own forward note. Wrote a harness (audits/verify-hostpages-cache-6.3-
+      2026-11-29-twentyfourth.js) copying collectHost(), hostPages,
+      extractLocs(), daySnippets(), htmlToText() and PAGE_HINT_RE VERBATIM
+      from tools/check-live-hours.js, with only fetchWithTimeout replaced by
+      a call-counting mock, run from a disposable scratch copy (git archive
+      HEAD into a native %TEMP% dir; tracked repo never opened for writing
+      while building or exercising it). Three claims proven against the real
+      Scorah Bramhall/Hazel Grove shared-host pair: (1) the sitemap and the
+      homepage are each fetched exactly ONCE across both branches, not once
+      per branch; (1c/1d) both branches resolve to the SAME cached pages
+      array, correctly carrying both branches' day snippets, not just the
+      first caller's; (3) hostPages[host] is set synchronously inside
+      collectHost() before either promise settles, so a second call issued
+      while the first is still in flight also short-circuits rather than
+      racing a duplicate fetch. NEGATIVE CONTROL: two branches on distinct
+      hosts (Fishlocks/McCanns shapes) each get their own fetch with no
+      cross-host contamination. HARNESS SELF-TEST: re-ran against a scratch
+      copy with the `if (hostPages[host]) return Promise.resolve();` line
+      removed - claims 1a, 1b and 3 correctly failed (double fetch, no
+      synchronous short-circuit), while 1c/1d/2a/2b still passed even on the
+      broken copy (a sequential double-fetch still leaves the same final
+      array in place once both calls resolve), confirming the harness needs
+      all seven checks together to catch this class of regression and that
+      the four reference-equality checks alone would not have done so. The
+      broken copy was scratch-only, discarded, never committed. RESULT: all
+      7 checks passed against the real, unmodified collectHost() logic - no
+      defect found, tools/check-live-hours.js unchanged this pass. Full
+      37-checker non-network suite (count up from 35 since the twenty-third
+      pass, two checkers having been added meanwhile) re-run individually:
+      37/37 exit 0; check-cdn-pins.js run separately: clean, 2 WARN/6 KNOWN,
+      unchanged from the standing baseline. branches.json untouched. LIVE
+      HALF: not attempted this pass (Claude in Chrome: list_connected_
+      browsers returned an empty list, no browser connected) - no change to
+      Q55's standing answered-but-not-actioned status. FORWARD NOTE for the
+      next pass: the hostPages cache is now proven; the one remaining
+      untested seam in this file is the bank-holiday nearDates labelling
+      block (item 6.7's own code, read() for every bh.dates<YYYY> key) -
+      never exercised with more than one dates<YYYY> array present at once,
+      so a cross-year boundary run (a date in dates2026 and a date in a
+      future dates2027 both within NEAR_DAYS) has not been proven to surface
+      both in nearThisRun rather than only the first key iterated. Evidence:
+      audits/verify-hostpages-cache-6.3-2026-11-29-twentyfourth.js,
+      audits/verify-hostpages-cache-6.3-2026-11-29-twentyfourth-output.txt.
+      Done 2026-11-29.
 
 - [ ] [BLOCKED] Q60 6.4 (low priority, cosmetic) McCanns nav button styling: on
       mccannspharmacy.co.uk (shared Aigburth/Sandringham site, Weebly), the

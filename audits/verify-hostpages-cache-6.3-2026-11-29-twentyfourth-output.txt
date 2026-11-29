@@ -1,0 +1,9 @@
+﻿ok   - claim 1a: homepage fetched exactly once across two branches on the same host
+ok   - claim 1b: sitemap fetched exactly once across two branches on the same host
+ok   - claim 1c: both branches resolve to the exact same pages array (same cached fetch)
+ok   - claim 1d: the one shared page carries BOTH branches' day snippets, not just the first caller's
+ok   - claim 2a: two distinct hosts each get their own homepage fetch (no cross-host short-circuit)
+ok   - claim 2b: the two hosts' cached page arrays are distinct objects, not shared
+ok   - claim 3: the cache key is set synchronously inside collectHost, before either promise settles, so a second call issued while the first is still in flight also short-circuits rather than racing a duplicate fetch
+
+7 passed, 0 failed
