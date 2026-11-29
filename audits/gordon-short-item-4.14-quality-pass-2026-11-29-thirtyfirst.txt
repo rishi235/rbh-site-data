@@ -1,0 +1,140 @@
+Item 4.14 (Gordon Short Chemist Crosby GBP pack) - thirty-first quality pass
+Run: unattended scheduled run, audit-backlog-worker, 2026-11-29T10:12Z pickup
+Channel: Cowork sandbox bash (mcp__workspace__bash), Claude in Chrome for the
+live half (one tab, read-only, closed after use). No login attempted anywhere.
+
+SELECTION
+---------
+All three remaining unchecked AGENT_WORKLIST.md items (5.8/Q16, 6.4/Q60,
+6.5/Q60) confirmed still [BLOCKED] this run. Quality-pass fallback applied,
+continuing the prior run's (item 4.13, 09:12Z pickup) own stated rotation
+pool: 4.14, 5.1, 5.2, 6.2, 6.3, all last quality-passed 2026-11-24.
+Independently re-confirmed by reading item 4.14's own block in
+AGENT_WORKLIST.md directly (most recent dated entry: "Quality pass
+2026-11-24 (unattended scheduled run)"), rather than trusting the prior
+run's summary alone. Lowest-numbered in the pool: 4.14 (Gordon Short Chemist
+Crosby pack).
+
+BASELINE
+--------
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  (lastUpdated 2026-11-27 - matches today's earlier item 4.9-4.13 anchor)
+gbp-packs/gordon-short-crosby.md sha256: 36b001619c22641c077ae241b4947f72c48240f391b38e69995344d634b53ffa
+WEEBLY_FURNITURE_CHECKLIST.md sha256: 740c54cf3d713a57407f5519423a6139bca13113cd606e79ef082a4bc9a8ab50
+git status --porcelain blank on all three throughout (confirmed before and
+after work; the only noise in git status is the repo's own pre-existing
+untracked debris/audit files, unrelated to this item).
+
+FULL CHECKER SUITE
+------------------
+All 35 non-network check-*.js run individually (node, one process each,
+excluding check-cdn-pins.js and check-live-hours.js which need network):
+35/35 exit 0.
+check-cdn-pins.js run separately: clean, 2 WARN/6 KNOWN, all previously
+logged (Q45 switch.js/weebly.html paste-template pin, two core-asset runtime
+fetches against @main), none new or stale.
+
+FRESH ANGLE: check-weebly-furniture-freshness.js by direct injection against
+Gordon Short Chemist's OWN checklist row
+-------------------------------------------------------------------------
+Continuing the cross-item branch-by-branch sweep (previously proven against
+Fishlocks Eccleston, Clear Chemist Aintree, McCanns Sandringham, SK Chemists
+Bootle, Coleman and Leighs Walton, Hirshmans Ainsdale and, as of item 4.13's
+run earlier today, Riddings Pharmacy Timperley - seven of sixteen). Gordon
+Short Chemist's own row had not yet been the direct injection target
+(this item's own 25th-26th passes proved all 37 checker FILES against this
+item generically, e.g. check-branch-links.js via a website-field edit, but
+never isolated this checklist's own Gordon Short table specifically).
+
+METHOD: scratch copy via `git archive HEAD -o .scratch_tmp/item-4.14-wff.tar`
+then `tar -xf ... -C .scratch_tmp/item-4.14-wff-test` (writing to a file
+first and extracting from that, per the convention item 4.13 found works
+reliably on this channel). Scratch branches.json and
+WEEBLY_FURNITURE_CHECKLIST.md hashes confirmed matching the tracked repo
+before any edit. Baseline run on the scratch copy: clean (16 branches, 325
+checked-in lines, 325 a fresh build would produce).
+
+INJECTION: gordonshorts_crosby's phone changed from "0151 924 3449" to
+"0151 924 9999" in the scratch branches.json only, WEEBLY_FURNITURE_CHECKLIST.md
+left untouched (scratch copy). CAUGHT cleanly, first attempt, exit 1, naming
+"Gordon Short Chemist (gordonshorts_crosby)'s table", line 270, and quoting
+both the checked-in and fresh-build values correctly.
+
+RESTORE: scratch branches.json overwritten from the tracked repo's own copy
+(plain file copy), sha256-reconfirmed identical to the tracked repo, re-ran
+clean.
+
+NEGATIVE CONTROL: cherrylane_liverpool's phone changed the same way
+("0151 226 2051" to "0151 226 9999") in the scratch copy only. FAILed
+correctly, naming "Cherry Lane Pharmacy (cherrylane_liverpool)'s table",
+NOT misattributed to Gordon Short - confirms the checker's branch
+attribution is genuinely selective, not coincidental.
+
+Scratch branches.json restored again, sha256-reconfirmed identical, re-ran
+clean. Tracked repo's own branches.json, WEEBLY_FURNITURE_CHECKLIST.md and
+gbp-packs/gordon-short-crosby.md confirmed untouched throughout (sha256
+unchanged, git status --porcelain blank on all three). Full 35-checker
+suite re-run on the TRACKED repo afterwards: 35/35 exit 0, no regression.
+
+check-weebly-furniture-freshness.js is now proven by direct injection
+against eight of sixteen branches' own checklist rows.
+
+Note: the scratch extraction directory (.scratch_tmp/item-4.14-wff-test/)
+and its source tarball could not be deleted after use - `rm -rf` failed with
+"Operation not permitted" on every file inside it, the same sandbox unlink
+limitation recorded in INCIDENT-2026-11-16-sandbox-unlink-blocked.md. Left
+in place as harmless, gitignored debris (confirmed via
+`git check-ignore -v`: matched by /.scratch_tmp/ in .gitignore, does not
+appear in `git status --porcelain`). Not a repo defect.
+
+LIVE HALF
+---------
+Claude in Chrome was connected this run (one browser, confirmed via
+list_connected_browsers). Portal answer-pickup attempt (step 3) redirected
+to the Cloudflare Access login page as it has on recent runs - no live
+Rishi session in this browser profile - logged as unavailable per the
+task's own instruction, no login attempted, tab closed immediately.
+
+For the live half of this item, read a page of this branch's estate never
+previously read live across any of the thirty prior passes:
+switch-prescriptions-gordon-short-crosby.html (one tab, get_page_text only,
+nothing clicked, typed or submitted, closed after use).
+
+Findings against this branch's own data:
+- Address "159 College Road, Liverpool, L23 3AT", phone "0151 924 3449" and
+  trading name "Gordon Short Chemist" (correct, no stale "Gordon Shorts"
+  variant anywhere in the title, hero or contact card) all match
+  branches.json exactly.
+- Opening hours shown (Mon-Fri 9:00am-6:00pm closed 1-2pm, Sat 9:00am-5:00pm
+  closed 1-2pm, Sun closed) match branches.json's specification exactly,
+  both sessions on both split days present.
+- hasApp is false for this branch and no app card or app mention appears
+  anywhere on the page - correct.
+- Two standing, already-logged live faults reconfirmed present, not new:
+  the site-wide footer's en-dash opening-hours clause ("Open Mon-Fri
+  9am-6pm (closed 1-2pm), Sat 9am-5pm (closed 1-2pm), Sun closed" - en
+  dashes throughout, tied to the Q7 fix, confirmed live on this branch
+  since 2026-10-20 per WEEBLY_FURNITURE_CHECKLIST.md), and the email
+  case-variance ("shorts@rbhealth.co.uk" live vs "Shorts@rbhealth.co.uk" in
+  branches.json, the same estate-wide pattern already logged elsewhere,
+  reconfirmed on this branch on 2026-11-24).
+
+NEW FINDING, not a repo defect - a positive live-repaste confirmation:
+the page's hero paragraph, first hero bullet, continuity bullet and SEO
+meta description all carry Q49's answered-and-implemented QUALIFIED wording
+("We contact your GP where it is needed. We handle what we can. We will
+tell you if anything else is needed."; "We handle what we can of the switch
+for you"; "No interruption to your medication wherever possible"; and the
+meta description "...Local NHS pharmacy. We contact your GP where needed
+and do what we can.") rather than the old unconditional wording Q49 was
+raised against. This confirms Q49's 2026-09-15 source fix has reached this
+branch's live site via Weebly repaste - a further confirmed instance
+alongside Fishlocks Eccleston (previously logged), against the several
+other branches recorded elsewhere in this file as still carrying the old
+unconditional wording live (repaste lag, not a repo defect). Not actioned
+further (outside this worker's remit; no autonomous window open this run).
+
+NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. QUESTIONS.json unchanged,
+1 of 150 open (Q149, item 2.2, unchanged since 2026-11-24).
+
+Item 4.14 stays `[x]` (quality pass, not a state change).

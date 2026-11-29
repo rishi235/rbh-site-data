@@ -40088,6 +40088,60 @@ directly rather than re-deriving the same facts by hand.
       NO NEW QUESTION RAISED; QUESTIONS.json unchanged, 0 of 148 open.
       Evidence: audits/gordon-short-item-4.14-live-gbp-name-2026-11-24.txt.
       Done 2026-11-24.
+      Quality pass 2026-11-29 (thirty-first, unattended scheduled run): all
+      three remaining unchecked worklist items (5.8/Q16, 6.4/Q60, 6.5/Q60)
+      confirmed still [BLOCKED]; quality-pass fallback applied, continuing
+      the rotation pool stated by the item 4.13 run earlier today (4.14,
+      5.1, 5.2, 6.2, 6.3, all last passed 2026-11-24); 4.14 lowest-numbered.
+      Baseline unchanged: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, pack
+      sha256 36b001619c22641c077ae241b4947f72c48240f391b38e69995344d634b53ffa.
+      Full 35-checker suite (excluding check-cdn-pins.js and
+      check-live-hours.js) clean, 35/35 exit 0; check-cdn-pins.js run
+      separately, clean (2 WARN/6 KNOWN, all already logged). FRESH ANGLE:
+      continuing the cross-item branch-by-branch sweep proving
+      check-weebly-furniture-freshness.js by direct injection against each
+      branch's own checklist row (previously proven against Fishlocks
+      Eccleston, Clear Chemist Aintree, McCanns Sandringham, SK Chemists
+      Bootle, Coleman and Leighs Walton, Hirshmans Ainsdale and Riddings
+      Pharmacy Timperley) - Gordon Short Chemist's own row had not yet been
+      the direct injection target. Scratch copy via git archive, phone
+      changed in the scratch branches.json only: CAUGHT cleanly, first
+      attempt, naming "Gordon Short Chemist (gordonshorts_crosby)'s table"
+      and quoting both values. Restored, sha256-reconfirmed identical,
+      re-ran clean. NEGATIVE CONTROL: cherrylane_liverpool's phone changed
+      the same way - FAILed correctly naming Cherry Lane's own table, not
+      misattributed to Gordon Short. Scratch restored again, re-ran clean;
+      tracked repo confirmed untouched throughout (sha256 and git status
+      unchanged on all three files). Full 35-checker suite re-run on the
+      TRACKED repo: 35/35 exit 0. check-weebly-furniture-freshness.js now
+      proven against eight of sixteen branches' own rows. LIVE HALF (Claude
+      in Chrome, one tab, read-only, closed after use; portal answer-pickup
+      again redirected to Cloudflare Access login, logged unavailable, no
+      login attempted): read switch-prescriptions-gordon-short-crosby.html
+      for the first time across 31 passes. Address, phone, trading name
+      (correct, no stale "Gordon Shorts" variant) and both split opening-
+      hours sessions on weekday and Saturday all match branches.json;
+      hasApp false and no app content present, correct. Two standing,
+      already-logged live faults reconfirmed, not new: the footer's en-dash
+      opening-hours clause (Q7) and the email case-variance
+      ("shorts@rbhealth.co.uk" live vs "Shorts@rbhealth.co.uk" in
+      branches.json). NEW FINDING, a positive live-repaste confirmation, not
+      a defect: the hero paragraph, first hero bullet, continuity bullet
+      and SEO meta description all carry Q49's answered-and-implemented
+      qualified wording ("We contact your GP where it is needed. We handle
+      what we can...", "No interruption to your medication wherever
+      possible") rather than the old unconditional wording Q49 was raised
+      against - confirms Q49's 2026-09-15 source fix has reached this
+      branch's live site via Weebly repaste, a further confirmed instance
+      alongside Fishlocks Eccleston, against several other branches
+      recorded elsewhere in this file as still carrying the old wording
+      live (repaste lag, not a repo defect). NOT ACTIONED (outside this
+      worker's remit; no autonomous window open this run). NO IN-REPO
+      DEFECT FOUND. NO NEW QUESTION RAISED; QUESTIONS.json unchanged, 1 of
+      150 open (Q149). Evidence:
+      audits/gordon-short-item-4.14-quality-pass-2026-11-29-thirtyfirst.txt.
+      Done 2026-11-29.
 - [x] 4.15 Tiffenbergs Chemist Aintree pack. Done 2026-08-04. Leads with
       Aintree per seoTown; lunch-closure hours flagged for GBP entry.
       Quality pass 2026-08-10: the pack verified fact by fact against
