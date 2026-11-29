@@ -47253,6 +47253,58 @@ audits/item-5.1-seo-sheets-injection-2026-11-29-thirtythird.txt.
       NO NEW QUESTION RAISED. Evidence:
       audits/mccanns-sandringham-item-5.2-service-links-injection-2026-11-24-twentyninth.txt.
       Done 2026-11-24 (twenty-ninth pass).
+      Quality pass 2026-11-29 (thirtieth, unattended scheduled run,
+      rotation-pool pick: 5.1 dropped out of the prior pool having been
+      quality-passed earlier today, leaving 5.2, 6.2 and 6.3 tied at
+      2026-11-24 and 5.2 winning the lowest-item-number tiebreak,
+      independently re-confirmed by grepping AGENT_LOG.md for each
+      candidate's own most recent "item N.N" mention rather than trusting
+      the prior run's closing note alone). BASELINE confirmed first:
+      branches.json sha256 a547c26f...2360b9 (standing anchor, unchanged),
+      full 35-checker suite (excl. check-cdn-pins.js/check-live-hours.js)
+      35/35 exit 0 on the tracked repo, check-cdn-pins.js run separately
+      clean (2 WARN/6 KNOWN, all previously logged), git status --porcelain
+      on modules/core/branches.json/gbp-packs/tools/compliance showing only
+      the pre-existing untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris.
+      FRESH ANGLE: re-grepped this item's full 29-pass history for every
+      tools/check-*.js filename rather than trusting the twenty-ninth pass's
+      "13 never-named" count unverified; 13 confirmed never named. Of those,
+      three were confirmed genuinely in scope by grepping each file for
+      "modules/branch/pages" or "PAGE_DIRS": check-booking-routes.js,
+      check-uk-spelling.js and check-url-scheme.js. check-uk-spelling.js
+      picked as the strongest fit: it is a content-correctness rule over
+      free-text prose, and this item's six landing pages are exactly that.
+      INJECTION (scratch copy only, via `git archive -o <tar> HEAD` then
+      `tar -xf` into a disposable %TEMP% directory, native PowerShell/
+      Windows-MCP channel; tracked repo never opened for writing): on
+      pharmacy-scorah-hazel-grove.html (one of this item's own four
+      branches, not previously used for injection against this item), the
+      trust-bar sentence "Real people, not a call centre" changed to "...a
+      call center" (US spelling in visible text-node copy) - caught cleanly,
+      first attempt, exit 1, one FAIL naming the exact file, line and UK
+      form. NEGATIVE CONTROL (same pass): a listed US-spelling word
+      ("organize") planted in the adjacent trust-item's class attribute,
+      which the checker's own COPY_ATTR list does not read - stayed clean,
+      confirming the reader is selective by attribute, not just by file.
+      Restored by copying the tracked file over the scratch copy; sha256
+      reconfirmed identical both directions
+      (2ac2ce0bd45aacc221c5d03749a3ee854de128a0c2f99f588f98fa2bc1990b84);
+      check-uk-spelling.js re-run clean on the restore. Tracked repo
+      confirmed untouched throughout (git status --porcelain unchanged,
+      branches.json sha256 unchanged); scratch directory deleted. Full
+      35-checker suite re-run on the tracked repo afterwards: 35/35 exit 0.
+      NO IN-REPO DEFECT FOUND; check-uk-spelling.js is now proven by direct
+      injection against item 5.2's own generated pages for the first time
+      (14 of 37 checkers now proven against this item; the two remaining
+      genuinely-in-scope untested checkers are check-booking-routes.js and
+      check-url-scheme.js, left for a future pass). LIVE HALF: not attempted
+      this pass (Claude in Chrome was unreachable at the start of this run,
+      during the scheduled answer-pickup step, and was not retried for this
+      item); Q35 (all six landing URLs still a Weebly 404) stands unclaimed,
+      not re-claimed as new. NO NEW QUESTION RAISED. Evidence:
+      audits/check-uk-spelling-item-5.2-quality-pass-2026-11-29-thirtieth.txt.
+      Done 2026-11-29 (thirtieth pass).
 - [x] 5.3 Q8 repoint the 11 Post A Pharmacy First links in the GBP
       packs, and paste those pages to Weebly in the same run.
       Done 2026-11-16/17 in a supervised session: all 11 generated Pharmacy

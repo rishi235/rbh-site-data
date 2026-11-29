@@ -1,0 +1,91 @@
+Item 5.2 quality pass (thirtieth), 2026-11-29
+Checker under test: tools/check-uk-spelling.js
+Scope basis: check-uk-spelling.js's SCAN_DIRS includes modules/branch/pages
+(line 379), which is exactly where this item's six branch landing pages live.
+Never named by its own filename against item 5.2 across 29 prior passes
+(independently re-derived this run by grepping the item's own worklist
+section for every tools/check-*.js name mentioned: 24 of 37 checkers found
+named, 13 not, of which three - check-booking-routes.js, check-uk-spelling.js,
+check-url-scheme.js - were confirmed genuinely in scope by grepping each
+candidate file for "modules/branch/pages" or "PAGE_DIRS"; check-uk-spelling.js
+picked as the strongest fit, since it is a content-correctness rule over the
+exact kind of free-text prose a landing page carries, matching CLAUDE.md's and
+gbp-packs/TEMPLATE.md's own "UK English" requirement).
+
+BASELINE (tracked repo, before any scratch work):
+  branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  git status --porcelain on modules/core/branches.json/gbp-packs/tools/compliance:
+    only the pre-existing untracked
+    modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+    debris file, unrelated to this item.
+  Full 35-checker suite (excluding check-cdn-pins.js and check-live-hours.js,
+  which need network and are run separately): 35/35 exit 0.
+  check-cdn-pins.js run separately: clean, 2 warning(s), 6 known issue(s),
+  byte-identical in substance to every recent pass's own record (Q45 WARN
+  pair, 6 KNOWN entries).
+
+METHOD: scratch copy only, via `git archive -o <tar> HEAD` then `tar -xf`
+into a disposable %TEMP% directory. Tracked repo never opened for writing at
+any point in this method.
+
+Scratch baseline: node tools/check-uk-spelling.js run from inside the scratch
+copy - clean. 167 US spellings held against the floor of 120. 198
+page/paste/banner files, 28 pack/sheet files, 4 live scripts, 3 stylesheets,
+1 data file read; four copy classes all yielded non-zero chars (html 559450,
+md 263081, js 5999, css 2, json 9637).
+
+INJECTION (scratch copy, modules/branch/pages/pharmacy-scorah-hazel-grove.html
+- one of this item's own four branches, Scorah Chemists Hazel Grove, not
+previously used for injection against this item): the trust-bar sentence on
+line 51, "Real people, not a call centre", changed to "Real people, not a
+call center" (US spelling in visible <span> text-node copy).
+
+RESULT: caught cleanly, first attempt. Exit 1, exactly one FAIL:
+  modules/branch/pages/pharmacy-scorah-hazel-grove.html:51: reads "center".
+  UK English is "centre"
+
+NEGATIVE CONTROL (same file, same injected copy, applied alongside the
+injection so both were tested in the same run): the adjacent trust-item div's
+class attribute changed from class="trust-item" to class="trust-item
+organize" - a listed US-spelling word (organize -> organise) planted in a
+CLASS attribute, which is not one of the COPY_ATTR attributes the reader
+extracts (alt/title/aria-label/placeholder/content only). Stayed clean: the
+single FAIL above was the only failure reported, confirming the checker reads
+copy attributes and text nodes only, and correctly ignores a listed word
+sitting in markup it is not supposed to read.
+
+RESTORE: scratch file overwritten from the tracked repo's own copy
+(Copy-Item), sha256 reconfirmed identical in both directions
+(2ac2ce0bd45aacc221c5d03749a3ee854de128a0c2f99f588f98fa2bc1990b84). Re-ran
+check-uk-spelling.js on the restored scratch copy: clean again, same read
+counts as the pre-injection baseline.
+
+Tracked repo confirmed untouched throughout: git status --porcelain
+unchanged (same single pre-existing debris file only), branches.json sha256
+unchanged (a547c26f...2360b9). Scratch directory deleted after use.
+
+Full 35-checker suite re-run on the tracked repo after the scratch work:
+35/35 exit 0. No generator, page or branches.json touched at any point; the
+only change in this run is this evidence file plus the dated notes in
+AGENT_WORKLIST.md and AGENT_LOG.md.
+
+NO IN-REPO DEFECT FOUND. check-uk-spelling.js is now proven by direct
+injection against item 5.2's own generated pages for the first time, a gap
+the prior 29 passes had left open. Guard coverage for item 5.2 now extends
+to check-uk-spelling.js (14 of 37 checkers proven against this item by direct
+injection; 12 of the remaining 13 never-named checkers are out of scope by
+page type - contraception/PF-symptom/PF-safety-net/switch/travel-clinic/
+gbp-pharmacy-first/widget-diaries copy checkers that do not read
+modules/branch/pages at all, plus check-editor-snapshot.js which concerns the
+branches-editor.html tool rather than any generated page - leaving
+check-booking-routes.js and check-url-scheme.js as the two remaining
+genuinely-in-scope candidates for a future pass).
+
+LIVE HALF: not attempted this pass. Claude in Chrome was unreachable this run
+(the extension did not respond to tabs_context_mcp at the start of the run,
+during the scheduled QUESTIONS.json answer-pickup step, and was not retried
+for this item). Standing live finding for this item (Q35, all six landing
+URLs still returning a Weebly 404) stands unclaimed and not re-claimed as new.
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 150 total, 1 open (Q149,
+item 2.2, unchanged since 2026-11-24).
