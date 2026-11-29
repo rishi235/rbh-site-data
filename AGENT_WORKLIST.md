@@ -9499,6 +9499,57 @@ open (Q149, unchanged since 2026-11-24). The 3 remaining worklist lines
 (5.8/Q16, 6.4/Q60, 6.5/Q60) are still [BLOCKED] on Rishi's own action. git
 push from this Cowork sandbox channel is expected to fail again this run
 with no credential found (see AGENT_LOG.md for this run's confirmation).
+Quality pass 2026-11-29 (thirty-second, Cowork scheduled run): REPO HALF
+CLEAN, NO IN-REPO DEFECT, ONE STALE LOG CLAIM CORRECTED. The thirtieth pass
+(2026-11-21) recorded eight checkers as never-tried against this item:
+check-editor-snapshot.js, check-fragment-targets.js, check-gbp-pharmacy-
+first.js, check-page-coverage.js, check-pharmacy-first-cost.js, check-uk-
+spelling.js, check-url-scheme.js, check-weebly-furniture-freshness.js. The
+very next pass (thirty-first, 2026-11-22) and the 2026-11-24 pass both
+claimed, without re-deriving it, that every checker was already proven
+against this item - directly contradicting the thirtieth pass's own list.
+Direct re-grep of this item's full block this run confirmed the thirtieth
+pass's list was the accurate one: each of the eight names appears exactly
+once in this block, always inside that one listing sentence, never inside a
+separate injection paragraph. FRESH ANGLE taken from that corrected list:
+tools/check-uk-spelling.js, chosen as already well understood from the
+immediately preceding run's own work proving it against item 3.1. METHOD:
+scratch copy via `git archive HEAD | tar -x` under this session's own
+outputs-mount scratch area, tracked repo never opened for writing;
+modules/service/pages/SEO.md backed up and its sha256
+(2d04b0440e976254070085325703e1a1928d9f5a0320e379fd332905b4628ee5) recorded
+before any edit. INJECTION 1: appended ". We prioritize your care." to
+Cherry Lane's own Shingles Page Description - CAUGHT, first attempt, exit 1,
+naming SEO.md:45 and "prioritize" -> "prioritise"; check-seo-sheets.js and
+check-seo-lengths.js also fired on this edit but on their own unrelated
+drift/length rules, confirming the three catches are independent of each
+other. INJECTION 2, isolating the catch: restored, then swapped one word in
+Cherry Lane's own Shingles Meta Keywords line only (SEO.md:46, "pharmacy" ->
+"favorite pharmacy") - CAUGHT, first attempt, exit 1, naming SEO.md:46 and
+"favorite" -> "favourite", with check-seo-sheets.js, check-seo-lengths.js,
+check-seo-pattern.js and check-seo-keywords.js all staying clean on this
+isolated single-word edit, confirming the catch rides on no other rule.
+NEGATIVE CONTROL: the same line edited to the correct UK spelling instead
+ran clean. Restored by byte copy throughout; sha256 reconfirmed identical to
+the original after every round. VERIFICATION: full 34-checker non-network
+suite re-run on both the scratch copy and the tracked repo afterwards,
+34/34 exit 0 each; branches.json sha256 unchanged (standing anchor); git
+status --porcelain on branches.json, modules, core, tools, gbp-packs and
+compliance showed only the standing untracked
+pharmacy-first-mccanns-sandringham.html.goldenbak debris throughout. NO
+IN-REPO DEFECT FOUND - a proof gap closed, and a stale "fully covered" claim
+in this item's own log corrected by direct re-verification rather than
+repeated. Guard coverage for item 3.4 now extends to check-uk-spelling.js by
+direct injection; seven checkers remain genuinely untried against this item
+(check-editor-snapshot.js, check-fragment-targets.js, check-gbp-pharmacy-
+first.js, check-page-coverage.js, check-pharmacy-first-cost.js, check-url-
+scheme.js, check-weebly-furniture-freshness.js). LIVE HALF: not attempted -
+no Chrome browser connected this run; this finding concerns a paste-sheet
+field only, not a live page, so no new live claim is needed. QUESTIONS.json
+unchanged, 151 total, 2 open (Q149, Q151), neither related to this item, no
+new question raised. Item 3.4 stays [x] (quality pass, not a state change).
+Evidence: audits/cherry-lane-walton-item-3.4-uk-spelling-quality-pass-
+2026-11-29-thirtysecond.txt.
 - [x] 3.5 Hirshmans Chemist (Ainsdale): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches. Quality pass 2026-08-14 (fifth), Done 2026-08-14.
 Quality pass 2026-08-11: all 12 Hirshmans pages re-read from source and clean.

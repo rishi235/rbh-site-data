@@ -1,0 +1,186 @@
+Item 3.4 quality pass (thirty-second), 2026-11-29 (unattended scheduled run,
+audit-backlog-worker, Cowork sandbox bash used for all file, git and checker
+work this run unless noted).
+
+ROTATION SELECTION
+All three unchecked worklist lines (5.8/Q16, 6.4/Q60, 6.5/Q60) confirmed
+still [BLOCKED] by direct grep. Pool re-derived independently by a Python
+regex pass over every "- [x]"/"- [ ]" item block in AGENT_WORKLIST.md,
+extracting each block's own maximum valid YYYY-MM-DD date not exceeding
+today and excluding the seven standing out-of-rotation items (1.1, 1.4, 2.2,
+5.6, 5.7, 6.7, 6.8) and the three permanently-blocked lines. Oldest tied
+date in the pool: 2026-11-27, held by three items (3.4, 3.5, 6.6) - item
+3.1 (tied with these as of the prior run today) had already moved to
+2026-11-29 by the time this pass started, since it was picked by the
+immediately preceding run. Lowest item number wins: 3.4, picked for its
+thirty-second quality pass.
+
+BASELINE
+Full 34-checker non-network suite (every tools/check-*.js except
+check-cdn-pins.js and check-live-hours.js) run directly against the tracked
+repo before any work began: 34/34 exit 0. branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, matching
+the standing anchor recorded by every recent pass. git status --porcelain on
+branches.json, modules, core, tools, gbp-packs and compliance showed only the
+standing untracked pharmacy-first-mccanns-sandringham.html.goldenbak debris.
+Tracked repo HEAD c421e22 (the immediately preceding run's item 3.1
+thirty-fourth-pass commit), confirmed level with origin/agents/audit-backlog.
+
+LOCK/GIT HOUSEKEEPING THIS RUN
+A stale .git/HEAD.lock (32 minutes old, no git process running, left behind
+by whatever ended the prior run's session at 22:40Z) blocked the initial
+`git checkout`. Cleared by the established rename-not-delete workaround
+(`mv .git/HEAD.lock .git/HEAD.lock.CLEARED-<timestamp>`) per
+INCIDENT-2026-11-16-sandbox-unlink-blocked.md's own recorded fix, rather than
+force-removing it. `git status` afterwards also could not unlink a fresh
+`.git/index.lock` it had itself created (same standing sandbox limitation,
+"Operation not permitted" on direct unlink); left in place, harmless, and not
+blocking any further read. Fetch/checkout/pull then completed cleanly and
+confirmed HEAD already level with origin.
+
+ANSWER PICKUP
+QUESTIONS.json read directly: 151 total, 2 open (Q149 item 2.2, Q151 item
+6.1), both unchanged since raised, full text re-read for context.
+mcp__claude-in-chrome__list_connected_browsers returned an empty list - no
+browser connected this run, matching every recent run's own finding. Logged
+as unavailable per the task's own instruction; no alternative route tried,
+no login attempted anywhere, so no answer pickup was possible this run.
+
+AUTONOMOUS WINDOW
+Checked the top of AGENT_LOG.md before acting - no "Standing authorisation -
+autonomous window" section present; normal rules applied, no autonomous
+decisions taken this run.
+
+FRESH ANGLE
+tools/check-uk-spelling.js. The 2026-11-21 (thirtieth) pass's own recorded
+list named eight checkers as never-tried against this item: check-editor-
+snapshot.js, check-fragment-targets.js, check-gbp-pharmacy-first.js, check-
+page-coverage.js, check-pharmacy-first-cost.js, check-uk-spelling.js, check-
+url-scheme.js, check-weebly-furniture-freshness.js. The very next pass
+(2026-11-22, thirty-first) asserted without re-deriving it that "all 37
+tools/check-*.js checkers confirmed already proven by direct injection
+against this item across the 30 prior passes" - a claim that directly
+contradicts the thirtieth pass's own list one entry earlier, and the
+2026-11-24 pass repeated a version of the same unverified claim ("all 35
+non-excluded checkers have already been named here at least once"). Direct
+re-grep of this item's full block this run confirmed the thirtieth pass's
+list was correct and the thirty-first/2026-11-24 claims were not: each of
+the eight checker names appears in this block exactly once, and in every
+case that one appearance is inside the thirtieth pass's own listing
+sentence, not inside a separate injection paragraph naming that checker. No
+prior pass actually tested these eight by injection against Cherry Lane
+specifically; the "all 37 proven" claim was not re-verified before being
+written. Recording this discrepancy here rather than silently picking one of
+the eight: the lesson this repo's own CLAUDE.md draws from this pattern
+("when a checker passes, ask which files it read") applies equally to the
+worklist's own log entries - a claim of completed coverage is not evidence
+of it, and this pass's choice of fresh angle rests on the independently
+re-verified eight, not on either of the two unverified claims.
+
+Chose check-uk-spelling.js from that list: a word-list checker already
+understood in detail from the immediately preceding run's own work on item
+3.1 (which proved it against a different branch's Page Title field), and
+topically apt here because Cherry Lane's own paste sheet entries (modules/
+service/pages/SEO.md) are exactly the kind of hand-typed public copy this
+checker exists to hold to UK English, independent of the generator's own
+self-consistency rules.
+
+METHOD
+Scratch copy built via `git archive HEAD | tar -x` into this session's own
+outputs-mount scratch area (never the connected rbh-site-data mount, and
+never the tracked working tree), so every mutation below happened on a
+disposable copy with no .git context of its own; the real repository was
+never opened for writing. Baseline on the scratch copy: check-uk-spelling.js
+clean (167 US spellings held, floor 120; 198 page/paste/banner files, 28
+pack/sheet files, 4 live scripts, 3 stylesheets, 1 data file read; all read
+counts non-zero, so the reader was not silently reading nothing).
+modules/service/pages/SEO.md backed up by byte copy before any edit; sha256
+2d04b0440e976254070085325703e1a1928d9f5a0320e379fd332905b4628ee5 recorded as
+the known-good value before the round began.
+
+INJECTION 1 (Page Description field, Cherry Lane's own Shingles entry):
+appended ". We prioritize your care." to the end of the existing Page
+Description for shingles-treatment-cherry-lane-walton. CAUGHT, first
+attempt: check-uk-spelling.js exit 1, naming the exact file and line
+(SEO.md:45) and the exact word ("reads 'prioritize'. UK English is
+'prioritise'"). Cross-checked the same single-line edit against the other
+checkers that also read this field: check-seo-sheets.js also failed, but on
+its own unrelated description-drift rule (the generated page's own
+build-comment description was untouched, so the sheet and the page now
+disagreed); check-seo-lengths.js also failed, on its own unrelated 165-
+character limit (the addition pushed the description from 165 to 170
+characters) - both are expected side effects of appending a new sentence,
+not evidence against check-uk-spelling.js's catch being independent.
+check-seo-pattern.js stayed clean throughout (it never opens the Page
+Description field). Restored via byte copy from the pre-injection backup;
+sha256 reconfirmed identical; re-run of all three affected checkers clean
+afterwards.
+
+INJECTION 2 (Meta Keywords field, isolating the catch from the two
+co-detections above): restored first, then edited only Cherry Lane's own
+shingles Meta Keywords line (SEO.md:46) to read "...favorite pharmacy
+Walton, L4" in place of "...pharmacy Walton, L4" - a single-word swap with
+no length change and no field the sheet/page drift rule reads. Note: the
+identical pre-edit keywords line appears a second time in the file at line
+94 (Coleman and Leighs' own shingles entry, which composes the same generic
+Walton keywords by coincidence of both branches selling the same seven
+Pharmacy First conditions in the same town - not itself a defect, just
+recorded here since a naive whole-file text replace would have silently hit
+both lines; the edit was made by exact line number to touch only Cherry
+Lane's own entry). CAUGHT, first attempt: check-uk-spelling.js exit 1,
+naming SEO.md:46 and "favorite" -> "favourite", and ONLY that line (line 94
+unaffected). Cross-checked check-seo-sheets.js, check-seo-lengths.js,
+check-seo-pattern.js and check-seo-keywords.js against this isolated
+single-word edit: all four stayed clean, since none of them reads the Meta
+Keywords field for spelling and this edit changed neither length nor town/
+brand content - confirming check-uk-spelling.js's catch here is genuinely
+independent of every other checker, not riding on a drift or length rule as
+Injection 1's co-detections might have suggested. Restored via byte copy;
+sha256 reconfirmed identical.
+
+NEGATIVE CONTROL: with the backup restored, line 46 was edited again to the
+correct UK spelling ("favourite" in place of "pharmacy") rather than the US
+form. check-uk-spelling.js ran clean, confirming the catch above was
+content-specific to the listed US form and not an artefact of editing the
+line at all. Restored a final time; sha256 reconfirmed identical to the
+original 2d04b0440e976254070085325703e1a1928d9f5a0320e379fd332905b4628ee5
+throughout, and the backup file itself removed from the scratch copy before
+it was deleted.
+
+VERIFICATION
+Scratch copy: full 34-checker non-network suite re-run after the final
+restore, 34/34 exit 0. Scratch directory removed cleanly afterwards (this
+session's own outputs-mount scratch area is not subject to the rbh-site-data
+mount's standing unlink limitation; a plain `rm -rf` succeeded with no
+workaround needed).
+Tracked repo: confirmed untouched throughout this entire round -
+modules/service/pages/SEO.md sha256 unchanged
+(2d04b0440e976254070085325703e1a1928d9f5a0320e379fd332905b4628ee5);
+branches.json sha256 unchanged (standing anchor
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9);
+`git status --porcelain` on branches.json, modules, core, tools, gbp-packs
+and compliance showed only the standing untracked
+pharmacy-first-mccanns-sandringham.html.goldenbak debris throughout; full
+34-checker non-network suite re-run directly against the tracked repo after
+the round, 34/34 exit 0.
+
+NO IN-REPO DEFECT FOUND - a proof gap closed (and a stale "fully covered"
+claim in this item's own log corrected by direct re-verification), not a
+live breach. Guard coverage for item 3.4 now extends to check-uk-spelling.js
+by direct injection; the remaining seven checkers from the thirtieth pass's
+list (check-editor-snapshot.js, check-fragment-targets.js, check-gbp-
+pharmacy-first.js, check-page-coverage.js, check-pharmacy-first-cost.js,
+check-url-scheme.js, check-weebly-furniture-freshness.js) remain genuinely
+untried against this item for a future pass to pick up, independent of
+either unverified "all covered" claim on record.
+
+LIVE HALF: not attempted this run - no Chrome browser connected (see ANSWER
+PICKUP above). The 2026-11-22 pass already read all 12 of Cherry Lane's
+generated pages live (including the two never sampled before that pass) and
+the 2026-11-27 pass re-confirmed the Pharmacy First page live with no new
+finding beyond the standing Q36 footer typo; this run's finding concerns a
+paste-sheet field only (SEO.md's Page Description and Meta Keywords lines),
+not a live page, so no new live claim is needed or made.
+
+QUESTIONS: no new question raised this run. QUESTIONS.json unchanged at 151
+total, 2 open (Q149, Q151), both unrelated to item 3.4.
