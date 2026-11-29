@@ -2646,6 +2646,74 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       one) and touches NHS cost accuracy rather than NAP. Does not block
       this item's own completion criterion. Evidence: live reads only, no
       file written other than QUESTIONS.json (Q149) and this entry.
+      Quality pass 2026-11-29 (thirteenth, Cowork scheduled run,
+      audit-backlog-worker, native PowerShell/Windows-MCP channel):
+      BASELINE: all 3 unchecked worklist lines confirmed still [BLOCKED]
+      (5.8/Q16, 6.4/Q60, 6.5/Q60), so the quality-pass fallback applied.
+      Picked as the true least-recently-verified completed item by
+      independently re-deriving every item's own inline pass dates from
+      AGENT_WORKLIST.md directly (PowerShell date-extraction over each
+      item's own block, not trusted from any prior run's summary): this
+      item's own twelfth pass (2026-11-24) tied oldest with items 4.15 and
+      5.3, lowest item number wins. Repo baseline reconfirmed first:
+      branches.json sha256
+      A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9
+      (matches the standing anchor), both branch landing pages rebuilt via
+      tools/build-branch-landing-pages.js to a byte-identical zero diff, all
+      36 non-network checkers (check-live-hours.js excluded) run
+      individually against the tracked tree: 36/36 exit 0, including
+      check-cdn-pins.js (2 WARN/6 KNOWN, unchanged standing baseline).
+      git status --porcelain modules core branches.json tools gbp-packs
+      compliance empty bar the standing untracked
+      modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+      debris file, not this item's concern.
+      FRESH ANGLE: twelve prior passes had proved NAP, the SISTERLINK/
+      OUTBOUND link targets, the SISTERLABEL text, the Pharmacy First cost
+      claim, the WhatsApp-by-design absence, hasApp gating, check-jsonld's
+      five fields, opening hours and check-pharmacy-first-eligibility's
+      age-cohort rule against these two pages by direct injection, but
+      tools/check-brand-spelling.js had never been proven against them
+      specifically, although its own SCAN_DIRS and SHORT_SCAN_DIRS both name
+      modules/branch/pages and CLAUDE.md's "Which pharmacy does a page say
+      it is" section names this exact Fishlocks pair as one of only three
+      shared-brand, shared-domain pairs where brandLabel and branchName
+      diverge - precisely the copy-paste-risk field that section exists to
+      warn about.
+      Proved against an ISOLATED SCRATCH COPY built via `git archive HEAD`,
+      never against the tracked working tree (sha256-confirmed byte-
+      identical before, during and after; git status --porcelain modules
+      core branches.json tools empty throughout). Four cases, each mutated
+      then restored from the original string immediately after capturing
+      the checker's own output: (1) Ainsdale's hero-help-row line "Fishlocks
+      Chemist" changed to "Fishlock Chemist" (missing final s) - CAUGHT by
+      rule 2 (VARIANT), naming the file, line and both strings; (2)
+      Ainsdale's same line shortened to bare "Fishlocks" (the shop-type word
+      dropped, the exact Q14 leak shape item 5.6 and this checker's own rule
+      6 exist to catch, outside any SEO-title line) - CAUGHT by rule 6; (3)
+      the identical shortened-brand mutation repeated on Eccleston's own
+      page - CAUGHT the same way; (4) CONTROL, a benign reword on the
+      Ainsdale page ("has more than one branch." to "operates more than one
+      branch.") touching no brand token - stayed clean, confirming rules 2
+      and 6 do not overreach. All four behaved as expected on the first
+      attempt; both touched files sha256-confirmed byte-identical to their
+      originals after each individual restoration, and the scratch copy's
+      own check-brand-spelling.js re-run clean after the round. Full
+      36-checker non-network suite and a full generator rebuild re-run
+      clean against the real tracked tree afterwards (36/36, branches.json
+      sha256 unchanged, git status empty bar the same standing debris
+      file). No in-repo defect found; no page, generator, checker or
+      branches.json byte changed anywhere in the tracked repo - a proof gap
+      closed, not a live breach. No new question raised. LIVE HALF: not
+      attempted this pass - list_connected_browsers (Claude in Chrome)
+      returned an empty array, no browser connected; the twelfth pass's own
+      live findings (both pages still 404 pending the Q35 Weebly paste, and
+      Q149's live-only Pharmacy First page cost-claim gap) stand unclaimed
+      and unchanged by this pass. QUESTIONS.json unchanged, 1 of 150 open
+      (Q149). Evidence: audits/verify-2.2-2026-11-29-thirteenth.js
+      (self-contained, no import from tools/ beyond invoking the real
+      checker as a child process against its own scratch copy; re-runnable
+      standalone, builds its own scratch mirror via `git archive HEAD`),
+      audits/verify-2.2-2026-11-29-thirteenth-output.txt.
 - [x] 2.3 Cherry Lane Pharmacy (Walton): page-set build item. Header text
       recovered 2026-10-20 (run 342) - see recovery note below.
       [Recovery note, run 342, 2026-10-20, found during the item 2.2 quality
