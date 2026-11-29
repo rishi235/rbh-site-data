@@ -1,0 +1,116 @@
+item 3.3 (Fishlocks Chemist, Ainsdale and Eccleston) - quality pass (31st)
+2026-11-29, Cowork scheduled run (audit-backlog-worker)
+
+SELECTION
+Rotation pool / least-recently-verified check: a date-extraction sweep over
+every completed worklist item's own dated passes found 3.3 last touched
+2026-11-22 (thirtieth pass, travel clinic copy), the oldest of any item not
+flagged as a standing one-off (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8 all carry an
+explicit "not part of the rotation pool" note somewhere in their own history
+and were excluded from this comparison; 2.2 was additionally excluded because
+its only recent pass raised the still-open Q149 rather than closing cleanly).
+Next oldest after 3.3 was the 4.6-4.15 GBP-pack group (2026-11-24), then
+6.3 (2026-11-24), then the rest from 2026-11-25 onward. 3.3 selected.
+
+FRESH ANGLE
+tools/check-pharmacy-first-cost.js, one of the three checkers the 30th pass
+(2026-11-22) recorded as still untried against this item (the other two,
+check-gbp-pharmacy-first.js and check-pharmacy-first-eligibility.js, remain
+untried after this pass). Directly relevant to the standing Q149 finding
+(a live-only Fishlocks Pharmacy First page missing the prescription-charge
+caveat), so this pass also serves as confirmation that the REPO's own two
+Fishlocks Pharmacy First pages are not carrying the same gap.
+
+BASELINE
+Full 37 tools/check-*.js checkers run individually against the tracked repo
+(excluding check-live-hours.js, network-dependent): 36/36 clean, exit 0.
+branches.json sha256:
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(unchanged throughout this pass - confirmed again at the end).
+
+SCRATCH COPY
+`git archive HEAD | tar -x` into a scratch directory outside the tracked
+tree. Target files confirmed byte-identical to the tracked checkout by
+sha256 before editing:
+  modules/service/pages/pharmacy-first-fishlocks-ainsdale.html
+  03710baf5c13af9db7e381f8fd44d93d0bb5d2c6994ed73d5ae1ea089f470955
+
+INJECTION (rule 3, the caveat)
+On the scratch copy only, replaced the FAQ answer on
+pharmacy-first-fishlocks-ainsdale.html:
+  BEFORE: "Yes. The Pharmacy First consultation is a free NHS service. If
+  you are supplied a medicine, the usual NHS prescription charge applies
+  unless you are exempt."
+  AFTER:  "Yes. The Pharmacy First consultation is a free NHS service, at
+  no cost for seven common conditions."
+This is the exact shape of the live Q149 defect (free claim kept, caveat
+sentence dropped). CAUGHT first attempt:
+  FAIL [caveat] modules/service/pages/pharmacy-first-fishlocks-ainsdale.html:
+  carries no NHS prescription-charge sentence (rule 3).
+Restored from the tracked repo; sha256 reconfirmed identical
+(03710baf5c13af9db7e381f8fd44d93d0bb5d2c6994ed73d5ae1ea089f470955 both sides).
+
+NEGATIVE CONTROL
+On the sister page, pharmacy-first-fishlocks-eccleston.html, swapped the
+order of the "Will I definitely get medicine?" and "Do I need an
+appointment?" FAQ entries - no content change, position only. Re-ran
+check-pharmacy-first-cost.js: clean, exit 0 (confirming the rule reads
+content, not position). Restored.
+
+FULL-SUITE RE-RUN ON THE RESTORED SCRATCH COPY
+35/36 clean. The sole failure, check-cdn-pins.js, is the same documented
+limitation prior passes on this item have already recorded (runs 557-558,
+and the 2026-11-19/2026-11-21/2026-11-22 passes above): a plain `git
+archive` extraction carries no .git directory, so the checker's git-ref
+resolution (service-module-phase1, 5c7fa63, main) cannot run. Confirmed
+this is a scratch-copy artefact, not a real regression: check-cdn-pins.js
+passed cleanly in the baseline run against the tracked repo (which has its
+real .git). Not repeated this pass: a full .git copy into the scratch
+directory was attempted and aborted when the sandbox's /tmp filesystem hit
+100% (the tracked repo's own .git is approximately 3.3GB, consistent with
+the debris volume the standing sandbox-unlink incident already documents);
+the attempt left no residue (the partial .git copy was itself removed
+before continuing, /tmp back to 2.3GB free afterwards).
+
+TRACKED REPO
+`git status --porcelain modules/` and the two target-file sha256s confirm
+the tracked repository was never touched: only the pre-existing untracked
+`pharmacy-first-mccanns-sandringham.html.goldenbak` debris file is present,
+unrelated to this pass.
+
+LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked, typed or
+submitted, closed after use)
+Read pharmacy-first-fishlocks-eccleston.html live on fishlockpharmacy.co.uk
+- a page item 3.3's prior 30 passes had never sampled (their live-half
+coverage to date: UTI, switch, landing, GBP-pack, earache, impetigo,
+shingles, contraception and travel clinic pages; never either Pharmacy
+First page itself, despite PF being the item's own namesake service).
+HTTP 200. Title "Pharmacy First at Fishlocks Chemist, Eccleston" and H1
+"Pharmacy First at Fishlocks Chemist in Eccleston" both match the generator
+exactly. Footer carries both branches' own addresses and phones correctly
+(Eccleston Unit 3 The Carrington Centre, New Mill Street, PR7 5SZ /
+01257 451251; Ainsdale 17 Station Rd, PR8 3HN / 01704 575478) with no
+cross-branch mix-up. The FAQ answer under "Is Pharmacy First really free?"
+carries the full cost claim verbatim, matching the generated page: free
+NHS consultation, then "If you are supplied a medicine, the usual NHS
+prescription charge applies unless you are exempt." - confirmed via the
+page's accessibility tree (the answer sits inside a collapsed <details>
+element so is not fully returned by plain text extraction; read directly
+via read_page against the matched element). No drift from the repo copy.
+
+RESULT
+No in-repo defect. Guard coverage for item 3.3 now extends to 35 of 37
+checkers proven by direct injection (check-gbp-pharmacy-first.js and
+check-pharmacy-first-eligibility.js remain untried against this item).
+Live half reconfirms the two Fishlocks-owned, repo-generated Pharmacy
+First pages carry the full, correct cost claim - the Q149 gap sits only
+on the separate, repo-untracked combined page
+(pharmacy-first-service-eccleston-ainsdale.html), unaffected by this
+pass's scope, unchanged, still open.
+
+No new question raised. QUESTIONS.json unchanged: 150 total, 1 open
+(Q149, since 2026-11-24). Answer-pickup attempted this run via Claude in
+Chrome against https://data.rbhealth.co.uk/api/feedback: redirected to
+rbhealth.cloudflareaccess.com (Cloudflare Access login page) - pickup
+unavailable this run, no login attempted, no other route tried, per the
+standing instruction.

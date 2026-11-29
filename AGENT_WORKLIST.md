@@ -7459,6 +7459,62 @@ Quality pass 2026-09-16 (nineteenth): no in-repo defect. All unchecked
       adding another multi-hour injection saga to an already-exhausted
       item rotation. See this run's own AGENT_LOG.md entry for the
       fuller flag to Rishi.
+
+      QUALITY PASS (31st), 2026-11-29 (Cowork scheduled run): fresh angle
+      tools/check-pharmacy-first-cost.js, one of the three checkers the 30th
+      pass (2026-11-22) recorded as still untried against this item, and
+      directly relevant to the standing Q149 finding (a live-only Fishlocks
+      Pharmacy First page missing the prescription-charge caveat). Baseline:
+      full 37-checker sweep (excl. check-live-hours.js) against the tracked
+      repo, 36/36 clean; branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged throughout. Scratch copy (`git archive HEAD`, tracked repo
+      never touched), target file sha256-confirmed identical before editing.
+      INJECTION (rule 3, the caveat): on
+      pharmacy-first-fishlocks-ainsdale.html, replaced the "Is Pharmacy First
+      really free?" FAQ answer with a version that keeps the free claim and
+      drops the prescription-charge sentence - the exact shape of the live
+      Q149 defect - CAUGHT first attempt (RULE 3, "carries no NHS
+      prescription-charge sentence"). Restored, sha256 reconfirmed. NEGATIVE
+      CONTROL: reordered two FAQ entries on the sister page
+      (pharmacy-first-fishlocks-eccleston.html), no content change - stayed
+      clean, confirming content matching rather than order-sensitivity.
+      Restored. Full suite re-run on the restored scratch copy: 35/36 clean,
+      the one failure (check-cdn-pins.js) the same documented git-ref
+      resolution limitation of a plain `git archive` extraction prior passes
+      on this item have already recorded, confirmed not a real regression
+      since the same checker passed clean against the tracked repo's real
+      .git in the baseline run. A full .git copy into the scratch directory
+      was attempted to close that gap and aborted when the sandbox's /tmp
+      hit 100% (tracked repo's own .git is ~3.3GB); no residue left. Tracked
+      repo reconfirmed untouched throughout (`git status --porcelain`,
+      sha256). Guard coverage for item 3.3 now extends to 35 of 37 checkers
+      proven by direct injection (check-gbp-pharmacy-first.js and
+      check-pharmacy-first-eligibility.js remain untried). LIVE HALF (Claude
+      in Chrome, read-only, one tab, nothing clicked/typed/submitted, closed
+      after use): read pharmacy-first-fishlocks-eccleston.html live on
+      fishlockpharmacy.co.uk - the one surface this item's prior 30 passes
+      had never sampled (PF itself, despite being the item's own namesake
+      service; prior coverage was UTI, switch, landing, GBP-pack, earache,
+      impetigo, shingles, contraception and travel clinic pages only). HTTP
+      200, title and H1 match the generator exactly, both branches' own
+      addresses and phones correct with no cross-branch mix-up, and the FAQ
+      answer carries the full cost claim verbatim (free consultation plus
+      the prescription-charge caveat), read via the accessibility tree since
+      the answer sits inside a collapsed `<details>` element. No drift from
+      the repo copy. Confirms the Q149 gap is confined to the separate,
+      repo-untracked combined page
+      (pharmacy-first-service-eccleston-ainsdale.html) and does not extend to
+      either of this branch pair's own generated Pharmacy First pages. NO
+      IN-REPO DEFECT FOUND, NO NEW QUESTION RAISED. Item 3.3 stays `[x]`
+      (quality pass, not a state change). Answer pickup (step 3): Claude in
+      Chrome navigated to https://data.rbhealth.co.uk/api/feedback,
+      redirected to rbhealth.cloudflareaccess.com (Cloudflare Access login
+      page) - pickup unavailable this run, no login attempted, no other
+      route tried. QUESTIONS.json unchanged, 150 total, 1 open (Q149, since
+      2026-11-24). Evidence in
+      audits/fishlocks-ainsdale-eccleston-item-3.3-pharmacy-first-cost-injection-2026-11-29.txt.
+      Done 2026-11-29.
 - [x] 3.4 Cherry Lane Pharmacy (Liverpool): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
 Quality pass 2026-08-12 (third): clean on both halves, no defect. All 12
