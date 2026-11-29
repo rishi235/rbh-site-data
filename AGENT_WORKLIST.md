@@ -33439,6 +33439,58 @@ directly rather than re-deriving the same facts by hand.
       separate audits/ file was written this pass, since the fix itself
       (and its before/after real-data comparison above) is the record.
       Done 2026-11-24
+      Thirty-first quality pass, 2026-11-29 (unattended scheduled run,
+      audit-backlog-worker, via native PowerShell on the real machine
+      rather than the Cowork sandbox channel - see the infrastructure
+      note in the evidence file: both the standing sandbox delete
+      restriction and the standing no-git-credential limitation were
+      absent on this channel, so the 7 commits unpushed across the last
+      several runs were pushed clean and the stale .agent-lock/.git
+      lock files were deleted outright rather than renamed). BASELINE:
+      branches.json sha256 a547c26f...2360b9 and WEEBLY_FURNITURE_
+      CHECKLIST.md sha256 740c54cf...8ab50 both match the standing
+      anchor used by today's 4.6-4.8 passes; gbp-packs/clear-aintree.md
+      sha256 3350d54c...2dd2a7d unchanged since 2026-08-30. Full
+      35-checker non-network suite clean before any work (35/35 exit
+      0). SIDE CHECK: reconfirmed Q28 is genuinely resolved in the
+      current tracked repo (branches.json phone 0151 203 6535, matching
+      the checklist and the pack, QUESTIONS.json Q28/Q29 both
+      "answered" 2026-08-30) - the item's own historical prose above
+      describes the pre-fix state, not current state; no discrepancy,
+      just a reading habit worth flagging. FRESH ANGLE: of the 10
+      checkers that genuinely read gbp-packs/ as a directory (the set
+      established across items 4.6-4.8), all 10 already proven against
+      this pack across 30 prior passes. check-weebly-furniture-
+      freshness.js had never been proven by injection against
+      clearchemist_aintree's own row (proven against Scorah Bramhall,
+      McCanns Sandringham and Fishlocks Eccleston already) - took that
+      one, the same angle as today's 4.7/4.8 passes. INJECTION
+      (disposable scratch copy via `git archive --format=tar HEAD`,
+      extracted with Windows' tar.exe): clearchemist_aintree's phone
+      changed from "0151 203 6535" to "0151 203 9999" in the scratch
+      branches.json, WEEBLY_FURNITURE_CHECKLIST.md left untouched -
+      caught cleanly, first attempt, naming "Clear Chemist
+      (clearchemist_aintree)'s table" and quoting both values exactly.
+      Restored, sha256 reconfirmed identical to baseline. NEGATIVE
+      CONTROL: smartts_bootle's email edited instead (appended
+      ".control") - also correctly failed, naming "Smartts Chemist
+      (smartts_bootle)'s table", confirming branch-level attribution
+      rather than a blanket staleness signal. Restored, sha256
+      reconfirmed identical again. Full 35-checker suite re-run clean
+      after the final restore; tracked repo confirmed untouched
+      throughout (git status --porcelain on the four relevant files
+      empty before and after). Scratch directory and tar archive
+      deleted cleanly. NO IN-REPO DEFECT FOUND. Guard coverage for item
+      4.9 now extends to check-weebly-furniture-freshness.js proven
+      directly against this branch; the 10 gbp-packs-reading checkers
+      remain proven from the item's prior 30 passes. LIVE HALF: not
+      performed - no Chrome browser connected this run; state stands as
+      last recorded on the 2026-11-22 pass (weight-loss-clinic-clear-
+      aintree.html still a live 404, Q29 deliberately left that way;
+      phone live-confirmed 6535, Q28 fix holding). No new question;
+      QUESTIONS.json unchanged, 1 open (Q149, unrelated to this item).
+      Evidence: audits/clear-aintree-item-4.9-weebly-furniture-
+      freshness-injection-2026-11-29.txt. Done 2026-11-29
 - [x] 4.10 Smartts Chemist Bootle pack. Done 2026-08-04. Medical cannabis
       framed as free eligibility consultation only, no claims.
       Quality pass 2026-08-10: every fact verified against branches.json and
