@@ -1,0 +1,174 @@
+item 6.2 quality pass (twenty-sixth), 2026-11-29 (unattended scheduled run)
+============================================================================
+
+CONTEXT
+-------
+Twenty-fifth pass (2026-11-24) extended RULE 2's line-wrap bridge to cover a
+claim phrase split by a BLANK line, following the twenty-fourth pass's own
+forward note that RULE 1's host-normalisation family (www.-strip,
+bare-domain, port-strip, trailing-dot-strip) now appears exhausted. This
+pass independently re-confirmed that exhaustion claim rather than taking it
+on trust, then looked one layer earlier in RULE 1 - at the UNSTAMPED TOKEN
+check itself, which sits structurally inside the relative-href branch only
+and has never been tested against the absolute-href branch.
+
+FRESH ANGLE
+-----------
+RULE 1's href scan splits into two branches: `if (abs) { ... } else { ... }`.
+The "{{" unstamped-token check (added fourteenth pass, 2026-09-12, and
+extended in several passes since) lives entirely inside the `else`
+(relative) branch. The `abs` branch is tried FIRST: any href matching
+`/^(?:https?:)?\/\/([^\/"?#]+)([^"?#]*)/i` - i.e. anything starting "//" or
+"http(s)://" - is treated as absolute and never reaches the relative
+branch's token check at all, however it then resolves.
+
+Checked against the real files first, the same way the twenty-fifth pass
+checked sibling checkers before testing: DRAFT-weight-loss-copy.html and
+DRAFT-travel-clinic-copy.html's own `{{WEBSITE_URL}}` / `{{GOOGLE_REVIEW_URL}}`
+tokens are always the WHOLE href value (`href="{{WEBSITE_URL}}"`), never
+embedded inside a larger "https://" + token construction, so today's live
+template convention does not itself exercise this shape. That does not mean
+the code path is safe: a token embedded inside the HOST position of an
+otherwise absolute-shaped href - e.g. a paster typing
+`href="https://{{BRAND_HOST}}/page.html"` by analogy with the token-as-whole-
+value convention, or a future generator change - is a realistic human-error
+shape in this exact file family (six files this checker treats as live or
+near-live public copy, per the "UNSTAMPED TOKENS" header section), and
+nothing in the current code reaches it at all.
+
+SCRATCH SETUP
+-------------
+  git archive HEAD -o repo.tar ; tar -xf repo.tar   (native-machine disposable
+  %TEMP% directory, tracked repo never opened for writing)
+  Baseline: node tools/check-service-links.js -> clean, 177 pages,
+  6 EXTRA_FILES, 2 EXTRA_JS_COPY_FILES, 1000 links, 423 estate links,
+  6 known issues - byte-identical to the tracked repo's own baseline run
+  immediately before this pass.
+  branches.json sha256 A547C26F...2360B9 (matches the standing anchor from
+  today's item 5.2 pass); git status --porcelain on modules/core/tools/
+  branches.json/gbp-packs/compliance blank bar the pre-existing untracked
+  pharmacy-first-mccanns-sandringham.html.goldenbak debris, throughout.
+
+INJECTION (pre-fix)
+--------------------
+Appended at EOF of modules/switch/weebly.html (a live-pasted shared paste
+template, NOT one of the two TOKEN_TEMPLATE_FILES, so a surviving "{{" on it
+should always be a defect, never a legitimate placeholder):
+
+    <a href="https://{{BRAND_HOST}}/this-page-does-not-exist.html">Unstamped
+    absolute token link</a>
+
+Result: node tools/check-service-links.js (pre-fix) -> exit 0, "clean".
+linkCount rose 1000 -> 1001; estateLinkCount stayed at 423; 6 known issues,
+no mention of the injected href anywhere in the output. CONFIRMED GAP: the
+href matched the `abs` pattern (starts "https://"), so `abs[1]` captured
+"{{BRAND_HOST}}" whole as the "host", normaliseHost() found no match for it
+in bareToCanonicalHost, `estateHosts.has(host)` was false, and the link fell
+straight into "external, out of scope by design" without the token ever
+being looked at.
+
+FIX
+---
+tools/check-service-links.js. The "{{" check is moved out of the relative
+(`else`) branch and runs unconditionally on every href, immediately after
+`linkCount++` and before the `abs` match:
+
+    if (href.indexOf("{{") !== -1) {
+      if (TOKEN_TEMPLATE_FILES.has(rel(file))) continue; // legitimate placeholder
+      failures.push({
+        file: rel(file),
+        rule: "unreplaced token",
+        text: "href \"" + href + "\" still carries an unstamped template placeholder"
+      });
+      continue;
+    }
+
+The old in-branch copy inside the relative `else` is removed; the comment
+there now points up to the new location. The only behavioural change is that
+the check now ALSO fires before the `abs` match is attempted, so an
+absolute-shaped href with a token inside it is caught the same way a
+relative one always was. The failure text drops the word "relative" (now
+"href ..." rather than "relative href ...") since the message now covers
+both shapes; no KNOWN/KNOWN_CLAIM/KNOWN_POM key or any other checker matches
+on this exact wording, so nothing else in the repo depends on it.
+
+VERIFICATION (post-fix, scratch copy)
+--------------------------------------
+  - Clean re-run with no injection present (fix applied, no test file
+    touched): identical to the pre-fix baseline - 177 pages, 6 EXTRA_FILES,
+    2 EXTRA_JS_COPY_FILES, 1000 links, 423 estate links, 6 known issues,
+    exit 0. The fix changes nothing anywhere it was already right.
+  - Re-run against the same absolute-token injection on
+    modules/switch/weebly.html: FAIL "unreplaced token", naming the file and
+    quoting the exact href - "href \"https://{{BRAND_HOST}}/this-page-does-
+    not-exist.html\" still carries an unstamped template placeholder".
+    linkCount 1001, exit 1.
+  - File restored via `tar -xf repo.tar modules/switch/weebly.html` from the
+    scratch copy's own archive (NOT `git show HEAD:... | Set-Content`, which
+    was tried first and produced a byte-DIFFERENT file - PowerShell's
+    pipeline normalises the line endings on the way through, so a restore
+    done that way is not actually a byte-for-byte restore even though it
+    looks identical on screen; re-extracting the same path from the
+    already-made git-archive tarball is exact). sha256 reconfirmed identical
+    to the tracked repo's own copy both before the injection and after the
+    restore: A5B0479807C36A58FBDB64CBB664905DFB67D3DB269CDE49E127E9BBB4326376.
+  - NEGATIVE CONTROL: the identical absolute-token shape
+    (`href="https://{{WEBSITE_HOST}}/some-future-page.html"`) injected into
+    modules/service/DRAFT-weight-loss-copy.html instead - one of the two
+    TOKEN_TEMPLATE_FILES, where an unstamped token is a legitimate,
+    never-pasted-live placeholder regardless of which shape it takes - ran
+    clean, exit 0, 6 known issues, confirming the exemption still applies to
+    both shapes and the fix has not narrowed it. File restored the same way
+    (tar re-extract), sha256 reconfirmed identical.
+  - Full corpus re-run with the fixed checker against the fully-restored
+    scratch tree: identical to the pre-fix baseline in every count. No new
+    false positive anywhere in the real corpus.
+
+APPLIED TO TRACKED REPO
+-----------------------
+  - tools/check-service-links.js: header comment extended with a new
+    "UNSTAMPED TOKEN IN AN ABSOLUTE HREF" section cross-referencing the
+    detailed proof kept beside the code itself; the token check moved as
+    described above, with the move and the proof recorded in a comment
+    directly above the new check's location.
+  - node tools/check-service-links.js on the tracked repo: clean, identical
+    counts to before (177/6/2/1000/423/6 known).
+  - Full 36-checker non-network suite (every tools/check-*.js file except
+    check-cdn-pins.js, run individually, one node process per checker)
+    re-run on the tracked repo: 36/36 exit 0. check-cdn-pins.js run
+    separately: clean, 2 WARN/6 KNOWN, all previously logged, unaffected (no
+    CDN-pinned asset touched this pass).
+  - branches.json sha256 (A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9)
+    unchanged throughout.
+  - `git status --porcelain modules core tools gbp-packs compliance
+    branches.json`: only tools/check-service-links.js shows as modified,
+    plus the pre-existing untracked
+    modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+    debris file, unrelated to this item and not touched this pass.
+
+RULE 2 / RULE 3
+----------------
+Not touched this pass. RULE 2's line-wrap mechanism (adjacent and
+blank-line-separated) and RULE 3's single-word medicine-name reasoning both
+stand as the twenty-fifth pass left them; today's fresh angle was a
+different mechanism (RULE 1's token check) rather than a further variant on
+either.
+
+FORWARD NOTE
+------------
+RULE 1's own normalisation family (www., bare-domain, port, trailing-dot,
+and now the token-position gap closed this pass) is believed exhausted
+again. A future 6.2 pass could look at whether the SUBPATH/UNVERIFIABLE-
+PATH classification interacts correctly with a normalised (bare/port/
+trailing-dot/token) absolute host, or revisit the KNOWN/KNOWN_CLAIM staleness
+guards under a fresh injection, rather than a further RULE 1 shape.
+
+LIVE HALF
+---------
+Not attempted this pass. `list_connected_browsers` (Claude in Chrome)
+returned an empty list - no browser connected this run. Standing live
+findings for this item (Q53/Q54, answered 2026-09-29) stand unclaimed and
+unchanged; nothing new to add.
+
+ONE REAL DEFECT FOUND AND FIXED, in the checker, not in any page. No new
+question raised.

@@ -50394,6 +50394,68 @@ under item 4.10's own entry above.
       believed exhausted) still holds, or revisit RULE 3 for a comparable
       non-adjacent-split shape specific to medicine names, though none is
       believed to exist given names are single words.
+      Twenty-sixth quality pass, 2026-11-29 (unattended scheduled run,
+      native PowerShell/Windows-MCP channel), following the twenty-fifth
+      pass's own forward note, re-confirmed independently rather than taken
+      on trust, that RULE 1's host-normalisation family (www.-strip,
+      bare-domain, port-strip, trailing-dot-strip) was exhausted, then
+      looked one layer earlier at the UNSTAMPED TOKEN check itself. ONE REAL
+      DEFECT FOUND AND FIXED, in the checker, not in any page. The "{{"
+      token check (added fourteenth pass, 2026-09-12) lived entirely inside
+      RULE 1's relative-href branch; the absolute-href branch is tried
+      first and never reached it, so a token sitting inside the HOST
+      position of an otherwise absolute-shaped href (e.g.
+      "https://{{BRAND_HOST}}/page.html") was captured whole by the host
+      capture group, matched no known host, and fell straight into
+      "external, out of scope by design" - silently, the same
+      false-negative shape every RULE 1 normalisation gap before this one
+      has taken. PROVED BY INJECTION on a scratch copy (git archive HEAD to
+      a disposable native %TEMP% directory, tracked repo never opened for
+      writing): an absolute-shaped href carrying an unstamped
+      "{{BRAND_HOST}}" token in the host position, appended to
+      modules/switch/weebly.html (a live-pasted shared paste template, not
+      one of the two TOKEN_TEMPLATE_FILES), passed the pre-fix checker
+      clean - linkCount rose 1000 to 1001, estateLinkCount stayed at 423, 6
+      known issues, exit 0, no mention of the injected href anywhere in the
+      output. FIX: the token check now runs on every href, before the
+      absolute/relative split, so it catches an unstamped token regardless
+      of shape; the old in-branch copy was removed, not duplicated. Re-run
+      against the same injection: FAIL "unreplaced token", naming the file
+      and the exact href. NEGATIVE CONTROL: the identical absolute-token
+      shape injected into DRAFT-weight-loss-copy.html (one of the two
+      TOKEN_TEMPLATE_FILES) stayed clean, confirming the exemption still
+      applies regardless of which shape the file's own placeholder takes.
+      Both files restored via a tar re-extract from the same git-archive
+      tarball (a `git show HEAD:... | Set-Content` restore was tried first
+      and silently produced a byte-DIFFERENT file - PowerShell's pipeline
+      normalises line endings on the way through - worth carrying forward:
+      re-extract the same path from the archive instead), sha256
+      reconfirmed identical both directions on both files. Full corpus
+      re-run on the restored scratch tree: identical to the pre-fix
+      baseline in every count (177 pages, 6 EXTRA_FILES, 2
+      EXTRA_JS_COPY_FILES, 1000 links, 423 estate links, 6 known issues) -
+      no new false positive anywhere in the real estate. Applied to the
+      tracked repo: tools/check-service-links.js header comment extended
+      with a new "UNSTAMPED TOKEN IN AN ABSOLUTE HREF" section; node
+      tools/check-service-links.js clean, identical counts; full
+      36-checker non-network suite (every tools/check-*.js file bar
+      check-cdn-pins.js, 37 files total today) re-run individually, 36/36
+      exit 0; check-cdn-pins.js run separately, clean (2 WARN/6 KNOWN, all
+      previously logged, unaffected). branches.json sha256
+      A547C26F...2360B9 unchanged; `git status --porcelain modules core
+      tools gbp-packs compliance branches.json` showed only
+      tools/check-service-links.js changed, plus the pre-existing untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris, unrelated to
+      this item. RULE 2 and RULE 3 not touched this pass. LIVE HALF: not
+      attempted (no Chrome browser connected this run); standing live
+      findings for this item (Q53/Q54, answered 2026-09-29) stand unclaimed
+      and unchanged. NO NEW QUESTION RAISED. Evidence:
+      audits/check-service-links-item-6.2-quality-pass-2026-11-29-
+      twentysixth.txt. FORWARD NOTE: RULE 1's normalisation family is
+      believed exhausted again; a future 6.2 pass could look at whether the
+      subpath/unverifiable-path classification interacts correctly with a
+      normalised (bare/port/trailing-dot/token) absolute host, or revisit
+      the KNOWN/KNOWN_CLAIM staleness guards under a fresh injection.
 - [x] 6.3 Opening hours vs branches.json, shared-domain and multi-branch
       sites: Smartts' live site (homepage sidebar and footer) reads Mon-Fri
       9am-6pm against branches.json's NHS-sourced 09:00-13:00 and

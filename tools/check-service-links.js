@@ -145,6 +145,15 @@
   emar/weebly), so the gap was latent on both, not a live breach - the same
   shape every 6.2 finding before this one has taken.
 
+  UNSTAMPED TOKEN IN AN ABSOLUTE HREF, added on the item 6.2 quality pass
+  (twenty-sixth), 2026-11-29. The check above was relative-href-only: an
+  href matching the ABSOLUTE pattern (starting "//" or "http(s)://"), with a
+  "{{" token sitting inside its HOST position, never reached it at all - see
+  the "UNSTAMPED TOKEN, moved up to cover BOTH link shapes" comment beside
+  linkCount++ below for the proof and the fix. Moved to run on every href
+  before the absolute/relative split; TOKEN_TEMPLATE_FILES exemption
+  unchanged.
+
   JS-INJECTED COPY, added on the item 6.2 quality pass (fifth), 2026-09-01.
   RULE 2 and RULE 3 read PAGE_DIRS and the six EXTRA_FILES, all of it static
   HTML on disk. modules/service/service.js's injectPFExtras() writes further
@@ -786,6 +795,49 @@ function scanLinks(file, selfHost, visible) {
       if (!href || /^(mailto:|tel:|javascript:|data:|#)/i.test(href)) continue;
       linkCount++;
 
+      // UNSTAMPED TOKEN, moved up to cover BOTH link shapes - added on the item
+      // 6.2 quality pass (twenty-sixth), 2026-11-29. Until this pass the "{{"
+      // check sat inside the relative-href branch only (see "UNSTAMPED TOKENS"
+      // in the header comment above), so an href that happened to match the
+      // ABSOLUTE pattern below (anything starting "//" or "http(s)://") never
+      // reached it at all: a token sitting inside the HOST position of an
+      // otherwise absolute-shaped href (e.g. "https://{{BRAND_HOST}}/page.html")
+      // is captured whole by abs[1], fails every known-host lookup the same way
+      // a genuinely external domain would, and falls straight into "external,
+      // out of scope by design" below - silently, the same false-negative shape
+      // every host-normalisation gap in this rule has taken since 2026-08-14.
+      // PROVED BY INJECTION on a scratch copy (git archive HEAD to a disposable
+      // native-machine temp directory, tracked repo never opened for writing):
+      // an absolute-shaped href carrying an unstamped "{{BRAND_HOST}}" token in
+      // the host position, appended to modules/switch/weebly.html (a live-pasted
+      // shared paste template, not one of the two TOKEN_TEMPLATE_FILES), passed
+      // the pre-fix checker clean - linkCount rose 1000 to 1001, estateLinkCount
+      // stayed at 423, 6 known issues, exit 0, no mention of the injected href
+      // anywhere in the output. FIX: the check now runs on every href, before
+      // the absolute/relative split, so it catches an unstamped token regardless
+      // of which shape it sits inside. Re-run against the same injection: FAIL
+      // "unreplaced token", naming the file and the raw href, identical wording
+      // to the pre-existing relative-href case. NEGATIVE CONTROL: the identical
+      // absolute-token shape injected into DRAFT-weight-loss-copy.html (one of
+      // the two TOKEN_TEMPLATE_FILES) stays clean, confirming the exemption
+      // still applies regardless of which shape the file's own placeholder
+      // takes. Restored, sha256-reconfirmed identical both files both directions
+      // throughout. Full clean-tree baseline unchanged (177 pages, 6 EXTRA_FILES,
+      // 2 EXTRA_JS_COPY_FILES, 1,000 links, 423 estate links, 6 known issues),
+      // so the fix changes nothing anywhere it was already right. No live href
+      // in the estate carries a token inside an absolute-shaped URL today (full-
+      // estate grep found none), so this was a latent gap, not a live breach,
+      // the same shape every 6.2 finding before this one has taken.
+      if (href.indexOf("{{") !== -1) {
+        if (TOKEN_TEMPLATE_FILES.has(rel(file))) continue; // legitimate template placeholder
+        failures.push({
+          file: rel(file),
+          rule: "unreplaced token",
+          text: "href \"" + href + "\" still carries an unstamped template placeholder"
+        });
+        continue;
+      }
+
       // Host, then path up to any query string or fragment. NOT anchored at the
       // end: an absolute URL carrying a query (fonts.googleapis.com/css2?family=)
       // must still be recognised as absolute, or it falls through to the
@@ -817,16 +869,10 @@ function scanLinks(file, selfHost, visible) {
       } else {
         // Relative href: resolves on the host of the page it sits on, which is
         // why selfHost, not the estate as a whole, is the right question to ask.
-        // Same-page anchors and query strings are stripped first.
-        if (href.indexOf("{{") !== -1) {
-          if (TOKEN_TEMPLATE_FILES.has(rel(file))) continue; // legitimate template placeholder
-          failures.push({
-            file: rel(file),
-            rule: "unreplaced token",
-            text: "relative href \"" + href + "\" still carries an unstamped template placeholder"
-          });
-          continue;
-        }
+        // Same-page anchors and query strings are stripped first. The "{{"
+        // token check used to live here, relative-only; moved up to run on
+        // every href before the absolute/relative split - see the comment
+        // above linkCount++ (item 6.2 quality pass, twenty-sixth, 2026-11-29).
         if (!selfHost) {
           failures.push({
             file: rel(file),
