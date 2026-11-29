@@ -47757,6 +47757,117 @@ audits/item-5.1-seo-sheets-injection-2026-11-29-thirtythird.txt.
       mount's persistent unlink/EPERM quirk, Q142/Q146 - same standing
       behaviour every recent pass has hit); left in .scratch_tmp/, which
       is gitignored, so it reaches no tracked file or commit.
+      QUALITY PASS 2026-11-29 (fallback rotation pick, stalest completed item
+      per the prior run's own forward note, independently re-derived by a
+      full line-by-line date scan over every "[x]" item's own block rather
+      than trusted from that note alone - confirmed 5.3 as the sole oldest
+      non-one-off, non-blocked item at 2026-11-24, ahead of 6.8 which ties it
+      on last-touch date but is excluded from the rotation pool as a
+      one-off). FRESH ANGLE: the 2026-11-24 pass proved check-branch-links.js's
+      pfLink same-host sister-swap rule against this item's own Scorah and
+      McCanns pairs, but a second, separate checker also polices this item's
+      actual subject matter - the Post A button text pasted into each GBP
+      pack - and tools/check-gbp-packs.js's own rule A (the block comparing
+      a pack's Post A target against branches.json's pfLink and the branch's
+      own generated page, with the PF_TARGET_HOLD exception list) had never
+      been proven against any of this item's eleven branches by direct
+      injection, only confirmed clean after each repoint and confirmed live
+      by fetch. Manually confirming a pack reads correctly and injection-
+      proving the checker meant to catch a wrong one are not the same
+      thing, the same distinction this item's own 2026-11-24 entry drew for
+      check-branch-links.js.
+      METHOD: scratch copy via "git archive HEAD -o repo.tar" into a
+      disposable %TEMP% directory, extracted with "tar -xf"; the tracked
+      working tree was never opened for writing while building or first
+      exercising it. BASELINE: branches.json sha256
+      A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9
+      (matches the standing anchor, confirmed identical in the scratch copy
+      before mutating anything); tools/check-gbp-packs.js run clean against
+      the scratch copy first: 12 pre-existing WARNs (Q64/Q71/Q72, all
+      already tracked), 0 failures, exit 0.
+      TWO CASES, each mutated then restored with sha256 reconfirmation
+      before the next: (1) gbp-packs/riddings-timperley.md's Post A button
+      (https://www.riddingspharmacy.co.uk/pharmacy-first-riddings-
+      timperley.html) repointed to a different branch on a different host
+      entirely, Tiffenbergs' own generated page - CAUGHT, first attempt, two
+      FAILs (the pack's own-website-domain rule and rule A's pfLink/own-page
+      rule both fired, naming the correct pfLink and the correct own page);
+      (2) gbp-packs/mccanns-aigburth.md's Post A button repointed to its
+      sister branch's own generated page on the SAME host
+      (mccannspharmacy.co.uk), pharmacy-first-mccanns-sandringham.html in
+      place of the branch's own pharmacy-first-mccanns-aigburth.html -
+      CAUGHT, first attempt, exactly one FAIL from rule A alone (the
+      domain-mismatch rule does not fire here, since both branches share one
+      host), proving rule A's own leaf comparison discriminates a sister
+      branch's page on a shared domain without help from the domain check -
+      the one case this item's eleven branches can actually produce (both
+      McCanns and both Scorah pairs share a host) and the one case
+      2026-11-24 left unexercised for this checker specifically. NEGATIVE
+      CONTROL: a benign reword of riddings-timperley.md's Post A body copy,
+      touching no link field, stayed clean (12 WARN, 0 failures) before
+      being restored.
+      METHOD CORRECTION, caught and fixed mid-run rather than reported as a
+      result: the first restoration attempt ran "git show HEAD:<path>" and
+      "git checkout HEAD -- <path>" from inside the scratch directory, which
+      has no ".git" (it is a bare "tar" extraction of "git archive"'s
+      output, not a clone) - both commands acted on nothing, and the file
+      was left holding the injected mutation, caught because its sha256 did
+      not match the pre-mutation value rather than assumed clean. Corrected
+      by copying the real tracked repo's own working-tree copy of each file
+      over the scratch copy instead (the tracked repo was never touched by
+      any mutation, confirmed by "git status --short" on the two paths
+      before the first copy), and both final hashes matched their
+      pre-mutation values exactly. Recorded here because it is the same
+      class of error 5.7's 2026-08-14 entry and this item's own earlier
+      passes have flagged before: check what a command actually operated
+      on, not only its exit code. A second method error, caught the same
+      way: an initial attempt to insert this very paragraph into
+      AGENT_WORKLIST.md used a relative path with ".NET" file APIs after a
+      PowerShell "cd", which resolved against a stale process working
+      directory unrelated to the repo (confirmed by comparing
+      "Environment.CurrentDirectory" to the PowerShell prompt's own
+      location) and silently wrote a stray file elsewhere; a second attempt
+      read and rewrote the whole file through "Get-Content"/"Set-Content"
+      string arrays, which re-encoded and further mangled this file's own
+      pre-existing mojibake evidence quotes elsewhere (the recorded corrupt
+      bytes from past live-page reads) rather than leaving them untouched.
+      Both were caught before being committed - the first by the target
+      file's length not matching after the "write", the second by "git
+      diff" showing unrelated byte changes far from this edit - and both
+      were discarded in favour of a byte-level splice (read as raw bytes,
+      locate the anchor by byte pattern, insert UTF8 bytes for this new,
+      pure-ASCII paragraph only, write the whole byte array back with no
+      text decode/encode round-trip of the untouched regions) once absolute
+      paths and raw bytes were used throughout. Recorded in full because it
+      is the first time this specific failure mode (stale .NET working
+      directory under this PowerShell-MCP channel) has been caught in this
+      repo's history, and because the near-miss was a real one: the
+      corrupted version was copied into the tracked working tree for a
+      moment before "git diff" caught it and "git checkout -- AGENT_WORKLIST.md"
+      restored it, and nothing was committed in that state.
+      VERIFICATION: tracked repo confirmed untouched throughout -
+      "git status --short modules core branches.json tools gbp-packs
+      compliance" showed only the standing untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris file;
+      branches.json sha256 unchanged end to end. Full 36-checker
+      non-network suite (check-live-hours.js excluded) re-run individually
+      against the tracked repo afterwards: 36/36 exit 0. Scratch directory
+      deleted cleanly via native Windows PowerShell "Remove-Item -Recurse
+      -Force" - no EPERM, confirming this run's native channel again (the
+      sandbox bash bridge's standing unlink quirk is unrelated to this
+      channel).
+      NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach;
+      tools/check-gbp-packs.js itself was not changed this pass. LIVE HALF:
+      not attempted - "list_connected_browsers" returned an empty list, no
+      Chrome browser connected this run; the standing Smartts Bootle live
+      hours/email mismatch flagged on its own pack, and Q149 (unrelated,
+      item 2.2), both stand unclaimed and unchanged. NO NEW QUESTION
+      RAISED. QUESTIONS.json unchanged, 1 of 150 open (Q149). FORWARD NOTE:
+      rule A's PF_TARGET_HOLD exception branch (the case where a branch's
+      own generated page is confirmed live as a stale paste and the swap is
+      deliberately held) has still never been proven by injection for any
+      of this item's branches - worth the next pass on this item once a
+      genuinely-held branch exists in that list again.
 - [x] 5.4 Q9 add a signpost paragraph and a button to the new
       Pharmacy First page at the top of the old Cherry Lane Pharmacy First
       page, keeping the existing video and booking widget underneath.
