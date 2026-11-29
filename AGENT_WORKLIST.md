@@ -30955,6 +30955,75 @@ directly rather than re-deriving the same facts by hand.
       written (injection and restore both logged here in full, same
       convention as several prior passes with no distinct finding). Done
       2026-11-24.
+      QUALITY PASS 2026-11-29 (Cowork scheduled run, Cowork sandbox channel
+      only): rotation pick re-derived fresh (block-bounded date scan of
+      AGENT_WORKLIST.md, known-bad date strings "2026-12-28"/"2026-12-25"/
+      "2026-13-03"/"2027-13-40" filtered as the already-recorded bank-holiday-
+      test and invalid-ISO values, not genuine completion dates; standing
+      out-of-rotation items 1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8 excluded).
+      Fourteen items tied stalest at 2026-11-24 (4.7-4.15, 5.1-5.3, 6.2, 6.3);
+      4.7 taken as the lowest-numbered of the tied set, per the standing
+      tiebreak convention. BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      matches the anchor recorded by today's earlier item 4.6 pass (post-
+      fd5db13); WEEBLY_FURNITURE_CHECKLIST.md sha256
+      740c54cf3d713a57407f5519423a6139bca13113cd606e79ef082a4bc9a8ab50. Full
+      35-checker non-network suite (every tools/check-*.js except
+      check-cdn-pins.js and check-live-hours.js) run individually on a
+      disposable `git archive HEAD` scratch copy (written to the outputs
+      mount, not /sessions - the /sessions partition was at 100% full,
+      "No space left on device", confirmed by `df -h`, and the outputs mount
+      had 245G free): 35/35 clean.
+      FRESH ANGLE: the twenty-second/most recent pass on this item (2026-11-
+      24) explicitly left three checkers "untried against this item for a
+      future pass": check-pharmacy-first-symptoms.js and
+      check-pharmacy-first-safety-net.js guard generator-level template copy
+      shared by every branch rather than anything specific to this branch
+      (safety-net was in fact proven against this item on that same
+      2026-11-24 pass; symptoms remains generator-level and out of scope for
+      a single-branch injection), and check-weebly-furniture-freshness.js,
+      which had only ever been exercised estate-wide (the 2026-09-18 pass
+      that added it), never by injection against this specific branch's own
+      row in WEEBLY_FURNITURE_CHECKLIST.md. Took the last one, the genuinely
+      branch-relevant untested angle.
+      INJECTION (scratch copy only, tracked repo never opened for writing):
+      changed mccanns_sandringham's phone in the scratch branches.json from
+      "0151 727 3076" to "0151 727 9999", leaving WEEBLY_FURNITURE_CHECKLIST.md
+      untouched - caught cleanly, first attempt, one FAILURE naming "McCanns
+      Chemist Sandringham (mccanns_sandringham)'s table" and quoting both the
+      stale checked-in value and the fresh-build value exactly. Restored from
+      a pre-injection copy, sha256 reconfirmed identical to the baseline
+      anchor before continuing.
+      NEGATIVE CONTROL: an edit to a different branch's record
+      (clearchemist_aintree's email, "admin@clearchemist.co.uk" ->
+      "...co.uk.control") correctly failed too, but naming "Clear Chemist
+      (clearchemist_aintree)'s table" - not Sandringham - confirming the
+      checker attributes a diff to the branch whose table actually changed
+      rather than firing as a blanket "something is stale" signal. Restored,
+      sha256 reconfirmed identical to the baseline anchor again. Full
+      35-checker suite re-run clean after the final restore. Tracked repo
+      confirmed untouched throughout (`git status --porcelain -- branches.json
+      WEEBLY_FURNITURE_CHECKLIST.md tools/check-weebly-furniture-freshness.js`
+      empty); scratch directory deleted cleanly afterwards (on the outputs
+      mount, unaffected by the session-local EPERM-on-unlink mount quirk).
+      NO IN-REPO DEFECT FOUND. Guard coverage for item 4.7 now extends to
+      check-weebly-furniture-freshness.js proven directly against this
+      specific branch's own checklist row; check-pharmacy-first-symptoms.js
+      remains the one checker in the suite never tried against this item,
+      and stays out of scope as a generator-level, not branch-level, rule.
+      LIVE HALF: not performed - `list_connected_browsers` returned an empty
+      list (Claude in Chrome not connected this run); no alternative route
+      attempted, consistent with the standing convention on every other run
+      that has hit the same state. State stands as last recorded on the
+      2026-11-24 pass (Q35 landing-page 404, Q39/Q144 Weebly furniture typos,
+      all unchanged, not re-claimed this pass).
+      ANSWER PICKUP (step 3): QUESTIONS.json read directly - 150 total, 1 open
+      (Q149, item 2.2, open since 2026-11-24, unchanged, unrelated to this
+      item). Portal fetch not attempted beyond the Chrome check above (no
+      browser connected to route it through). No new question raised this
+      pass. Evidence: this AGENT_LOG.md entry; no separate audit file written
+      (injection and restore logged here in full, same convention as several
+      prior passes with no distinct finding). Done 2026-11-29.
 - [x] 4.8 Fishlocks Chemist Eccleston pack. Done 2026-08-04. Strictly
       Eccleston facts; profile website set to the new branch landing page.
       Quality pass 2026-08-10: no defect found in the pack. Verified fact by
