@@ -29637,6 +29637,64 @@ Quality pass 2026-11-28 (thirty-first, unattended scheduled run): FRESH
       is unchanged at 15 of the checkers proven by injection against this
       specific pack (check-nap.js does not apply and is not added to that
       count).
+      Quality pass (twenty-eighth, 2026-11-29, Cowork scheduled run, quality-
+      pass fallback - all three remaining worklist lines [BLOCKED]; date-
+      extraction sweep across every item's own most recent genuine dated
+      entry, excluding the standing out-of-rotation items (1.1, 1.4, 2.2,
+      5.6, 5.7, 6.7, 6.8) and this run's own earlier false reads
+      ("2026-12-28"/"2026-13-03"/"2026-12-25", all three confirmed elsewhere
+      in this file as quoted test/malformed strings, not genuine dates),
+      found a thirteen-item tie at 2026-11-24 (items 4.6-4.15, 5.1-5.3, 6.2,
+      6.3); a time-of-day check within that tie found this item's own
+      2026-11-24 entry timestamped 01:12Z, the earliest of the group sampled
+      (4.7 01:42Z, 4.11 03:44Z), so taken as the single least-recently-
+      verified item). BASELINE: branches.json sha256 is now
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9,
+      changed from the long-standing 0385b7c2... anchor by commit fd5db13
+      (item 6.7 quality pass, 2026-11-27, bank holiday dates2027 addition) -
+      an already-logged, expected change, not a defect, and the new value is
+      the anchor going forward. The pack's own sha256
+      fdb1429d9701399ab9c2139db858a826d72efb5fe6307520476d0a4ba3c36693 is
+      unchanged, matching every prior pass. Full 34-checker non-network
+      suite (all of tools/check-*.js except check-cdn-pins.js and
+      check-live-hours.js, both network-dependent) run individually against
+      the tracked repo: 34/34 clean, exit 0 throughout. FRESH ANGLE SEARCH:
+      re-confirmed by direct source inspection (grep for a genuine
+      directory/PACK_DIR read of gbp-packs/, not a comment or prose mention)
+      that every checker which actually reads gbp-packs/*.md -
+      check-gbp-packs.js, check-gbp-pharmacy-first.js,
+      check-pharmacy-first-cost.js, check-pharmacy-first-eligibility.js,
+      check-app-membership.js, check-brand-spelling.js, check-uk-spelling.js,
+      check-url-scheme.js, check-em-dashes.js and check-postcodes.js, ten in
+      total - has already been proven by injection against this specific
+      pack across the prior 27 passes; the remaining 24 checkers in the
+      suite were individually source-checked this pass and confirmed to
+      read generated pages, branches.json or other files instead, not
+      gbp-packs/, so no genuinely untried repo-side injection target
+      remains for this pack. LIVE HALF (first since 2026-08-14, over three
+      months stale): Claude in Chrome, read-only, one tab, nothing
+      clicked/typed/submitted, closed after use. Read
+      pharmacy-first-mccanns-aigburth.html live on mccannspharmacy.co.uk,
+      HTTP 200. NAP correct throughout (112 Aigburth Road, Liverpool,
+      L17 7BP; 0151 727 3185; aigburth@rbhealth.co.uk), with no cross-
+      contamination from the Sandringham sister panel shown lower on the
+      same page (which correctly carries its own distinct address, phone
+      and email). Opening hours print the full split-lunch pattern
+      correctly - "9am - 1pm, 2pm - 6pm" Monday to Friday, "9am - 1pm,
+      2pm - 5pm" Saturday, Sunday closed - matching branches.json's two-
+      session specification exactly; this is the specific defect class
+      (a single continuous "9am-6pm" range swallowing the lunch closure)
+      already found live on Smartts Bootle and SK Chemists Bootle on
+      earlier passes, and it does NOT reproduce here. Pharmacy First copy
+      states "a free NHS service" with no cost qualifier anywhere on the
+      page, matching the gbp-pack's own rule 4 cost wording and
+      check-pharmacy-first-cost.js's prior injection proof against the
+      pack. All seven NHS conditions listed with their correct NHS age
+      bands; no medicine name, no efficacy or outcome claim. NO IN-REPO
+      DEFECT FOUND, NO NEW QUESTION RAISED. Guard coverage for item 4.6
+      remains 15 of the checkers proven by injection against this specific
+      pack (unchanged - no new genuine target found), and the live half is
+      now current as of 2026-11-29 rather than 2026-08-14.
 - [x] 4.7 McCanns Chemist Sandringham pack. Done 2026-08-04. Carries the
       NOTE FOR PASTING that its description replaces the faulty live
       Hirshmans-copied text naming two POMs (Q4) in full.
