@@ -1,0 +1,104 @@
+﻿item 5.5 (Q13/Q129 CDN pin fast-forward) - twenty-first quality pass, 2026-11-29
+Cowork scheduled run (audit-backlog-worker), native PowerShell/Windows-MCP channel for all git and work.
+
+ITEM SELECTION: all 47 completed items own-block dates scanned (max YYYY-MM-DD not
+exceeding today), excluding the standing out-of-rotation set (1.1, 1.4, 2.2, 5.6, 5.7,
+6.7, 6.8) and the 3 permanently [BLOCKED] lines (5.8/Q16, 6.4/Q60, 6.5/Q60, reconfirmed
+still blocked). Two items tied oldest at 2026-11-25: 5.5 and 6.1 (6.6 next at 2026-11-27).
+Lowest item number wins: picked 5.5, independently re-derived rather than trusted from
+the prior run's own forward note alone.
+
+BASELINE: branches.json sha256 A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9
+(matches the standing anchor). Full 36-checker non-network suite (check-live-hours.js
+excluded) run individually against the tracked tree beforehand: 36/36 exit 0.
+
+REPO-SIDE RECONFIRMATION of the Q13/Q129 fix: origin/main and origin/service-module-phase1
+both resolve to 5c7fa63c5c0917d728b47a1c17407e18e72494f8 (identical, 0 commits apart).
+git diff origin/service-module-phase1 origin/main -- modules/service/service.js
+modules/service/service.css is empty. git diff origin/main HEAD -- (same two files) is
+also empty, so agents/audit-backlog, main and the phase1 ref all still agree on
+service.js/service.css content. Checked the 4 commits origin/main carries that HEAD does
+not (ff7ac76, 5c7fa63, and two older pre-existing merge commits already reflected in this
+branch's own history): ff7ac76 ("Add flu widget IDs... fix out-of-date lastUpdated") only
+touches main's own stale branches.json (dated 2026-08-15 there, vs 2026-11-27 on this
+branch) - not a new capability this branch lacks, just a small direct patch to an already-
+stale copy. This is the SAME standing Q45 second-hop finding (branches.json fetched from
+@main at run time differs from HEAD), not a new issue, so no new question raised.
+
+FRESH ANGLE: 20 prior passes on this item re-verified the Q13/Q129 FIX holds (git refs,
+live CDN fetch on 2026-11-23, checker self-consistency on 2026-11-25), and the 2026-11-25
+pass injection-tested the KNOWN_DRIFT staleness rule specifically. No prior pass had
+injection-tested tools/check-cdn-pins.js's CORE rules (rule 1: generated-page pin not
+declared by its generator; rule 5: public-paste pin mismatch not covered by
+KNOWN_PIN_REF) - only observed them currently clean. Took both.
+
+METHOD NOTE: the usual scratch-copy method for this repo (git archive HEAD -> tar ->
+disposable %TEMP% dir) does NOT work for this specific checker, because
+tools/check-cdn-pins.js shells out to git (rev-parse, show, rev-list) against its own
+__dirname-relative ROOT, and a tar extraction has no .git - every git-backed rule would
+simply error out, proving nothing. Used "git worktree add --detach <tmpdir> HEAD" instead:
+a linked worktree shares this repository's objects and refs (so origin/main,
+origin/service-module-phase1 etc all resolve normally) while giving a fully disposable
+working tree to mutate. This is a genuinely new method note for future passes on THIS
+checker specifically (other checkers that only read the filesystem can keep using the
+tar method).
+
+CASE 1 (rule 1, generated page pin mismatch): worktree at
+%TEMP%\cdnpins-wt-20261129181707. Baseline run in the worktree: clean, 2 warnings, 6 known
+(identical to the tracked repo). modules/service/pages/contraception-cherry-lane-walton.html
+sha256 before: E88DC8E5691DDAEA45016F6FB3DC269A3C562F8C62D1B50ECBE55D7E086BE84A. Injected:
+its service.js pin changed from @service-module-phase1 to @service-module-phase1-TYPO
+(script tag only, stylesheet left untouched). CAUGHT, first attempt, two FAILs: rule 1
+("pins 'service-module-phase1-TYPO'... but the modules/service generator(s) declare
+'service-module-phase1'") and the ref-resolution rule ("ref 'service-module-phase1-TYPO'
+does not resolve in git"), both naming the file exactly. Restored via "git checkout --"
+inside the worktree; sha256 reconfirmed E88DC8E5...BE84A, byte-identical; re-run clean.
+
+CASE 2 (rule 5, public-paste pin mismatch distinct from the accepted Q45 exception):
+same worktree. modules/switch/weebly.html sha256 before:
+A5B0479807C36A58FBDB64CBB664905DFB67D3DB269CDE49E127E9BBB4326376. Injected: its
+switch.css pin changed from @main (the accepted KNOWN_PIN_REF/Q45 value) to
+@bogus-ref-xyz, switch.js left untouched. CAUGHT, first attempt, two FAILs: the direct
+rule-5 mismatch ("public paste copy pins 'bogus-ref-xyz' for modules/switch/switch.css,
+but the modules/switch generator(s) declare '5c7fa63'") AND, as a second-order effect,
+"stale KNOWN_PIN_REF entry: modules/switch/weebly.html no longer pins
+modules/switch/switch.css at 'main' (Q45) - remove the entry", because moving the pin
+away from its accepted value also makes that KNOWN_PIN_REF row stop firing. Worth
+carrying: changing one covered pin away from its accepted value fails BOTH the direct
+rule and the staleness meta-rule at once - correct behaviour, not a bug, but a compound
+signature worth recognising rather than assuming a second FAIL means a second defect.
+Restored via "git checkout --"; sha256 reconfirmed A5B0479807...326376, byte-identical;
+re-run clean.
+
+NEGATIVE CONTROL: appended a harmless HTML comment to the end of
+modules/switch/weebly.html (no pin, no URL, no tracked pattern touched) - ran clean, 0
+failures, confirming the catches above are not an artefact of an overly broad match.
+Restored via "git checkout --"; sha256 reconfirmed again.
+
+CLEANUP: "git worktree remove <tmpdir> --force" - confirmed removed from "git worktree
+list". "git status --porcelain -- modules core branches.json tools gbp-packs compliance"
+on the real tracked repo showed only the standing untracked
+pharmacy-first-mccanns-sandringham.html.goldenbak debris, unrelated; nothing else
+touched. VERIFICATION: full 36-checker non-network suite re-run individually against the
+tracked repo afterwards: 36/36 exit 0; branches.json sha256 unchanged.
+
+NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach; check-cdn-pins.js itself
+was not changed this pass. Guard coverage for check-cdn-pins.js now extends to rule 1
+(generator-pin mismatch), the ref-resolution check, rule 5 (paste-file pin mismatch) and
+the KNOWN_PIN_REF staleness rule, all by direct injection; rule 4 (mutable-ref-behind-main
+WARN) and rule 6 (runtime-data-fetch WARN) remain unproven by injection - candidate fresh
+angle for a future pass, though rule 4 in particular will need either a disposable local
+branch/commit (never touching origin) or accepting that it can only be proven the next
+time the real refs genuinely diverge.
+
+LIVE HALF: not attempted - Claude in Chrome's list_connected_browsers returned an empty
+list this run (same as every run today). Logged as unavailable per the task's own
+instruction; no alternative route tried.
+
+QUESTIONS.json: read directly, 150 total, 1 open (Q149, item 2.2, unchanged since
+2026-11-24, re-confirmed - a live-only Fishlocks Pharmacy First page missing the NHS
+prescription-charge caveat, needs a supervised Weebly session, not actionable by this
+worker). NO NEW QUESTION RAISED.
+
+AUTONOMOUS WINDOW: checked the top of AGENT_LOG.md before acting - no "Standing
+authorisation - autonomous window" section present; normal rules applied throughout.

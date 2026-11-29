@@ -48221,6 +48221,67 @@ audits/item-5.1-seo-sheets-injection-2026-11-29-thirtythird.txt.
       data file touched, so no regeneration needed. NO LIVE-SIDE CHECK this
       pass (tools-only fix, nothing public changed). NO NEW QUESTION RAISED;
       Q13 and Q45 both already answered/tracked, nothing here reopens either.
+      QUALITY PASS 2026-11-29 (Cowork scheduled run, twenty-first pass on
+      this item). Independently re-derived rather than trusted from the
+      prior run's own forward note alone: two items tied oldest at
+      2026-11-25 (5.5 and 6.1; 6.6 next at 2026-11-27). Lowest item number
+      wins the tiebreak. BASELINE: branches.json sha256
+      A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9
+      (matches the standing anchor), full 36-checker non-network suite
+      (check-live-hours.js excluded) run individually beforehand: 36/36
+      exit 0. REPO-SIDE RECONFIRMATION: origin/main and
+      origin/service-module-phase1 both resolve to 5c7fa63, 0 commits
+      apart; git diff on modules/service/service.js and service.css between
+      phase1, main and HEAD is empty across all three, so the Q13/Q129 fix
+      still holds everywhere. Checked the 4 commits origin/main carries that
+      HEAD does not: only ff7ac76 (flu widget IDs) touches data, and only
+      main's own stale branches.json (dated 2026-08-15 there vs 2026-11-27
+      on this branch) - the same standing Q45 second-hop finding, not a new
+      issue. FRESH ANGLE: 20 prior passes re-verified the FIX holds but had
+      never injection-tested check-cdn-pins.js's own core rules (rule 1,
+      generator-pin mismatch; rule 5, paste-file pin mismatch) - only
+      observed them clean. METHOD NOTE: this checker shells out to git
+      against its own repo, so the usual tar-extraction scratch copy (no
+      .git) cannot exercise it at all - every git-backed rule would just
+      error out. Used git worktree add --detach <tmpdir> HEAD instead: a
+      linked worktree shares this repository's objects and refs while
+      giving a disposable working tree to mutate. New method note for
+      future passes on THIS checker specifically. CASE 1 (rule 1):
+      modules/service/pages/contraception-cherry-lane-walton.html's
+      service.js pin changed from @service-module-phase1 to
+      @service-module-phase1-TYPO - CAUGHT, first attempt, two FAILs (the
+      generator-mismatch rule and the ref-resolution rule), both naming the
+      file exactly. Restored via git checkout --; sha256 reconfirmed
+      byte-identical; re-run clean. CASE 2 (rule 5):
+      modules/switch/weebly.html's switch.css pin changed from the accepted
+      @main to @bogus-ref-xyz - CAUGHT, first attempt, two FAILs (the direct
+      rule-5 mismatch, plus the KNOWN_PIN_REF staleness rule firing as a
+      second-order effect, since the accepted entry stopped matching) - a
+      compound signature worth carrying: moving a covered pin away from its
+      accepted value fails both the direct rule and the staleness meta-rule
+      at once. Restored; sha256 reconfirmed byte-identical; re-run clean.
+      NEGATIVE CONTROL: a harmless comment appended to
+      modules/switch/weebly.html (no pin touched) ran clean, confirming the
+      catches above are not an artefact of an overly broad match. Restored;
+      sha256 reconfirmed again. Worktree removed cleanly
+      (git worktree remove --force), confirmed gone from git worktree list.
+      Tracked repo confirmed untouched throughout (git status --porcelain
+      on modules, core, branches.json, tools, gbp-packs and compliance
+      showed only the standing untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris, unrelated).
+      Full 36-checker suite re-run clean afterwards; branches.json sha256
+      unchanged. NO IN-REPO DEFECT FOUND - a proof gap closed, not a live
+      breach; check-cdn-pins.js itself was not changed this pass. Guard
+      coverage now extends to rule 1, the ref-resolution check, rule 5 and
+      the KNOWN_PIN_REF staleness rule by direct injection; rule 4
+      (mutable-ref-behind-main WARN) and rule 6 (runtime-data WARN) remain
+      unproven by injection - candidate fresh angle for a future pass.
+      LIVE HALF: not attempted - Claude in Chrome's
+      list_connected_browsers returned an empty list this run (same as
+      every run today). Full detail:
+      audits/cdn-pins-item-5.5-quality-pass-2026-11-29-twentyfirst.txt.
+      QUESTIONS.json unchanged, 150 total, 1 open (Q149, item 2.2,
+      unchanged since 2026-11-24). NO NEW QUESTION RAISED. Done 2026-11-29.
 - [x] 5.6 Q14 shorten the one over-length page title in the estate: the
       Coleman and Leighs infected insect bite title ran to 70 characters
       against Google's 65, so the brand was the part being truncated away.
