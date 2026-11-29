@@ -43368,6 +43368,96 @@ appended to the line. Do not move them; the status page reads them in place.
       depending on your circumstances, the pharmacist will advise"),
       address, phone and opening hours all match branches.json exactly. No
       in-repo or live defect found, no new question raised. Done 2026-11-27.
+      Thirtieth quality pass 2026-11-29 (Cowork scheduled run,
+      audit-backlog-worker, 19:42Z pickup). WORKLIST check found the same 3
+      unchecked lines as every recent run (5.8/Q16, 6.4/Q60, 6.5/Q60), all
+      still [BLOCKED]; none pickable, so the quality-pass fallback applied.
+      ITEM SELECTION independently re-derived rather than trusted from the
+      prior run's own forward note: a fresh awk pass over every "- [x]"/
+      "- [ ]" item block in this file, extracting every YYYY-MM-DD date not
+      exceeding today and taking each block's own maximum as its
+      last-verified date, excluding the standing out-of-rotation set (1.1,
+      1.4, 2.2, 5.6, 5.7, 6.7, 6.8). Seven items tied oldest at 2026-11-27:
+      1.2, 1.3, 2.3, 3.1, 3.4, 3.5, 6.6 - matching the prior run's own
+      forward note exactly. Lowest item number wins: picked item 1.2, its
+      thirtieth quality pass.
+      BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      (matches the standing anchor). Full 35-checker suite (all
+      tools/check-*.js except check-cdn-pins.js and check-live-hours.js,
+      which need network/CDN or live-browser access this convention keeps
+      separate) run individually against the tracked repo beforehand: 35/35
+      exit 0, nothing touched.
+      FRESH ANGLE ON ITEM 1.2 ITSELF: of the 36 checkers in tools/, seven had
+      never been named anywhere in this item's 29 prior passes: check-
+      editor-snapshot.js, check-fragment-targets.js, check-pharmacy-first-
+      eligibility.js, check-pharmacy-first-safety-net.js, check-pharmacy-
+      first-symptoms.js, check-switch-copy.js and check-weight-loss-copy.js.
+      Chose check-weight-loss-copy.js: Hirshmans Ainsdale carries a
+      generated weight loss page (modules/service/pages/weight-loss-clinic-
+      hirshmans-ainsdale.html) and this is the single most compliance-
+      sensitive copy class in the estate per CLAUDE.md's weight-loss section
+      and compliance/WEIGHT_LOSS_LIVE_PAGE_ASSESSMENT.md, yet had never been
+      proven by direct injection against this branch's own page.
+      METHOD: isolated scratch copy via `git archive HEAD | tar -x` into
+      .scratch_tmp/item1.2_run30/repo (tracked repo never opened for
+      writing). Before any change, branches.json and the target page's
+      sha256 both confirmed matching the tracked repo
+      (weight-loss-clinic-hirshmans-ainsdale.html:
+      ac11b1c47b9793f1d0df45fa18a42aeefbcee265e4b07346e5335f1608835896).
+      Baseline run of check-weight-loss-copy.js on the untouched scratch
+      copy: clean, exit 0. INJECTION: added a named brand-name medicine
+      reference into the page's own "Which medication will I be offered?"
+      FAQ answer ("Many patients ask specifically about Mounjaro, which is
+      one of the options your clinician may discuss.") - CAUGHT, first
+      attempt, exit 1, one FAIL naming the exact file and the exact medicine
+      ("names \"mounjaro\""). Restored by byte copy from the pristine
+      tracked original; sha256 reconfirmed identical; re-check clean, exit
+      0. NEGATIVE CONTROL: an unrelated, compliant cosmetic edit to the same
+      page's trust bar (added "proud to serve the local community" to an
+      existing trust-item span, a form of words the checker does not bar)
+      ran clean, exit 0, confirming the earlier catch was content-specific
+      and not a false positive on any edit to the file.
+      INCIDENTAL PROCESS NOTE: a `git checkout -- <path>` attempted from
+      inside the nested scratch directory (which has no .git of its own)
+      resolved to the outer tracked repo's git context instead, failed with
+      "did not match any file(s) known to git", and left a stray, empty
+      .git/index.lock in the real repo as a side effect - the same
+      self-recreating lock pattern recorded in
+      INCIDENT-2026-11-16-sandbox-unlink-blocked.md (this session can write
+      a fresh git lock file but not unlink it afterwards). No tracked file
+      was touched by the failed command, confirmed by `git status
+      --porcelain` (only pre-existing untracked debris) and by the target
+      page's sha256 being unchanged in the tracked tree throughout. Cleared
+      by the established rename-not-delete workaround
+      (`mv .git/index.lock .git/index.lock.STALE-<timestamp>-...`) before
+      the next git operation. The scratch file itself was then restored by a
+      direct byte copy from the tracked original rather than retrying `git
+      checkout`, and reconfirmed identical by sha256.
+      NO IN-REPO DEFECT FOUND on item 1.2 itself. Guard coverage for item
+      1.2 now extends to 11 checkers proven by a direct injection test
+      against this specific branch (up from 10): check-weight-loss-copy.js
+      joins check-branch-identity.js, check-opening-hours.js, check-
+      booking-routes.js, check-page-coverage.js, check-seo-keywords.js,
+      check-jsonld.js, check-seo-pattern.js, check-contraception-copy.js,
+      check-seo-lengths.js, check-whatsapp-route.js and check-travel-
+      clinic-copy.js. Six checkers remain never directly injection-tested
+      against this branch: check-editor-snapshot.js, check-fragment-
+      targets.js, check-pharmacy-first-eligibility.js, check-pharmacy-
+      first-safety-net.js, check-pharmacy-first-symptoms.js and check-
+      switch-copy.js - the last of these has a clear next target, since
+      Hirshmans Ainsdale also carries its own switch page
+      (modules/switch/pages/switch-prescriptions-hirshmans-ainsdale.html),
+      never yet tested on this item.
+      LIVE HALF: not attempted this pass. mcp__claude-in-chrome__
+      list_connected_browsers returned an empty list (no browser connected
+      this run) - logged as unavailable per the task's own instruction, no
+      alternative route tried, no login attempted anywhere. Standing live
+      findings for this item (the Weebly furniture notes already on record
+      above) stand unclaimed and unchanged, no new live claim made.
+      NO NEW QUESTION RAISED. QUESTIONS.json: 151 total, 2 open (Q149, Q151),
+      both unchanged by this pass. Item 1.2 stays `[x]` (quality pass, not a
+      state change). Done 2026-11-29.
 - [x] 1.1 Standardise brand-name spelling across all site data and pages
       (Fishlock vs Fishlocks, Coleman & Leigh vs Leighs, Gordon Short vs
       Shorts). Done 2026-08-04, commit 1ec8f7b. Canonical form fixed to
