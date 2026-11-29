@@ -32114,6 +32114,68 @@ directly rather than re-deriving the same facts by hand.
       live and still awaiting the supervised fix, not a new defect. NO
       IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Item 4.8 stays `[x]`
       (quality pass, not a state change).
+      Quality pass 2026-11-29 (Cowork scheduled run, audit-backlog-worker,
+      30th pass): rotation pool re-derived independently (block-bounded
+      date extraction over every item's own section text, excluding the 7
+      standing out-of-rotation items {1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8} and
+      the 3 blocked worklist lines {5.8, 6.4, 6.5}); stalest tied at
+      2026-11-24 alongside 4.9-4.15, 5.1-5.3 and 6.2 (4.6 and 4.7 dropped out
+      of the tie earlier today, each re-verified by this same run cadence);
+      4.8 wins the lowest-item-number tiebreak.
+      BASELINE: branches.json sha256 a547c26f...2360b9 (unchanged since the
+      2026-11-24 pass; the anchor moved from the long-standing
+      0385b7c2...27da value on 2026-11-27 via commit fd5db13, item 6.7's
+      bank holiday dates2027 addition - an already-logged, expected change,
+      not a defect, and the same anchor today's item 4.6/4.7 passes
+      recorded) and WEEBLY_FURNITURE_CHECKLIST.md sha256 740c54cf...8ab50
+      both confirmed against the tracked repo directly. Full 35-checker
+      non-network suite (every tools/check-*.js except check-cdn-pins.js
+      and check-live-hours.js) run individually: 35/35 clean, exit 0
+      throughout.
+      FRESH ANGLE: the 2026-11-20 pass's own note already established no
+      untried checker-injection angle remained among the 10 checkers that
+      genuinely read gbp-packs/ against this pack. check-weebly-
+      furniture-freshness.js sits outside that set entirely - it reads
+      WEEBLY_FURNITURE_CHECKLIST.md, not gbp-packs/ - and had only ever
+      been exercised estate-wide since its own 2026-09-18 origin, never by
+      injection against this branch's own row across the item's prior 29
+      passes (the same gap today's earlier item 4.7 pass closed for McCanns
+      Sandringham). Took that one.
+      INJECTION (disposable scratch copy, `git archive HEAD` into the
+      outputs mount - /sessions reported 100% full, "No space left on
+      device" - tracked repo never opened for writing): fishlocks_
+      eccleston's phone changed from "01257 451251" to "01257 459999" in
+      the scratch branches.json, WEEBLY_FURNITURE_CHECKLIST.md left
+      untouched. Caught cleanly, first attempt, naming "Fishlocks Chemist
+      Eccleston (fishlocks_eccleston)'s table" and quoting both the stale
+      and fresh values exactly. Restored, sha256 reconfirmed identical to
+      the baseline anchor.
+      NEGATIVE CONTROL: a different branch's record edited instead
+      (riddings_timperley's email, appended ".control") - also correctly
+      failed, but naming "Riddings Pharmacy (riddings_timperley)'s table",
+      confirming the checker attributes a diff to the actual branch that
+      changed rather than firing as a blanket staleness signal that could
+      be misread as implicating Eccleston. Restored, sha256 reconfirmed
+      identical again. Full 35-checker suite re-run clean after the final
+      restore; tracked repo confirmed untouched throughout (`git status
+      --porcelain -- branches.json WEEBLY_FURNITURE_CHECKLIST.md
+      tools/check-weebly-furniture-freshness.js` empty); scratch directory
+      deleted cleanly (outputs mount, unaffected by the session-local
+      EPERM-on-unlink constraint).
+      NO IN-REPO DEFECT FOUND. Guard coverage for item 4.8 now extends to
+      check-weebly-furniture-freshness.js proven directly against this
+      branch, in addition to the 10 gbp-packs-reading checkers already
+      proven across the prior 29 passes. LIVE HALF: not performed this run
+      (no Chrome browser connected, `list_connected_browsers` empty);
+      state stands as last recorded on the 2026-11-24 pass (live GBP
+      listing name still "Fishlock Pharmacy - Travel Vaccination and
+      Simple Weight Loss Clinic", Q37/Q145 both answered but awaiting a
+      supervised session, not re-claimed as a new finding). No new
+      question; QUESTIONS.json unchanged at 150 total, 1 open (Q149,
+      unrelated to this item). Item 4.8 stays `[x]` (quality pass, not a
+      state change).
+      See audits/fishlocks-eccleston-item-4.8-weebly-furniture-freshness-
+      injection-2026-11-29.txt.
 - [x] 4.9 Clear Chemist Aintree pack. Done 2026-08-04. No opening hours in
       branches.json so the pack says do not paste hours until confirmed
       and added; no Pharmacy First at Clear (no pfLink or widget), so

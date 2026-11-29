@@ -1,0 +1,87 @@
+Item 4.8 (Fishlocks Chemist Eccleston GBP pack) - quality pass 2026-11-29
+Fresh-angle target: tools/check-weebly-furniture-freshness.js, proven by
+injection directly against this branch's own row in
+WEEBLY_FURNITURE_CHECKLIST.md for the first time (prior passes had only
+proven the 10 gbp-packs-reading checkers, listed in the 2026-11-20 pass's
+own note, by injection against this item; the furniture-freshness checker
+had only ever been exercised estate-wide, from its own originating
+2026-09-18 pass, never against fishlocks_eccleston's own table across the
+item's prior 29 passes).
+
+BASELINE (tracked repo)
+-----------------------
+branches.json sha256:                    a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+WEEBLY_FURNITURE_CHECKLIST.md sha256:     740c54cf3d713a57407f5519423a6139bca13113cd606e79ef082a4bc9a8ab50
+tools/check-weebly-furniture-freshness.js sha256: 4028b8b73d3299f4f13a283270e7759f47eb24e103c91d95bbadfb865c9d0d19
+Last touch (git log -1, both data files): fd5db134 2026-11-27 (item 6.7,
+bank holiday dates2027 addition - already logged, not a defect; matches
+the anchor used by today's earlier item 4.6/4.7 passes).
+Last touch, the checker itself: bad9d6e0 2026-09-18, unchanged since.
+
+Full 35-checker non-network suite (every tools/check-*.js except
+check-cdn-pins.js and check-live-hours.js) run individually against the
+tracked repo: 35/35 clean, exit 0 throughout.
+
+SCRATCH COPY
+------------
+Session's own /sessions mount was at 100% ("No space left on device"),
+so the disposable copy was written to the outputs mount instead (245G
+free), per the standing workaround recorded against this same constraint
+on the 2026-11-24 and earlier passes. `git archive HEAD | tar -x` into
+/sessions/nice-youthful-pascal/mnt/outputs/scratch_4.8_1795922167 ;
+sha256 of both branches.json and WEEBLY_FURNITURE_CHECKLIST.md confirmed
+byte-identical to the tracked-repo anchors above before any edit.
+
+INJECTION (scratch copy only, tracked repo never opened for writing)
+----------------------------------------------------------------------
+Changed fishlocks_eccleston's phone in the scratch branches.json from
+"01257 451251" to "01257 459999", WEEBLY_FURNITURE_CHECKLIST.md left
+untouched - the exact "branches.json moved on, checklist did not"
+scenario this checker exists for.
+
+Result: FAILED, first attempt, naming "Fishlocks Chemist Eccleston
+(fishlocks_eccleston)'s table", quoting both the stale checked-in value
+("01257 451251") and the fresh-build value ("01257 459999") exactly.
+
+Restored the phone field; sha256 of branches.json reconfirmed identical
+to the baseline anchor (a547c26f...). Checker re-run: clean, exit 0.
+
+NEGATIVE CONTROL (scratch copy only)
+-------------------------------------
+Changed a different branch's record instead - riddings_timperley's
+email, from "Riddings@rbhealth.co.uk" to
+"Riddings.control@rbhealth.co.uk" - to confirm the checker attributes a
+diff to the branch that actually changed, rather than firing as a blanket
+staleness signal that could be misread as implicating Eccleston.
+
+Result: FAILED as expected, naming "Riddings Pharmacy
+(riddings_timperley)'s table" - correctly NOT naming Fishlocks Chemist
+Eccleston. Confirms branch-level attribution precision, same shape as the
+negative control run against item 4.7 earlier today.
+
+Restored the email field; sha256 of branches.json reconfirmed identical
+to the baseline anchor again.
+
+FINAL STATE
+-----------
+Full 35-checker suite re-run on the scratch copy after the final restore:
+35/35 clean, exit 0 throughout.
+Tracked repo confirmed untouched throughout this injection work:
+  git status --porcelain -- branches.json WEEBLY_FURNITURE_CHECKLIST.md tools/check-weebly-furniture-freshness.js
+  (empty output - no changes)
+Scratch directory deleted cleanly after use (outputs mount, unaffected by
+the session-local EPERM-on-unlink constraint that applies to the main
+repo mount).
+
+VERDICT
+-------
+NO IN-REPO DEFECT FOUND. Guard coverage for item 4.8 now extends to
+check-weebly-furniture-freshness.js proven directly against this branch's
+own row, in addition to the 10 gbp-packs-reading checkers already proven
+by injection across the item's prior 29 passes. LIVE HALF not performed
+this run - no Chrome browser connected (`list_connected_browsers` empty);
+state stands as last recorded on the 2026-11-24 pass (live GBP listing
+name "Fishlock Pharmacy - Travel Vaccination and Simple Weight Loss
+Clinic" still awaiting the supervised fix per Q37/Q145's answers, not
+re-raised as a new finding). No new question; QUESTIONS.json unchanged at
+150 total, 1 open (Q149, item 2.2, unrelated to this item).
