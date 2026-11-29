@@ -45570,6 +45570,45 @@ and check-seo-lengths, same paste-sheet family, remain the closest-fit candidate
 for the next pass. Evidence:
 audits/item-5.1-seo-pattern-injection-2026-11-24-thirtysecond.txt.
 
+Quality pass 2026-11-29 (thirty-third). Took the thirty-second pass's own forward
+note: tools/check-seo-sheets.js, never previously exercised against this item by
+direct injection. Scratch copy only (git archive HEAD into a disposable %TEMP%
+directory, native PowerShell/Windows-MCP channel, tracked repo never opened for
+writing). Baseline clean, 177 SEO-sheet entries and 163 INDEX-sheet entries
+across 11 discovered sheets, 177 pages compared. Injected a description drift
+into modules/switch/pages/SEO.md's Riddings Pharmacy - Timperley block ("in
+under 30 seconds" to "in under 60 seconds", a branch not previously used for an
+injection against this item) - caught on the first attempt, exit 1, naming the
+exact page (switch-prescriptions-riddings-timperley), the drift direction and
+quoting both the page's and the sheet's values in full. Restored by direct
+string-replace, sha256-reconfirmed identical to the pre-injection recording
+(0AE6E1443E66A472C3F175F0EB58E2F343DCC108656C5D81900FED89F6F3E68A); re-run
+clean. Negative control (a harmless trailing blank line, no label or value
+touched) stayed clean, confirming the rule reacts to content drift only.
+Scratch deleted after use (native channel, no unlink limitation this run).
+VERIFICATION: tracked repo's branches.json sha256 unchanged throughout
+(a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, the same
+anchor as today's item 4.9-4.14 passes); git status on
+modules/tools/core/branches.json/gbp-packs/compliance showed only the
+pre-existing unrelated .goldenbak debris, before and after; full non-network
+suite re-run directly against the tracked repo after the pass: 35/35 exit 0;
+check-cdn-pins.js run separately, clean (2 WARN/6 KNOWN, all previously
+logged, byte-identical to every recent pass's own record). RESULT: no in-repo
+defect, the real switch pages' paste-sheet descriptions are correct and
+unchanged; check-seo-sheets.js's coverage of this item is now proven by direct
+injection for the first time (33 of 37 checkers now proven against item 5.1).
+No new QUESTIONS.json entry. LIVE HALF: not attempted this pass (the run's
+Chrome tab, used earlier for the scheduled answer-pickup step, redirected to
+Cloudflare Access with no live session, same as every run today); standing
+live findings (Q39, item 5.5/Q13/Q45, Q36) stand unclaimed and unchanged.
+FORWARD NOTE: check-seo-lengths, same paste-sheet family, remains the
+closest-fit candidate for the next pass; several other never-exercised
+checkers (check-postcodes, check-branch-links, check-branch-identity,
+check-uk-spelling, check-url-scheme among them) do not obviously apply to the
+switch-page family and would need a reasoned no-op note rather than a forced
+injection. Evidence:
+audits/item-5.1-seo-sheets-injection-2026-11-29-thirtythird.txt.
+
 - [x] 5.2 Q11 build branch landing pages for McCanns Aigburth, McCanns
       Sandringham, Scorah Bramhall and Scorah Hazel Grove by adding them to
       the BUILD list in tools/build-branch-landing-pages.js, same pattern as

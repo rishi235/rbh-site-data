@@ -1,0 +1,85 @@
+Item 5.1 quality pass, thirty-third, 2026-11-29 (native PowerShell/Windows-MCP channel,
+real repo C:\Dev\rbh-site-data)
+
+CHECKER UNDER TEST: tools/check-seo-sheets.js, taken from the thirty-second pass's own
+forward note (same paste-sheet family as check-seo-pattern.js, the prior pass's angle;
+check-seo-sheets had never been exercised by direct injection against this item's 15
+switch pages specifically, though it runs estate-wide in every full-suite pass).
+
+BASELINE
+  branches.json sha256: A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9
+  (matches the anchor used across today's item 4.9-4.14 passes)
+  git status --porcelain on modules/tools/core/branches.json/gbp-packs/compliance:
+  blank before and after bar the one pre-existing, unrelated
+  modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak debris file.
+
+METHOD: scratch copy only, via git archive HEAD into a disposable directory under
+%TEMP% (native Windows channel, no unlink limitation this run), never the tracked
+tree. node tools/check-seo-sheets.js run from inside the scratch copy (the script
+resolves its own ROOT from __dirname, so running the scratch copy's own tools/
+script keeps the whole check self-contained to scratch).
+
+BASELINE RUN (scratch, pre-injection): clean. 177 SEO-sheet entries and 163
+INDEX-sheet entries across 11 discovered sheets; 177 generated pages compared;
+163 also compared against an INDEX sheet (14 contraception pages have none, as
+designed). Exit 0.
+
+INJECTION: modules/switch/pages/SEO.md, the Riddings Pharmacy - Timperley block
+(not previously used for an injection against this item in any of the prior
+thirty-two passes - Cherry Lane, Smartts Bootle and a second Cherry Lane edit
+were used for the JSON-LD, keywords and seo-pattern passes respectively).
+Page Description changed from "...in under 30 seconds..." to "...in under 60
+seconds...", sha256 of the sheet recorded before the edit
+(0AE6E1443E66A472C3F175F0EB58E2F343DCC108656C5D81900FED89F6F3E68A).
+
+RESULT: caught on the first attempt, exit 1, one failure:
+  FAIL switch-prescriptions-riddings-timperley: description drift
+       page : ...in under 30 seconds...
+       sheet: ...in under 60 seconds...  (modules/switch/pages/SEO.md)
+Named the exact page, the exact drift direction (page vs sheet) and quoted both
+values in full, as the checker's own design intends.
+
+RESTORE: sheet overwritten back to the pre-injection string by direct
+string-replace, sha256 re-confirmed identical to the pre-injection recording.
+Re-run: clean, 0 failures, same summary counts as baseline.
+
+NEGATIVE CONTROL: a harmless trailing blank line appended to the end of the
+sheet file (no label, no block, no value touched) - re-run stayed clean,
+confirming the rule reacts to content drift, not to any file-level change.
+Sheet restored to its exact original bytes afterwards, sha256 reconfirmed
+identical.
+
+Scratch directory deleted after use (native channel, no unlink limitation).
+
+VERIFICATION AGAINST TRACKED REPO: branches.json sha256 unchanged throughout;
+git status --porcelain on modules/tools/core/branches.json/gbp-packs/compliance
+unchanged (same single pre-existing debris file, before and after); full
+35-checker non-network suite re-run directly against the tracked repo after the
+pass: 35/35 exit 0. check-cdn-pins.js (network-dependent) run separately: clean,
+2 WARN/6 KNOWN, all previously logged, byte-identical to every recent pass's own
+record.
+
+RESULT: no in-repo defect. The real switch pages' paste-sheet descriptions are
+correct and unchanged. check-seo-sheets.js's coverage of item 5.1's 15 switch
+pages is now proven by direct injection for the first time (33 of 37 checkers
+now proven against item 5.1 by name, per the running tally in the worklist).
+No new QUESTIONS.json entry.
+
+LIVE HALF: not attempted this pass (Claude in Chrome was used earlier in this
+run for the scheduled answer-pickup step only, which redirected to Cloudflare
+Access with no live session - consistent with every run today). Standing live
+findings (Q39 Weebly furniture sweep, item 5.5/Q13/Q45 CDN-pin block, Q36
+mailbox typo) stand unclaimed and unchanged; none reopened or re-verified this
+pass.
+
+FORWARD NOTE for the next item 5.1 pass: checkers still never named against
+this item by direct injection: check-address-region, check-branch-identity,
+check-branch-links, check-contraception-copy, check-editor-snapshot,
+check-fragment-targets, check-gbp-pharmacy-first, check-opening-hours,
+check-page-coverage, check-pharmacy-first-cost, check-pharmacy-first-eligibility,
+check-pharmacy-first-safety-net, check-pharmacy-first-symptoms, check-postcodes,
+check-seo-lengths, check-uk-spelling, check-url-scheme, check-weight-loss-copy,
+check-widget-diaries (several of these do not apply to the switch-page family
+and would need a reasoned no-op note rather than a forced injection).
+check-seo-lengths is the closest-fit remaining candidate (same paste-sheet
+family as the last two passes) and the likeliest next angle.
