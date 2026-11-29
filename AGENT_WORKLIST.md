@@ -48021,6 +48021,78 @@ audits/item-5.1-seo-sheets-injection-2026-11-29-thirtythird.txt.
       on both pages - not new, unchanged. NO IN-REPO DEFECT remaining after
       the NARRATIVE_POSTCODES fix above. NO NEW QUESTION RAISED. Rotation
       pool for the next run: {5.5, 6.1, 6.6}.
+      QUALITY PASS 2026-11-29 (Cowork scheduled run, twentieth): rotation pool
+      was {5.4, 5.5, 6.1} (5.5 and 6.1 also last touched 2026-11-25, several
+      other items tied 2026-11-27/28/29 and out of the pool); lowest number,
+      5.4, picked per the standing tie-break convention. FRESH ANGLE: four prior
+      passes on this item re-verified the live bridge page and the new
+      destination page by eye and ran the full checker suite as a baseline, but
+      none had ever deliberately mutated the one artefact this item's own
+      blocking note names by path -
+      modules/service/weebly-paste/cherry-lane-old-pharmacy-first-replacement.html,
+      the superseded Q6 draft marked must-not-be-pasted-as-stands - to prove a
+      checker actually catches a problem in it, rather than only observing it
+      currently has none. check-service-links.js's own header records one
+      injection proof against this file already (RULE 1, unstamped tokens, under
+      item 6.2's own rotation, 2026-09-12), but RULE 2 (claims) and RULE 3 (POM
+      names) had only ever been confirmed against it by measurement (zero hits
+      when the six EXTRA_FILES were added), never by injection, and no pass on
+      item 5.4 itself had gone near this file. BASELINE: branches.json sha256
+      A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9 (matches
+      the standing anchor), full 36-checker non-network suite
+      (check-live-hours.js excluded) run individually against the tracked tree:
+      36/36 exit 0. METHOD: scratch copy via git archive HEAD -o repo.tar into a
+      disposable %TEMP% directory, extracted with tar -xf, tracked working tree
+      never opened for writing while building or first exercising it;
+      check-service-links.js run from inside the scratch root so its own
+      __dirname-relative REPO resolved there. branches.json sha256 and the
+      target file's own sha256
+      (DD5FDCF06489F99F3A9190B5D1D4BFC064A16FBD83306D607096F4CECE1EE88D) both
+      reconfirmed identical in the scratch copy before mutating anything;
+      baseline run against the untouched scratch copy clean, zero mentions of
+      this file, exit 0. INJECTION (RULE 3): the sentence naming "some
+      prescription medicines" was changed to name "amoxicillin" specifically,
+      one of the seven PHARMACY_FIRST names in tools/pom-names.js and a
+      genuinely plausible Pharmacy First supply, making this the realistic way
+      an editor could drift this exact sentence rather than an artificial test
+      string - CAUGHT, first attempt, exactly one FAIL naming the file, line 11
+      and amoxicillin, exit 1. RESTORATION: scratch file restored via binary
+      Copy-Item from the real tracked repo's own working-tree copy (not git show
+      piped through Out-File, the PowerShell text-round-trip risk CLAUDE.md and
+      several prior quality-pass entries have already flagged) - sha256
+      reconfirmed DD5FDCF0...1EE88D, byte-identical; re-run clean, exit 0.
+      NEGATIVE CONTROL: a benign reword of the closing sentence ("Walk in or
+      call 0151 226 2051." to "Walk in or phone us on 0151 226 2051 to check
+      availability."), touching no medicine name and no claim pattern, ran
+      clean, exit 0, confirming the catch above is not an artefact of an overly
+      broad match. Scratch file restored a second time via the same binary-copy
+      method, sha256 reconfirmed DD5FDCF0...1EE88D again; scratch directory
+      deleted cleanly (Remove-Item -Recurse -Force, confirmed gone by Test-Path,
+      no EPERM on this native channel). VERIFICATION: full 36-checker
+      non-network suite re-run individually against the tracked repo afterwards:
+      36/36 exit 0; branches.json sha256 unchanged; git status --porcelain on
+      modules, core, branches.json, tools, gbp-packs and compliance showed only
+      the standing untracked pharmacy-first-mccanns-sandringham.html.goldenbak
+      debris, unrelated. NO IN-REPO DEFECT FOUND - a proof gap closed, not a
+      live breach; check-service-links.js itself was not changed this pass.
+      Guard coverage for this item's own named artefact now extends to RULE 3
+      (POM medicine names) by direct injection; RULE 2 (efficacy claims) remains
+      measured-clean on this file but not yet injection-proven against it
+      specifically - candidate fresh angle for a future pass. Full detail in
+      audits/cherry-lane-walton-item-5.4-quality-pass-2026-11-29-twentieth.txt.
+      A METHOD ERROR during this run's own write-up (a PowerShell double-quoted
+      here-string treating backticks as its escape character, corrupting "tar"
+      and "amoxicillin" in both this note and the audit file) was caught by
+      re-reading the written text back before anything was committed, and
+      corrected by rebuilding both in single-quoted here-strings; see the audit
+      file's own opening paragraph for the full account. LIVE HALF: not
+      attempted - Claude in Chrome's list_connected_browsers returned an empty
+      list this run; logged as unavailable per the task's own instruction, no
+      retry. The 2026-11-25 live state (signpost paragraph, button to
+      /pharmacy-first-cherry-lane-walton.html, original video/booking wording
+      intact, Q36 footer typo pharmacy.FA226@mhs.net still present) stands with
+      nothing new to add. NO NEW QUESTION RAISED. QUESTIONS.json unchanged, 1 of
+      150 open (Q149). Rotation pool for the next run: {5.5, 6.1, 6.6}.
 - [x] 5.5 Q13 fast-forward service-module-phase1 to main so the 318
       live page references stop serving code this repo no longer says, and
       re-pin the 15 switch pages to a current commit at the next Weebly paste
