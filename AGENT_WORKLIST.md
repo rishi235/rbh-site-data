@@ -1,4 +1,4 @@
-﻿# AGENT WORKLIST - Full Audit June 2026 backlog
+# AGENT WORKLIST - Full Audit June 2026 backlog
 Source: RBH_DIGITAL_MASTER_PLAN_v2.md and RBH_DIGITAL_BUILD_PACK_v2.md
 (AI\Digital Marketing\handover files, 17 July copies) and
 00_DIGITAL_AUDIT_CONTEXT_PACK.md (AI\Weebly\seo).
@@ -38703,6 +38703,79 @@ directly rather than re-deriving the same facts by hand.
       portal fetch needed. No new question raised. Evidence:
       audits/riddings-item-4.13-seo-pattern-injection-2026-11-24.txt.
       Done 2026-11-24.
+
+      Thirty-first quality pass 2026-11-29: fresh angle
+      tools/check-weebly-furniture-freshness.js, continuing the branch-by-
+      branch sweep (proven by direct injection against six of sixteen
+      branches' own checklist rows before this pass: Fishlocks Eccleston,
+      Clear Chemist Aintree, McCanns Sandringham, SK Chemists Bootle,
+      Coleman and Leighs Walton and, under item 1.2, Hirshmans Ainsdale).
+      Baseline: branches.json sha256 a547c26f...2360b9 (matches today's
+      item 4.9-4.12 anchor), gbp-packs/riddings-timperley.md sha256
+      8cc58796...917c04, WEEBLY_FURNITURE_CHECKLIST.md sha256
+      740c54cf...8ab50 (today's anchor), git status --porcelain blank on
+      all three throughout. Full 36-checker non-network suite run
+      individually (node, one process per checker, excluding
+      check-cdn-pins.js): 36/36 exit 0; check-cdn-pins.js run separately,
+      clean (2 WARN/6 KNOWN, all already logged, none new or stale).
+      METHOD: scratch copy via git archive HEAD -o
+      .scratch_tmp/item-4.13-wff-test.tar then tar -xf into the repo's own
+      gitignored .scratch_tmp/item-4.13-wff-test/ (the plain pipe form used
+      on recent sandbox-channel passes produced zero extracted files on
+      this native PowerShell/Windows-MCP channel; writing the archive to a
+      file first and extracting from that worked cleanly - worth carrying
+      forward for any future PowerShell-channel run). Scratch hash
+      confirmed matching the tracked repo before any edit. INJECTION:
+      riddings_timperley's phone changed from "0161 973 2951" to
+      "0161 973 9999" in the scratch branches.json only - caught cleanly,
+      first attempt, exit 1, naming "Riddings Pharmacy (riddings_timperley)'s
+      table" and quoting both values. RESTORE: scratch branches.json
+      overwritten from the tracked repo's own copy, sha256-reconfirmed
+      identical, re-ran clean. NEGATIVE CONTROL: gordonshorts_crosby's
+      phone changed the same way ("0151 924 3449" to "0151 924 0000") -
+      FAILed correctly naming "Gordon Short Chemist (gordonshorts_crosby)'s
+      table", NOT misattributed to Riddings. Scratch file restored again,
+      re-ran clean. Tracked repo confirmed untouched throughout (git status
+      --porcelain blank on branches.json, the checklist and the checker
+      itself, before and after). Full 36-checker suite re-run on the
+      TRACKED repo afterwards: 36/36 exit 0. Scratch directory deleted
+      cleanly after use (native Windows channel, no unlink limitation this
+      run). check-weebly-furniture-freshness.js now proven by direct
+      injection against seven of sixteen branches' own checklist rows.
+      ANSWER PICKUP (step 3): a Chrome browser was connected this run (the
+      first time across today's runs), so the portal fetch was actually
+      attempted rather than logged as unavailable by default - navigating
+      to https://data.rbhealth.co.uk/api/feedback redirected to the
+      Cloudflare Access login page, meaning no live Rishi session this run.
+      Logged as unavailable per the task's own instruction, no login
+      attempted, tab closed immediately. LIVE HALF: used the repo's own
+      established read-only GET convention instead (same User-Agent and
+      conduct as tools/check-live-hours.js and tools/sweep-broken-links.js
+      - GET only, 20s timeout, nothing clicked, typed or submitted),
+      reading, for the first time across 31 passes, one of this branch's
+      previously live-unread pages: earache-treatment-riddings-timperley.html
+      (HTTP 200, 69170 bytes). Title "Earache treatment in Timperley -
+      Riddings Pharmacy" and H1 "Earache treatment for children in
+      Timperley" both correct (Timperley is not a shared RBH town, so no
+      brand suffix is required here under the Q44 rule); data-branch
+      ="Riddings Pharmacy", data-service="Earache treatment",
+      data-wa=447521775631 all correct; phone 0161 973 2951 and
+      tel:01619732951 both match; postcode WA15 6BP matches; JSON-LD
+      @type is Pharmacy, not MedicalBusiness; streetAddress "38 Riddings
+      Road" and addressLocality "Timperley, Altrincham" both match
+      branches.json; no em or en dash found anywhere on the page.
+      Re-confirmed, not new: the footer's "Timperley, Cheshire" against
+      branches.json's addressRegion of Greater Manchester, the standing
+      finding tied to Q43 (answered, unsure). NO IN-REPO DEFECT FOUND.
+      QUESTIONS.json unchanged, 150 total, 1 open (Q149, item 2.2,
+      unchanged since 2026-11-24). Live-read coverage for item 4.13 now
+      three of eleven generated pages (shingles-treatment and
+      sore-throat-treatment from earlier passes, earache-treatment added
+      this pass); contraception, impetigo, insect-bite, pharmacy-first,
+      sinusitis, travel-clinic, uti-treatment and weight-loss-clinic remain
+      live-unread for a future pass. Evidence:
+      audits/riddings-item-4.13-wff-injection-2026-11-29.txt. Done
+      2026-11-29.
 - [x] 4.14 Gordon Short Chemist Crosby pack. Done 2026-08-04. Split
       lunch-closure hours flagged for correct GBP entry.
       Quality pass 2026-08-10: the pack verified fact by fact against

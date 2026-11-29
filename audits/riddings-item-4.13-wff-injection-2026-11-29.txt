@@ -1,0 +1,102 @@
+Item 4.13 (Riddings Pharmacy Timperley GBP pack), thirty-first quality pass, 2026-11-29
+Channel: native PowerShell / Windows-MCP (real machine, not the Cowork sandbox bash mount)
+
+BASELINE
+--------
+branches.json sha256:                A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9
+gbp-packs/riddings-timperley.md sha256: 8CC587968D3F6B83A3509AA27151C7DC30172B626B9D0FED824630A775917C04
+WEEBLY_FURNITURE_CHECKLIST.md sha256: 740C54CF3D713A57407F5519423A6139BCA13113CD606E79EF082A4BC9A8AB50
+git status --porcelain on all three: blank throughout (only pre-existing, long-standing untracked
+debris elsewhere in the tree, unrelated to this item).
+
+FULL CHECKER SUITE (non-network)
+---------------------------------
+36 of 37 tools/check-*.js files run individually via node, one process per checker, excluding
+check-cdn-pins.js (network-dependent, run separately below): 36/36 exit 0.
+check-cdn-pins.js run on its own: exit 0, 2 WARN / 6 KNOWN, all previously logged under Q45,
+none new, none stale.
+
+FRESH ANGLE: tools/check-weebly-furniture-freshness.js
+-------------------------------------------------------
+Continuing the branch-by-branch injection sweep already run against Fishlocks Eccleston,
+Clear Chemist Aintree, McCanns Sandringham, SK Chemists Bootle, Coleman and Leighs Walton and
+(under item 1.2) Hirshmans Ainsdale. Riddings Pharmacy Timperley had not yet been proven.
+
+Method: git archive HEAD -o .scratch_tmp\item-4.13-wff-test.tar, then tar -xf into
+.scratch_tmp\item-4.13-wff-test\ (a gitignored scratch dir inside the repo volume). The plain
+piped form (git archive HEAD | tar -x) produced zero extracted files on this native
+PowerShell/Windows-MCP channel this run; writing the archive to a file first and extracting
+from that worked cleanly. Scratch branches.json sha256 confirmed identical to the tracked copy
+before any edit.
+
+Injection: scratch branches.json, riddings_timperley's phone changed
+  "0161 973 2951" -> "0161 973 9999"
+Result: FAIL, exit 1, first attempt:
+  FAIL  WEEBLY_FURNITURE_CHECKLIST.md is stale relative to the current branches.json
+        (in Riddings Pharmacy (riddings_timperley)'s table):
+        checked-in : | Phone | 0161 973 2951 |
+        fresh build: | Phone | 0161 973 9999 |
+
+Restore: scratch branches.json overwritten from the tracked repo's own copy (plain file copy),
+sha256-reconfirmed identical (A547C26F...2360B9). Re-ran: clean, exit 0.
+
+Negative control: scratch branches.json, gordonshorts_crosby's phone changed
+  "0151 924 3449" -> "0151 924 0000"
+Result: FAIL, exit 1, correctly naming Gordon Short Chemist (gordonshorts_crosby)'s table,
+NOT misattributed to Riddings Pharmacy.
+
+Restore: scratch branches.json overwritten from the tracked repo's own copy again, re-ran:
+clean, exit 0. Scratch directory deleted (Remove-Item -Recurse -Force) - no unlink limitation
+on this native channel, unlike the Cowork sandbox bash mount.
+
+Tracked repo confirmed untouched throughout: git status --porcelain blank on branches.json,
+WEEBLY_FURNITURE_CHECKLIST.md and tools/check-weebly-furniture-freshness.js, before and after.
+Full 36-checker suite re-run on the TRACKED repo afterwards: 36/36 exit 0.
+
+check-weebly-furniture-freshness.js is now proven by direct injection against seven of sixteen
+branches' own checklist rows.
+
+ANSWER PICKUP (step 3)
+----------------------
+list_connected_browsers (Claude in Chrome) returned one connected browser this run - the first
+time across today's runs. navigate to https://data.rbhealth.co.uk/api/feedback redirected to
+https://rbhealth.cloudflareaccess.com/ (Cloudflare Access login page) - no live Rishi session
+this run. Logged as unavailable per the task's own instruction; no login attempted; tab closed
+immediately (tabs_close_mcp).
+
+LIVE HALF
+---------
+No live portal session available, so used the repo's own established read-only GET convention
+(same User-Agent and conduct as tools/check-live-hours.js and tools/sweep-broken-links.js: GET
+only, 20s timeout, nothing clicked, typed or submitted), via PowerShell Invoke-WebRequest with
+User-Agent "RBH-internal-hours-check/1.0 (rbh-site-data tools; read-only audit)".
+
+Fetched, for the first time across 31 passes on this item:
+  https://www.riddingspharmacy.co.uk/earache-treatment-riddings-timperley.html
+  HTTP 200, 69170 bytes.
+
+Findings:
+  <title>: "Earache treatment in Timperley - Riddings Pharmacy" - correct.
+  <h1>: "Earache treatment for children in Timperley" - correct (no brand suffix needed;
+        Timperley is not a town shared with another RBH branch, so the Q44 shared-town
+        disambiguation rule does not apply here).
+  data-branch="Riddings Pharmacy", data-service="Earache treatment",
+  data-wa=447521775631 - all correct.
+  Phone: "0161 973 2951" and tel:01619732951 - both match branches.json.
+  Postcode: "WA15 6BP" - matches.
+  JSON-LD @type: "Pharmacy" (not MedicalBusiness) - correct.
+  JSON-LD streetAddress: "38 Riddings Road"; addressLocality: "Timperley, Altrincham" - both
+  match branches.json.
+  No em dash (U+2013) or en dash (U+2014) found anywhere in the page content.
+
+Re-confirmed, not new: the footer address block reads "...Timperley<br />Cheshire<br />..."
+against branches.json's addressRegion of "Greater Manchester" - the standing finding tied to
+Q43 (answered, unsure; Rishi's reply named "Timperly and Bramhall" together).
+
+NO IN-REPO DEFECT FOUND. QUESTIONS.json unchanged: 150 total, 1 open (Q149, item 2.2,
+unchanged since 2026-11-24).
+
+Live-read coverage for item 4.13 now stands at three of eleven generated pages
+(shingles-treatment and sore-throat-treatment from earlier passes, earache-treatment added
+this pass). Remaining live-unread: contraception, impetigo, insect-bite, pharmacy-first,
+sinusitis, travel-clinic, uti-treatment, weight-loss-clinic.
