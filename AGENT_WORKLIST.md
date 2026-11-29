@@ -10745,6 +10745,42 @@ pharmacy.FW378@nhs.net is correct with no Q36-style typo on this branch.
 NO IN-REPO OR LIVE DEFECT FOUND, NO NEW QUESTION RAISED. Item 3.5 stays
 `[x]` (quality pass, not a state change). Done 2026-11-27.
 
+Quality pass 2026-11-29 (thirty-third, Cowork scheduled run, 23:12Z pickup,
+immediately after the same-day run that picked item 3.4): picked via the
+standing rotation convention (lowest-numbered item among those tied oldest,
+2026-11-27, once item 3.4 had moved to today - narrowed the tie to 3.5 and
+6.6; excluding out-of-rotation items and the three [BLOCKED] lines, all
+still blocked on Rishi's own action, unchanged). Fresh angle: tools/check-uk-
+spelling.js, never explicitly injection-tested against this item across the
+prior 32 passes. Baseline: full 35-checker non-network suite 35/35 exit 0 on
+the live repo. Scratch copy via `git archive HEAD`, sha256-matched to the
+live repo before any injection; tracked repo never opened for writing. Two
+injections, each restored by byte copy and sha256-reconfirmed before the
+next: (1) modules/service/pages/weight-loss-clinic-hirshmans-ainsdale.html,
+"call centre" changed to US "call center" - CAUGHT first attempt, exact
+file, line and expected UK word named; (2) gbp-packs/hirshmans-ainsdale.md
+business description, "organised" changed to US "organized" - CAUGHT first
+attempt, same. Full 35-checker suite re-run on the scratch copy after both
+restores: 35/35 exit 0, matching the pre-injection baseline. Live repo's own
+branches.json and both touched files confirmed byte-unchanged throughout
+(`git status --porcelain` empty bar the one pre-existing unrelated untracked
+McCanns Sandringham .goldenbak debris file). NO IN-REPO DEFECT FOUND:
+check-uk-spelling.js already correctly protects this branch's pages and GBP
+pack against US spelling in two different file types. branches.json fields
+for hirshmans_ainsdale re-read directly, all unchanged since the 2026-11-27
+pass. LIVE HALF NOT RUN this pass: no browser connected
+(mcp__claude-in-chrome__list_connected_browsers returned empty) - the
+2026-11-27 and 2026-11-22 live checks remain the freshest live evidence.
+QUESTIONS.json checked at pickup: 2 of 151 open (Q149 item 2.2, Q151 item
+6.1), neither pertains to this item. Running list of checkers never
+explicitly injection-tested against this item, now 6: check-em-dashes.js,
+check-fragment-targets.js, check-gbp-pharmacy-first.js,
+check-page-coverage.js, check-url-scheme.js,
+check-weebly-furniture-freshness.js (check-uk-spelling.js now tested, off
+the list). NO NEW QUESTION RAISED. Item 3.5 stays `[x]` (quality pass, not a
+state change). Full detail in audits/hirshmans-ainsdale-item-3.5-quality-
+pass-2026-11-29-thirtythird.txt. Done 2026-11-29.
+
 
 - [x] 3.6 McCanns Chemist (Aigburth and Sandringham): same treatment. Done
       2026-08-04. 24 pages, 0 mismatches.

@@ -1,0 +1,136 @@
+Item 3.5 (Hirshmans Chemist, Ainsdale) - thirty-third quality pass
+Run: Cowork scheduled run, audit-backlog-worker, 2026-11-29 ~23:12-23:45Z pickup
+(this run; immediately follows the same-day earlier run that picked item 3.4,
+Cherry Lane Pharmacy Walton)
+
+SELECTION
+Re-derived independently with a Python regex pass over every item block in
+AGENT_WORKLIST.md (same method as the immediately preceding run): extracted
+each block's own maximum valid date not exceeding today (2026-11-29),
+excluding the standing out-of-rotation set (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8)
+and the three [BLOCKED] lines (5.8/Q16, 6.4/Q60, 6.5/Q60), all three still
+blocked on Rishi's own action, unchanged. Item 3.4 (picked by the immediately
+preceding run today) had already moved to today's date, so the oldest tie at
+2026-11-27 narrowed to two items: 3.5 and 6.6. Lowest item number wins: item
+3.5, its thirty-third quality pass.
+
+LOCK AND GIT HOUSEKEEPING (this run)
+No .agent-lock present at session start (only RELEASED/STALE markers from
+prior runs). Wrote a fresh .agent-lock with an ISO timestamp via direct file
+write. A pre-existing .git/index.lock (about 20 minutes old, no git process
+running per ps aux) blocked the initial git fetch/checkout; cleared via the
+established rename-not-delete workaround (mv .git/index.lock
+.git/index.lock.CLEARED-<timestamp>) per INCIDENT-2026-11-16-sandbox-unlink-
+blocked.md rather than force-removing it. A .git/HEAD.lock appeared next and
+blocked git checkout; cleared the same way. git fetch, checkout and
+pull --ff-only all then succeeded cleanly; agents/audit-backlog was already
+up to date with origin, no divergence.
+
+ANSWER PICKUP (step 3)
+QUESTIONS.json read directly: 151 total entries, 2 open (Q149 item 2.2, Q151
+item 6.1), both unchanged since raised, neither pertains to item 3.5.
+mcp__claude-in-chrome__list_connected_browsers returned an empty list - no
+browser connected this run. Logged as unavailable per the task's own
+instruction; no alternative route tried, no login attempted anywhere.
+
+AUTONOMOUS WINDOW (step 4)
+Checked the top of AGENT_LOG.md before acting: no "Standing authorisation -
+autonomous window" section present. Normal rules applied.
+
+BASELINE
+Full 35-checker non-network suite (all tools/check-*.js except
+check-cdn-pins.js and check-live-hours.js, which need network) run directly
+on the live repo: 35/35 exit 0, no new warnings beyond the standing KNOWN
+items already on record (Q4/Q64 GBP address town pair, Q13/Q16/Q17/Q19/Q20/
+Q21 standing CDN/WhatsApp/switch items, Q61 impetigo safety-net WARN,
+Q111 eMAR personal-inbox WARN, standing postcode/branch-links warnings - all
+pre-existing and unrelated to this item). branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 at session
+start (differs from the 0385b7c2...27da anchor quoted by earlier passes
+because other items' work has touched other branches' fields since then;
+Hirshmans Ainsdale's own fields checked field by field below, unchanged).
+
+FRESH ANGLE: tools/check-uk-spelling.js
+Never explicitly injection-tested against item 3.5 across the prior 32
+passes (named as untested in the 2026-11-24 thirty-first pass's running
+list of 7: check-em-dashes.js, check-fragment-targets.js,
+check-gbp-pharmacy-first.js, check-page-coverage.js, check-uk-spelling.js,
+check-url-scheme.js, check-weebly-furniture-freshness.js; the 2026-11-27
+pass did a full-suite run and a live spot-check but no new checker
+injection, so the list was unchanged going into this pass).
+
+Scratch copy made via `git archive HEAD` to outputs/scratch35 (not /tmp -
+this session's sandbox treats /tmp inconsistently for some redirects,
+outputs/ proved reliable), sha256-matched to the live repo's branches.json
+before any injection (hash identical). Tracked repo never opened for writing
+during either injection.
+
+Injection 1: modules/service/pages/weight-loss-clinic-hirshmans-ainsdale.html
+line 53, "Real people, not a call centre" changed to "...call center" (US
+spelling of "centre"). This page has not been named in any of item 3.5's
+prior 32 passes' injection lists, so it is a fresh target as well as a fresh
+checker. CAUGHT first attempt:
+  FAIL  modules/service/pages/weight-loss-clinic-hirshmans-ainsdale.html:53:
+  reads "center". UK English is "centre"
+Restored by byte copy from a pre-injection backup; sha256-reconfirmed
+identical to the live repo's own copy of the file
+(ac11b1c47b9793f1d0df45fa18a42aeefbcee265e4b07346e5335f1608835896) before the
+next step.
+
+Injection 2: gbp-packs/hirshmans-ainsdale.md line 26, the business
+description's "keep doses organised" changed to "...organized" (US spelling).
+CAUGHT first attempt:
+  FAIL  gbp-packs/hirshmans-ainsdale.md:26: reads "organized". UK English is
+  "organised"
+Restored by byte copy from a pre-injection backup; sha256-reconfirmed
+identical to the live repo's own copy
+(c90d802cd0bd4510311b8a07e3ef81808f4eb018081688e09df53e84f869612f) before
+re-checking.
+
+Full 35-checker suite re-run on the scratch copy after both restores: 35/35
+exit 0, matching the pre-injection baseline exactly.
+
+Live repo's own branches.json and both touched files confirmed byte-unchanged
+throughout: `git status --porcelain` on modules/, core/, branches.json,
+gbp-packs/, compliance/, tools/, WEEBLY_FURNITURE_CHECKLIST.md empty except
+the one pre-existing unrelated untracked debris file
+(modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak),
+same as noted by recent passes on other items.
+
+NO IN-REPO DEFECT FOUND: check-uk-spelling.js already correctly protects
+this branch's pages and packs against US spelling in two different file
+types (generated HTML copy and a markdown GBP pack), in two different
+locations within those files, both caught on the first attempt with the
+exact file, line and expected UK word named.
+
+BRANCHES.JSON FIELD CHECK (hirshmans_ainsdale entry)
+Read directly and compared to the standing field list this item's passes
+hold it to: seoTown "Ainsdale" present in its own serviceAreaList; nhsEmail
+pharmacy.FW378@nhs.net matches the odsCode pattern; nhsReviewUrl ends
+/leave-a-review; googleReviewUrl matches the g.page/r/.../review pattern;
+website is a bare host; pfLink sits on the branch's own host and ends .html;
+opening hours carry the two-session lunch split on both Mon-Fri and Saturday
+as expected for a branch that closes for lunch. All correct and unchanged
+since the 2026-11-27 pass.
+
+LIVE HALF
+Not run this pass: mcp__claude-in-chrome__list_connected_browsers returned
+an empty list at the answer-pickup step (see above), so no browser was
+available for a live spot-check either. The most recent live checks (both
+the Pharmacy First overview page on 2026-11-27 and the sore-throat page on
+2026-11-22) remain the freshest live evidence on record for this branch;
+nothing in branches.json or the generators for this branch has changed
+since either check.
+
+RUNNING LIST: checkers never explicitly injection-tested against item 3.5
+Before this pass: check-em-dashes.js, check-fragment-targets.js,
+check-gbp-pharmacy-first.js, check-page-coverage.js, check-uk-spelling.js,
+check-url-scheme.js, check-weebly-furniture-freshness.js (7).
+After this pass (check-uk-spelling.js now tested): check-em-dashes.js,
+check-fragment-targets.js, check-gbp-pharmacy-first.js,
+check-page-coverage.js, check-url-scheme.js,
+check-weebly-furniture-freshness.js (6 remain, for a future pass).
+
+OUTCOME
+NO NEW DEFECT FOUND, NO NEW QUESTION RAISED. Item 3.5 stays [x] (quality
+pass, not a state change). Done 2026-11-29.
