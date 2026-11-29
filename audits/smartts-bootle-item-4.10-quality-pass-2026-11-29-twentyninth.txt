@@ -1,0 +1,132 @@
+item 4.10 - Smartts Chemist Bootle GBP pack - twenty-ninth quality pass
+Run: 2026-11-29T06:4x Z (Cowork scheduled run, audit-backlog-worker, Sonnet 5,
+Cowork sandbox bash channel only; no Chrome browser connected this run -
+list_connected_browsers returned an empty list)
+
+BASELINE
+branches.json sha256:                a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  (matches this morning's item 4.9 anchor, unchanged)
+gbp-packs/smartts-bootle.md sha256:  ddb68512f8ab6bafe8233a44659dddcee85baf2e36b26a9b95e8916cc70cee86
+  (matches the 28th pass's confirmed value; the 2f498321...138e63 value quoted
+  in that pass's own note remains a stale transcription, not real drift -
+  git diff HEAD on the pack is empty)
+WEEBLY_FURNITURE_CHECKLIST.md sha256: 740c54cf3d713a57407f5519423a6139bca13113cd606e79ef082a4bc9a8ab50
+
+CHECKER SUITE
+All 37 tools/check-*.js scripts run individually (node tools/check-X.js),
+37/37 exit 0. No new KNOWN-list entries added or removed. No injection round
+attempted this pass - per the 24th pass's note, every checker that reads
+gbp-packs/*.md is already proven by injection against this specific pack.
+
+check-live-hours.js (survey tool, exit 0 always) was also run as a normal
+part of the suite: 14 branches, smartts_bootle returned 2 page(s)/5 snippet
+group(s), consistent with its standing shape. Output written to
+audits/live-hours-check-2026-11-29.json (left untracked, consistent with
+every prior run's output under this name - never committed by convention).
+
+FRESH ANGLE: no Chrome browser connected this run (list_connected_browsers
+empty), so the live half could not be done by the usual read-only
+Claude-in-Chrome route the 23rd-28th passes used. Rather than skip the live
+half again, used the repo's own established read-only GET convention
+(same User-Agent and conduct as tools/check-live-hours.js and
+tools/sweep-broken-links.js: GET only, 20s timeout, nothing clicked, typed
+or submitted - there is nothing to click, type or submit from a raw fetch)
+to read, for the first time across 29 passes, one of this branch's seven
+previously live-unread pages: contraception-smartts-bootle.html.
+
+  fetch https://www.smarttschemist.co.uk/contraception-smartts-bootle.html
+  -> HTTP 200, 80904 bytes
+
+FINDINGS, LIVE CONTRACEPTION PAGE
+- NAP: 42 Fernhill Road, Bootle, L20 9HH, phone 0151 922 4984 - matches
+  branches.json exactly, in the contact card, the tel: link and the footer.
+- data-branch="Smartts Chemist", data-service="Contraception service",
+  data-wa="447521775631" - all correct.
+- No medicine named: scanned against the full 84-name list in
+  tools/pom-names.js (all categories, not just CONTRACEPTION's two) - zero
+  matches.
+- No efficacy/outcome claim: tools/claim-patterns.js findClaim() returned
+  null; tools/outcome-promise-patterns.js OUTCOME_PROMISE list - zero
+  matches.
+- JSON-LD: standing Q99 two-block pattern present and unchanged in kind -
+  Block A is this repo's own per-page schema (correct url, addressRegion
+  Merseyside, no email); Block B is the Weebly-injected sitewide block (url
+  points at the homepage, no addressRegion, continuous 09:00-18:00 hours
+  with no lunch split, email field present using branches.json's own
+  "Smartts@rbhealth.co.uk" capitalisation - already logged under item 5.3,
+  not a new finding).
+- Sidebar "Opening hours" widget: continuous Monday-Friday 9:00am-6:00pm,
+  no lunch closure shown - standing finding under Q55, now reconfirmed on
+  an 8th page for this branch (previously 7 of 12; this pass takes it to
+  8 of 12). Sidebar "AI Information" widget still appends a "Liverpool"
+  line - same estate-wide convention logged on the 27th pass, not escalated.
+  Footer line repeats "Open Mon&ndash;Fri 9am&ndash;6pm..." with HTML en
+  dash entities - this is the live-only Weebly footer string already
+  tracked estate-wide (see AGENT_WORKLIST.md ~line 45065, the twentieth/
+  twenty-first pass's live-furniture sweep, Q7's tracking), not a new
+  instance and not something this repo's own check-em-dashes.js can see
+  (it reads this repo's generated pages, not Weebly's injected furniture).
+
+NEW FINDING - LIVE H1 HAS LOST ITS BRAND DISAMBIGUATOR, ON BOTH BRANCHES
+SHARING THIS TOWN
+modules/service/pages/contraception-smartts-bootle.html (this repo, line 19):
+  <h1>NHS contraception service in Bootle - Smartts Chemist</h1>
+Live page (fetched above):
+  <h1>NHS contraception service in Bootle</h1>
+  (the <title>/og:title tag is untouched and still correctly reads
+  "NHS contraception service in Bootle - Smartts Chemist" - only the H1
+  inside the pasted module block has drifted)
+
+Checked whether the same thing has happened on the other live branch in this
+shared-town pair, since Smartts Bootle and SK Chemists Bootle are exactly one
+of the three shared-domain pairs CLAUDE.md's "heading nothing compared"
+section exists to protect (the brand suffix is in both generators' H1
+specifically so the two Bootle pages don't collide):
+
+modules/service/pages/contraception-sk-chemists-bootle.html (this repo,
+line 19):
+  <h1>NHS contraception service in Bootle - SK Chemists</h1>
+Live page (fetch https://www.skchemist.co.uk/contraception-sk-chemists-bootle.html
+-> HTTP 200):
+  <h1>NHS contraception service in Bootle</h1>
+  (title tag still reads "NHS contraception service in Bootle - SK Chemists -
+  SK CHEMIST", suffix intact there too)
+
+So both live pages now carry the byte-identical H1 "NHS contraception
+service in Bootle", on two different hosts (smarttschemist.co.uk and
+skchemist.co.uk), which is exactly the self-competition outcome the
+brand-suffix design exists to prevent - reproduced live, through an
+apparent paste/edit action that stripped the suffix from the on-page
+heading only, leaving the SEO title field (typed separately into Weebly's
+SEO Settings panel, not part of the pasted module block) untouched on both
+sides.
+
+NOT a repo defect: both generators and both paste sheets are correct
+(verified: modules/service/pages/CONTRACEPTION-SEO.md and the page source
+both carry the full brand-suffixed H1 for each branch; a full regeneration
+would reproduce the correct, disambiguated H1 unchanged). This is live-paste
+drift, the same class of fault as the switch-page unpasted-title pattern
+recorded on item 4.10's second/third passes (runs 77 and 80) and the Q14
+title-repaste note under item 5.6, not a decision needing Rishi's input -
+there is no ambiguity about what the correct H1 is, only a live paste that
+needs redoing on both sites. Logged here and cross-referenced into item
+5.6's repaste queue (see AGENT_WORKLIST.md). NO NEW QUESTION RAISED - this
+is an execution gap, not a judgement call.
+
+Not checked this pass (out of scope / no write access anyway): whether this
+is confined to the contraception page on each site, or affects other shared
+condition pages these two branches both carry (e.g. pharmacy-first, UTI,
+earache, impetigo, shingles, insect-bite, sore-throat, sinusitis are all
+generated for both smartts-bootle and sk-chemists-bootle). Flagged as a
+natural next angle for a future pass on either item 4.10 or item 4.11,
+not actioned here to keep this pass to its own scope.
+
+STATE
+NO IN-REPO DEFECT FOUND (both generators and both paste sheets correct).
+ONE NEW LIVE-ONLY FINDING LOGGED (H1 brand-suffix dropped on both Bootle
+branches' live contraception pages), added to the 5.6 repaste queue, no new
+question. Live-read coverage for item 4.10 (Smartts Bootle) now 7 of 12
+generated pages (contraception added to the prior 6: pharmacy-first,
+sinusitis, travel-clinic, weight-loss-clinic, switch-prescriptions,
+sore-throat). Remaining live-unread for a future pass: earache, impetigo,
+insect-bite, shingles, uti-treatment.

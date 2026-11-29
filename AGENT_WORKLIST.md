@@ -34559,6 +34559,58 @@ directly rather than re-deriving the same facts by hand.
       pages (up from 5); contraception, earache, impetigo, insect-bite,
       shingles and uti-treatment remain live-unread for a future pass.
       Done 2026-11-24.
+      Twenty-ninth quality pass 2026-11-29 (unattended scheduled run, Sonnet
+      5, Cowork sandbox channel only): baseline unchanged - branches.json
+      sha256 a547c26f...2360b9 (matches today's item 4.9 anchor), pack sha256
+      ddb68512...cee86 (matches the 28th pass's confirmed value; its
+      2f498321...138e63 note remains a stale transcription, git diff HEAD
+      empty); full 37-file check-*.js suite run individually, 37/37 exit 0.
+      No injection round attempted - per the 24th pass, every checker
+      reading gbp-packs/*.md is already proven against this pack. FRESH
+      ANGLE: no Chrome browser connected this run (list_connected_browsers
+      empty), so used the repo's own established read-only GET convention
+      (same User-Agent and conduct as tools/check-live-hours.js and
+      tools/sweep-broken-links.js - GET only, nothing clicked, typed or
+      submitted) to read, for the first time, one of this branch's seven
+      previously live-unread pages: contraception-smartts-bootle.html (HTTP
+      200). NAP, data-branch, data-service, data-wa all correct; no medicine
+      named against the full 84-name list in tools/pom-names.js; no claim
+      against claim-patterns.js/outcome-promise-patterns.js. Standing
+      findings reconfirmed, not new: Q99 two-block JSON-LD pattern; Q55
+      sidebar Opening Hours widget continuous 9-6 with no lunch split, now
+      on an 8th page for this branch; AI Information widget's Liverpool
+      line; the estate-wide live-only footer en dash (tracked near line
+      45065, Q7). NEW FINDING: the live H1 has lost the brand
+      disambiguator this repo's generator deliberately adds because Smartts
+      Bootle and SK Chemists Bootle share a town - it now reads "NHS
+      contraception service in Bootle" with no suffix, while this repo's own
+      source (modules/service/pages/contraception-smartts-bootle.html line
+      19) carries "...- Smartts Chemist". Checked the SK Chemists Bootle side
+      of the same pair for the same fault: also stripped, live H1 also reads
+      bare "NHS contraception service in Bootle" (repo source carries "...-
+      SK Chemists"). Both live SEO title/og:title tags are untouched and
+      still correctly disambiguated on both sides - only the pasted H1
+      inside each module block has drifted. The two live H1s are now
+      byte-identical across two different hosts, reproducing live the exact
+      self-competition the brand-suffix design exists to prevent. NOT a
+      repo defect - both generators and both paste sheets are correct, a
+      regeneration reproduces the correct disambiguated H1 unchanged. Same
+      class of fault as the switch-page unpasted-title pattern (runs 77 and
+      80) and the Q14 repaste note - no ambiguity about the correct value,
+      so NO NEW QUESTION RAISED, logged instead as live-paste drift and
+      cross-referenced into the item 5.6 repaste queue (see that item's own
+      entry below). Not checked this pass: whether the same H1 drift affects
+      the other condition pages these two branches share (pharmacy-first,
+      UTI, earache, impetigo, shingles, insect-bite, sore-throat,
+      sinusitis) - flagged as a natural next angle for a future pass on
+      either item 4.10 or 4.11, not actioned here. Full detail in
+      audits/smartts-bootle-item-4.10-quality-pass-2026-11-29-twentyninth.txt.
+      NO IN-REPO DEFECT FOUND. Live-read coverage for this branch now 7 of
+      12 generated pages (contraception added to pharmacy-first, sinusitis,
+      travel-clinic, weight-loss-clinic, switch-prescriptions, sore-throat);
+      earache, impetigo, insect-bite, shingles and uti-treatment remain
+      live-unread for a future pass.
+      Done 2026-11-29.
 - [x] 4.11 SK Chemists Bootle pack. Done 2026-08-04. Wording deliberately
       distinct from Smartts so the two Bootle profiles do not duplicate.
       Quality pass 2026-08-10: the pack verified fact by fact against
@@ -47877,6 +47929,18 @@ describes this exactly and already recommends the repaste). Rotation pool for
 the next run: of {1.1, 1.4, 5.6, 6.6, 6.7, 6.8}, 5.6 is now the most recently
 verified (today); 6.8 (last touched 2026-11-23) is the oldest of the
 remaining five, with 1.1 and 1.4 tied next at 2026-11-24.
+CROSS-REFERENCE added 2026-11-29 (item 4.10's twenty-ninth quality pass, not
+a pass on this item, no rotation state changed): a second live-paste drift
+of the same shape found on contraception-smartts-bootle.html and
+contraception-sk-chemists-bootle.html - the H1 inside the pasted module
+block has lost its brand-disambiguating suffix on BOTH live Bootle branches
+("NHS contraception service in Bootle", no suffix, on both
+smarttschemist.co.uk and skchemist.co.uk), while each site's separately
+typed SEO title/og:title field keeps its own correct suffix. Repo source and
+paste sheets on both sides are correct; this is outstanding live repaste
+work, not a repo defect and not a new question. Full detail in
+audits/smartts-bootle-item-4.10-quality-pass-2026-11-29-twentyninth.txt and
+under item 4.10's own entry above.
 - [x] 5.7 Q15 move the McCanns Sandringham local word from "Sandringham" to
       "St Michael's". Sandringham is the only seoTown in the estate that is
       not a place in its own branch's serviceAreaList, so 12 pages aim at a
