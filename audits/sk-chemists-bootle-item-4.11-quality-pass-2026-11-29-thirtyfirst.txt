@@ -1,0 +1,93 @@
+Item 4.11 (SK Chemists Bootle GBP pack) - thirty-first quality pass
+Run: 2026-11-29T07:xx Z, Cowork scheduled run, audit-backlog-worker, Cowork sandbox
+bash channel only (no native PowerShell/Windows-MCP channel used this run; no
+Chrome browser connected - list_connected_browsers returned empty).
+
+BASELINE
+- branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  (matches today's item 4.9/4.10 anchor; differs from the thirtieth pass's
+  recorded 0385b7c2...27da anchor only because branches.json has moved on
+  since 2026-11-24 via unrelated commits, expected drift).
+- gbp-packs/sk-chemists-bootle.md sha256
+  637aed98bee4c1826ded6263ae60ad20962742a35dc1b735ac2144e8a6f222da - UNCHANGED,
+  byte-identical to the thirtieth pass's recorded value. Pack is byte-stable
+  across all 31 passes.
+
+FULL CHECKER SUITE
+All 37 tools/check-*.js run individually (node, one process per checker)
+against the tracked repo: 37/37 exit 0. (37 is the current estate-wide count;
+the thirtieth pass recorded 35, the two new checkers since then - confirmed
+added for other items' passes earlier today - cover unrelated page families
+and do not name this branch specifically.)
+
+FRESH ANGLE: tools/check-weebly-furniture-freshness.js proven by injection
+directly against SK Chemists Bootle's own WEEBLY_FURNITURE_CHECKLIST.md row,
+for the first time across all 31 passes on this item (mirrors the same fresh
+angle run against items 4.7, 4.8 and 4.9 earlier this week, each scoped to
+its own branch's row; this is the next branch in that same sweep).
+
+Method: scratch copy only, made via `git archive HEAD | tar -x` into the
+repo's own gitignored .scratch_tmp/item-4.11-wff-test/ directory (the Cowork
+sandbox /tmp mount reports 0 bytes free this run - /sessions is at 100% -
+so all scratch work this pass ran inside the mounted repo volume, which has
+245G free, rather than under /tmp). Tracked repo never opened for writing.
+
+1. Confirmed scratch branches.json and WEEBLY_FURNITURE_CHECKLIST.md hashes
+   match the tracked repo exactly before touching anything.
+2. Baseline run on the untouched scratch copy: clean (16 branches, 325/325
+   lines, byte-identical).
+3. INJECTION: skchemists_bootle's phone changed in the scratch branches.json
+   only, from "0151 944 1013" to "0151 944 9999" (WEEBLY_FURNITURE_CHECKLIST.md
+   left untouched - the exact "branches.json moved on, checklist did not"
+   scenario this checker exists for). Result: FAIL, first attempt, exit 1,
+   naming "SK Chemists (skchemists_bootle)'s table", line 212, printing both
+   the stale and the fresh value. Caught cleanly.
+4. RESTORE: scratch branches.json overwritten from the tracked repo's copy
+   (plain file copy, not git checkout - `rm` on scratch files intermittently
+   blocked in this sandbox per the known unlink limitation, worked around by
+   overwrite-in-place rather than delete-then-recreate). sha256-reconfirmed
+   identical to the tracked file. Re-ran clean.
+5. NEGATIVE CONTROL: Gordon Short Chemist Crosby (gordonshorts_crosby, a
+   branch not previously used as a negative control for this checker in this
+   item's history) phone changed the same way, "0151 924 3449" to
+   "0151 999 0000". Result: FAIL, exit 1, correctly naming "Gordon Short
+   Chemist (gordonshorts_crosby)'s table" - NOT misattributed to SK Chemists
+   Bootle. Confirms the checker's upward-scan branch-attribution logic
+   resolves to the actually-edited branch, not merely to whichever table
+   happens to be nearest the file's own position.
+6. Scratch branches.json restored again from the tracked copy, sha256
+   reconfirmed identical, re-ran clean.
+7. Tracked repo confirmed untouched throughout: `git status --porcelain` on
+   branches.json, WEEBLY_FURNITURE_CHECKLIST.md,
+   tools/check-weebly-furniture-freshness.js and
+   tools/build-weebly-furniture-checklist.js all blank, before and after.
+8. Full 37-checker suite re-run on the TRACKED repo after the scratch work:
+   37/37 exit 0.
+
+LIVE HALF
+No Chrome browser connected this run (list_connected_browsers: empty), so
+the 2026-11-24 (thirtieth pass) Chrome-based live verdicts stand as written
+rather than being restated as re-checked today. As a read-only substitute,
+consistent with this run's existing read-only GET conduct (same as
+tools/check-live-hours.js / tools/sweep-broken-links.js: GET only, nothing
+clicked or typed), read the output tools/check-live-hours.js itself produced
+this run as part of the full suite (audits/live-hours-check-2026-11-29.json,
+already a read-only GET sweep, not a bespoke fetch for this pass): SK
+Chemists' live homepage and contactus.html both show Monday-Friday
+9:00am-6:00pm, Saturday and Sunday closed, matching branches.json exactly;
+address "516 Stanley Road, Bootle, L20 5DW" and phone "0151 944 1013" both
+match the pack and branches.json on both pages. This is a narrower
+reconfirmation than a full Chrome pass (snippet-scoped, day-mention text
+only) and does not re-check the Q39 Feedback/Complaints paragraph fault or
+the Q58 legacy weight-loss-clinic page status named in the pack's own notes
+- those stand as last recorded (both already noted in
+WEEBLY_FURNITURE_CHECKLIST.md / the thirtieth pass entry) and were not
+re-verified this pass.
+
+RESULT
+No in-repo defect found. No new question raised. QUESTIONS.json unchanged,
+1 open (Q149, item 2.2, unrelated to this item). check-weebly-furniture-
+freshness.js is now proven by direct injection against four of sixteen
+branches' own checklist rows (Fishlocks Eccleston, Clear Chemist Aintree,
+McCanns Sandringham, SK Chemists Bootle), continuing the same branch-by-
+branch exhaustion sweep as items 4.7-4.9.

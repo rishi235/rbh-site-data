@@ -35962,6 +35962,37 @@ directly rather than re-deriving the same facts by hand.
       checker or branches.json content changed. Evidence in
       audits/sk-chemists-bootle-item-4.11-quality-pass-2026-11-24-
       thirtieth.txt. Done 2026-11-24
+      Thirty-first quality pass, 2026-11-29 (Cowork scheduled run, Cowork
+      sandbox bash channel only, no Chrome connected): baseline unchanged,
+      branches.json sha256 a547c26f...2360b9 (current, drifted only by
+      unrelated commits since the thirtieth pass's 0385b7c2...27da anchor),
+      pack sha256 637aed98...22da unchanged, byte-stable across all 31
+      passes. Full 37-checker suite clean (37 is today's current count,
+      up from 35 at the thirtieth pass via two unrelated additions). FRESH
+      ANGLE: tools/check-weebly-furniture-freshness.js proven by direct
+      injection against this branch's own WEEBLY_FURNITURE_CHECKLIST.md row
+      for the first time (phone field), continuing the same branch-by-
+      branch sweep as items 4.7-4.9: scratch copy only (git archive into
+      the repo's own gitignored .scratch_tmp/, since the Cowork sandbox
+      /tmp mount reported 0 bytes free at pickup), caught cleanly first
+      attempt naming "SK Chemists (skchemists_bootle)'s table" and the
+      stale/fresh values; negative control on gordonshorts_crosby's phone
+      correctly attributed elsewhere, not misattributed to this branch;
+      restored and sha256-reconfirmed; tracked repo confirmed untouched
+      throughout (git status --porcelain blank on branches.json, the
+      checklist and both relevant tools); full 37-checker suite re-run
+      clean on the tracked repo afterwards. LIVE HALF: no Chrome connected,
+      so the thirtieth pass's Chrome-based verdicts stand as last recorded;
+      as a narrower read-only substitute, read this run's own
+      tools/check-live-hours.js output (already a read-only GET sweep, part
+      of the standard suite, not a bespoke fetch) - live homepage and
+      contactus.html both show Monday-Friday 9am-6pm, Saturday and Sunday
+      closed, matching branches.json, with the address and phone both
+      matching the pack; the Q39 Feedback/Complaints fault and the Q58
+      legacy-page status were not re-checked this pass. NO IN-REPO DEFECT
+      FOUND. No new question. Evidence in
+      audits/sk-chemists-bootle-item-4.11-quality-pass-2026-11-29-
+      thirtyfirst.txt. Done 2026-11-29
 - [x] 4.12 Coleman and Leighs Pharmacy Walton pack. Done 2026-08-04.
       Confirmed trading name used throughout; paste note to correct the
       live GBP name and any old spellings. Quality pass 2026-08-10: the
@@ -37259,6 +37290,40 @@ directly rather than re-deriving the same facts by hand.
       reconfirmed present and unchanged, not re-logged as new. NO NEW
       QUESTION RAISED. Evidence: audits/coleman-leigh-walton-item-4.12-
       quality-pass-2026-11-24-seo-pattern.txt. Done 2026-11-24.
+      Twenty-ninth quality pass 2026-11-29 (Cowork scheduled run,
+      unattended): rotation pool re-confirmed directly rather than trusted
+      from a prior summary - 4.12, 4.13, 4.14, 5.1, 5.2, 6.2 and 6.3 all
+      last quality-passed 2026-11-24 with no later date in any of those
+      blocks; 4.15 and 5.3 excluded, both carrying 2026-11-27 passes.
+      Lowest-numbered of the confirmed pool: 4.12. BASELINE: branches.json
+      sha256 a547c26f...2360b9 (matches today's 4.9/4.10/4.11 anchor),
+      pack sha256 eedd7bd8...15beaa, WEEBLY_FURNITURE_CHECKLIST.md sha256
+      740c54cf...8ab50, all unchanged. Full 35-checker non-network suite
+      run individually: 35/35 exit 0; check-cdn-pins.js separately clean
+      (2 WARN/6 KNOWN, all already logged, none new or stale). FRESH
+      ANGLE: tools/check-weebly-furniture-freshness.js proven by direct
+      injection against this branch's own checklist row for the first
+      time (phone field) - scratch copy only, caught cleanly first
+      attempt, naming "Coleman and Leighs Pharmacy (colemanleigh_liverpool)"
+      and both values; negative control on tiffenbergs_longmoor (after
+      correcting a mistaken branch id that had silently changed nothing
+      on the first attempt) FAILed correctly, naming Tiffenbergs, not
+      Coleman and Leighs; both restores sha256-reconfirmed; tracked repo
+      untouched throughout (git status --porcelain blank before/after);
+      full suite re-run clean on the tracked repo afterwards. Checker now
+      proven against six of sixteen branches' own rows. LIVE HALF: no
+      Chrome connected this run; read this run's own
+      audits/live-hours-check-2026-11-29.json (already produced earlier
+      today) instead - homepage and contact-us.html both match
+      branches.json's hours, address and phone exactly; the standing
+      "Coleman & Leigh Pharmacy" ampersand footer spelling (Q1 repaste
+      queue) reconfirmed present and unchanged, not re-logged as new.
+      Post A pfLink status and the four inner pages' trading-name drift
+      not re-checked this pass, stand as last recorded. NO IN-REPO DEFECT
+      FOUND. NO NEW QUESTION RAISED; QUESTIONS.json unchanged, 1 of 150
+      open (Q149). Evidence: audits/coleman-leigh-walton-item-4.12-
+      quality-pass-2026-11-29-twentyninth-wff-injection.txt. Done
+      2026-11-29 (twenty-ninth pass).
 - [x] 4.13 Riddings Pharmacy Timperley pack. Done 2026-08-04.
       Quality pass 2026-08-10: the pack verified fact by fact against
       branches.json and rule by rule against TEMPLATE.md, and nothing in it
