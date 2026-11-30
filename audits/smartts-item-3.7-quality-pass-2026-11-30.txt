@@ -1,0 +1,119 @@
+Item 3.7 (Smartts Chemist, Bootle) - quality pass, 2026-11-30 (Cowork
+scheduled run, audit-backlog-worker, ~01:12Z pickup)
+
+CONTEXT
+All 37 tools/check-*.js files were already named against this item by the
+twenty-seventh pass (2026-11-19). All 12 generated pages for this branch had
+already been sampled live at least once by the 2026-11-24 seventeen-fourteen
+pass. So this pass's job was repo re-verification plus a genuinely fresh live
+angle, not a new checker injection.
+
+TOOLING NOTE
+No Chrome browser connected this run (mcp__claude-in-chrome__tabs_context_mcp
+returned "Claude in Chrome is not connected"). Live half done instead by
+direct read-only HTTP GET (Node `https`), the same conduct as
+sweep-broken-links.js, check-live-hours.js and several recent runs' item 6.6
+and item 3.6 passes. Nothing clicked, typed or submitted anywhere.
+
+GIT/LOCK HOUSEKEEPING (session-level, not item-specific)
+.git/HEAD.lock, .git/ORIG_HEAD.lock and .git/index.lock were all present at
+session start, blocking git fetch/pull outright ("Another git process seems
+to be running..."). ps aux confirmed no git process running. Cleared via the
+established rename-not-delete workaround from
+INCIDENT-2026-11-16-sandbox-unlink-blocked.md (`mv` each to a
+`.debris-<timestamp>` name; direct `rm` failed with the same standing
+"Operation not permitted" EPERM this sandbox has shown since that incident).
+git fetch/pull then ran clean: HEAD c0ad6245..., matches
+origin/agents/audit-backlog exactly, no divergence.
+
+REPO HALF
+- branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  (matches the standing anchor quoted by every recent pass of other items;
+  unchanged).
+- Full 35-checker non-network suite (every tools/check-*.js except
+  check-cdn-pins.js and check-live-hours.js) run individually: 35/35 exit 0,
+  no FAIL lines.
+- check-cdn-pins.js run separately: clean, same 2 WARN (service.js and
+  site-data.js fetching branches.json from @main at run time, Q45) / 6 KNOWN
+  (the switch/emar paste-template pin entries) as every prior pass across
+  the whole estate - nothing new, nothing stale.
+- All 7 non-status-page generators re-run directly (build-branch-landing-
+  pages.js, build-contraception-pages.js, build-service-pages.js,
+  build-switch-pages.js, build-travel-clinic-pages.js,
+  build-weebly-furniture-checklist.js, build-weight-loss-pages.js): all
+  exit 0. `git status --porcelain` against modules/, core/, branches.json,
+  gbp-packs/, compliance/, tools/ and WEEBLY_FURNITURE_CHECKLIST.md both
+  before and after regeneration showed only the one standing untracked
+  pharmacy-first-mccanns-sandringham.html.goldenbak debris file - zero-diff,
+  byte-identical regeneration confirmed, nothing this run's build touched.
+- branches.json's smartts_bootle entry read field by field directly:
+  brandLabel/branchName, streetAddress/addressLocality/postalCode/
+  addressRegion (Merseyside, correct - not a borough), phone, email,
+  googleReviewUrl, whatsapp, hasApp (true), odsCode/nhsEmail pairing
+  (pharmacy.FQN70@nhs.net), nhsReviewUrl suffix, pfLink host, seoTown in
+  serviceAreaList, all 5 widget ids, and the two-session lunch-split
+  opening hours (09:00-13:00, 14:00-18:00 Mon-Fri, closed Sat/Sun) - all
+  unchanged from every recent pass.
+
+LIVE HALF (fresh angle: direct HTTP GET, Q139/Q140 follow-up)
+1. Re-fetched hey-ai-read-this.html (the Q139/Q140 AEO page, 200 OK). NAP
+   (0151 922 4984, 42 Fernhill Road, Smartts@rbhealth.co.uk) matches
+   branches.json. "Medical Cannabis" still mentioned (Q140's substance),
+   no literal "Curaleaf" string on this specific page.
+2. Fetched the branch's own sitemap.xml (200 OK, 30 <loc> entries) and found
+   a page never read before in this item's history: medical-cannabis.html.
+   Fetched it directly (200 OK). It names "Curaleaf Clinic" three times,
+   including an affiliate referral link
+   (curaleafclinic.com/?affiliate_id=93502b78-d4a8-46e6-b33a-13f090084f5d),
+   and its own contact block carries this branch's own NAP (42 Fernhill
+   Road, Bootle, L20 9HH; 0151 922 4984; Smartts@rbhealth.co.uk) - correct,
+   no cross-branch leakage. This is the first direct, item-specific
+   confirmation that Rishi's 2026-11-23 Q140 answer ("All branches offer
+   medicianl canabis through curaleaf and all sites havea curaleaf page")
+   is accurate for Smartts specifically, closing the residual uncertainty
+   the twenty-seventh/twenty-eighth passes left open about what "Medical
+   Cannabis" on the AEO page actually referred to.
+3. BONUS, OUT OF THIS ITEM'S OWN SCOPE BUT CHEAP TO CHECK GIVEN THE SAME
+   CLAIM: fetched /sitemap.xml for the other 10 trading Weebly hosts
+   (scorah-chemists, mccannspharmacy, fishlockpharmacy, hirshmanspharmacy,
+   skchemist, colemanandleighspharmacy, riddingspharmacy,
+   gordonshortchemist, cherrylanepharmacy, tiffenbergschemist - Clear
+   Chemist excluded, it runs Magento not Weebly). Every one of the 10
+   carries its own /medical-cannabis.html entry in its sitemap. Not opened
+   page-by-page (would be a separate item's work, not this one's), but the
+   sitemap presence alone confirms Q140's "all sites have a curaleaf page"
+   claim is accurate estate-wide, not just asserted. None of these 11
+   medical-cannabis.html pages (Smartts included) are generated by, or
+   checked by, anything in this repo - same shape as the switch/emar paste
+   templates and the hey-ai-read-this.html / Q139 page CLAUDE.md already
+   documents: live-only Weebly pages this repo cannot see or guard.
+4. Re-fetched pharmacy-first-smartts-bootle.html directly (200 OK, a
+   different verification method from the 2026-11-28 pass's Chrome-based
+   read). Title "Pharmacy First at Smartts Chemist, Bootle" and H1
+   "Pharmacy First at Smartts Chemist in Bootle" both match the generator
+   exactly. NAP matches branches.json. Two JSON-LD blocks present (the
+   known dual-branch footer widget pattern, not a defect). STANDING, NOT
+   NEW: the page's own footer/sitewide hours chrome (not generated by this
+   repo - confirmed absent from the tracked
+   modules/service/pages/pharmacy-first-smartts-bootle.html source) still
+   renders a single continuous "9am&ndash;6pm" range, omitting the
+   branches.json lunch split - the same Q99 (answered) display gap every
+   recent pass of this item has reconfirmed, now pinned down to the exact
+   literal character Weebly's chrome uses (an HTML en-dash entity), which
+   no prior pass of this item had quoted precisely.
+
+VERIFICATION
+Nothing in modules/, core/, branches.json, gbp-packs/, compliance/ or
+tools/ was edited this pass. `git status --porcelain` on all of those paths
+showed only the standing untracked goldenbak debris, both before and after
+the live checks (which touched no local file other than this item's own
+audit evidence file and scratch /tmp fetches, neither tracked nor connected
+to the repo mount).
+
+CONCLUSION
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND (the Q99 hours-display
+gap is standing and already answered; the medical-cannabis.html pages are a
+confirmation of an already-answered question, Q140, not a new finding).
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged this pass: 151 total
+entries, 2 open (Q149 item 2.2, Q151 item 6.1), both unrelated to item 3.7.
+Item 3.7 stays `[x]` (quality pass, not a state change).

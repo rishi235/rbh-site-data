@@ -13859,6 +13859,37 @@ Done 2026-10-14 (twenty-third pass).
       NEW QUESTION RAISED. QUESTIONS.json unchanged: 150 total, 1 open (Q149, item
       2.2, unrelated to this item; checked via the portal feedback API this run,
       still no answer posted, newest "Audit answer" entry remains Q52). Done 2026-11-28.
+      Quality pass 2026-11-30 (Cowork scheduled run, audit-backlog-worker, ~01:12Z
+      pickup): branches.json sha256 unchanged (a547c26f...360b9); full 35-checker
+      non-network suite 35/35 clean; check-cdn-pins.js separately clean (same 2
+      WARN/6 KNOWN as every recent pass, nothing new). All 7 generators re-run
+      directly, zero-diff byte-identical regeneration confirmed (git status clean
+      bar the one standing McCanns Sandringham .goldenbak debris file). No Chrome
+      browser connected this run; live half done by direct read-only HTTP GET
+      instead (same conduct as sweep-broken-links.js/check-live-hours.js). FRESH
+      ANGLE, Q139/Q140 follow-up: found and read live, for the first time in this
+      item's history, medical-cannabis.html (discovered via this branch's own
+      sitemap.xml, not previously read) - names "Curaleaf Clinic" with a referral
+      link and carries this branch's own correct NAP, giving the first direct,
+      item-specific confirmation that Rishi's 2026-11-23 Q140 answer ("all
+      branches offer medical cannabis through Curaleaf and all sites have a
+      Curaleaf page") is accurate for Smartts. Bonus, out of this item's own
+      scope: checked the other 10 trading Weebly hosts' sitemaps too (not opened
+      page by page) - all 10 also list their own /medical-cannabis.html,
+      confirming Q140's "all sites" claim estate-wide. None of these 11 pages are
+      generated or checked by anything in this repo - same shape as the
+      switch/emar paste templates and the hey-ai-read-this.html/Q139 page.
+      Re-fetched pharmacy-first-smartts-bootle.html directly: title/H1 match the
+      generator exactly, NAP matches, two JSON-LD blocks present (known
+      dual-branch footer pattern). STANDING, NOT NEW: Weebly's own sitewide hours
+      chrome (confirmed absent from the tracked generated page source) still
+      shows one continuous "9am&ndash;6pm" range instead of the lunch split - the
+      same Q99 (answered) display gap, this pass pinning down the exact en-dash
+      entity used, which no prior pass had quoted precisely. NO IN-REPO DEFECT
+      FOUND, NO NEW LIVE DEFECT FOUND, NO NEW QUESTION RAISED. QUESTIONS.json
+      unchanged: 151 total, 2 open (Q149 item 2.2, Q151 item 6.1), both unrelated
+      to this item. Evidence in
+      audits/smartts-item-3.7-quality-pass-2026-11-30.txt. Done 2026-11-30.
 - [x] 3.8 SK Chemists (Bootle): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
       Quality pass 2026-08-12 (hundred-and-eighth run, second machine-era
