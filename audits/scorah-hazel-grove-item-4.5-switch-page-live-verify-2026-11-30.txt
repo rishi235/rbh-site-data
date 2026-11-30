@@ -1,0 +1,111 @@
+Item 4.5 quality pass (thirty-second), 2026-11-30 (unattended scheduled run)
+FRESH ANGLE: live, read-only verification of the generated switch page
+(switch-prescriptions-scorah-hazel-grove.html) against branches.json and its
+own repo source, via the built-in browser (Claude in Chrome was unreachable
+at pickup for the step 3 answer fetch, so the quality-pass live check used
+the built-in browser instead - a route not previously tried on this item,
+all 29 prior live checks on item 4.5 having gone via Claude in Chrome when
+available). This specific page family (switch-prescriptions-scorah-hazel-
+grove.html) had not been sampled live by any of the 31 prior passes on this
+item; earache-treatment and contraception pages were the only two live
+samples so far (2026-11-21, 2026-11-22).
+
+BASELINE: branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b
+4c27c03684fac12360b9 (standing anchor, unchanged), the pack's own sha256
+a9f6deb42dccbde8e510e5977151d954341067b92498edfd2d24a9651e105d84 (unchanged).
+Full 35-checker non-network suite (37 check-*.js files minus check-cdn-
+pins.js and check-live-hours.js) run fresh on the tracked repo: 35/35 exit 0.
+git status --porcelain clean on branches.json, gbp-packs/, tools/, modules/,
+core/, compliance/ (one pre-existing unrelated untracked debris file,
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak, not
+touched). All confirmed before any live read.
+
+CHECKER COVERAGE NOTE: every checker that actually opens gbp-packs/ at
+runtime (confirmed by reading each one's own source, not by name alone) -
+check-app-membership.js, check-brand-spelling.js, check-em-dashes.js,
+check-gbp-packs.js, check-gbp-pharmacy-first.js, check-pharmacy-first-
+cost.js, check-pharmacy-first-eligibility.js, check-postcodes.js, check-uk-
+spelling.js, check-url-scheme.js - has now been proven by direct injection
+against gbp-packs/scorah-hazel-grove.md specifically across the 31 prior
+passes. Checkers that merely mention "gbp-packs" in a comment or docblock
+without a PACK_DIR-style runtime read (check-nap.js, check-opening-hours.js,
+check-page-coverage.js, check-service-links.js, check-travel-clinic-copy.js,
+check-weight-loss-copy.js, check-address-region.js) were individually
+re-read this pass and confirmed NOT to open gbp-packs/ at runtime, so they
+are not candidates for a "never proven against this pack" injection pass;
+treating a comment mention as runtime coverage would have been a false
+fresh angle. With no new gbp-packs-reading checker left to prove, this
+pass's fresh angle moved to the live-page half instead, which is what the
+procedure allows ("verify against ... the live site where relevant").
+
+LIVE READ (built-in browser, single tab, read-only: get_page_text,
+javascript_tool for DOM/JSON-LD extraction, no form submitted, nothing
+typed, tab closed after use): https://www.scorah-chemists.co.uk/switch-
+prescriptions-scorah-hazel-grove.html.
+
+Matched branches.json / repo source exactly:
+- Hero paragraph, first hero bullet and FAQ answer to "Do I need to contact
+  my GP myself?" all carry the HEDGED wording ("We contact your GP where it
+  is needed. We handle what we can. We will tell you if anything else is
+  needed." / "Not always. We help guide the process..."), matching the
+  current generator source byte for byte. This is the wording Q49 (answered
+  2026-09-01, applied to the generator 2026-09-15) resolved the hero/FAQ
+  contradiction to. The generator-side fix note in tools/check-switch-
+  copy.js records the Weebly paste of this wording to all fifteen branch
+  sites as "separate, unactioned, manual work" as of 2026-09-15. This pass
+  confirms, for Hazel Grove specifically, that the paste HAS happened: the
+  live page carries the hedged wording, not the old unconditional "We
+  handle everything. You do nothing." form. This is new information (one
+  branch confirmed live-current), not proof all fifteen are pasted - no
+  other branch's switch page was read this pass.
+- data-branch="Scorah Chemists Hazel Grove" (exact branchName, correct per
+  the brandLabel-is-shared rule since "Scorah Chemists" names two branches).
+- data-wa="447521775631" (standing WhatsApp number, matches).
+- tel: links: 01625872267 (own number, x3), 01618706546 (complaints/pharmacist
+  manager line quoted in the footer prose), 01614393744 (Bramhall's own
+  number, no spaces) - no foreign or wrong number present.
+- Map iframe query "87 Macclesfield Road, Hazel Grove, SK7 6BG", exactly
+  streetAddress+addressLocality+postalCode, properly percent-encoded.
+- JSON-LD: @type Pharmacy, name "Scorah Chemists Hazel Grove", full
+  PostalAddress block including addressRegion "Greater Manchester" (correct;
+  the structured data does NOT carry the Weebly contact-block county drift
+  noted below - only the hand-typed prose does), openingHoursSpecification
+  Mon-Fri 09:00-18:00 only, no Saturday (correct post-24-June-2026 hours).
+- Google review link "Read Google reviews" / "Read our latest reviews" both
+  resolve to https://g.page/r/CZbFKrky9BUsEAE/review, matching
+  branches.json's googleReviewUrl exactly.
+- Collection notice ("We will only use your details to help process your
+  switch request.") present, matches generator source (Q50 is a standing,
+  separate, unresolved question about adequacy, not re-raised here).
+
+Two standing live-only findings RECONFIRMED, neither new, both previously
+logged against this item or its sibling 4.4:
+- The shared Weebly footer's Bramhall contact block reads "61-63 North Park
+  Road / Bramhall / Cheshire SK7 3LQ", against branches.json's addressRegion
+  "Greater Manchester" (standing Q43, unchanged since first logged).
+- The same shared footer's trust-bar line truncates the house number to
+  "61 North Park Road" (dropping "-63"), the same truncation already logged
+  on item 4.4's own history (AGENT_WORKLIST.md line ~28146) and now also
+  confirmed present on a Hazel Grove page, since both branches' pages share
+  this one Weebly footer block on the shared scorah-chemists.co.uk domain.
+- The footer copyright line "Scorah Chemist which is owned by RB Healthcare
+  Ltd" (singular, dropped "s") also present, the same drift first logged on
+  this item's 2026-11-21 pass (earache page) and now reconfirmed on a second
+  page family.
+All three are Weebly furniture this repo does not generate (pasteOwner()
+exclusion / shared footer block), so no checker here can reach them; none
+re-raised as a new question.
+
+No generator, page, pack, checker or branches.json content changed. No new
+defect found. No new question raised; QUESTIONS.json unchanged, 151 total,
+2 open (Q149 since 2026-11-24, Q151 since 2026-11-29 - both untouched by
+this pass, neither concerns item 4.5).
+
+ANSWER PICKUP (step 3): Claude in Chrome navigate to
+https://data.rbhealth.co.uk/api/feedback reported "not connected" at
+pickup. Per the task's own instruction, logged as unavailable and no other
+pickup route tried. (The built-in browser was used afterwards only for this
+pass's own live-verification work under the separate "verifying live pages
+in quality passes" allowance, not as a substitute pickup route for step 3.)
+
+Done 2026-11-30.

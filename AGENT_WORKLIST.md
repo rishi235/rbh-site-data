@@ -29544,6 +29544,54 @@ Quality pass 2026-11-28 (thirty-first, unattended scheduled run): FRESH
       total, 1 open (Q149, unchanged since 2026-11-24). Evidence:
       audits/scorah-hazel-grove-item-4.5-postcode-pack-injection-2026-11-28.txt.
       Done 2026-11-28.
+Quality pass 2026-11-30 (thirty-second, unattended scheduled run): FRESH
+      ANGLE moved to the live half after confirming, by reading each
+      candidate checker's own source rather than trusting a name match, that
+      every checker which actually opens gbp-packs/ at runtime (check-app-
+      membership.js, check-brand-spelling.js, check-em-dashes.js, check-gbp-
+      packs.js, check-gbp-pharmacy-first.js, check-pharmacy-first-cost.js,
+      check-pharmacy-first-eligibility.js, check-postcodes.js, check-uk-
+      spelling.js, check-url-scheme.js) has now been proven by direct
+      injection against this pack specifically across the 31 prior passes;
+      the remaining checkers that merely mention "gbp-packs" in a comment
+      (check-nap.js, check-opening-hours.js, check-page-coverage.js, check-
+      service-links.js, check-travel-clinic-copy.js, check-weight-loss-
+      copy.js, check-address-region.js) do not read the pack directory at
+      runtime, so naming them would have been a false fresh angle.
+      BASELINE: branches.json sha256 a547c26f...2360b9, the pack's own sha256
+      a9f6deb4...e105d84, both unchanged; full 35-checker non-network suite
+      clean on the tracked repo (35/35 exit 0); git status --porcelain clean
+      on all tracked paths this item touches (one pre-existing, unrelated
+      untracked debris file aside). LIVE: Claude in Chrome unreachable at
+      pickup (step 3 answer fetch), so this pass's live verification used the
+      built-in browser instead, a route not previously tried on this item.
+      Read switch-prescriptions-scorah-hazel-grove.html, a page family none
+      of the 31 prior passes had sampled live (only earache-treatment and
+      contraception had been). Matched branches.json and the generator
+      source exactly: the hero/FAQ hedged wording Q49 resolved on
+      2026-09-01 and applied to the generator 2026-09-15 (confirming, for
+      Hazel Grove specifically, that the Weebly paste of that wording has
+      now happened live, where tools/check-switch-copy.js's own comment had
+      recorded the paste run as separate, unactioned, manual work as of
+      2026-09-15 - new information for this one branch, not proof of the
+      other fourteen); data-branch, data-wa, all tel: links, the map iframe
+      query, the full JSON-LD block (name, address incl. addressRegion
+      "Greater Manchester", Mon-Fri 09:00-18:00 hours only) and the Google
+      review link all correct. Two standing live-only findings reconfirmed,
+      neither new: the shared Weebly footer's Bramhall contact block still
+      reads "Cheshire SK7 3LQ" against branches.json's Greater Manchester
+      (Q43), and the same footer truncates Bramhall's house number to "61
+      North Park Road" (already logged on item 4.4's own history, now also
+      confirmed present on a Hazel Grove page since both branches share this
+      footer); the "Scorah Chemist" singular footer drift first logged
+      2026-11-21 was present again too. All three are Weebly furniture this
+      repo does not generate, none re-raised as a new question. No
+      generator, page, pack, checker or branches.json content changed. No
+      new defect, no new question; QUESTIONS.json unchanged, 151 total, 2
+      open (Q149 since 2026-11-24, Q151 since 2026-11-29, neither concerning
+      this item). Evidence: audits/scorah-hazel-grove-item-4.5-switch-page-
+      live-verify-2026-11-30.txt.
+      Done 2026-11-30.
 
 - [x] 4.6 McCanns Chemist Aigburth pack. Done 2026-08-04.
       Quality pass 2026-08-10: the pack verified fact by fact against
