@@ -44322,6 +44322,94 @@ appended to the line. Do not move them; the status page reads them in place.
       NO NEW QUESTION RAISED. QUESTIONS.json: 151 total, 2 open (Q149, Q151),
       both unchanged by this pass. Item 1.2 stays `[x]` (quality pass, not a
       state change). Done 2026-11-29.
+      Thirty-first quality pass 2026-11-30 (Cowork scheduled run,
+      audit-backlog-worker, 07:06Z pickup). WORKLIST check found the same 3
+      unchecked lines as every recent run (5.8/Q16, 6.4/Q60, 6.5/Q60), all
+      still [BLOCKED]; none pickable, so the quality-pass fallback applied.
+      ITEM SELECTION independently re-derived with a fresh Python parse of
+      AGENT_WORKLIST.md (own script, split into per-item blocks at each
+      `- [x]`/`- [ ]` header line, 47 checked headers confirmed matching
+      `grep -c "^- \[x\]"`, maximum valid YYYY-MM-DD date per block, excluding
+      the three known-bad malformed date substrings "2026-12-28"/
+      "2026-13-03"/"2026-12-25" plus one more of the same shape found this
+      pass, "2027-13-40" (also inside item 1.2's own block, month 13 is not
+      valid so this was already excluded by the same validity check rather
+      than needing a new named exclusion), and excluding the seven standing
+      out-of-rotation items 1.1/1.4/2.2/5.6/5.7/6.7/6.8). Twenty-six items
+      tied oldest at 2026-11-29 (items 4.1 through 4.5, done earlier today by
+      preceding runs, had already dropped out of contention). Lowest item
+      number wins: picked item 1.2 again, its thirty-first quality pass.
+      BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      (matches the standing anchor, unchanged). Full 35-checker suite (every
+      tools/check-*.js except check-cdn-pins.js and check-live-hours.js,
+      which need network/CDN or live-browser access) run fresh beforehand:
+      35/35 exit 0, nothing touched.
+      FRESH ANGLE ON ITEM 1.2 ITSELF: the thirtieth pass left six checkers
+      never injection-tested against this branch and named check-switch-
+      copy.js as the clear next target, since Hirshmans Ainsdale carries its
+      own switch page (modules/switch/pages/switch-prescriptions-hirshmans-
+      ainsdale.html) that had never been touched by this item's own history.
+      Took that target.
+      METHOD: isolated scratch copy via `git archive HEAD | tar -x` into
+      .scratch_tmp/item1.2_run31 (tracked repo never opened for writing).
+      Before any change, the target page's sha256 confirmed matching the
+      tracked repo exactly
+      (0147637993b618ca10e4f2e4c733df723bae5b8d8054ab727b0fad841867bdeb).
+      Baseline run of check-switch-copy.js on the untouched scratch copy from
+      inside the scratch tree (so __dirname resolves there, not to the
+      tracked repo): clean, exit 0 - "15 switch page(s), 33 line(s) of body
+      copy, 15 banner(s) read for where they send people, 11 rules, 3
+      accepted breach(es) pinned to a question."
+      INJECTION (RULE 8, town - the pill, the trust bar and step 2 must each
+      name this branch's own town): changed the page's pill span from "Your
+      local independent pharmacy in Ainsdale" to "...in Walton" - CAUGHT,
+      first attempt, exit 1, 4 failures: the pill no longer names Ainsdale
+      (this branch's own town), and the body copy now names Walton twice
+      over, once against colemanleigh_liverpool's town and once against
+      cherrylane_liverpool's town, each naming the exact file. This is the
+      same per-branch town-collision class check-seo-lengths rule 4 and
+      check-seo-pattern's absence rule already guard on the heading and
+      description side; rule 8 is the switch-page body-copy equivalent, now
+      proven against this specific branch for the first time.
+      Restored by byte copy from the pristine tracked original; sha256
+      reconfirmed identical; re-check clean, exit 0.
+      NEGATIVE CONTROL: an unrelated, compliant cosmetic edit to the same
+      page's trust bar (appended ", always happy to help" to the existing
+      "Phone and WhatsApp if you prefer to speak to us" trust-item span, a
+      form of words none of the 11 rules bars) ran clean, exit 0, confirming
+      the earlier catch was content-specific and not a false positive on any
+      edit to the file.
+      Scratch directory deleted after use. Tracked repo confirmed untouched
+      throughout: the target page's sha256
+      (0147637993b618ca10e4f2e4c733df723bae5b8d8054ab727b0fad841867bdeb) and
+      branches.json's sha256 both unchanged, and `git status --porcelain --
+      branches.json tools modules core gbp-packs compliance` showed only the
+      one pre-existing untracked debris file already on record
+      (modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak).
+      NO IN-REPO DEFECT FOUND on item 1.2 itself. Guard coverage for item 1.2
+      now extends to 12 checkers proven by a direct injection test against
+      this specific branch (up from 11): check-switch-copy.js joins check-
+      weight-loss-copy.js, check-branch-identity.js, check-opening-hours.js,
+      check-booking-routes.js, check-page-coverage.js, check-seo-keywords.js,
+      check-jsonld.js, check-seo-pattern.js, check-contraception-copy.js,
+      check-seo-lengths.js, check-whatsapp-route.js and check-travel-
+      clinic-copy.js. Five checkers remain never directly injection-tested
+      against this branch: check-editor-snapshot.js, check-fragment-
+      targets.js, check-pharmacy-first-eligibility.js, check-pharmacy-
+      first-safety-net.js and check-pharmacy-first-symptoms.js - all five are
+      Pharmacy First/editor-tooling checkers, a clear next target since none
+      has yet been named anywhere in this item's 31-pass history.
+      LIVE HALF: not attempted this pass. mcp__claude-in-chrome__
+      tabs_context_mcp reported the extension not connected (confirmed at
+      this run's own step 3 answer-pickup attempt too) - logged as
+      unavailable per the task's own instruction, no alternative route
+      tried, no login attempted anywhere. Standing live findings for this
+      item (the Weebly furniture notes already on record above) stand
+      unclaimed and unchanged, no new live claim made.
+      NO NEW QUESTION RAISED. QUESTIONS.json: 151 total, 2 open (Q149, Q151),
+      both unchanged by this pass. Item 1.2 stays `[x]` (quality pass, not a
+      state change). Done 2026-11-30.
 - [x] 1.1 Standardise brand-name spelling across all site data and pages
       (Fishlock vs Fishlocks, Coleman & Leigh vs Leighs, Gordon Short vs
       Shorts). Done 2026-08-04, commit 1ec8f7b. Canonical form fixed to
