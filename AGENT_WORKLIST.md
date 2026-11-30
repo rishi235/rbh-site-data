@@ -32323,6 +32323,106 @@ directly rather than re-deriving the same facts by hand.
       pass. Evidence: this AGENT_LOG.md entry; no separate audit file written
       (injection and restore logged here in full, same convention as several
       prior passes with no distinct finding). Done 2026-11-29.
+      QUALITY PASS 2026-11-30 (Cowork scheduled run, audit-backlog-worker):
+      ROTATION PICK RE-DERIVED FROM SCRATCH rather than trusted from the
+      immediately preceding run's own log entry (item 4.9, 13:43Z pickup),
+      which had claimed the oldest tie was a 14-item set "4.9-4.15, 5.1-5.5,
+      6.1, 6.2" with "items 4.6, 4.7 and 4.8 already moved to 2026-11-30".
+      That claim was independently checked against this file rather than
+      taken on trust: a full block-bounded date scan (every `- [x]`/
+      `- [ ] [BLOCKED]` header to the next one, every YYYY-MM-DD substring
+      parsed as a real calendar date, any date after today 2026-11-30
+      excluded as the already-documented malformed-substring class, e.g.
+      "2026-12-28" inside this very item's own 2026-09-18 twenty-second-pass
+      paragraph) found item 4.7's own block carries no 2026-11-30 date
+      anywhere - its genuine last-touched date is still 2026-11-29, from
+      the pass immediately above. The preceding run's claim was wrong for
+      4.7 specifically (correct for 4.6 and 4.8, which do carry a genuine
+      2026-11-30 date from runs earlier today). Corrected tie at 2026-11-29:
+      4.7, 4.10-4.15, 5.1-5.5, 6.1-6.3 (fifteen items, not fourteen).
+      Lowest-numbered: 4.7, taken as this run's item.
+      BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9,
+      unchanged from the anchor every run today has recorded. Full
+      35-checker non-network suite (every tools/check-*.js except
+      check-cdn-pins.js and check-live-hours.js) run individually against
+      the tracked repo before any work: 35/35 exit 0. Every fact in
+      gbp-packs/mccanns-sandringham.md re-checked directly against
+      branches.json's mccanns_sandringham record: address 1b Aigburth
+      Road/Liverpool/L17 4JP, phone 0151 727 3076, review link
+      https://g.page/r/CbMDr1qOLqnrEAE/review, both weekday hours sessions
+      (9-1, 2-6, Sat/Sun closed), hasApp false with no app mention anywhere
+      in the pack, catchment leading with St Michael's in all three places,
+      all matching exactly.
+      FRESH ANGLE: the 2026-11-29 pass on this item left check-weebly-
+      furniture-freshness.js as the only newly-proven checker and noted
+      check-pharmacy-first-symptoms.js as the sole remaining untried one
+      (correctly out of scope, generator-level). With the repo-side guard
+      coverage for this item now essentially exhaustive across 28+ prior
+      passes, this pass's fresh ground was the LIVE half, last performed
+      directly against this branch's Google Business Profile on 2026-11-08
+      (Q113 reconfirmed still open) - three weeks stale. Claude in Chrome
+      was reachable at the very start of this session (used successfully
+      for step 3's portal fetch) but had disconnected by the time this
+      item's live check was attempted; retried three times, stayed
+      unreachable throughout this item's work. Per the standing convention,
+      no alternative interactive/authenticated route was attempted (no
+      login, no computer-use click-through) - the Google Business Profile
+      knowledge panel itself was therefore NOT re-read this pass, so Q113's
+      live-name finding ("McCanns Pharmacy - Sandringham - Travel
+      Vaccination and Simple Weight Loss Clinic", answered 2026-09-11,
+      recommended fix not yet actioned on the live profile) stands
+      unreconfirmed since 2026-11-08 rather than freshly checked today.
+      PARTIAL LIVE RECONFIRMATION, DIFFERENT SOURCE: rather than leave the
+      live half untouched, used WebSearch plus web_fetch (both within this
+      run's toolset, read-only, no login) to reach the independent NHS.uk
+      service page for this branch (ODS FAP24) - a source this item's 28
+      prior passes have not used; other items (e.g. 4.8) have, but not this
+      one. https://www.nhs.uk/services/pharmacy/mccanns-pharmacy/FAP24 and
+      its /contact-details-and-opening-times page were fetched directly.
+      Address "1B AIGBURTH ROAD, LIVERPOOL, L17 4JP" matches branches.json
+      exactly. Phone "0151 727 3076" matches exactly. Email on the NHS page
+      is "pharmacy.fap24@nhs.net", matching branches.json's nhsEmail
+      "pharmacy.FAP24@nhs.net" (case-insensitive local-part, same mailbox).
+      Opening hours table: Monday-Friday "9am to 1pm" and "2pm to 6pm",
+      Saturday and Sunday "Closed" - an exact match to branches.json's
+      openingHours.specification, both sessions shown so the lunch closure
+      is not hidden behind one wide range, same as the live GBP listing
+      found on the 2026-09-18 pass. NHS page states "Last confirmed: 29
+      September 2026". No locked-door fault, no NAP drift, from this
+      independent third source. The NHS page's own website link points at
+      the bare https://www.mccannspharmacy.co.uk/ homepage, not this
+      branch's landing page - an independent reconfirmation of Q35 (the
+      landing page 404) via a different source than the ones prior passes
+      used. Attempts to fetch the shared homepage or the landing page
+      directly both failed (web_fetch's provenance restriction blocks a URL
+      that has not appeared in a prior search/fetch result, and neither
+      page surfaced in two WebSearch queries for the domain), so the 404
+      itself was not re-confirmed by a direct status check this pass -
+      only reconfirmed indirectly via the NHS page's own choice to link the
+      homepage rather than the branch page, and via the site's absence from
+      search results for its own domain.
+      VERIFICATION: all six generators rebuilt (branch-landing, service,
+      switch, travel-clinic, weight-loss, contraception, plus the
+      Weebly-furniture-checklist generator) against the tracked repo;
+      sha256 of every one of the 182 generated HTML pages plus
+      WEEBLY_FURNITURE_CHECKLIST.md taken before and after - zero diff
+      across all of them, including this branch's own six pages. Full
+      35-checker suite re-run after regeneration: 35/35 exit 0 again.
+      `git status --porcelain -- branches.json modules core gbp-packs tools
+      compliance WEEBLY_FURNITURE_CHECKLIST.md` showed only the one
+      standing pre-existing untracked debris file
+      (modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak,
+      dated 2026-11-22, not created by this run and not touched).
+      NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED - Q113 (this item's
+      own live-name finding) and Q153 (today's equivalent finding on sister
+      branch 4.6) already cover the live-profile-name issue for both halves
+      of this pair; nothing new to add there. QUESTIONS.json unchanged by
+      this pass: still 4 open (Q149, Q151, Q152, Q153), none specific to
+      this item. Files changed this run: AGENT_WORKLIST.md (this paragraph)
+      and AGENT_LOG.md. No generator, page, pack, checker or branches.json
+      content changed. Item 4.7 stays [x] (quality pass, not a state
+      change). Done 2026-11-30.
 - [x] 4.8 Fishlocks Chemist Eccleston pack. Done 2026-08-04. Strictly
       Eccleston facts; profile website set to the new branch landing page.
       Quality pass 2026-08-10: no defect found in the pack. Verified fact by
