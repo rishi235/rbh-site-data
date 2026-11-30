@@ -1,0 +1,97 @@
+Item 5.3 quality pass, 2026-11-30 - tools/check-gbp-packs.js PF_TARGET_HOLD
+exception-branch injection test
+
+CONTEXT
+The immediately preceding quality pass on this item (2026-11-29) left a
+forward note: rule A's PF_TARGET_HOLD exception branch (the code path that
+FAILs a pack when a branch's own generated Pharmacy First page matches its
+Post A button AND that branch is listed in PF_TARGET_HOLD as held) had never
+been proven by direct injection, because PF_TARGET_HOLD is currently empty
+(the only entry it ever held, gordonshorts_crosby, was cleared 2026-11-17
+after that branch's repaste). This pass closes that gap.
+
+BASELINE (tracked repo, before any scratch work)
+  branches.json              sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  tools/check-gbp-packs.js   sha256 1b87085ecc21dc990d8ddb7ee9040de9789e7d55a1d9801f5a9e039f8ddb93b2
+  gbp-packs/gordon-short-crosby.md
+                              sha256 36b001619c22641c077ae241b4947f72c48240f391b38e69995344d634b53ffa
+  git status --porcelain modules core tools gbp-packs compliance branches.json:
+    only the standing untracked debris file
+    modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+  node tools/check-gbp-packs.js: exit 0, 0 failures (12 WARN, unchanged from
+    the 2026-11-29 pass's own recorded baseline)
+  Full 35-checker non-network suite (check-cdn-pins.js and check-live-hours.js
+    excluded, run separately): 35/35 exit 0
+  check-cdn-pins.js run separately: clean, 2 WARN / 6 KNOWN (Q45 family),
+    unchanged from standing state
+
+CANDIDATE SELECTION
+Checked every one of the estate's 14 branches carrying a pfLink or a
+pharmacyFirst widget: as of today ALL FOURTEEN have pfLink pointing at their
+own generated pharmacy-first-<brandSlug>-<townSlug>.html page (okOwn=true for
+all). Item 5.3's own repointing work is therefore complete in branches.json
+across the whole estate, which is exactly the condition needed to prove the
+hold: any branch I add to a scratch PF_TARGET_HOLD should now FAIL, since
+okOwn is already true for it with no change to any pack or to branches.json.
+Chose gordonshorts_crosby, the branch this map has held once before for real,
+so the injected scenario matches a real historical shape rather than an
+arbitrary pick.
+
+METHOD
+Scratch copy via `git archive HEAD | tar -x` into /tmp/scratch-5.3 (a bare
+tar extraction, no .git - restoration by byte-copy from the tracked repo's
+own working tree, not git commands, per the method-error lesson already
+recorded against this item from 2026-11-29). Scratch branches.json,
+check-gbp-packs.js and gordon-short-crosby.md sha256-confirmed identical to
+the tracked repo before any mutation. Scratch baseline run: clean, 0
+failures, same 12 WARN set.
+
+INJECTION 1 (positive case - hold fires)
+Added to the scratch copy of tools/check-gbp-packs.js's PF_TARGET_HOLD map
+only (no pack, no branches.json touched):
+  gordonshorts_crosby: { question: "Q-injection-test", reason: "synthetic
+  hold added by item 5.3 quality-pass injection test, not a real decision" }
+Result: exit 1, exactly ONE failure, naming gordon-short-crosby.md's Post A
+button, quoting the injected question id and reason verbatim, and correctly
+stating the pfLink page as the fallback target. No other pack's result
+changed (12 WARN unchanged, same text).
+
+INJECTION 2 (negative control - hold scoped by exact id)
+Restored the scratch checker from a fresh `git archive` extraction (sha256
+reconfirmed 1b87085e...b93b2 before mutating), then added a hold entry keyed
+to an id that matches no real branch:
+  no_such_branch_id_xyz: { question: "Q-injection-test-2", reason: "negative
+  control: this id matches no real branch" }
+Result: exit 0, 0 failures, 12 WARN unchanged. Confirms the hold check
+(`const hold = PF_TARGET_HOLD[id]`) is scoped by exact branch id and cannot
+accidentally suppress or fire against any pack it wasn't keyed to.
+
+TRACKED REPO VERIFICATION (after both injections)
+  branches.json              sha256 unchanged (a547c26f...2360b9)
+  tools/check-gbp-packs.js   sha256 unchanged (1b87085e...b93b2)
+  gbp-packs/gordon-short-crosby.md sha256 unchanged (36b00161...53ffa)
+  git status --porcelain modules core tools gbp-packs compliance branches.json:
+    unchanged, only the standing .goldenbak debris file
+  Full 35-checker non-network suite re-run on the tracked repo: 35/35 exit 0
+  check-cdn-pins.js re-run on the tracked repo: clean, 2 WARN / 6 KNOWN,
+    unchanged
+
+CONCLUSION
+tools/check-gbp-packs.js's PF_TARGET_HOLD exception branch (rule A, the
+"swap is on hold" FAIL) is now proven by injection on both sides: it fires
+exactly on the held branch when that branch's own generated page would
+otherwise pass, and a stray or mismatched hold key affects no pack at all.
+This closes the forward note left by the 2026-11-29 pass. NO IN-REPO DEFECT
+FOUND - a proof gap closed, not a live breach. PF_TARGET_HOLD itself is
+unchanged in the tracked repo (still empty). No generator, page, pack,
+checker, or branches.json content changed.
+
+LIVE HALF
+mcp__claude-in-chrome__list_connected_browsers returned [] (no browser
+connected this run, consistent with every recent run's own step-3 check).
+No live read attempted this pass. Standing live findings for this item (Q8's
+original 11-branch history, now superseded by branches.json showing all 14
+current pfLinks pointing at generated pages) stand unclaimed and unchanged.
+
+QUESTIONS.json: unchanged, 153 total, 4 open (Q149, Q151, Q152, Q153), none
+specific to this item.

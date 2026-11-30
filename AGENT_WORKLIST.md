@@ -50084,6 +50084,31 @@ audits/item-5.1-seo-lengths-injection-2026-11-30-thirtyfourth.txt.
       deliberately held) has still never been proven by injection for any
       of this item's branches - worth the next pass on this item once a
       genuinely-held branch exists in that list again.
+      Next quality pass, 2026-11-30: closed the forward note above by
+      injection rather than waiting for a real held branch. Confirmed first
+      that all 14 branches carrying a pfLink now have it pointing at their
+      own generated page (okOwn=true estate-wide), which is exactly the
+      condition the hold check needs: added a synthetic PF_TARGET_HOLD entry
+      for gordonshorts_crosby (the one branch this map has genuinely held
+      before) to a scratch copy of tools/check-gbp-packs.js only, touching no
+      pack and no branches.json - CAUGHT cleanly, exit 1, exactly one FAIL
+      naming gordon-short-crosby.md's Post A button and quoting the injected
+      hold reason verbatim, no other pack affected. NEGATIVE CONTROL: a hold
+      entry keyed to an id matching no real branch produced 0 failures,
+      confirming the hold is scoped by exact branch id. Tracked repo
+      untouched throughout (branches.json and tools/check-gbp-packs.js sha256
+      unchanged, git status clean bar the standing .goldenbak debris); full
+      35-checker non-network suite re-run clean (35/35), check-cdn-pins.js
+      separately clean (2 WARN/6 KNOWN, unchanged). Live half: Chrome not
+      connected this run (list_connected_browsers returned none), no live
+      read attempted. NO IN-REPO DEFECT FOUND - a proof gap closed, not a
+      live breach. NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 153
+      total, 4 open (Q149, Q151, Q152, Q153), none specific to this item.
+      Full detail in
+      audits/item-5.3-pf-target-hold-injection-2026-11-30.txt. FORWARD NOTE:
+      PF_TARGET_HOLD's own exception branch is now proven on both sides; no
+      further named gap remains for this item from this pass. Done
+      2026-11-30.
 - [x] 5.4 Q9 add a signpost paragraph and a button to the new
       Pharmacy First page at the top of the old Cherry Lane Pharmacy First
       page, keeping the existing video and booking widget underneath.
