@@ -42913,6 +42913,65 @@ appended to the line. Do not move them; the status page reads them in place.
       Forward note: of the 35 non-network checkers, 19 have still never
       been named against this item - see the evidence file's own forward
       note for the full list.
+      Quality pass 2026-11-30 (twenty-ninth re-verification, Cowork
+      scheduled run, this session's own bash tool against the tracked
+      checkout at C:\dev\rbh-site-data): baseline confirmed (branches.json
+      sha256 a547c26f...2360b9 matching the standing anchor; full
+      35-checker non-network suite 35/35 clean beforehand). Fresh angle:
+      tools/check-opening-hours.js, the highest-value checker left off the
+      28th pass's own forward note, given the locked-door risk it guards
+      and that tiffenbergs_longmoor is one of only seven branches with a
+      genuine lunch-split day. Scratch copy via `git archive HEAD | tar -x`
+      into the repo's own gitignored .scratch_tmp/item-4.15-oh-test/
+      (branches.json sha256-confirmed identical to the tracked anchor
+      first; checker confirmed clean on the untouched scratch copy).
+      INJECTION: tiffenbergs_longmoor's Monday-Friday afternoon closing
+      time changed from 18:00 to 19:00 in the scratch branches.json only -
+      CAUGHT cleanly, first attempt, exit 1, 36 failures: rule 10 named all
+      eleven generated service pages plus the switch page by filename,
+      quoting both the page's JSON-LD (14:00-18:00) and the edited data
+      (14:00-19:00) on every one. RESTORE: scratch branches.json
+      overwritten from a pre-edit backup, sha256-reconfirmed identical,
+      re-ran clean. NEGATIVE CONTROL: fishlocks_ainsdale's opening time
+      changed the same way (08:45 to 09:15), Tiffenbergs untouched - FAILed
+      correctly naming only Fishlocks Ainsdale's own pages; a grep for
+      "tiffen" across the full failure output returned nothing beyond the
+      checker's own static list of the seven split-day branches, confirming
+      no misattribution. Restored again, sha256-reconfirmed identical,
+      re-ran clean. Tracked repo confirmed untouched throughout (git status
+      --porcelain unchanged bar the standing goldenbak debris; branches.json
+      sha256 unchanged). Full 35-checker suite re-run on the tracked repo
+      afterwards: 35/35 exit 0. SCRATCH CLEANUP: `rm -rf` failed per-file
+      with "Operation not permitted", the same chronic sandbox unlink
+      restriction many prior passes have recorded; left in place as debris
+      under the gitignored .scratch_tmp/ (confirmed via `git check-ignore
+      -v`, no effect on `git status`), content reconfirmed byte-identical
+      to the tracked repo before leaving it. LIVE HALF: Claude in Chrome
+      unreachable ("not connected"); as a read-only substitute, used this
+      run's own audits/live-hours-check-2026-11-30.json (homepage only for
+      this branch) - Monday-Friday 9:00am-6:00pm (closed 1-2pm),
+      Saturday/Sunday Closed, matching branches.json exactly; no locked-door
+      fault on the page actually swept, contact-us.html and the switch page
+      not re-confirmed live this pass. NO IN-REPO DEFECT FOUND.
+      check-opening-hours.js is now proven by direct injection against item
+      4.15's own branch record on both the catch and negative-control side.
+      NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 153 total, 4 open
+      (Q149, Q151, Q152, Q153), none specific to this item. Files changed
+      this run: AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md, audits/
+      tiffenbergs-aintree-item-4.15-opening-hours-injection-2026-11-30.txt
+      (new evidence file). No generator, page, pack, checker or
+      branches.json content changed. Item 4.15 stays [x] (quality pass, not
+      a state change). Forward note: of the 35 non-network checkers, 18
+      have still never been named against this item (down from 19):
+      check-address-region.js, check-booking-routes.js,
+      check-branch-links.js, check-editor-snapshot.js,
+      check-fragment-targets.js, check-page-coverage.js,
+      check-pharmacy-first-safety-net.js, check-pharmacy-first-symptoms.js,
+      check-seo-keywords.js, check-seo-lengths.js, check-seo-pattern.js,
+      check-seo-sheets.js, check-service-links.js, check-switch-copy.js,
+      check-weebly-furniture-freshness.js, check-weight-loss-copy.js,
+      check-whatsapp-route.js, check-widget-diaries.js - see the evidence
+      file's own forward note for the full list.
 - [x] 1.3 Sweep all pages for the McCanns Sandringham postcode error
       (CH49 1SX appearing anywhere; correct is L17 4JP). Done 2026-08-04.
       Repo, repo history and live site all clean; correct L17 4JP throughout.

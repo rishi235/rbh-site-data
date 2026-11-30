@@ -1,0 +1,117 @@
+Item 4.15 quality pass (twenty-ninth re-verification) - Tiffenbergs Chemist Aintree
+Date: 2026-11-30
+Run: Sonnet 5, Cowork scheduled run, audit-backlog-worker
+
+PURPOSE
+Close a fresh-angle gap flagged by the twenty-eighth pass's own forward note
+(2026-11-29, check-nap.js injection): of 35 non-network checkers, 19 had never
+been named against item 4.15 specifically. This pass takes
+tools/check-opening-hours.js from that list - the single highest-value
+checker left untested on this item, given the locked-door risk it guards
+against and that tiffenbergs_longmoor is one of only seven branches in the
+estate with a genuine lunch-split day.
+
+BASELINE
+sha256(branches.json) = a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  - matches the standing anchor used by every recent pass.
+sha256(gbp-packs/tiffenbergs-aintree.md) = 59d288c1c32920c05bc9b12479ec2bc8970ffa5639977ccee10ec9be9046811b
+git status --porcelain modules branches.json tools gbp-packs compliance:
+  only the pre-existing untracked modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+  debris file, same as every prior pass.
+Full 35-checker non-network suite (every tools/check-*.js except
+check-cdn-pins.js and check-live-hours.js) run individually against the
+tracked repo first: 35/35 exit 0.
+
+SCRATCH SETUP
+`git archive HEAD | tar -x` into the repo's own gitignored
+.scratch_tmp/item-4.15-oh-test/ (confirmed gitignored via `git check-ignore -v`).
+Scratch branches.json sha256-confirmed identical to the tracked repo before
+any edit. check-opening-hours.js run on the untouched scratch copy: clean,
+tiffenbergs_longmoor correctly listed among the seven split-day branches in
+the checker's own NOTE line (mccanns_aigburth, mccanns_sandringham,
+smartts_bootle, hirshmans_ainsdale, colemanleigh_liverpool,
+gordonshorts_crosby, tiffenbergs_longmoor).
+
+INJECTION
+tiffenbergs_longmoor's Monday-Friday afternoon session closing time changed
+from "14:00"/18:00 to "14:00"/19:00 in the scratch branches.json only (one
+field, via a Python json.load/dump edit, pre-edit backup kept as
+branches.json.preinjection.bak).
+
+RESULT: CAUGHT cleanly, first attempt, exit 1, 36 failures. Rule 10 named
+all eleven generated service-family pages plus the switch page by filename,
+quoting both the page's JSON-LD (Monday-Friday 14:00-18:00) and the edited
+data (Monday-Friday 14:00-19:00) on every one:
+  modules/service/pages/{contraception,earache-treatment,impetigo-treatment,
+  insect-bite-treatment,pharmacy-first,shingles-treatment,sinusitis-treatment,
+  sore-throat-treatment,travel-clinic,uti-treatment,weight-loss-clinic}
+  -tiffenbergs-aintree.html
+  modules/switch/pages/switch-prescriptions-tiffenbergs-aintree.html
+
+RESTORE: scratch branches.json overwritten from branches.json.preinjection.bak,
+sha256-reconfirmed identical to the tracked anchor (a547c26f...2360b9).
+check-opening-hours.js re-run: clean again.
+
+NEGATIVE CONTROL
+fishlocks_ainsdale's Monday-Friday opening time changed the same way (08:45
+to 09:15), tiffenbergs_longmoor untouched. FAILed correctly: 44 failures, all
+naming only Fishlocks Ainsdale's own pages (modules/branch/pages/pharmacy-
+fishlocks-ainsdale.html and modules/switch/pages/switch-prescriptions-
+fishlocks-ainsdale.html). A case-insensitive grep for "tiffen" across the
+full failure output returned exactly one line, the checker's own static NOTE
+listing the seven split-day branches - not a FAIL attribution - confirming no
+misattribution onto item 4.15's own branch.
+
+Restored again from branches.json.preinjection.bak, sha256-reconfirmed
+identical. check-opening-hours.js re-run: clean.
+
+TRACKED REPO
+Confirmed untouched throughout: sha256(branches.json) unchanged at every
+checkpoint; `git status --porcelain modules branches.json tools gbp-packs
+compliance` showed only the same pre-existing goldenbak debris file before
+and after. Full 35-checker non-network suite re-run on the tracked repo
+afterwards: 35/35 exit 0.
+
+SCRATCH CLEANUP
+`rm -rf .scratch_tmp/item-4.15-oh-test` failed per-file with "Operation not
+permitted" across the extracted tree, the same chronic sandbox unlink
+restriction many prior passes on other items have recorded. Left in place as
+debris under the gitignored .scratch_tmp/ (reconfirmed via `git check-ignore
+-v`, no effect on `git status`); branches.json inside it reconfirmed
+sha256-identical to the tracked repo's own copy (a547c26f...2360b9) before
+being left.
+
+LIVE HALF
+Claude in Chrome: tabs_context_mcp returned "Claude in Chrome is not
+connected" this run (checked once, having already confirmed it for step 3's
+answer pickup). As a read-only substitute, used this run's own
+audits/live-hours-check-2026-11-30.json (already produced earlier today by
+the scheduled task's non-browser GET sweep, same convention as
+tools/check-live-hours.js - GET only, nothing clicked, typed or submitted).
+That sweep covers only tiffenbergschemist.co.uk's homepage for this branch
+(not contact-us.html or the switch page): the published hours snippet reads
+Monday-Friday 9:00am-6:00pm (closed 1-2pm), Saturday and Sunday Closed -
+matching branches.json exactly. No locked-door fault on the page actually
+swept. Live-read coverage for item 4.15 remains partial for this pass
+(homepage only); contact-us.html and the switch page are not re-confirmed
+live this run.
+
+CONCLUSION
+NO IN-REPO DEFECT FOUND. check-opening-hours.js is now proven by direct
+injection against item 4.15's own branch record on both the catch and
+negative-control side, closing the largest single remaining gap identified
+by the 28th pass's forward note. NO NEW QUESTION RAISED. QUESTIONS.json
+unchanged: 153 total, 4 open (Q149, Q151, Q152, Q153), none specific to this
+item.
+
+FORWARD NOTE for the next pass on this item: of the 35 non-network checkers,
+the following have still never been named against item 4.15 specifically:
+check-address-region.js, check-booking-routes.js, check-branch-links.js,
+check-editor-snapshot.js, check-fragment-targets.js, check-page-coverage.js,
+check-pharmacy-first-safety-net.js, check-pharmacy-first-symptoms.js,
+check-seo-keywords.js, check-seo-lengths.js, check-seo-pattern.js,
+check-seo-sheets.js, check-service-links.js, check-switch-copy.js,
+check-weebly-furniture-freshness.js, check-weight-loss-copy.js,
+check-whatsapp-route.js, check-widget-diaries.js (18 remaining, down from 19;
+check-opening-hours.js now proven and removed from the list; check-nap.js
+was removed by the preceding, 28th pass).
