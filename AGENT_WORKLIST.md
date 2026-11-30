@@ -28486,6 +28486,75 @@ QUALITY PASS 2026-11-28 (unattended scheduled run, twenty-seventh pass on
       unchanged at 150 total, 1 open (Q149, unrelated to this item). Files
       changed: AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md (this run's
       entry).
+Quality pass 2026-11-30 (twenty-eighth, unattended scheduled run, Cowork
+sandbox): item 4.3 (Hirshmans) was done by an earlier run this same day, so
+this run's own item-selection script re-derived the least-recently-touched
+non-blocked, non-out-of-rotation completed item from scratch (parsing every
+`- [x]`/`- [ ]` block in this file for its latest valid date, excluding the
+three malformed date substrings and the seven standing out-of-rotation
+items) rather than trusting a cached answer; 4.4 and 4.5 tied at
+2026-11-28, lowest-item-number tiebreak selected 4.4 again.
+REPO HALF: branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, matching
+the standing anchor, unchanged throughout. gbp-packs/scorah-bramhall.md read
+in full and cross-checked fact by fact against branches.json: address,
+phone, hours (Monday to Friday 9:00am to 6:00pm, Saturday 9:00am to
+1:00pm, Sunday closed, no lunch closure for this branch), review link,
+pfLink and whatsapp number all agree; serviceAreaList (Bramhall, Cheadle
+Hulme, Handforth, Poynton) matches the description, services section and
+Post B catchment list exactly, with Hazel Grove correctly absent from that
+list (per Q71) and present only in the separate sister-branch sentence;
+hasApp is false and no page of the pack mentions an app; the bank-holiday
+note still reads the dates from branches.json at paste time rather than
+retyping them, so it cannot drift.
+Full 35-checker non-network suite (excl. check-cdn-pins.js and
+check-live-hours.js, same standing scratch-copy exclusions as every prior
+pass on this item) run fresh on a disposable `git archive HEAD` scratch
+copy in the outputs mount: 35/35 clean both before and after this run's
+injection work, confirming no regression anywhere in the estate.
+NEW CHECKER PROVEN FOR THIS BRANCH: check-jsonld.js had never been
+injection-tested against this specific branch (absent from the 23-checker
+list the 2026-11-28 pass counted). Target:
+modules/service/pages/contraception-scorah-bramhall.html, chosen because
+this branch carries a live NHS contraception widget and the page's JSON-LD
+block had not been read by name on this item before. Three cases, each
+restored and sha256-reconfirmed identical to baseline
+(db3329e463d5a0a64e7aaf9b3567b3af44d3b68c6f98920066bd997fb81a43b3) before
+the next: (1) TELEPHONE - "telephone" swapped from this branch's own
+"0161 439 3744" to the sister Hazel Grove branch's "01625 872267" - CAUGHT
+first attempt, naming the page and both the wrong and correct numbers; (2)
+@TYPE - "Pharmacy" changed to "MedicalBusiness" - CAUGHT first attempt,
+naming the page and restating the standing rule that Pharmacy is the
+required subtype; (3) POSTCODE - "SK7 3LQ" changed to Hirshmans Ainsdale's
+"PR8 3HW" - CAUGHT first attempt, naming the page and both postcodes. A
+benign control (trailing double space appended inside the
+`hero-help-row` div, touching no checked field) passed clean across all 35
+checkers, confirming the three catches were genuine rule hits and not
+noise from the scratch method. Guard coverage for item 4.4 now 24 of 37
+checkers proven by injection (up from 23; check-jsonld.js now counted
+explicitly). Scratch directory deleted from the outputs mount after use;
+tracked repo confirmed untouched throughout (`git status --porcelain --
+branches.json tools modules gbp-packs` showed only the same single
+pre-existing untracked debris file already on record,
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak).
+ANSWER PICKUP cross-check (this run): QUESTIONS.json confirmed 151 total,
+2 open (Q149 item 2.2 since 2026-11-24, Q151 item 6.1 since 2026-11-29),
+neither related to this item. Portal feedback fetch via Claude in Chrome
+failed this run ("not connected", same as this run's own step 3), so no
+answer check against the portal was possible; logged and carried on per
+the procedure, no other route attempted.
+LIVE HALF: not attempted this pass. Claude in Chrome was unreachable (see
+above); the built-in browser pane was tried as a read-only alternative for
+the five standing URLs but its first navigate call required a one-time
+site-access grant for scorah-chemists.co.uk that nobody was present to
+approve on this unattended run, so it was abandoned rather than left
+waiting on an approval that could not arrive. Live-read coverage for this
+branch and the standing Q43 live-copy gaps (profile-website 404, Post B
+switch-page mojibake, Posts C/D footer region mismatch) stand unchanged
+from the 2026-11-22 pass.
+No new in-repo defect found, no new question raised; QUESTIONS.json
+unchanged at 151 total, 2 open (Q149, Q151, both unrelated to this item).
+Files changed: AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md (this
+run's entry).
 - [x] 4.5 Scorah Chemists Hazel Grove pack. Done 2026-08-04. gbp-packs/
       scorah-hazel-grove.md. Facts from branches.json; same service set as
       Bramhall (BP checks, contraception, PF, weight loss, travel). Paster
