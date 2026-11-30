@@ -1,0 +1,82 @@
+Item 3.2/3.3 (Fishlocks Ainsdale and Eccleston pair, tracked under the "3.2
+Scorah Chemists" worklist header owing to a long-standing item-numbering
+quirk this and many prior quality passes have continued rather than
+re-litigated) - 32nd quality pass, 2026-11-30 (Cowork scheduled run).
+
+FRESH ANGLE: the 31st pass (2026-11-29) recorded two checkers still untried
+against this item: tools/check-gbp-pharmacy-first.js and
+tools/check-pharmacy-first-eligibility.js. This pass closes the second one,
+specifically its rule 12 (the Pharmacy First OVERVIEW page's per-condition
+tile ageNote), and specifically against the Eccleston half of the pair -
+the Ainsdale half's overview page had already been proven against rule 12
+under a separate worklist item (2.1) on 2026-09-06, but Eccleston's own
+overview page, pharmacy-first-fishlocks-eccleston.html, had not been
+injection-tested against rule 12 under either item.
+
+BASELINE: branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 (standing
+anchor, unchanged throughout). Full 35-checker non-network suite (all
+tools/check-*.js excluding check-cdn-pins.js and check-live-hours.js) run
+directly against the tracked repo before any change: 35/35 exit 0.
+
+Baseline read of pharmacy-first-fishlocks-eccleston.html's condition-grid
+confirmed all seven tiles correct and verbatim-matching their pinned
+ageNote strings: UTI "Women aged 16 to 64", Sore throat "Age 5 and over",
+Sinusitis "Age 12 and over", Earache "Age 1 to 17", Impetigo "Age 1 and
+over", Shingles "Age 18 and over", Infected insect bite "Age 1 and over".
+
+METHOD: scratch copy via `git archive HEAD | tar -x` into a throwaway /tmp
+directory; tracked repo never opened for writing. Target file's sha256
+confirmed identical to the tracked repo before editing
+(72af9d0943eaf8b847198352f1d0ba7079c3749faaa0aa2baf7565453add58a5).
+
+INJECTION (rule 12): in the scratch copy, changed the Shingles tile's age
+span from "Age 18 and over" to "Age 16 and over" (16 is not the NHS
+shingles cohort; 18 is). CAUGHT, first attempt, exit 1, two failures:
+  - overview tile for "Shingles" states "Age 16 and over", but the pinned
+    ageNote is "Age 18 and over" (rule 12, verbatim mismatch)
+  - overview tile for "Shingles" states age 16 which is not in the NHS
+    criteria for shingles (18) (rule 12, stray-age sweep)
+
+RESTORED: byte copy from the pristine tracked original; sha256
+reconfirmed identical; re-run clean, exit 0.
+
+NEGATIVE CONTROL: appended ", call ahead if you can." to the Shingles
+tile's own description span (an unrelated, compliant cosmetic edit inside
+the very same tile, not just elsewhere on the page) - ran clean, exit 0,
+confirming the catch was specific to the age content and not merely to
+touching that tile at all.
+
+RESTORED again; full 35-checker non-network suite re-run on the restored
+scratch copy: 35/35 exit 0, no new warnings. Scratch directory deleted
+after use.
+
+TRACKED REPO VERIFICATION: `git status --porcelain -- branches.json tools
+modules core gbp-packs compliance` showed only the one standing
+pre-existing untracked debris file
+(modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak,
+unrelated, present on every recent pass). branches.json sha256 and the
+target page's own sha256 both unchanged throughout. A stray
+`.git/index.lock` appeared mid-run as the chronic Cowork-sandbox-mount
+side effect already documented in INCIDENT-2026-11-16-sandbox-unlink-blocked.md
+and in dozens of prior AGENT_LOG.md entries; cleared by the established
+rename-not-delete convention
+(.git/index.lock.cleared-cowork-20261130T103446Z, left in place as debris).
+
+NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach.
+check-pharmacy-first-eligibility.js itself was not edited (read only).
+
+Guard coverage for item 3.2/3.3 now extends to 36 of 37 checkers proven by
+direct injection (or, for check-pharmacy-first-eligibility.js specifically,
+both halves of the branch pair now separately proven under rule 12).
+tools/check-gbp-pharmacy-first.js remains the one checker never
+injection-tested specifically against this item's own files
+(gbp-packs/fishlocks-ainsdale.md / fishlocks-eccleston.md), and is the
+clear next target for a future pass on this item.
+
+LIVE HALF: not attempted. Claude in Chrome's reachability is unknown at
+the time of this pass (not separately re-checked this run since the
+pickup attempt already covers it); not material to a finding proved
+entirely in-repo by injection.
+
+NO NEW QUESTION RAISED.

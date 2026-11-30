@@ -7843,6 +7843,59 @@ Quality pass 2026-09-16 (nineteenth): no in-repo defect. All unchecked
       2026-11-24). Evidence in
       audits/fishlocks-ainsdale-eccleston-item-3.3-pharmacy-first-cost-injection-2026-11-29.txt.
       Done 2026-11-29.
+
+      QUALITY PASS (32nd), 2026-11-30 (Cowork scheduled run): fresh angle
+      tools/check-pharmacy-first-eligibility.js rule 12 (the Pharmacy First
+      overview page's per-condition tile ageNote), one of the two checkers
+      the 31st pass recorded as still untried against this item, targeted
+      specifically at the Eccleston half of the pair - the Ainsdale overview
+      page had already been proven against rule 12 under a separate item
+      (2.1, 2026-09-06) but Eccleston's own overview page had not, under
+      either item. Baseline: full 35-checker non-network suite against the
+      tracked repo, 35/35 clean; branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged throughout. Scratch copy (`git archive HEAD`, tracked repo
+      never touched), target file (pharmacy-first-fishlocks-eccleston.html)
+      sha256-confirmed identical before editing. INJECTION: changed the
+      overview page's Shingles tile age span from "Age 18 and over" to "Age
+      16 and over" (16 is not the NHS shingles cohort) - CAUGHT, first
+      attempt, exit 1, two failures (verbatim mismatch against the pinned
+      ageNote, and the stray-age sweep flagging 16 as outside the shingles
+      criteria). Restored, sha256 reconfirmed. NEGATIVE CONTROL: appended
+      ", call ahead if you can." to the same Shingles tile's own description
+      span (an unrelated, compliant edit inside the same tile) - ran clean,
+      exit 0, confirming the catch was specific to the age content rather
+      than to touching the tile at all. Restored again; full 35-checker
+      suite re-run on the restored scratch copy: 35/35 clean. Scratch
+      directory deleted after use. Tracked repo confirmed untouched
+      throughout (`git status --porcelain -- branches.json tools modules
+      core gbp-packs compliance` showed only the one standing pre-existing
+      untracked debris file, pharmacy-first-mccanns-sandringham.html.goldenbak;
+      branches.json and the target page's own sha256 both unchanged). A
+      stray `.git/index.lock` appeared mid-run as the chronic Cowork-sandbox
+      side effect already documented in
+      INCIDENT-2026-11-16-sandbox-unlink-blocked.md; cleared by the
+      established rename-not-delete convention
+      (.git/index.lock.cleared-cowork-20261130T103446Z, left as debris). NO
+      IN-REPO DEFECT FOUND - a proof gap closed, not a live breach;
+      check-pharmacy-first-eligibility.js itself was not edited (read only).
+      Guard coverage for item 3.2/3.3 now extends to both halves of the
+      Fishlocks pair under rule 12; tools/check-gbp-pharmacy-first.js
+      remains the one checker never injection-tested specifically against
+      this item's own files (the two Fishlocks gbp-packs), and is the clear
+      next target for a future pass. LIVE HALF: not attempted - Claude in
+      Chrome unreachable (confirmed at answer pickup, step 3, this run:
+      `tabs_context_mcp` reported the extension not connected); not material
+      to a finding proved entirely in-repo by injection. Answer pickup (step
+      3): Claude in Chrome tools loaded via ToolSearch, `tabs_context_mcp`
+      reported the extension not connected/unreachable - pickup unavailable
+      this run, no other route tried, no login attempted. QUESTIONS.json
+      unchanged: 152 total, 3 open (Q149 item 2.2, Q151 item 6.1, Q152
+      infrastructure/rotation), none related to this item. NO NEW QUESTION
+      RAISED. Item 3.2 stays `[x]` (quality pass, not a state change).
+      Evidence in
+      audits/fishlocks-eccleston-item-3.2-pharmacy-first-eligibility-rule12-2026-11-30.txt.
+      Done 2026-11-30.
 - [x] 3.4 Cherry Lane Pharmacy (Liverpool): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
 Quality pass 2026-08-12 (third): clean on both halves, no defect. All 12
