@@ -10994,6 +10994,53 @@ the list). NO NEW QUESTION RAISED. Item 3.5 stays `[x]` (quality pass, not a
 state change). Full detail in audits/hirshmans-ainsdale-item-3.5-quality-
 pass-2026-11-29-thirtythird.txt. Done 2026-11-29.
 
+Quality pass 2026-11-30 (thirty-fourth, Cowork scheduled run, 11:42Z
+pickup, immediately after the same-day run that picked item 3.4): picked
+via the standing rotation convention, independently re-derived (own Python
+parse validating every date substring as a real calendar date): 40 items
+eligible after excluding the out-of-rotation set and the three [BLOCKED]
+lines, 16 tied oldest at 2026-11-29 (3.4 having already moved to today
+earlier the same day); lowest-numbered of the 16 is 3.5. Fresh angle:
+tools/check-em-dashes.js, never explicitly injection-tested against this
+item across the prior 33 passes. Baseline: full 35-checker non-network
+suite 35/35 exit 0 on the live repo, branches.json sha256 unchanged
+(a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9). Scratch
+copy via `git archive HEAD`, sha256-matched to the live repo before any
+injection; tracked repo never opened for writing. Two injections across two
+file types, each restored by byte copy and sha256-reconfirmed before the
+next: (1) modules/service/pages/earache-treatment-hirshmans-ainsdale.html
+hero-sub sentence, em dashes added either side of "where treatment is
+right" - CAUGHT first attempt, exact file, line and dash type named; (2)
+gbp-packs/hirshmans-ainsdale.md business description, full stop after
+"Southport" replaced with an em dash - CAUGHT first attempt, exact file,
+line and character named. NEGATIVE CONTROL: same pack line edited with a
+benign dash-free insertion instead - ran clean, exit 0, confirming the
+catches were dash-specific. Full 35-checker suite re-run on the restored
+scratch copy after both restores: 35/35 exit 0, matching the pre-injection
+baseline. Live repo's own branches.json and both touched files confirmed
+byte-unchanged throughout (`git status --porcelain` empty bar the one
+pre-existing unrelated untracked McCanns Sandringham .goldenbak debris
+file). NO IN-REPO DEFECT FOUND: check-em-dashes.js already correctly
+protects this branch's pages and GBP pack against em/en dashes in public
+copy, across two different file types. LIVE HALF: Claude in Chrome
+reachable this pass; the earache page read live, 200, matching the
+generator exactly, no em or en dash in its own copy. The site-wide footer's
+opening-hours clause still renders en dashes instead of plain hyphens - not
+a new finding, already recorded under hirshmans_ainsdale in
+tools/build-weebly-furniture-checklist.js since this item's own twentieth
+quality pass (2026-10-14) and reconfirmed 2026-10-20 (item 5.1); re-observed
+unchanged, still awaiting a Weebly repaste, nothing new to raise.
+QUESTIONS.json checked at pickup and at close: 3 of 152 open (Q149 item
+2.2, Q151 item 6.1, Q152 infrastructure/rotation), none pertain to this
+item. Running list of checkers never explicitly injection-tested against
+this item, now 5: check-fragment-targets.js, check-gbp-pharmacy-first.js,
+check-page-coverage.js, check-url-scheme.js,
+check-weebly-furniture-freshness.js (check-em-dashes.js now tested, off the
+list; the last remains network-dependent). NO NEW QUESTION RAISED. Item 3.5
+stays `[x]` (quality pass, not a state change). Full detail in
+audits/hirshmans-ainsdale-item-3.5-quality-pass-2026-11-30-thirtyfourth.txt.
+Done 2026-11-30.
+
 
 - [x] 3.6 McCanns Chemist (Aigburth and Sandringham): same treatment. Done
       2026-08-04. 24 pages, 0 mismatches.
