@@ -1,0 +1,160 @@
+Item 3.4 (Cherry Lane Pharmacy, Walton) - thirty-third quality pass
+Date: 2026-11-30
+Checker under test: tools/check-pharmacy-first-cost.js (never previously proven
+by injection against this item; named only in "never tried" lists by the
+thirtieth through thirty-second passes)
+
+BASELINE
+--------
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(standing anchor, unchanged).
+Full 35-checker non-network suite (all tools/check-*.js excluding
+check-cdn-pins.js and check-live-hours.js) run directly against the tracked
+repo before any change: 35/35 exit 0.
+check-pharmacy-first-cost.js baseline output: 112 Pharmacy First pages, 16 GBP
+packs, 6 branch landing pages (6 advertising Pharmacy First) - all clean.
+
+METHOD
+------
+Scratch copy via `git archive HEAD | tar -x` into
+/sessions/.../outputs/scratch_item34_pfcost (this session's own outputs-mount
+scratch area), tracked repo never opened for writing. Target files sha256-
+confirmed identical to the tracked repo before each edit:
+  modules/service/pages/pharmacy-first-cherry-lane-walton.html:
+    15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20
+  gbp-packs/cherry-lane-walton.md:
+    9a9f78524f88255ceaa701b13dbcb5bdda20bc049e7acf0467f6d4d13adb599f
+
+INJECTION 1 (rule 4, cost qualifier, on Cherry Lane's own service page)
+-------------------------------------------------------------------------
+Changed the hero pill on modules/service/pages/pharmacy-first-cherry-lane-
+walton.html from "Free NHS service at your local Walton pharmacy" to
+"Low-cost NHS service at your local Walton pharmacy".
+RESULT: CAUGHT, first attempt, exit 1, one failure naming the exact file and
+quoting "Low-cost" as a phrase that prices a service that is free at the
+point of use (rule 4).
+RESTORED by byte copy from the pristine tracked original; sha256 reconfirmed
+identical.
+
+NEGATIVE CONTROL 1
+-------------------
+Same line, benign edit instead: "Free NHS service at your local Walton
+pharmacy" -> "Free NHS service at your friendly local Walton pharmacy".
+RESULT: ran clean, exit 0, confirming the catch above was specific to the
+cost-qualifier content, not to touching that line at all.
+RESTORED by byte copy; sha256 reconfirmed identical.
+
+INJECTION 2 (rule 6, free claim, on Cherry Lane's own GBP pack - first
+attempt, single sentence)
+-------------------------------------------------------------------------
+Stripped "free" from Post A's own Pharmacy First claim sentence only:
+"Pharmacy First is a free NHS service at Cherry Lane Pharmacy in Walton" ->
+"Pharmacy First is an NHS service at Cherry Lane Pharmacy in Walton".
+RESULT: ran clean, exit 0 - NOT caught. Diagnosed by reimplementing the
+checker's own packBlocks/sentences/namesPharmacyFirst logic against this
+pack directly (see below): the pack names Pharmacy First and calls it free
+in THREE separate sentences across three different blocks ("## 2. Business
+description" - "We offer three free NHS services: Pharmacy First..."; "## 3.
+Services" - "NHS Pharmacy First: free NHS assessment..."; "### Post A" -
+"Pharmacy First is a free NHS service..."). Rule 6 tests the AGGREGATE of
+all pfClaimSentences joined together (pfClaimText), by design, not sentence
+by sentence - its own comment says the pack must call the service free
+"somewhere", which is a deliberately looser test than rule 8's (blood
+pressure) sentence-scoped one. Editing one of the three sentences correctly
+leaves the aggregate claim intact, because the pack genuinely still states
+it twice more elsewhere. This is the rule working as designed, not a gap:
+confirmed by listing all six pfClaimSentences this pack contributes
+(diagnostic script output recorded below), three of which carry "free" and
+three of which do not (coverage/method sentences with no cost content).
+RESTORED by byte copy; sha256 reconfirmed identical.
+
+Diagnostic listing (pfClaimSentences for gbp-packs/cherry-lane-walton.md,
+baseline, via a standalone reimplementation of the checker's own block/
+sentence/namesPharmacyFirst functions - read only, no checker code edited):
+  0. "The Pharmacy First overview embed caveat is cleared..." (no free/cost
+     content - a paster status note, correctly contributes nothing either way)
+  1. "We offer three free NHS services: Pharmacy First..." (carries "free")
+  2. "- NHS Pharmacy First: free NHS assessment and, where appropriate,
+     treatment..." (carries "free")
+  3. "### Post A - Pharmacy First See a pharmacist, not a waiting list" (no
+     free/cost content)
+  4. "Pharmacy First is a free NHS service at Cherry Lane Pharmacy in
+     Walton" (carries "free" - the one edited in this failed first attempt)
+  5. "Our pharmacists can assess and, where appropriate, treat seven common
+     conditions..." (no free/cost content - condition list only)
+
+INJECTION 3 (rule 6 and rule 8, isolating the real trigger - all three
+free-bearing sentences stripped in the same pack)
+-------------------------------------------------------------------------
+Stripped "free" from all three sentences that carry it (1, 2 and 4 above):
+  "three free NHS services" -> "three NHS services"
+  "NHS Pharmacy First: free NHS assessment" -> "NHS Pharmacy First: NHS
+    assessment"
+  "Pharmacy First is a free NHS service" -> "Pharmacy First is an NHS
+    service"
+RESULT: CAUGHT, first attempt with the corrected scope, exit 1, two
+failures: rule 6 naming gbp-packs/cherry-lane-walton.md and stating the
+pack never calls Pharmacy First free; and rule 8 naming the same file,
+firing on the same edited "three NHS services" sentence because that
+sentence is also this pack's blood-pressure free claim (the sentence lists
+Pharmacy First, blood pressure and contraception together) - confirming
+rule 8's own sentence-scoped design catches a claim lost inside a run-on
+sentence that rule 6's aggregate test alone would have let through if rule 8
+did not exist.
+RESTORED by byte copy; sha256 reconfirmed identical for both files.
+
+NEGATIVE CONTROL 2
+-------------------
+Restored pack, then a benign edit inside the same Post A block, same
+sentence boundary as injection 2/3, but not touching any cost or free
+wording: "See a pharmacist, not a waiting list." -> "See a pharmacist, not a
+long waiting list."
+RESULT: ran clean, exit 0, confirming the catches above were specific to
+the free-claim wording, not to editing that block at all.
+RESTORED by byte copy; sha256 reconfirmed identical.
+
+FULL SUITE, FINAL
+------------------
+Full 35-checker non-network suite re-run on the restored scratch copy:
+35/35 exit 0. Tracked repo confirmed untouched throughout: `git status
+--porcelain -- branches.json tools modules core gbp-packs compliance` showed
+only the standing pre-existing untracked debris file
+(modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak,
+unrelated, present on every recent pass); branches.json and both target
+files' sha256 all unchanged. Scratch directory deleted after use.
+
+LIVE HALF (Claude in Chrome, read-only, single tab, nothing clicked/typed/
+submitted, closed after use)
+-------------------------------------------------------------------------
+www.cherrylanepharmacy.co.uk/pharmacy-first-cherry-lane-walton.html read
+live, 200. Title "Pharmacy First at Cherry Lane Pharmacy, Walton" matches
+the generator exactly. Free claim present multiple times ("Free NHS
+service", "free NHS Pharmacy First service", "no charge to be seen"); no
+cost qualifier or price found anywhere on the visible page text. The known
+Q36 footer mailbox typo (pharmacy.FA226@mhs.net) is present again - a tenth
+or later confirmed occasion, unchanged, no new finding. Answer-pickup check
+earlier this run found the portal feedback endpoint still behind a
+Cloudflare Access login wall with no stored session (unrelated to this
+public page, which loaded normally); not re-attempted for this item.
+
+RESULT
+------
+NO IN-REPO DEFECT FOUND. A proof gap closed (check-pharmacy-first-cost.js
+now proven by injection against item 3.4, rules 4, 6 and 8 specifically),
+and the actual sensitivity threshold of rule 6 understood and recorded
+(aggregate-across-the-pack, not per-sentence, confirmed correct by design
+rather than reported as a gap). Checkers remaining genuinely untried
+against item 3.4 after this pass: check-editor-snapshot.js,
+check-fragment-targets.js, check-gbp-pharmacy-first.js,
+check-page-coverage.js, check-uk-spelling.js (already proven on the
+thirty-second pass, kept here only for cross-reference), check-url-
+scheme.js, check-weebly-furniture-freshness.js. Correcting: check-uk-
+spelling.js was proven on the thirty-second pass (2026-11-29), so the
+genuinely-untried list going forward is: check-editor-snapshot.js,
+check-fragment-targets.js, check-gbp-pharmacy-first.js,
+check-page-coverage.js, check-url-scheme.js,
+check-weebly-furniture-freshness.js (six remaining, the last of which is
+network-dependent).
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 152 total, 3 open (Q149,
+Q151, Q152), none related to item 3.4.

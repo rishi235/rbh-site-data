@@ -9701,6 +9701,68 @@ unchanged, 151 total, 2 open (Q149, Q151), neither related to this item, no
 new question raised. Item 3.4 stays [x] (quality pass, not a state change).
 Evidence: audits/cherry-lane-walton-item-3.4-uk-spelling-quality-pass-
 2026-11-29-thirtysecond.txt.
+Quality pass 2026-11-30 (thirty-third, Cowork scheduled run): REPO HALF
+CLEAN, LIVE HALF CLEAN, NO IN-REPO DEFECT, NO NEW QUESTION. branches.json
+sha256 confirmed unchanged (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27
+c03684fac12360b9). Full 35-checker non-network suite run directly against
+the tracked repo before any change: 35/35 exit 0. FRESH ANGLE: closed the
+one checker the thirty-second pass's own corrected list left genuinely
+untried against this item, tools/check-pharmacy-first-cost.js (rules 4, 6
+and 8). METHOD: scratch copy via `git archive HEAD | tar -x`, tracked repo
+never opened for writing. INJECTION 1: Cherry Lane's own service page hero
+pill changed from "Free NHS service at your local Walton pharmacy" to
+"Low-cost NHS service at your local Walton pharmacy" - CAUGHT, first
+attempt, exit 1, naming the exact file and the cost-qualifier phrase (rule
+4). NEGATIVE CONTROL 1: the same line edited with a benign addition
+("friendly") instead ran clean, exit 0. INJECTION 2: stripped "free" from
+just one of Cherry Lane's own GBP pack's three Pharmacy-First-naming
+sentences that carry it (Post A's own claim sentence) - ran clean, exit 0,
+NOT caught on the first attempt. Diagnosed by reimplementing the checker's
+own block/sentence logic directly against the pack: it names and calls
+Pharmacy First free in three separate sentences across three different
+blocks, and rule 6 tests the AGGREGATE of all of them, by design, not
+sentence by sentence, so the other two surviving "free" mentions correctly
+covered the edit. This is the rule working as intended, not a gap.
+INJECTION 3: stripped "free" from all three of those sentences in the same
+pack - CAUGHT, first attempt, exit 1, two failures: rule 6 (the pack never
+calls Pharmacy First free anywhere) and rule 8 (one of the three edited
+sentences is also this pack's blood-pressure free claim, a run-on listing
+all three NHS services together, confirming rule 8's own sentence-scoped
+design catches a claim rule 6's aggregate test alone would have missed).
+NEGATIVE CONTROL 2: the same Post A block edited with a benign wording
+change instead ran clean, exit 0. Restored by byte copy throughout; sha256
+reconfirmed identical to the originals after every round
+(pharmacy-first-cherry-lane-walton.html:
+15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20;
+cherry-lane-walton.md:
+9a9f78524f88255ceaa701b13dbcb5bdda20bc049e7acf0467f6d4d13adb599f). Full
+35-checker suite re-run on the restored scratch copy: 35/35 exit 0. Tracked
+repo confirmed untouched throughout (`git status --porcelain` on
+branches.json/tools/modules/core/gbp-packs/compliance showed only the
+standing untracked pharmacy-first-mccanns-sandringham.html.goldenbak
+debris); branches.json and both target files' sha256 unchanged. Scratch
+directory deleted after use. LIVE HALF (Claude in Chrome, read-only, single
+tab, nothing clicked/typed/submitted, closed after use): Cherry Lane's own
+Pharmacy First page read live, 200, title and content matching the
+generator exactly, free claim present multiple times, no cost qualifier or
+price anywhere on the page. The known Q36 footer mailbox typo
+(pharmacy.FA226@mhs.net) is present again, unchanged, no new finding. The
+portal feedback endpoint (separate from this public page) remained behind
+a Cloudflare Access login wall with no stored session, logged and not
+pursued further per the procedure. NO IN-REPO DEFECT FOUND - a proof gap
+closed and rule 6's real sensitivity threshold (aggregate across the pack,
+not per-sentence) understood and recorded rather than mistaken for a
+failed catch. Guard coverage for item 3.4 now extends to
+check-pharmacy-first-cost.js by direct injection; six checkers remain
+genuinely untried against this item (check-editor-snapshot.js,
+check-fragment-targets.js, check-gbp-pharmacy-first.js,
+check-page-coverage.js, check-url-scheme.js,
+check-weebly-furniture-freshness.js, the last of which is
+network-dependent). QUESTIONS.json unchanged: 152 total, 3 open (Q149,
+Q151, Q152), none related to this item, no new question raised. Item 3.4
+stays [x] (quality pass, not a state change). Evidence:
+audits/cherry-lane-walton-item-3.4-pharmacy-first-cost-quality-pass-
+2026-11-30-thirtythird.txt.
 - [x] 3.5 Hirshmans Chemist (Ainsdale): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches. Quality pass 2026-08-14 (fifth), Done 2026-08-14.
 Quality pass 2026-08-11: all 12 Hirshmans pages re-read from source and clean.
