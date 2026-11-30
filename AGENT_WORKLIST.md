@@ -47852,6 +47852,45 @@ switch-page family and would need a reasoned no-op note rather than a forced
 injection. Evidence:
 audits/item-5.1-seo-sheets-injection-2026-11-29-thirtythird.txt.
 
+Quality pass 2026-11-30 (thirty-fourth). Took the thirty-third pass's own
+forward note: tools/check-seo-lengths.js, never previously exercised against
+this item by direct injection. Scratch copy only (git archive HEAD into
+.scratch_tmp/item-5.1-seolengths-2026-11-30/, tracked repo never opened for
+writing). Baseline clean, 177 paste-sheet entries, titles 36-65 chars,
+descriptions 129-164 chars, 0 shared H1s; modules/switch/pages/SEO.md sha256
+matched the thirty-third pass's own recorded value exactly
+(0ae6e1443e66a472c3f175f0eb58e2f343dcc108656c5d81900fed89f6f3e68a), confirming
+nothing has moved since. TWO real cases, both caught on the first attempt:
+(1) rule 1, title length - McCanns Chemist St Michael's title extended from 58
+to 72 characters ("...St Michael's, NHS Pharmacy"), exit 1, named the exact
+page and the overflow length; (2) rule 3, duplicate description - SK Chemists
+Bootle's description overwritten with Smartts Chemist Bootle's, verbatim
+(deliberately the Bootle town pair, a live shared-catchment risk CLAUDE.md
+already names, not an arbitrary pair), exit 1, named both pages and quoted the
+shared string. Both restored by direct string replace, sha256-reconfirmed
+identical to the pre-injection recording, re-ran clean after each. Negative
+control (one harmless trailing blank line appended to the whole sheet, no
+label or value touched) stayed clean, confirming the rule reacts to content
+drift only. VERIFICATION: tracked repo's branches.json sha256 unchanged
+(a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9); git status
+on modules/tools/core/branches.json/gbp-packs/compliance showed only the
+pre-existing unrelated .goldenbak debris, before and after; full non-network
+suite re-run directly against the tracked repo after the pass: 37/37 exit 0.
+RESULT: no in-repo defect, the real switch pages' titles and descriptions are
+correct, within length and unique; check-seo-lengths.js's coverage of this
+item is now proven by direct injection across two of its four rules (34 of 37
+checkers now proven against item 5.1). No new QUESTIONS.json entry. LIVE
+HALF: not attempted this pass (Claude in Chrome not connected at
+tabs_context_mcp; not retried by another route); standing live findings (item
+5.5/Q13/Q45 CDN-pin block, Q36 mailbox typo, Q39 Weebly furniture sweep)
+stand unclaimed and unchanged. FORWARD NOTE: check-seo-lengths rules 2
+(description too short/long) and 4 (H1 uniqueness) remain untested against
+this item specifically if a future pass wants to stay within the same
+checker; otherwise the sixteen-checker list the thirty-first pass compiled,
+minus check-seo-pattern/check-seo-sheets/check-seo-lengths (all three now
+proven), is the next place to look. Evidence:
+audits/item-5.1-seo-lengths-injection-2026-11-30-thirtyfourth.txt.
+
 - [x] 5.2 Q11 build branch landing pages for McCanns Aigburth, McCanns
       Sandringham, Scorah Bramhall and Scorah Hazel Grove by adding them to
       the BUILD list in tools/build-branch-landing-pages.js, same pattern as

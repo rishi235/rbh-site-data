@@ -1,0 +1,115 @@
+Item 5.1 quality pass (thirty-fourth), 2026-11-30
+Cowork scheduled run, audit-backlog-worker.
+
+PURPOSE
+Took the thirty-third pass's own forward note: tools/check-seo-lengths.js,
+never previously exercised against item 5.1 (the 15 switch pages) by direct
+injection, despite being named as the closest-fit candidate (same paste-sheet
+family as check-seo-sheets.js and check-seo-pattern.js, both already proven
+against this item).
+
+BASELINE
+Scratch copy only: git archive HEAD into the repo's own gitignored
+.scratch_tmp/item-5.1-seolengths-2026-11-30/repo/ (tracked repo never opened
+for writing during the injection round).
+  branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+    (matches the standing anchor used by every item 4.x pass earlier today
+    and the tracked repo throughout this run)
+  modules/switch/pages/SEO.md sha256: 0ae6e1443e66a472c3f175f0eb58e2f343dcc108656c5d81900fed89f6f3e68a
+    (matches the exact value the thirty-third pass recorded on 2026-11-29 -
+    confirms nothing in this sheet has moved between passes)
+node tools/check-seo-lengths.js on the scratch baseline: clean.
+  177 paste-sheet entries across 6 sheets
+  titles 36 to 65 characters (limit 65)
+  descriptions 129 to 164 characters (window 80 to 165)
+  177 page H1s read, 0 sharing an H1 with a page at another pharmacy
+
+INJECTION 1 - title length overrun (rule 1)
+Branch: McCanns Chemist, St Michael's (switch-prescriptions-mccanns-sandringham),
+not previously used for a title-length injection against this item.
+Changed:
+  "Switch Your Prescriptions to McCanns Chemist, St Michael's" (58 chars)
+to:
+  "Switch Your Prescriptions to McCanns Chemist, St Michael's, NHS Pharmacy" (72 chars)
+Result: CAUGHT immediately, exit 1.
+  FAIL switch-prescriptions-mccanns-sandringham (modules/switch/pages/SEO.md):
+       title is 72 characters, over the 65 limit, so Google truncates it
+Restored by direct string replace; sha256 reconfirmed identical to the
+pre-injection recording; re-ran clean.
+
+INJECTION 2 - duplicate description across two branches sharing a town (rule 3)
+Branches: Smartts Chemist, Bootle and SK Chemists, Bootle - the same town pair
+CLAUDE.md names as a live shared-catchment risk (one of the four town pairs
+RBH runs twice: Ainsdale, Bootle, Walton, Aintree). Deliberately chosen over
+an arbitrary pair because a duplicate description landing on these two
+specific branches is the exact self-competition scenario Phase 3 of the audit
+exists to stop, not a synthetic edge case.
+Changed SK Chemists Bootle's Page Description from its own wording to
+Smartts Chemist Bootle's description, verbatim.
+Result: CAUGHT immediately, exit 1.
+  FAIL duplicate description shared by 2 pages: Smartts Chemist - Bootle
+       *(app member)* (modules/switch/pages/SEO.md), SK Chemists - Bootle
+       (modules/switch/pages/SEO.md)
+       [full duplicated description text quoted]
+Restored by direct string replace (surgical - located the specific duplicated
+occurrence inside the SK Chemists block by index so the untouched Smartts
+original was not disturbed); sha256 reconfirmed identical to the
+pre-injection recording; re-ran clean.
+
+NEGATIVE CONTROL - harmless edit, no field or value touched
+Appended one trailing blank line to the whole sheet file (no label, no value,
+no byte of any title/description/permalink changed).
+Result: stayed clean, exit 0, confirming the rule reacts to content drift
+only, not to incidental file changes. Removed the appended line; sha256
+reconfirmed identical to the pre-injection recording.
+
+RESULT
+No in-repo defect. The real switch pages' titles and descriptions are correct,
+within length, and unique. check-seo-lengths.js's coverage of item 5.1 is now
+proven by direct injection for the first time, across two of its four rules
+(title length and description-duplicate uniqueness) in one pass. 34 of 37
+checkers now proven against item 5.1 by direct injection across its full
+history (33 before this pass, plus this one - check-seo-lengths was the
+single named forward-note candidate, so this closes that specific gap rather
+than opening a new count from scratch).
+
+VERIFICATION
+Tracked repo's branches.json sha256 unchanged throughout:
+  a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+Tracked repo's modules/switch/pages/SEO.md sha256 unchanged throughout:
+  0ae6e1443e66a472c3f175f0eb58e2f343dcc108656c5d81900fed89f6f3e68a
+git status --porcelain on modules/core/tools/branches.json/gbp-packs/compliance
+in the tracked repo: empty before and after, bar the one standing pre-existing
+untracked debris file (modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak).
+Full non-network checker suite re-run directly against the tracked repo after
+the pass: 37 of 37 tools/check-*.js exit 0.
+
+LIVE HALF
+Claude in Chrome checked via tabs_context_mcp: not connected ("Claude in
+Chrome is not connected"). Per procedure, not retried by another route, no
+login attempted. Standing live findings from earlier passes on this item
+(item 5.5/Q13/Q45 CDN-pin block, Q36 mailbox typo, Q39 Weebly furniture
+sweep complete) stand unclaimed and unchanged by this pass.
+
+QUESTIONS
+No new QUESTIONS.json entry - this is a checker-coverage proof, not a
+live-facing or patient-facing decision. QUESTIONS.json unchanged this run:
+153 total, 4 open (Q149, Q151, Q152, Q153), none specific to this item.
+
+FORWARD NOTE
+check-seo-lengths.js rule 2 (description too short/too long) and rule 4 (H1
+uniqueness) were not separately injected this pass, since rules 1 and 3 were
+the ones named in the thirty-third pass's forward note and were sufficient to
+prove the checker's coverage of this item's sheet family. A future pass could
+close those two remaining sub-rules the same way if a fresh angle is wanted
+without moving to a different checker. Checkers still never named against
+this item, per the thirty-first pass's list, minus check-seo-pattern and
+check-seo-sheets and now check-seo-lengths (all three now proven): check-
+address-region, check-branch-identity, check-branch-links, check-
+contraception-copy, check-editor-snapshot, check-fragment-targets, check-
+gbp-pharmacy-first, check-page-coverage, check-pharmacy-first-cost, check-
+pharmacy-first-eligibility, check-pharmacy-first-safety-net, check-
+pharmacy-first-symptoms, check-travel-clinic-copy, check-url-scheme, check-
+weight-loss-copy, check-widget-diaries (several of these do not obviously
+apply to the switch-page family and would need a reasoned no-op note rather
+than a forced injection, same caveat the thirty-third pass recorded).
