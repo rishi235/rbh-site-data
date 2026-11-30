@@ -22221,6 +22221,41 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       Evidence:
       audits/tiffenbergs-item-3.12-quality-pass-2026-11-28-twentyninth.txt.
       Done 2026-11-28 (twenty-ninth pass).
+      Quality pass thirtieth, 2026-11-30 (Cowork scheduled run). REPO HALF:
+      branches.json sha256 unchanged (a547c26f...2360b9); full 36-checker
+      non-network suite clean; all 7 generators rebuilt, 215/215 tracked
+      files byte-identical before/after, git status clean bar the one
+      standing .goldenbak debris file. FRESH ANGLE: tools/check-widget-
+      diaries.js, never previously proven by injection against this
+      branch's own widget ids. On a disposable git-archive scratch copy:
+      format (RULE 1, truncated bloodPressure id), crossbrand (RULE 2,
+      contraception id swapped for Gordon Short's), and crossbrand+shared-
+      service together (RULES 2+4, weightLoss id swapped for Gordon
+      Short's pharmacyFirst id) all CAUGHT first attempt; unrelated
+      control (shortCode edit) stayed clean. Guard coverage now 28 of 36.
+      NO IN-REPO DEFECT FOUND. LIVE HALF, FRESH ANGLE: full 12-of-12 H1
+      sweep against the Q44 brand-in-H1 rule (direct HTTP GET, no browser
+      connected this run). Tiffenbergs Aintree shares its seoTown
+      "Aintree" with Clear Chemist Aintree (seo-pattern.js's own Q44
+      section names Aintree as a "fourth shared town" found only when
+      Q44's fix was implemented, after the original three-town answer), so
+      every family-A H1 here must carry "- Tiffenbergs Chemist" per Q44.
+      FINDING: all 8 family-A pages (contraception + the 7 Pharmacy First
+      condition pages) are missing the brand suffix live (e.g. live H1
+      "Sore throat treatment in Aintree" vs the repo's own correct "...
+      - Tiffenbergs Chemist"), while the 3 brandH1 pages (pharmacy-first,
+      travel-clinic, weight-loss-clinic) already match live, since those
+      always carry the brand regardless of Q44. Titles, phone, address,
+      hours, eligibility cohort and JSON-LD all separately confirmed
+      correct on sore-throat-treatment-tiffenbergs-aintree.html. NOT A NEW
+      QUESTION - same already-answered Q44 rollout gap found repeatedly
+      elsewhere for the original three towns, now confirmed complete for
+      this fourth town/branch rather than left as a partial sample.
+      Remedy: Weebly repaste of these 8 pages' H1s. NO IN-REPO DEFECT
+      FOUND, NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 151 total,
+      2 open (Q149, Q151), both unrelated. Evidence:
+      audits/tiffenbergs-item-3.12-quality-pass-2026-11-30-thirtieth.txt.
+      Done 2026-11-30 (thirtieth pass).
 - [x] 3.13 Clear Chemist (Liverpool): same treatment. Done 2026-08-04.
       Quality pass 2026-11-17 (run506), repo half only: full 35-checker suite clean, branches.json sha256 0385b7c2b2bca55d559903f718ad992fec40804a1f3ab1a1db8bac2ffdd527da unchanged. Fresh angle: check-weebly-furniture-freshness.js, never previously named against this item, proven by direct injection into clearchemist_aintree's phone field (caught, restored, negative control on shortCode clean). Guard coverage for 3.13 now covers all 35 non-network checkers. No in-repo defect. See audits/clear-aintree-item-3.13-quality-pass-2026-11-17.txt.
       Quality pass 2026-11-19 (run539, twenty-ninth), repo half only (live half not repeated - item 4.9 re-read clearchemist.co.uk/contact-us just one day earlier, nothing would be added): full 36-checker suite (excludes only check-live-hours.js, network-dependent) clean except the standing CH1 2AB postcode baseline; branches.json sha256 unchanged. Fresh angle: tools/check-cdn-pins.js, run individually clean against this repo before but never proven by direct injection against Clear Chemist Aintree's own pages across 28 prior passes - this session's full (non-shallow) clone let the checker's git-ref resolution actually run. Injected a mismatched/unresolvable ref (@deadbeef1234) into switch-prescriptions-clear-aintree.html's own switch.js pin - caught on both independent rules (pin-matches-generator, ref-resolves-in-git) first attempt. Restored, sha256-reconfirmed identical. Negative control (clearchemist_aintree.shortCode edited, a field this checker ignores) ran clean. Guard coverage for 3.13 now extends to all 36 non-network checkers. No in-repo defect. Step 3 answer pickup: portal feed read, newest entry still Q52 (2026-09-01), no Q139 answer. See audits/clear-aintree-item-3.13-cdn-pins-quality-pass-2026-11-19-twentyninth.txt.

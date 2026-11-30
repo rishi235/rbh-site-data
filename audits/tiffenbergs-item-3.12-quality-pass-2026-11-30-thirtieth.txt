@@ -1,0 +1,191 @@
+Item 3.12 - Tiffenbergs Chemist (Aintree) - quality pass, thirtieth, 2026-11-30
+Cowork scheduled run, audit-backlog-worker. Cowork sandbox bash used for all
+file, checker, regeneration and HTTP verification work this run.
+
+ITEM SELECTION
+Worklist step 5: the only 3 unchecked lines (5.8/Q16, 6.4/Q60, 6.5/Q60) are
+all still [BLOCKED], so the quality-pass fallback applied. Items 3.6 through
+3.11 had each already been picked by one of today's (2026-11-30) six prior
+runs, leaving 3.12, 3.13 and 4.1-4.5 tied stalest at 2026-11-28 (7 items).
+3.12 wins the lowest-item-number tiebreak, confirmed independently against
+the immediately preceding run's own log (item 3.11 pass) which named the same
+remaining pool.
+
+REPO HALF
+branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9,
+matching the standing anchor used throughout today's runs, unchanged.
+Full 36-checker non-network suite (every tools/check-*.js except
+check-live-hours.js) run directly against the tracked repo: 36/36 exit 0,
+including check-cdn-pins.js (clean, same KNOWN/WARN set as the whole estate,
+nothing new for this item).
+
+All 7 generators re-run directly against the tracked repo
+(build-branch-landing-pages.js, build-contraception-pages.js,
+build-service-pages.js, build-switch-pages.js, build-travel-clinic-pages.js,
+build-weebly-furniture-checklist.js, build-weight-loss-pages.js). Took a
+sha256 snapshot of all 215 tracked files under modules/ and core/ before
+regeneration and compared after: 215/215 byte-identical, 0 missing, 0 new.
+git status --porcelain against modules/, core/, branches.json, gbp-packs/,
+tools/, compliance/ showed only the one standing untracked McCanns
+Sandringham .goldenbak debris file, both before and after.
+
+branches.json's tiffenbergs_longmoor entry re-read field by field: NAP
+(phone 0151 525 3462, street 388 Longmoor Lane, L9 9DB, Merseyside),
+odsCode FAX36 / nhsEmail pharmacy.FAX36@nhs.net pairing, nhsReviewUrl,
+pfLink, seoTown "Aintree" / serviceAreaList ["Aintree","Fazakerley",
+"Liverpool"], five widget ids, two-session Mon-Fri 09:00-13:00/14:00-18:00
+lunch-split hours, closedDays Saturday/Sunday. All unchanged and correct.
+
+FRESH ANGLE - tools/check-widget-diaries.js by direct injection
+This checker (added item 3.7, 2026-08-11) had never previously been proven
+by injection specifically against this branch's own widget ids (guard
+coverage stood at 27 of 36 per the twenty-ninth pass's own count, with
+check-widget-diaries among the untested set alongside check-editor-snapshot,
+check-fragment-targets, check-gbp-pharmacy-first, check-pharmacy-first-cost,
+check-service-links and check-url-scheme).
+
+Method: git archive HEAD extracted into a disposable scratch copy under
+/tmp (outside the connected mount; the tracked repo was never opened for
+writing). Scratch branches.json sha256 confirmed identical to the tracked
+anchor before any edit.
+
+TEST 1, format (RULE 1): tiffenbergs_longmoor.widgets.bloodPressure
+truncated from "66b9da17d71f677c6d5e602f" to "66b9da17d71f677c6d5e602"
+(23 chars) - CAUGHT first attempt, naming the malformed id and
+"tiffenbergs_longmoor.bloodPressure" exactly.
+
+TEST 2, crossbrand (RULE 2): tiffenbergs_longmoor.widgets.contraception set
+to gordonshorts_crosby's own contraception id (a different brandKey,
+same service key) - CAUGHT first attempt, naming both brands and both
+branch.key labels, "A booking made on one brand's page would land in
+another brand's diary."
+
+TEST 3, crossbrand + sharedservice (RULES 2 and 4 together):
+tiffenbergs_longmoor.widgets.weightLoss set to gordonshorts_crosby's
+pharmacyFirst id (different brand AND different service key) - CAUGHT by
+BOTH rules simultaneously, exactly the compound scenario CLAUDE.md's own
+check-widget-diaries.js header describes ("one branch's travelClinic id
+sitting in a sister branch's weightLoss slot").
+
+CONTROL: an unrelated field (shortCode, appended "-X") left every widget id
+untouched - ran clean, 0 failures, confirming the three catches were
+genuine rule hits and not noise from the scratch method.
+
+Each case restored by copying the preserved pre-edit branches.json back
+before the next, sha256-reconfirmed identical to baseline every time. Full
+35-checker suite (excl. check-cdn-pins.js, excluded for the standing
+git-archive-has-no-.git-directory reason recorded on every prior scratch-copy
+pass in this repo; excl. check-live-hours.js, network-dependent) re-run
+clean on the scratch copy after the final restore: 35/35 exit 0. Scratch
+directory deleted afterwards (ordinary rm -rf succeeded outside the
+connected mount). Tracked repo confirmed untouched throughout and after:
+git status --porcelain -- modules core branches.json gbp-packs tools
+compliance showed only the same single pre-existing untracked debris file;
+branches.json sha256 unchanged.
+
+NO IN-REPO DEFECT FOUND. Guard coverage for item 3.12 now 28 of 36 checkers
+proven by direct injection against this specific branch's own data
+(check-widget-diaries.js newly counted). Remaining untested against this
+branch specifically: check-editor-snapshot, check-fragment-targets,
+check-gbp-pharmacy-first, check-pharmacy-first-cost, check-service-links,
+check-url-scheme (6 of 36; check-gbp-pharmacy-first and
+check-pharmacy-first-cost apply to GBP packs this branch does not have a
+pack for under item 4, so may not be directly applicable - not resolved
+this pass).
+
+ANSWER PICKUP (step 3, shared across this run)
+mcp__claude-in-chrome__list_connected_browsers returned an empty list - no
+browser connected this run. Logged as unavailable per the task's own
+instruction; no alternative route attempted. QUESTIONS.json confirmed
+unchanged: 151 total, 2 open (Q149 item 2.2, Q151 item 6.1), same as the
+immediately preceding run.
+
+LIVE HALF, FRESH ANGLE - full 12-of-12 H1 sweep against the Q44 brand-in-H1
+rule
+No browser connected this run; verified live by direct read-only HTTP GET
+(Node https, standard browser User-Agent, same conduct as the preceding
+several runs' live-half work) rather than skipping the live half.
+
+Context: tools/seo-pattern.js's own Q44 section records that Tiffenbergs
+Chemist Aintree and Clear Chemist Aintree were found to be a "fourth shared
+town" (Aintree) only when the Q44 fix was implemented - i.e. after the
+original Q44 answer, which was driven by three other towns (Ainsdale,
+Bootle, Walton). Because another live branch (Clear Chemist Aintree) shares
+this branch's own seoTown "Aintree", the rule requires every family-A H1 on
+this branch's own pages to carry the brand suffix ("<service> in Aintree -
+Tiffenbergs Chemist"), not just the title. This branch's repo-side pages
+already carry it correctly (confirmed: sore-throat-treatment's local H1 is
+"Sore throat treatment in Aintree - Tiffenbergs Chemist"). Whether the LIVE
+Weebly-pasted pages carry it had not been explicitly swept across all 12
+pages for this branch in any prior pass found in this log (prior passes
+checked title, NAP, hours, eligibility and JSON-LD on individual pages, but
+not the H1-vs-Q44-brand-suffix question specifically, for this branch).
+
+Method: fetched all 12 of this branch's own live pages (all 200 OK) and
+extracted each page's own <h1> text, compared verbatim against the
+corresponding tracked-repo generated file's own <h1> text.
+
+RESULT: 3 of 12 pages (pharmacy-first, travel-clinic, weight-loss-clinic)
+match exactly - these three always carry the brand in the H1 by design
+(brandH1(), not conditioned on Q44/town-sharing), so there was never a gap
+to close on them. The other 8 pages - the 7 Pharmacy First condition pages
+(earache, impetigo, insect-bite, shingles, sinusitis, sore-throat, uti)
+plus contraception, all family-A pages governed by searchH1()/Q44 - are
+MISSING the Q44 brand suffix live: each live H1 reads "<service> in
+Aintree" with no " - Tiffenbergs Chemist", while the tracked repo's own
+generated H1 for every one of those 8 files correctly carries it. Full
+count:
+
+  contraception-tiffenbergs-aintree.html    repo: "...in Aintree - Tiffenbergs Chemist"  live: "...in Aintree"  MISMATCH
+  earache-treatment-...                     repo: "...in Aintree - Tiffenbergs Chemist"  live: "...in Aintree"  MISMATCH
+  impetigo-treatment-...                    repo: "...in Aintree - Tiffenbergs Chemist"  live: "...in Aintree"  MISMATCH
+  insect-bite-treatment-...                 repo: "...in Aintree - Tiffenbergs Chemist"  live: "...in Aintree"  MISMATCH
+  pharmacy-first-...                        repo matches live exactly (brandH1, unaffected by Q44)
+  shingles-treatment-...                    repo: "...in Aintree - Tiffenbergs Chemist"  live: "...in Aintree"  MISMATCH
+  sinusitis-treatment-...                   repo: "...in Aintree - Tiffenbergs Chemist"  live: "...in Aintree"  MISMATCH
+  sore-throat-treatment-...                 repo: "...in Aintree - Tiffenbergs Chemist"  live: "...in Aintree"  MISMATCH
+  travel-clinic-...                         repo matches live exactly (brandH1, unaffected by Q44)
+  uti-treatment-...                         repo: "...in Aintree - Tiffenbergs Chemist"  live: "...in Aintree"  MISMATCH
+  weight-loss-clinic-...                    repo matches live exactly (brandH1, unaffected by Q44)
+
+8 family-A pages checked (contraception, earache, impetigo, insect-bite,
+shingles, sinusitis, sore-throat, uti); all 8 show the live-missing-brand
+gap.
+
+This is the SAME class of finding as the already-answered, already-tracked
+Q44 brand-in-H1 rollout gap recorded repeatedly elsewhere in this log for
+the original three Q44 towns (Ainsdale, Bootle, Walton) - the fix lives in
+the generator and the tracked repo is correct; what remains is a Weebly
+repaste of the H1 on each live page. NOT A NEW QUESTION: Q44 is already
+answered by Rishi (2026-08-30); the remedy (repaste) is the same already-
+recorded remedy. This pass's contribution is scope, not a new defect or
+decision: it is the first time this branch's own 12 live pages have been
+swept specifically for this rule, and it closes out Aintree as the fourth
+town Q44 applies to (alongside the three originally found), confirming the
+gap extends there too and giving Rishi/Dane a concrete, complete repaste
+list for this branch (8 pages) rather than a partial sample.
+
+Other live facts re-confirmed on sore-throat-treatment-tiffenbergs-
+aintree.html during the same fetch (not previously checked together on
+this specific page): title matches the tracked repo's own "Weebly page SEO
+title:" build-comment line exactly ("Sore throat treatment in Aintree -
+Tiffenbergs Chemist" - title is correctly pasted, only the H1 lags); phone
+(0151 525 3462, both spaced and unspaced forms) correct, 6+3 occurrences;
+address (388 Longmoor Lane, L9 9DB) correct, 5 occurrences each; opening
+hours lunch-closure times 13:00/14:00 present; eligibility cohort "Age 5
+and over" / "Anyone aged 5 and over" matches branches.json and the repo
+exactly; JSON-LD telephone "0151 525 3462" and name "Tiffenbergs Chemist"
+both correct; no medicine named (sanity scan empty); the one case-
+insensitive "cure" hit traced to the benign Weebly platform script
+variable _W.securePrefix, a false positive, not copy (same recurring false
+positive several other items' passes have logged).
+
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND in the sense of something
+unaddressed - the live-missing-brand-suffix finding extends an already-
+answered, already-tracked pattern (Q44) to a town (Aintree) and a branch
+(Tiffenbergs Chemist) not previously swept in full for it, rather than
+raising anything new. NO NEW QUESTION RAISED. QUESTIONS.json unchanged:
+151 total, 2 open (Q149, Q151), both unrelated to item 3.12.
+
+Item 3.12 stays [x] (quality pass, not a state change). Done 2026-11-30
+(thirtieth pass).
