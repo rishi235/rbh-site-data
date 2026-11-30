@@ -115,3 +115,37 @@ archive/
 # were never trackable in the first place (EPERM blocks `git rm` too) so this
 # only stops git and the checkers minding them, it does not remove them.
 /.__*
+
+# Found on the Cowork scheduled-run audit-backlog-worker pickup, 2026-11-30
+# 21:16 UTC. Two more debris shapes from the same EPERM-on-unlink mount fault
+# this file already tracks, neither previously declared:
+#
+# 1. AGENT_LOG.md.PREV-<timestamp> / AGENT_LOG.md.PREV2-<timestamp> - the
+#    same "rename the tracked file aside, write a fresh one, confirm the old
+#    copy byte-identical to HEAD, leave it behind because unlink() fails"
+#    pattern already covered for AGENT_LOG.md.restored and
+#    AGENT_LOG.md.testprobe above, just a different timestamp-suffixed name
+#    chosen by later runs. Four were on disk when this was written, all
+#    already confirmed superseded by HEAD in the log entries that created
+#    them. File pattern, so the existing glob-to-regexp matcher in
+#    check-postcodes.js/check-url-scheme.js (anchored, non-directory) handles
+#    the wildcard correctly.
+# 2. audits/_tmp42/ and audits/_tmp_run_4.3/ - disposable per-checker stdout
+#    logs from a full-suite verification run during a quality pass (the same
+#    purpose .scratch_tmp/ already serves above), just given a different
+#    directory name by the runs that made them. Listed as exact names, not a
+#    wildcard: check-postcodes.js's isDebris() matches an anchored directory
+#    entry by literal string prefix, not through its regex path, so a
+#    wildcard body such as "audits/_tmp*" would never match a real directory
+#    name and would silently protect nothing - the same "a rule that reads
+#    the right field in the wrong unit protects nothing" trap this repo has
+#    hit before. A future quality pass should reuse .scratch_tmp/ for this
+#    purpose rather than inventing another one-off _tmp<N> name; if one
+#    appears anyway, add its exact name here rather than trying a wildcard.
+/AGENT_LOG.md.PREV-*
+/AGENT_LOG.md.PREV2-*
+/audits/_tmp42/
+/audits/_tmp_run_4.3/
+/_delete_test_tmp.txt
+/_delete_test_tmp2.txt
+/_rmtest.txt
