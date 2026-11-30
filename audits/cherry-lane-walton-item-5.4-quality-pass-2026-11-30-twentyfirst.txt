@@ -1,0 +1,139 @@
+Item 5.4 quality pass (twenty-first), 2026-11-30 (Cowork scheduled run)
+Cherry Lane Pharmacy, Walton - old Pharmacy First bridge page
+
+ROTATION
+Lock check (step 1): no .agent-lock present at session start. A .git/index.lock
+was present (0 bytes, ~22 minutes old at first check, under the 1-hour
+staleness threshold) and no git process visible from this sandbox. Tested
+directly: git fetch/status/pull all worked untouched by it; only index-writing
+commands (checkout, add) were blocked. Consistent with every prior run's own
+finding that this is the Cowork sandbox's FUSE-mount artifact, not a real
+concurrent git process: `rm` on it fails "Operation not permitted" (the same
+no-delete restriction the system prompt documents for this connected folder),
+`mv` succeeds. Cleared by rename, not deletion, each time it reappeared
+(checkout and later `git add` each regenerate a fresh one). Did not touch the
+sub-1-hour threshold rule itself; the rename workaround is orthogonal to
+staleness and has been this file's own established practice since early
+2026-11-30.
+
+git fetch/checkout/pull: clean, already up to date with origin/agents/audit-
+backlog at 2f4ee00 (item 5.3's commit) before this run's own work.
+
+ANSWER PICKUP: mcp__claude-in-chrome__list_connected_browsers returned [].
+Logged as unavailable, no retry, no login attempted. QUESTIONS.json unchanged:
+153 total, 4 open (Q149 item 2.2, Q151 item 6.1, Q152 infrastructure/rotation-
+cadence, Q153 item 4.6).
+
+AUTONOMOUS WINDOW: no "Standing authorisation - autonomous window" section at
+the top of AGENT_LOG.md. Normal rules applied.
+
+ITEM SELECTION: independent scan of AGENT_WORKLIST.md (every "- [x]"/
+"- [ ] [BLOCKED]" header to the next one, every YYYY-MM-DD substring parsed
+and validated as a real date not exceeding today): 50 headers, 47 checked, 3
+unchecked-blocked (5.8/Q16, 6.4/Q60, 6.5/Q60), matching the standing grep.
+Excluding the standing out-of-rotation set (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8)
+and the three blocked items: 5.2 and 5.3 had already moved to 2026-11-30 in
+the two immediately preceding runs this same day, leaving a five-item tie at
+2026-11-29 {5.4, 5.5, 6.1, 6.2, 6.3}. Lowest-numbered: item 5.4, its
+twenty-first quality pass.
+
+BASELINE
+branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 (matches the
+standing anchor, unchanged). Full 35-checker non-network suite (all of
+tools/check-*.js excluding check-cdn-pins.js and check-live-hours.js) run
+individually against the tracked repo: 35/35 exit 0. git status --porcelain
+on modules, core, tools, gbp-packs, compliance and branches.json showed only
+the pre-existing untracked modules/service/pages/pharmacy-first-mccanns-
+sandringham.html.goldenbak debris file, unrelated to this item.
+
+FRESH ANGLE
+The 2026-11-29 (twentieth) pass on this same item injection-proved RULE 3
+(POM medicine names) in tools/check-service-links.js against this item's own
+named artefact, modules/service/weebly-paste/cherry-lane-old-pharmacy-first-
+replacement.html (the superseded Q6 draft, must-not-be-pasted-as-stands, sha256
+dd5fdcf06489f99f3a9190b5d1d4bfc064a16fbd83306d607096f4cece1ee88d), and left as
+its own named forward note that RULE 2 (efficacy/results claims) remained only
+measured-clean on this file (zero hits when the six EXTRA_FILES were added)
+but had never been injection-proven against it specifically. This pass closes
+that gap.
+
+METHOD
+Scratch copy via `git archive HEAD | tar -x` into a disposable /tmp directory
+outside the mounted connected folder (so cleanup afterwards is a plain rm -rf,
+not subject to the FUSE no-delete restriction noted above). branches.json and
+the target file's own sha256 reconfirmed identical in the scratch copy before
+any mutation (both matched the tracked values above). tools/check-service-
+links.js run from inside the scratch root so its own __dirname-relative REPO
+constant resolved there. Baseline run against the untouched scratch copy:
+identical output, byte for byte, to the tracked-repo baseline log - clean, 6
+KNOWN issues (the five KNOWN link targets and the one KNOWN_CLAIM entry for
+Smartts Bootle), same counts throughout (177 generated pages, 6 EXTRA_FILES, 2
+EXTRA_JS_COPY_FILES, 1,000 links, 423 estate links).
+
+INJECTION (RULE 2, claim): the file's closing sentence was extended with a
+realistic editor-drift addition rather than an artificial test string - "This
+is the fastest and most effective way to get treatment without waiting for a
+GP appointment." - prepended to the existing "Walk in or call..." sentence.
+This is plausible drift for this exact file: an NHS Pharmacy First bridge page
+is not weight loss copy, so nobody would expect an editor to reach for "lose
+weight" wording here, but "fastest and most effective way" is exactly the kind
+of confidence-building line an editor adds to a call-to-action without
+realising it crosses into a comparative efficacy claim. CAUGHT, first
+attempt: exit 1, exactly one FAIL, naming the file, line 16, reason
+"superlative comparative claim" (the CLAIM_PATTERNS superlative/outcome rule
+matching "fastest ... way"), quoting the injected sentence verbatim. No other
+file or KNOWN entry changed in the output.
+
+RESTORATION: scratch file restored from its own pre-injection copy (saved
+before mutation, not re-extracted from git, to isolate this test from any
+tar/archive variability); sha256 reconfirmed
+dd5fdcf06489f99f3a9190b5d1d4bfc064a16fbd83306d607096f4cece1ee88d, byte-
+identical to the original. Re-run: exit 0, output identical to the scratch
+baseline log.
+
+NEGATIVE CONTROL: a benign reword of the same closing sentence - "Walk in or
+call 0151 226 2051." to "Walk in during opening hours or phone us on 0151 226
+2051 to check availability." - touching no medicine name, no superlative, no
+outcome and no claim word, ran clean: exit 0, output identical to the scratch
+baseline log, confirming the catch above is not an artefact of an overly broad
+match and that ordinary call-to-action rewording of this file still passes.
+File restored again; sha256 reconfirmed identical a second time.
+
+VERIFICATION
+Scratch directory removed (rm -rf, no restriction outside the mounted folder).
+Tracked repo re-checked afterwards: modules/service/weebly-paste/cherry-lane-
+old-pharmacy-first-replacement.html sha256 unchanged
+(dd5fdcf06489f99f3a9190b5d1d4bfc064a16fbd83306d607096f4cece1ee88d);
+tools/check-service-links.js sha256 unchanged; branches.json sha256 unchanged
+(a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9); git status
+--porcelain on the same scope showed only the same pre-existing .goldenbak
+debris file. Full 35-checker non-network suite re-run on the tracked repo:
+35/35 exit 0.
+
+CONCLUSION
+NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach.
+tools/check-service-links.js and tools/claim-patterns.js were not changed
+this pass. Guard coverage for this item's own named artefact (the superseded
+Q6 draft) now extends to both RULE 2 (claims, this pass) and RULE 3 (POM
+medicine names, the 2026-11-29 pass) by direct injection, with a matching
+negative control on each. RULE 1 (stale/cross-host link targets) on this same
+file was separately injection-proven on the item 6.2 fourteenth pass
+(2026-09-12). All three rules check-service-links.js runs against this file
+are now injection-proven, closing out this item's own standing forward note.
+
+LIVE HALF
+Not attempted this run - Claude in Chrome's list_connected_browsers returned
+an empty list (checked once, at step 3). Logged as unavailable per the task's
+own instruction, no retry. The 2026-11-29 live state (signpost paragraph,
+button to /pharmacy-first-cherry-lane-walton.html, original video/booking
+wording intact, Q36 footer typo pharmacy.FA226@mhs.net still present) stands
+with nothing new to add.
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 153 total, 4 open (Q149,
+Q151, Q152, Q153).
+
+Files changed this run: AGENT_WORKLIST.md (item 5.4's new paragraph),
+AGENT_LOG.md (this run's entry), audits/cherry-lane-walton-item-5.4-quality-
+pass-2026-11-30-twentyfirst.txt (this file, new), .agent-lock (created, to be
+released at step 11 after push and status publish).

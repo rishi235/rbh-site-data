@@ -50279,6 +50279,46 @@ audits/item-5.1-seo-lengths-injection-2026-11-30-thirtyfourth.txt.
       intact, Q36 footer typo pharmacy.FA226@mhs.net still present) stands with
       nothing new to add. NO NEW QUESTION RAISED. QUESTIONS.json unchanged, 1 of
       150 open (Q149). Rotation pool for the next run: {5.5, 6.1, 6.6}.
+      QUALITY PASS 2026-11-30 (Cowork scheduled run, twenty-first): rotation
+      pool after 5.2 and 5.3 moved to 2026-11-30 earlier the same day was
+      {5.4, 5.5, 6.1, 6.2, 6.3}, all tied at 2026-11-29; lowest number, 5.4,
+      picked per the standing tie-break convention. BASELINE: branches.json
+      sha256 a547c26f...2360b9 (standing anchor, unchanged), full 35-checker
+      non-network suite 35/35 exit 0 on the tracked repo, git status
+      --porcelain clean bar the standing untracked .goldenbak debris file.
+      FRESH ANGLE: the twentieth pass (2026-11-29) injection-proved RULE 3
+      (POM names) against this item's own named artefact, modules/service/
+      weebly-paste/cherry-lane-old-pharmacy-first-replacement.html, and left
+      RULE 2 (claims) as measured-clean but not yet injection-proven against
+      this file specifically. METHOD: scratch copy via git archive HEAD into
+      a disposable /tmp directory, sha256 of branches.json and the target
+      file reconfirmed identical before mutation, baseline run against the
+      untouched scratch copy byte-identical to the tracked-repo baseline.
+      INJECTION: a realistic editor-drift addition to the file's closing
+      sentence - "This is the fastest and most effective way to get
+      treatment without waiting for a GP appointment." - CAUGHT, first
+      attempt, exactly one FAIL naming the file, line 16, reason
+      "superlative comparative claim", quoting the injected sentence
+      verbatim. RESTORATION: file restored from its own pre-injection copy,
+      sha256 reconfirmed dd5fdcf0...1ee88d, re-run clean. NEGATIVE CONTROL: a
+      benign reword of the same sentence ("Walk in during opening hours or
+      phone us on 0151 226 2051 to check availability.") touching no claim
+      word ran clean, confirming the catch is not an overly broad match.
+      File restored a second time, sha256 reconfirmed identical.
+      VERIFICATION: tracked repo untouched throughout (all three sha256s
+      unchanged, git status unchanged bar the same debris file); full
+      35-checker suite re-run clean, 35/35. NO IN-REPO DEFECT FOUND - a
+      proof gap closed, not a live breach; check-service-links.js and
+      claim-patterns.js unchanged. This item's own named artefact now has
+      all three check-service-links.js rules (RULE 1 since 2026-09-12, RULE
+      3 since 2026-11-29, RULE 2 this pass) injection-proven with matching
+      negative controls, closing the item's standing forward note. LIVE
+      HALF: not attempted, Claude in Chrome's list_connected_browsers
+      returned an empty list this run; the 2026-11-29 live state stands
+      unchanged. NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 153
+      total, 4 open (Q149, Q151, Q152, Q153). Full detail in audits/
+      cherry-lane-walton-item-5.4-quality-pass-2026-11-30-twentyfirst.txt.
+      Rotation pool for the next run: {5.5, 6.1, 6.2, 6.3}.
 - [x] 5.5 Q13 fast-forward service-module-phase1 to main so the 318
       live page references stop serving code this repo no longer says, and
       re-pin the 15 switch pages to a current commit at the next Weebly paste
