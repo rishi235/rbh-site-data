@@ -1,0 +1,153 @@
+Item 4.9, Clear Chemist Aintree pack - thirty-second quality pass, 2026-11-30
+(unattended scheduled run, audit-backlog-worker)
+
+Channel split: Cowork sandbox bash used for all file-read, git-read, scratch-copy
+injection and checker work this run. The Cowork sandbox bash can create and
+overwrite files without restriction but cannot unlink/delete them (the chronic
+fault documented in INCIDENT-2026-11-16-sandbox-unlink-blocked.md); a stale
+.git/ORIG_HEAD.lock found blocking the sandbox's own `git pull --ff-only` at
+session start could not be removed there, so all git write operations (fetch,
+checkout, pull, add, commit, push) and the status-publish script were run via
+mcp__Windows-MCP__PowerShell against the real host checkout at
+C:\Dev\rbh-site-data instead, per Q148's established resolution. PowerShell
+removed the stale ORIG_HEAD.lock cleanly (no git process holding it, confirmed
+by its absence from the process list and by git operations working through it
+immediately after).
+
+LOCK (step 1): no non-RELEASED/STALE .agent-lock present at session start.
+Wrote a fresh one on the real host via PowerShell (2026-11-30T13:43:22Z).
+
+GIT (step 2): via PowerShell against the real host: git fetch origin, git
+checkout agents/audit-backlog (already on it), git pull --ff-only origin
+agents/audit-backlog - clean, already up to date, HEAD at cb25717 ("Item 4.8
+quality pass (31st): live GBP full week hours confirmed via accessibility-tree
+read (no click), matches branches.json and NHS.uk exactly"), matching the
+immediately preceding run's own commit. No divergence.
+
+ANSWER PICKUP (step 3): QUESTIONS.json read directly: 153 total, 4 open (Q149
+item 2.2, Q151 item 6.1, Q152 infrastructure/rotation, Q153 item 4.6). Tried
+to load the Claude in Chrome tools and open a tab: the extension reported "not
+connected" this run (not merely a Cloudflare Access redirect as on some prior
+runs - the extension itself was unreachable). Per the procedure, logged as
+unavailable and carried on; no other route attempted, no login attempted. No
+answer recorded, no worklist item unblocked.
+
+AUTONOMOUS WINDOW (step 4): grepped the whole of AGENT_LOG.md for "Standing
+authorisation" - every hit is a prior run's own log sentence recording that no
+such section was found; no actual authorisation block present anywhere.
+Normal rules applied throughout, no autonomous decisions taken.
+
+WORKLIST (step 5): confirmed via direct grep the same 3 unchecked lines as
+every recent run (5.8/Q16, 6.4/Q60, 6.5/Q60), all still [BLOCKED]; none
+pickable, quality-pass fallback applied. ITEM SELECTION: independent Python
+parse of AGENT_WORKLIST.md (header regex matching every `- [x]`/`- [ ]
+[BLOCKED]` line, every YYYY-MM-DD date substring in each item's own block
+validated as a real calendar date via datetime.date rather than trusted by
+shape alone): 50 headers, 47 checked, 3 unchecked-blocked, matching grep.
+Excluding the standing out-of-rotation set (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8)
+and the 3 blocked lines, 40 items eligible. Oldest last-verified date among
+them: 2026-11-29, a 14-item tie (4.9, 4.10, 4.11, 4.12, 4.13, 4.14, 4.15, 5.1,
+5.2, 5.3, 5.4, 5.5, 6.1, 6.2) - items 4.6, 4.7 and 4.8 had already moved to
+2026-11-30 by the three preceding runs today, dropping them out of this tie.
+Lowest-numbered of the 14: item 4.9 (Clear Chemist Aintree pack), its
+thirty-second quality pass.
+
+BASELINE: branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 matches the
+standing anchor used throughout today's passes, unchanged.
+modules/service/pages/weight-loss-clinic-clear-aintree.html sha256
+240b32e42ef9b3050f75ba15d184bf30a711b9b4c81128eb1e939ec95e443224, unchanged
+since its last recorded hash. Full 35-checker non-network suite (every
+tools/check-*.js except check-cdn-pins.js and check-live-hours.js, run
+individually) ran clean against the tracked repo before any work: 35/35 exit
+0.
+
+FRESH ANGLE: the item's 31 prior passes had proven all 10 checkers that read
+gbp-packs/ as a directory, plus check-weebly-furniture-freshness.js (the
+31st pass, 2026-11-29). No pass had ever injection-tested
+tools/check-weight-loss-copy.js against this branch's own generated page,
+although Clear Aintree carries a weightLoss widget and its own
+weight-loss-clinic-clear-aintree.html is one of the 15 pages that checker
+protects. This is also the one checker in the estate written against the
+highest-stakes compliance surface (AI\RBH_WeightLoss_Advertising_Standards.md
+and compliance/WEIGHT_LOSS_LIVE_PAGE_ASSESSMENT.md), and Clear Aintree's own
+weight-loss Meta Keywords line was the specific page the eleventh quality
+pass (2026-09-07) used to widen tools/claim-patterns.js's "guaranteed ...
+results" pattern - so this branch has history with the claim-pattern rules,
+but always via a different file (the SEO sheet, under check-seo-keywords.js)
+and never via check-weight-loss-copy.js's own rule 8/rule 9 reading of the
+generated HTML page body. That gap is what this pass closes.
+
+METHOD: scratch copy via `git archive --format=tar HEAD | tar -x` into this
+session's own gitignored .scratch_tmp/wlc_4_9/ (tracked repo never opened for
+writing); target file sha256-confirmed identical to the tracked repo before
+any edit (240b32e4...443224, as above). The checker resolves its own repo
+root as path.join(__dirname, ".."), so running
+`node tools/check-weight-loss-copy.js` from inside the scratch copy correctly
+reads the scratch copy's own files, confirmed baseline-clean there first
+(15 pages, 6 landing pages, 2 paste blocks, OK - no failures).
+
+INJECTION 1 (rule 8, named medicine): added a new list item to the "Who this
+service may suit" box on Clear Aintree's own weight-loss-clinic page -
+"Many patients ask about Mounjaro specifically at their consultation" -
+immediately after the existing "Ready to combine any treatment..." bullet.
+CAUGHT, first attempt, exit 1, exact file and medicine named:
+"modules/service/pages/weight-loss-clinic-clear-aintree.html names
+'mounjaro'." Restored by exact string removal; sha256 reconfirmed identical
+to baseline (240b32e4...443224).
+
+NEGATIVE CONTROL: the same list position edited instead with a benign,
+medicine-free and claim-free sentence - "Many patients ask questions about
+the consultation process beforehand" - ran clean, exit 0, OK - no failures,
+confirming the rule 8 catch was medicine-specific rather than a reaction to
+any edit at all in that part of the page. Restored; sha256 reconfirmed
+identical again.
+
+INJECTION 2 (rule 9, results claim, independent rule from injection 1):
+added a new paragraph directly after the page's own lead paragraph -
+"Our clinic consistently delivers results for patients who complete the
+programme." CAUGHT, first attempt, exit 1, exact file, exact phrase and rule
+named: "modules/service/pages/weight-loss-clinic-clear-aintree.html makes
+promises results: 'delivers results'. Weight loss copy carries no promise
+about an outcome." Restored by exact string removal; sha256 reconfirmed
+identical to baseline.
+
+VERIFICATION: full 35-checker suite re-run on the restored scratch copy after
+both rounds: 35/35 exit 0, no new warnings. Tracked repo confirmed untouched
+throughout: `git status --porcelain -- branches.json tools modules core
+gbp-packs compliance` showed only the one standing pre-existing untracked
+debris file (modules/service/pages/pharmacy-first-mccanns-sandringham.html
+.goldenbak, present on every recent pass, not created by this run); branches
+.json and the target page's own sha256 both unchanged throughout. Full
+35-checker suite re-run directly against the tracked repo after the scratch
+work: 35/35 exit 0.
+
+Scratch directory (.scratch_tmp/wlc_4_9/) could not be deleted from the
+Cowork sandbox bash (same chronic unlink restriction as the ORIG_HEAD.lock
+above - rm -rf failed per-file with "Operation not permitted" across the
+whole extracted tree). Left in place as debris under the gitignored
+.scratch_tmp/ (confirmed via `git check-ignore -v`): not committed, not
+public, consistent with every prior pass's own note on this same limitation.
+
+NO IN-REPO DEFECT FOUND. Guard coverage for item 4.9 now extends to
+check-weight-loss-copy.js, proven directly against this branch's own
+generated page across two independent rules (rule 8, named medicine; rule 9,
+results claim). The 10 gbp-packs-reading checkers and
+check-weebly-furniture-freshness.js remain proven from the item's prior 31
+passes.
+
+LIVE HALF: not attempted. Claude in Chrome reported "not connected" at step 3
+(not merely unreachable due to a Cloudflare Access wall as on some recent
+runs - the extension itself gave no connection this time). State stands as
+last recorded on the 2026-11-29 pass: weight-loss-clinic-clear-aintree.html
+is still a live 404 (Q29, deliberately left that way), Clear's own phone
+number live-confirmed as 0151 203 6535 (Q28 fix holding). No new live claim
+this run.
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 153 total, 4 open (Q149,
+Q151, Q152, Q153), none related to item 4.9. Files changed this run:
+AGENT_WORKLIST.md (item 4.9's new thirty-second-pass paragraph), AGENT_LOG.md
+(this run's entry), audits/clear-aintree-item-4.9-weight-loss-copy-
+injection-2026-11-30-thirtysecond.txt (this file, new). No generator, page,
+pack, checker or branches.json content changed. Item 4.9 stays [x] (quality
+pass, not a state change).

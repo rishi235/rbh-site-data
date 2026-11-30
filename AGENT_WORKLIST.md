@@ -34836,6 +34836,57 @@ directly rather than re-deriving the same facts by hand.
       QUESTIONS.json unchanged, 1 open (Q149, unrelated to this item).
       Evidence: audits/clear-aintree-item-4.9-weebly-furniture-
       freshness-injection-2026-11-29.txt. Done 2026-11-29
+      Thirty-second quality pass, 2026-11-30 (unattended scheduled run,
+      audit-backlog-worker, Cowork sandbox bash for file-read/git-read/
+      scratch-copy/checker work, mcp__Windows-MCP__PowerShell against the
+      real host for git fetch/pull/add/commit/push and status-publish, per
+      Q148's resolution - a stale .git/ORIG_HEAD.lock blocked the sandbox's
+      own git pull at session start and was removed cleanly via PowerShell
+      instead). BASELINE: branches.json sha256 a547c26f...2360b9 unchanged;
+      weight-loss-clinic-clear-aintree.html sha256 240b32e4...443224
+      unchanged; full 35-checker non-network suite clean before any work
+      (35/35 exit 0). FRESH ANGLE: of the checkers proven against this item
+      across 31 prior passes (the 10 gbp-packs-reading checkers plus
+      check-weebly-furniture-freshness.js, 2026-11-29), none had ever
+      injection-tested tools/check-weight-loss-copy.js against this
+      branch's own generated page, although Clear Aintree carries a
+      weightLoss widget and its own weight-loss-clinic-clear-aintree.html
+      is one of the 15 pages that checker protects - the highest-stakes
+      compliance surface in the estate. METHOD: scratch copy via
+      `git archive --format=tar HEAD | tar -x` into .scratch_tmp/wlc_4_9/,
+      tracked repo never opened for writing; target file sha256-confirmed
+      identical before any edit. INJECTION 1 (rule 8, named medicine): added
+      "Many patients ask about Mounjaro specifically at their consultation"
+      to the "Who this service may suit" list - CAUGHT, first attempt, exit
+      1, exact file and medicine named. Restored, sha256 reconfirmed
+      identical. NEGATIVE CONTROL: the same spot edited instead with a
+      benign, medicine-free sentence ran clean, exit 0, confirming the catch
+      was medicine-specific. Restored again. INJECTION 2 (rule 9, results
+      claim, independent rule): added "Our clinic consistently delivers
+      results for patients who complete the programme." after the page's
+      lead paragraph - CAUGHT, first attempt, exit 1, exact file and phrase
+      named ("delivers results"). Restored, sha256 reconfirmed identical.
+      VERIFICATION: full 35-checker suite re-run on the restored scratch
+      copy, 35/35 exit 0; tracked repo confirmed untouched throughout
+      (git status --porcelain on branches.json/tools/modules/core/
+      gbp-packs/compliance showed only the standing untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris); branches
+      .json and the target page's sha256 unchanged. Full 35-checker suite
+      re-run directly on the tracked repo afterwards, 35/35 exit 0. Scratch
+      directory could not be deleted from the Cowork sandbox (same chronic
+      unlink restriction as the session's own ORIG_HEAD.lock), left under
+      the gitignored .scratch_tmp/, not committed, not public. NO IN-REPO
+      DEFECT FOUND - guard coverage for item 4.9 now extends to
+      check-weight-loss-copy.js, proven across two independent rules (named
+      medicine, results claim) directly against this branch's own page.
+      LIVE HALF: not attempted, Claude in Chrome reported not connected this
+      run; state stands as last recorded 2026-11-29 (weight-loss-clinic-
+      clear-aintree.html still a live 404, Q29 deliberately left that way;
+      phone live-confirmed 6535, Q28 fix holding). NO NEW QUESTION RAISED.
+      QUESTIONS.json unchanged: 153 total, 4 open (Q149, Q151, Q152, Q153),
+      none related to this item. Evidence: audits/clear-aintree-item-4.9-
+      weight-loss-copy-injection-2026-11-30-thirtysecond.txt. Done
+      2026-11-30
 - [x] 4.10 Smartts Chemist Bootle pack. Done 2026-08-04. Medical cannabis
       framed as free eligibility consultation only, no claims.
       Quality pass 2026-08-10: every fact verified against branches.json and
