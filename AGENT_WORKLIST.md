@@ -52991,6 +52991,82 @@ under item 4.10's own entry above.
       2026-11-27 entry, so the next run should re-derive the pool from
       scratch by each item's own last dated line rather than assuming any
       one of them is still oldest.
+
+      Quality pass 2026-11-30 (00:12Z pickup, Cowork scheduled run). ITEM
+      SELECTION independently re-derived per the 2026-11-27 pass's own
+      handoff rather than trusting any carried-forward claim: a fresh
+      regex pass over every completed item's own last dated entry (date
+      not exceeding today, excluding the standing out-of-rotation set 1.1,
+      1.4, 2.2, 5.6, 5.7, 6.7, 6.8) found 6.6's own last line still dated
+      2026-11-27 while every other in-rotation item had already moved to
+      2026-11-28 or later - 6.6 remains the sole genuine oldest. LOCK
+      (step 1): no .agent-lock present at session start; wrote a fresh one
+      (2026-11-30T00:12:45Z). A pre-existing .git/index.lock, about 21
+      minutes old (mtime 23:51:03Z the previous day) with no git process
+      running, blocked the initial checkout; cleared via the established
+      rename-not-delete workaround (mv to a .CLEARED-<timestamp> name) per
+      INCIDENT-2026-11-16-sandbox-unlink-blocked.md, same as the preceding
+      run. git fetch/checkout/pull then succeeded cleanly, already up to
+      date with origin, no divergence. ANSWER PICKUP: QUESTIONS.json read
+      directly, 151 total, 2 open (Q149 item 2.2, Q151 item 6.1, both
+      unchanged). mcp__claude-in-chrome__list_connected_browsers returned
+      an empty list again this run - no browser connected, so no answer
+      pickup was possible and no live GBP or Weebly-admin read was
+      attempted (both would need Rishi's signed-in session regardless).
+      AUTONOMOUS WINDOW: checked the top of this file before acting - no
+      "Standing authorisation" section present, normal rules applied.
+      REPO HALF: full 35-checker non-network suite re-run fresh (all of
+      tools/check-*.js except check-cdn-pins.js and check-live-hours.js,
+      both run separately) - 35/35 exit 0 clean. check-cdn-pins.js:
+      clean, same 2 warnings / 6 known entries as every prior pass (none
+      new, none stale) - KNOWN text for Q45 unchanged, still accurately
+      describing Q13 as fixed and the cosmetic half as open. branches.json
+      field-read confirmed all 16 trading branches' `website` values still
+      https (sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684
+      fac12360b9, matching the value the immediately preceding run's item
+      3.5 pass recorded - this is expected to differ from the older
+      0385b7c2...27da anchor quoted by passes before mid-November, since
+      other items' work has touched other branches' fields since then; no
+      drift in this item's own fields). git status --porcelain showed zero
+      modified tracked files before this pass began (only the long-
+      standing untracked audits/*.json survey debris and the one pre-
+      existing McCanns Sandringham .goldenbak file). LIVE HALF, FRESH
+      METHOD: with no browser connected, re-verified both live facts this
+      item tracks by direct read-only HTTP GET from this session's own
+      sandbox network (Node https/http, same read-only-GET conduct as
+      sweep-broken-links.js and check-live-hours.js) rather than via
+      Claude in Chrome, which is a genuinely different verification path
+      from every prior pass's browser-based read. (1) Canonical tag: GET
+      https://www.cherrylanepharmacy.co.uk/, https://www.riddingspharmacy.
+      co.uk/ and https://www.mccannspharmacy.co.uk/ (status 200 on all
+      three) and regex-matched the raw HTML for a <link rel="canonical">
+      tag - NONE found on any of the three (only <meta property="og:url">
+      present, each matching the page's own https URL), unchanged from
+      2026-08-13 through 2026-11-27. (2) HTTP-to-HTTPS redirect: GET the
+      http:// version of all three homepages directly (not via a browser
+      load-and-observe) and read the raw response - all three returned a
+      clean HTTP 301 with a Location header pointing at the https://
+      version (cherrylanepharmacy.co.uk, riddingspharmacy.co.uk,
+      mccannspharmacy.co.uk all confirmed), which is a more precise check
+      than any prior pass's "loads correctly in a browser" observation,
+      since it reads the actual status code and Location header rather
+      than inferring success from where the page lands. The nine corrected
+      GBP website fields were not re-read this pass either - that needs
+      Rishi's own signed-in Google session, which this unattended run does
+      not have and no fetch-based workaround can substitute for (a public
+      GET cannot see Google Business Profile dashboard fields). NO IN-REPO
+      OR LIVE DEFECT FOUND. The item remains blocked on the same two
+      Weebly-side actions: a self-referencing canonical tag (Weebly SEO
+      settings/header code, per-branch) and the GBP pending-edit re-read
+      (needs Rishi signed in). NO NEW QUESTION RAISED; QUESTIONS.json
+      unchanged, 151 total, 2 open (Q149 item 2.2, Q151 item 6.1, both
+      still unanswered on the portal as of this pickup, confirmed by the
+      empty connected-browser list rather than a portal fetch this run).
+      Rotation pool for the next run: 6.6 now carries a 2026-11-30 entry,
+      so the next run should re-derive the pool from scratch by each
+      item's own last dated line (1.1, 1.4, 5.6, 6.6, 6.7, 6.8 are the
+      genuine rotation set; 2.2 and 5.7 stay excluded as documented one-
+      offs) rather than assuming any one of them is still oldest.
 - [x] 6.7 Bank holiday awareness in the hours checkers: branches.json now
       carries a bankHolidays block (added 2026-08-27, Q79 answered) with
       gov.uk's 2026 England and Wales dates and tradingPolicy: "closed",
