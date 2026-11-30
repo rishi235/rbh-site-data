@@ -1,0 +1,159 @@
+Item 5.5 (Q13/Q129/Q45, tools/check-cdn-pins.js) - quality pass 2026-11-30 (twenty-second pass)
+
+CONTEXT
+-------
+Rotation pool handed forward by the immediately preceding run (2026-11-30
+19:12Z pickup, item 5.4): {5.5, 6.1, 6.2, 6.3}. Lowest-numbered: 5.5.
+
+The 2026-11-29 (twenty-first) pass on this item injection-proved rule 1
+(generator-pin mismatch), rule 5 (public-paste pin mismatch) and the
+KNOWN_PIN_REF staleness meta-rule, and left as its own forward note that
+rule 4 (mutable-branch-ref-behind-main WARN) and rule 6 (runtime DATA
+fetch WARN, the "second hop" in the booking chain) remained unproven by
+injection - only ever observed passively. This pass closes both.
+
+METHOD NOTE
+-----------
+Unlike the 2026-11-29 pass (which mutated TRACKED FILE content and so
+needed a disposable git worktree to keep the main checkout clean), both
+rules under test here key off GIT REFS, not file content. No tracked file
+was touched at any point this pass. Two refs were moved, one at a time,
+each restored to its exact prior value before the next step, with the
+checker's full output byte-diffed against the pre-injection baseline after
+every restore:
+
+  - refs/remotes/origin/service-module-phase1 (a REMOTE-TRACKING ref -
+    purely local bookkeeping that mirrors the real origin; moving it
+    temporarily does not touch, push to, or endanger the actual GitHub
+    branch, and `git fetch origin` retrues it from the real remote
+    regardless of what this script does to it locally)
+  - refs/heads/main (a local-only branch that already existed in this
+    checkout before this pass, already equal to origin/main)
+
+BASELINE
+--------
+branches.json sha256:
+  a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(matches the standing anchor, unchanged throughout this pass)
+
+Pre-pass ref state:
+  origin/main                  = 5c7fa63c5c0917d728b47a1c17407e18e72494f8
+  origin/service-module-phase1 = 5c7fa63c5c0917d728b47a1c17407e18e72494f8
+  main (local)                 = 5c7fa63c5c0917d728b47a1c17407e18e72494f8
+  HEAD                         = f1d981fec06ebc555738a6b9abbf79b378c5a4f6
+
+Full 36-checker non-network suite (tools/check-*.js, excluding
+check-live-hours.js) run individually beforehand: 36/36 exit 0.
+check-cdn-pins.js baseline: clean, 2 warnings (rule 6, both true positives -
+service.js and core/site-data.js fetching branches.json @main at run time,
+which differs from this branch - the standing, already-answered-by-nobody-
+yet Q45 second-hop finding), 6 known issues (Q45 x2 paste-ref, 3x
+generator-less-module reports, 0 KNOWN_DRIFT).
+
+TEST 1 - RULE 4 (mutable branch ref behind main), POSITIVE INJECTION
+----------------------------------------------------------------------
+db4d187 confirmed a real ancestor of 5c7fa63 (`git merge-base --is-ancestor
+db4d187 5c7fa63`, exit 0; `git rev-list --count db4d187..5c7fa63` = 65) -
+db4d187 is the actual PRE-Q13-fix commit service-module-phase1 was pinned
+at before the 2026-11-17 fast-forward (named in this item's own DONE
+2026-11-17 note), so this is not an arbitrary commit, it is the exact
+historical state the Q13 fix moved the estate away from.
+
+  git update-ref refs/remotes/origin/service-module-phase1 db4d187
+
+Ran tools/check-cdn-pins.js: exit 1.
+  WARN  branch ref 'service-module-phase1' is 65 commit(s) behind
+        origin/main and carries 318 page reference(s). It is pinned as a
+        MUTABLE ref so that one push updates live pages without a repaste;
+        while it sits behind main, that no longer happens.
+CAUGHT, first attempt, exact behind-count (65) and exact ref name quoted.
+
+BONUS COMPOUND SIGNATURE: moving the ref back to a commit whose
+service.js content genuinely differs from main's also triggered the
+separate "content differs from main" FAIL on the same run:
+  FAIL  modules/service/service.js @service-module-phase1 differs from
+        origin/main - live pages are serving code this repo no longer says
+This is not a double-count of the same rule - it is the real, historical
+pre-Q13 bug reproduced exactly as it would have looked had this checker
+existed at the time: the branch ref was both behind main AND serving
+stale content, and the checker caught both facts independently on the
+same run. Worth recording as a second, incidental proof: the "content
+differs" FAIL (part of the paired resolve/diff check documented in the
+source as "2 and 3") had not been previously injection-proven either, and
+now has been, as a side effect of this test rather than a separate one.
+
+RESTORE: git update-ref refs/remotes/origin/service-module-phase1 5c7fa63...
+Verified: git rev-parse origin/service-module-phase1 = 5c7fa63c5c0917...
+Re-ran checker: exit 0, output byte-identical (diff, zero lines) to the
+pre-injection baseline capture.
+
+TEST 2 - RULE 6 (runtime DATA fetch), NEGATIVE CONTROL
+---------------------------------------------------------
+Rule 6 already fires as a TRUE POSITIVE in every normal run (service.js
+and core/site-data.js both genuinely differ from HEAD via @main today -
+the standing Q45 finding), so the WARN path was already live-proven. What
+had never been shown is the other side: that the rule correctly clears to
+KNOWN when the two copies genuinely agree, i.e. that it is comparing
+content and not just unconditionally warning.
+
+  git update-ref refs/heads/main f1d981fec06ebc555738a6b9abbf79b378c5a4f6
+
+(local "main" now points at the same commit as HEAD, so
+`git show main:branches.json` and `git show HEAD:branches.json` are
+byte-identical)
+
+Ran tools/check-cdn-pins.js: exit 0.
+  KNOWN modules/service/service.js fetches branches.json @main at run
+        time; identical to agents/audit-backlog today, so live data and
+        checked data agree.
+  KNOWN core/site-data.js fetches branches.json @main at run time;
+        identical to agents/audit-backlog today, so live data and checked
+        data agree.
+0 warnings this run (down from 2), confirming the two rule-6 WARNs flip to
+KNOWN precisely when, and only when, the compared content actually
+matches - the rule is genuinely comparing content, not a static message.
+
+RESTORE: git update-ref refs/heads/main 5c7fa63c5c0917d728b47a1c17407e18e72494f8
+Verified: git rev-parse main = 5c7fa63c5c0917d728b47a1c17407e18e72494f8
+Re-ran checker: exit 0, output byte-identical (diff, zero lines) to the
+pre-injection baseline capture.
+
+FINAL VERIFICATION
+-------------------
+`git fetch origin` run afterward (defensive - retrues every
+remote-tracking ref from the real remote regardless of this pass's own
+restores): origin/main, origin/service-module-phase1 and local main all
+confirmed at 5c7fa63c5c0917d728b47a1c17407e18e72494f8 post-fetch. Checker
+re-run once more: exit 0, output still byte-identical to the original
+baseline capture.
+
+branches.json sha256 reconfirmed unchanged:
+  a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+
+Full 36-checker suite re-run after all restores: 36/36 exit 0.
+
+`git status --porcelain` on modules, core, tools, gbp-packs, compliance
+and branches.json: only the standing untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris file, unrelated to this pass, unchanged throughout.
+
+No tracked file was written, edited or regenerated this pass. No
+generator, checker logic, branches.json content or KNOWN list was
+changed - this pass closes a proof gap (both rule 4 and rule 6, plus an
+incidental proof of the "content differs from main" FAIL), it does not
+fix a live defect, because none was found.
+
+REMAINING UNPROVEN BY INJECTION ON THIS CHECKER
+------------------------------------------------
+The "ref does not resolve in git" FAIL (the other half of the paired
+resolve/diff check, source-labelled "2 and 3") has still never been
+injection-tested - every pass to date, including this one, has only ever
+exercised the resolving-ref paths. A candidate fresh angle for a future
+pass: point a page's pin, or a remote-tracking ref, at a ref name that
+does not exist anywhere (not a real branch and not a real commit), and
+confirm the "ref does not resolve" FAIL names the correct page/file count
+rather than crashing the script (gitQuiet wraps every git call, so this
+should fail cleanly, but it has not been proven).
+
+QUESTIONS.json: unchanged, 153 total, 4 open (Q149, Q151, Q152, Q153),
+none specific to this item or to check-cdn-pins.js.

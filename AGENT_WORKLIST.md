@@ -50508,6 +50508,68 @@ audits/item-5.1-seo-lengths-injection-2026-11-30-thirtyfourth.txt.
       audits/cdn-pins-item-5.5-quality-pass-2026-11-29-twentyfirst.txt.
       QUESTIONS.json unchanged, 150 total, 1 open (Q149, item 2.2,
       unchanged since 2026-11-24). NO NEW QUESTION RAISED. Done 2026-11-29.
+      QUALITY PASS 2026-11-30 (Cowork scheduled run, twenty-second pass on
+      this item). Rotation pool handed forward by the immediately
+      preceding run (item 5.4, 19:12Z pickup): {5.5, 6.1, 6.2, 6.3}.
+      Lowest-numbered: 5.5. BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      (standing anchor, unchanged), full 36-checker non-network suite
+      (check-live-hours.js excluded) run individually beforehand: 36/36
+      exit 0. FRESH ANGLE: the twenty-first pass (2026-11-29) left rule 4
+      (mutable-branch-ref-behind-main WARN) and rule 6 (runtime DATA
+      fetch WARN, the booking-chain second hop) as its own forward note,
+      unproven by injection. Closed both this pass. METHOD NOTE: unlike
+      the 2026-11-29 pass, both rules key off git REFS rather than file
+      content, so no tracked file was touched and no disposable worktree
+      was needed - only refs/remotes/origin/service-module-phase1 and the
+      pre-existing local refs/heads/main were moved, one at a time, each
+      restored to its exact prior SHA and re-verified byte-identical
+      against the pre-injection baseline before the next step.
+      TEST 1 (rule 4): moved origin/service-module-phase1 back to db4d187
+      (the real pre-Q13-fix commit this ref was fast-forwarded from on
+      2026-11-17, confirmed a true ancestor of 5c7fa63, 65 commits back) -
+      CAUGHT, first attempt: "branch ref 'service-module-phase1' is 65
+      commit(s) behind origin/main", exact ref and count. BONUS: because
+      db4d187's service.js content also genuinely differs from main, the
+      separate "content differs from main" FAIL fired on the same run too
+      - an incidental first injection-proof of that check as well,
+      reproducing the actual historical pre-Q13 bug shape rather than an
+      artificial one. Restored; origin/service-module-phase1 reconfirmed
+      5c7fa63; re-run byte-identical to baseline.
+      TEST 2 (rule 6, negative control): rule 6 already fires as a TRUE
+      POSITIVE every run (service.js and core/site-data.js genuinely
+      differ from HEAD via @main, the standing Q45 finding), so only the
+      other side was unproven - that it correctly clears to KNOWN when
+      the compared content actually agrees. Pointed local main (already
+      present in this checkout, already equal to origin/main) at HEAD's
+      own commit, making the @main data-fetch resolve to content
+      identical to HEAD - both WARNs flipped to KNOWN "...identical to
+      agents/audit-backlog today, so live data and checked data agree",
+      0 warnings (down from 2). Restored; local main reconfirmed 5c7fa63;
+      re-run byte-identical to baseline.
+      FINAL VERIFICATION: `git fetch origin` run afterward regardless (it
+      retrues every remote-tracking ref from the real remote independent
+      of this pass's own restores) - origin/main, origin/service-module-
+      phase1 and local main all confirmed 5c7fa63 post-fetch; checker
+      re-run once more, still byte-identical to the original baseline.
+      branches.json sha256 unchanged; full 36-checker suite re-run clean
+      afterward (36/36); `git status --porcelain` on modules, core,
+      tools, gbp-packs, compliance and branches.json showed only the
+      standing untracked pharmacy-first-mccanns-sandringham.html.goldenbak
+      debris, unrelated and unchanged. No tracked file, generator, checker
+      logic or branches.json content changed this pass - a proof gap
+      closed (rule 4, rule 6, and incidentally the "content differs from
+      main" FAIL), not a live defect; none found.
+      REMAINING UNPROVEN: the "ref does not resolve in git" FAIL (the
+      other half of the paired resolve/diff check) has still never been
+      injection-tested on this checker - candidate fresh angle for a
+      future pass.
+      LIVE HALF: not attempted - `mcp__claude-in-chrome__list_connected_browsers`
+      returned an empty list this run (checked once, at step 3; same as
+      every recent run). Full detail:
+      audits/cdn-pins-item-5.5-quality-pass-2026-11-30-twentysecond.txt.
+      QUESTIONS.json unchanged: 153 total, 4 open (Q149, Q151, Q152, Q153),
+      none specific to this item. NO NEW QUESTION RAISED. Done 2026-11-30.
 - [x] 5.6 Q14 shorten the one over-length page title in the estate: the
       Coleman and Leighs infected insect bite title ran to 70 characters
       against Google's 65, so the brand was the part being truncated away.
