@@ -1,0 +1,101 @@
+Item 2.3 (Cherry Lane Pharmacy, Walton) - thirty-sixth quality pass
+Run: Cowork scheduled run, audit-backlog-worker, 2026-11-30T10:23Z pickup
+Fresh angle: tools/check-seo-keywords.js, never previously proven by injection
+against this item's own paste sheet entries.
+
+BASELINE
+--------
+- branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  (matches standing anchor, unchanged throughout).
+- Full regeneration: all six content generators (build-branch-landing-pages,
+  build-contraception-pages, build-service-pages, build-switch-pages,
+  build-travel-clinic-pages, build-weight-loss-pages) re-run against the
+  tracked repo. Zero diff bar the one pre-existing untracked debris file
+  (modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak,
+  unrelated to this branch).
+- Full 35-checker non-network suite (every tools/check-*.js except
+  check-cdn-pins.js and check-live-hours.js, both network-dependent) run
+  directly against the tracked repo: 35/35 exit 0.
+
+METHOD
+------
+Isolated scratch copy via `git archive HEAD | tar -x` into a fresh /tmp
+directory each time; tracked repo never opened for writing. Target file:
+modules/service/pages/SEO.md, the Pharmacy First paste sheet, Cherry Lane
+Pharmacy's own "Walton - Overview" block (line 10's Meta Keywords line:
+"Pharmacy First Walton, NHS Pharmacy First, Cherry Lane Pharmacy, pharmacy
+Walton, L4"). Cherry Lane's branches.json fields: brandSlug "cherry-lane",
+townSlug "walton", seoTown "Walton", serviceAreaList [Liverpool, Walton,
+Everton], postalCode "L4 8SG", brandLabel "Cherry Lane Pharmacy".
+SEO.md sha256 confirmed identical to the tracked repo before each injection:
+2d04b0440e976254070085325703e1a1928d9f5a0320e379fd332905b4628ee5.
+
+INJECTIONS (each on a fresh scratch copy, each restored by discarding the
+scratch directory before the next; file re-verified against the pristine
+tracked repo by sha256 before every run)
+-------------------------------------------------------------------------
+1. RULE 4 (absence - foreign town). Added "pharmacy Bootle" to the Overview
+   block's Meta Keywords. Bootle is the seoTown of smartts_bootle and
+   skchemists_bootle and is not in Cherry Lane's serviceAreaList. CAUGHT,
+   first attempt, exit 1, 1 failure, naming the exact block, the word, and
+   both branches it belongs to.
+
+2. RULE 6 (postcode - foreign outward code). Changed the Overview block's
+   trailing "L4" to "L20" (Smartts/SK Chemists Bootle's own outward code).
+   Targeted to line 10 only, so the injection stayed scoped to Cherry Lane's
+   own block rather than also catching Coleman and Leighs' adjacent
+   Walton/L4 entry (a first untargeted attempt using global sed did hit both
+   branches' blocks at once, purely a sed-scoping artefact since both
+   branches share the Walton town and the L4 outward code - re-run targeted
+   to the single line before recording this as the result). CAUGHT, first
+   attempt, exit 1, 1 failure, naming the exact block, the wrong code and
+   this branch's real one.
+
+3. RULE 5 (brand - foreign brandLabel). Added "Smartts Chemist" (the
+   brandLabel of smartts_bootle) into the Overview block's Meta Keywords.
+   CAUGHT, first attempt, exit 1, 1 failure, naming the exact block, the
+   brand, and the branch it belongs to.
+
+NEGATIVE CONTROL
+----------------
+Added "local chemist" (a generic, non-claim, non-town, non-brand phrase) to
+the same Overview block's Meta Keywords. Ran clean, exit 0, confirming the
+three catches above were content-specific rather than any edit to this line
+tripping the checker.
+
+VERIFICATION
+------------
+All scratch directories deleted after use. Tracked repo confirmed untouched
+throughout: `git status --porcelain -- branches.json tools modules core
+gbp-packs compliance` on the real host showed only the one pre-existing
+untracked debris file; modules/service/pages/SEO.md sha256 and branches.json
+sha256 both unchanged from baseline. Full 35-checker non-network suite
+re-run clean on the tracked repo after all testing: 35/35 exit 0.
+
+RESULT
+------
+NO IN-REPO DEFECT FOUND. A proof gap closed, not a live breach: three of
+check-seo-keywords.js's eight rules (4, 5, 6) are now injection-proven
+specifically against Cherry Lane Pharmacy's own Meta Keywords entries, in
+addition to the general estate-wide proof the checker already carried from
+its own creation (item 3.6 quality pass, 2026-08-11). Guard coverage for
+item 2.3 now extends to check-seo-keywords.js. Of the ten checkers the
+thirty-fifth pass (2026-11-29) recorded as never named against this item,
+nine remain: check-editor-snapshot.js, check-fragment-targets.js,
+check-gbp-pharmacy-first.js, check-live-hours.js, check-opening-hours.js,
+check-pharmacy-first-safety-net.js, check-service-links.js,
+check-weebly-furniture-freshness.js, check-widget-diaries.js
+(check-live-hours.js and check-weebly-furniture-freshness.js are
+network-dependent, so an injection proof there would need live access).
+
+LIVE HALF: not attempted. Claude in Chrome was reachable once this run
+(for the step-3 answer-pickup check against data.rbhealth.co.uk, which hit
+a Cloudflare Access login wall rather than an unreachable extension) but
+went unreachable again by the time this item's own live check was
+attempted; retried once per the procedure, still unreachable, so no live
+verification was possible this pass. Standing live-only findings for this
+item (Q36 footer NHS mailbox typo; the long-running Pharmacy First overview
+"coming soon" instability history) are unchanged with nothing new to add.
+
+QUESTIONS.json: unchanged, 152 total, 3 open (Q149, Q151, Q152), none
+related to item 2.3. No new question raised.

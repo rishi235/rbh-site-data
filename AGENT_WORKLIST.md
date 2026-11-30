@@ -3995,6 +3995,54 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       (list_connected_browsers returned an empty list). Full detail in
       audits/cherry-lane-walton-item-2.3-pharmacy-first-cost-quality-pass-
       2026-11-29-thirtyfifth.txt. NO NEW QUESTION RAISED. Done 2026-11-29.]
+      [Thirty-sixth quality pass, 2026-11-30 (Cowork scheduled run,
+      audit-backlog-worker, 10:23Z pickup): BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      (matches standing anchor); all six generators rerun, zero diff bar the
+      standing untracked .goldenbak debris; full 35-checker non-network
+      suite 35/35 exit 0. FRESH ANGLE: check-seo-keywords.js, one of the ten
+      checkers the thirty-fifth pass recorded as never proven by injection
+      against this item specifically. METHOD: scratch copy via git archive
+      HEAD each time, tracked repo never opened for writing; target
+      modules/service/pages/SEO.md, Cherry Lane's own "Walton - Overview"
+      Meta Keywords line; sha256 confirmed identical to the tracked repo
+      before each injection. THREE INJECTIONS, each restored before the
+      next: (1) RULE 4 absence - added "pharmacy Bootle" (Bootle is
+      smartts_bootle/skchemists_bootle's seoTown, not in Cherry Lane's
+      serviceAreaList) - caught, first attempt, exit 1, naming the block and
+      both owning branches; (2) RULE 6 postcode - changed the block's
+      trailing outward code from L4 to L20 (Bootle's own code), targeted to
+      the single line after an untargeted first attempt also caught
+      Coleman and Leighs' adjacent Walton/L4 entry purely as a sed-scoping
+      artefact (both branches share Walton and L4) - caught, first attempt,
+      exit 1, naming the exact block; (3) RULE 5 brand - added "Smartts
+      Chemist" (another branch's brandLabel) - caught, first attempt, exit
+      1, naming the block and the owning branch. NEGATIVE CONTROL: added the
+      generic phrase "local chemist" to the same line - ran clean, exit 0,
+      confirming the three catches were content-specific. Scratch
+      directories deleted after each use. VERIFICATION: tracked repo
+      untouched throughout (git status --porcelain on branches.json, tools,
+      modules, core, gbp-packs, compliance showed only the standing
+      untracked debris file; SEO.md and branches.json sha256 both
+      unchanged); full 35-checker suite re-run clean after all testing.
+      NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach. Guard
+      coverage for item 2.3 now extends to check-seo-keywords.js; 9
+      checkers remain never-named against this item: check-editor-
+      snapshot.js, check-fragment-targets.js, check-gbp-pharmacy-first.js,
+      check-live-hours.js, check-opening-hours.js, check-pharmacy-first-
+      safety-net.js, check-service-links.js, check-weebly-furniture-
+      freshness.js, check-widget-diaries.js (the live-hours and
+      weebly-furniture-freshness checkers are network-dependent). LIVE
+      HALF: not attempted - Claude in Chrome was reachable once this run
+      (the step-3 answer-pickup check, which hit a Cloudflare Access login
+      wall rather than an unreachable extension) but went unreachable again
+      by the time this item's own check was attempted; retried once, still
+      unreachable. Standing live-only findings (Q36 footer typo; the
+      Pharmacy First overview "coming soon" instability history) unchanged,
+      nothing new to add. NO NEW QUESTION RAISED. QUESTIONS.json unchanged,
+      152 total, 3 open (Q149, Q151, Q152). Full detail in
+      audits/cherry-lane-walton-item-2.3-seo-keywords-quality-pass-2026-11-
+      30-thirtysixth.txt. Done 2026-11-30.]
 
 ## Phase 3 - Town and service words in titles and headings (all pages)
 The core position fix from the audit. Work brand by brand, one item per run.
