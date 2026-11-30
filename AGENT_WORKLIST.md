@@ -49587,6 +49587,55 @@ audits/item-5.1-seo-lengths-injection-2026-11-30-thirtyfourth.txt.
       not re-claimed as new. NO NEW QUESTION RAISED. Evidence:
       audits/check-uk-spelling-item-5.2-quality-pass-2026-11-29-thirtieth.txt.
       Done 2026-11-29 (thirtieth pass).
+      Quality pass 2026-11-30 (thirty-first, unattended scheduled run,
+      rotation-pool pick: 5.2, 5.3, 5.4, 5.5, 6.1, 6.2 and 6.3 tied oldest at
+      2026-11-29, 5.2 winning the lowest-item-number tiebreak). BASELINE
+      confirmed first: branches.json sha256 a547c26f...2360b9 (standing
+      anchor, unchanged), full 35-checker suite (excl.
+      check-cdn-pins.js/check-live-hours.js) 35/35 exit 0 on the tracked
+      repo, check-cdn-pins.js run separately clean (2 WARN/6 KNOWN, all
+      previously logged), git status --porcelain on
+      modules/branch/modules/core/tools/compliance/gbp-packs/branches.json
+      empty.
+      FRESH ANGLE: the thirtieth pass's own forward note named two
+      genuinely-in-scope checkers never proven against this item:
+      check-booking-routes.js and check-url-scheme.js. Re-checked
+      check-booking-routes.js's own scope first rather than assuming the
+      prior note was still right: it only fires on a page carrying a
+      #rbhsv-root booking mount, and all six of this item's landing pages
+      have none (0 matches), so it is confirmed correctly out of scope, not
+      an outstanding gap. check-url-scheme.js confirmed genuinely in scope:
+      its PUBLISHED_DIRS array names "modules/branch/pages" directly.
+      INJECTION (scratch copy only, via `git archive HEAD | tar -x` into the
+      Cowork session's own outputs scratchpad rather than the repo's
+      .scratch_tmp/, to avoid adding further undeletable debris to the
+      mounted folder; tracked repo never opened for writing): scratch
+      branches.json and pharmacy-scorah-hazel-grove.html sha256 both
+      confirmed matching the tracked repo exactly before editing. Changed
+      the page's visible NHS review link from https to
+      http://www.nhs.uk/services/pharmacy/scorah-chemists-hazel-grove/XFKD04/leave-a-review
+      - caught cleanly, first attempt, exit 1, one FAIL naming the exact
+      file and URL. NEGATIVE CONTROL (same pass): added a harmless
+      "http://www.w3.org/1999/xhtml" namespace-shaped string in a comment on
+      the same page - stayed clean, confirming NAMESPACE_PREFIXES exempts it
+      rather than the rule flagging every bare "http://" substring. Restored
+      twice by copying the pre-injection file back; sha256 reconfirmed
+      identical both times
+      (2ac2ce0bd45aacc221c5d03749a3ee854de128a0c2f99f588f98fa2bc1990b84).
+      Full 35-checker suite re-run on the restored scratch copy: 35/35 exit
+      0. Tracked repo confirmed untouched throughout (git status --porcelain
+      empty, branches.json and the page's own sha256 unchanged). LIVE HALF:
+      Claude in Chrome not connected this run (checked at the answer-pickup
+      step); nothing live read or claimed, the thirtieth pass's live
+      findings (all six landing URLs still a Weebly 404, Q35 open) stand
+      unclaimed. NO IN-REPO DEFECT FOUND; check-url-scheme.js is now proven
+      by direct injection against item 5.2's own pages (15 of 37 checkers
+      now proven against this item across its full history), and
+      check-booking-routes.js is confirmed out of scope by design rather
+      than an open gap - no genuinely-untested in-scope checker remains
+      named against this item. NO NEW QUESTION RAISED. Evidence:
+      audits/check-url-scheme-item-5.2-quality-pass-2026-11-30-thirtyfirst.txt.
+      Done 2026-11-30 (thirty-first pass).
 - [x] 5.3 Q8 repoint the 11 Post A Pharmacy First links in the GBP
       packs, and paste those pages to Weebly in the same run.
       Done 2026-11-16/17 in a supervised session: all 11 generated Pharmacy
