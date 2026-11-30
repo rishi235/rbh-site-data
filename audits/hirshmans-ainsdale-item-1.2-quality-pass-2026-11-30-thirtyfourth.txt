@@ -1,0 +1,109 @@
+Item 1.2 (Hirshmans Chemist, Ainsdale) - thirty-fourth quality pass
+Date: 2026-11-30 (Cowork scheduled run, ~23:43Z pickup)
+Fresh angle: tools/check-fragment-targets.js - the first of the three checkers
+the thirty-third pass named as never directly injection-tested against this
+branch (the other two, check-pharmacy-first-safety-net.js and
+check-pharmacy-first-symptoms.js, remain for a future pass).
+
+METHOD
+------
+Scratch copy via `git archive HEAD | tar -x` into a disposable /tmp directory
+(/tmp/scratch_12_fragment) outside the mounted connected folder, the same
+route every recent pass has used after this session's own bash tool
+reconfirmed EPERM on unlinking .git/index.lock in this run's own step 1/2.
+branches.json sha256 confirmed identical to the standing anchor
+(a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9) before any
+work, both in the scratch copy and the tracked checkout.
+
+BASELINE
+--------
+node tools/check-fragment-targets.js --verbose on the untouched scratch copy:
+clean. 177 generated pages read, 1536 ids declared, 186 fragment links
+resolved (156 x #book, 30 x #switch-form-card), 187 JS-driven href="#"
+buttons exempted, 0 held under KNOWN.
+
+INJECTION
+---------
+modules/service/pages/pharmacy-first-hirshmans-ainsdale.html (this branch's
+own Pharmacy First page, scratch copy only): the booking card's
+`id="book"` changed to `id="book-card"`, leaving the page's own
+`href="#book"` call-to-action pointing at nothing. This is the exact fault
+class the checker's own header describes (a renamed booking-card id) and the
+page is Hirshmans Ainsdale's, not a neighbouring branch's.
+
+CAUGHT, first attempt, both rules fired on the same injected page:
+  FAIL  TARGET   modules/service/pages/pharmacy-first-hirshmans-ainsdale.html:
+        href="#book" but no element on this page declares id="book". The
+        link scrolls nowhere.
+  FAIL  CTA      modules/service/pages/pharmacy-first-hirshmans-ainsdale.html
+        carries no resolving same-page fragment link at all. Every service
+        page in this estate has a booking card reached by one, so this page
+        has lost its call to action, and rule 1 cannot see that because a
+        page with no fragment links has no broken ones.
+Exit code 1.
+
+RESTORED
+--------
+File restored from a pre-injection copy; `diff` against the original byte
+confirmed identical. Re-run: clean, exit 0, same counts as baseline
+(177 pages, 1536 ids, 186 fragment links, 187 JS buttons, 0 KNOWN).
+branches.json sha256 unchanged throughout (never touched by this test, since
+this checker reads no branches.json field).
+
+NEGATIVE CONTROL
+----------------
+An unrelated, compliant cosmetic edit (a trailing HTML comment,
+"<!-- quality-pass negative control 2026-11-30 -->") appended to this
+branch's own shingles-treatment-hirshmans-ainsdale.html, a file that carries
+no #book-adjacent id for this test's purposes and was not the injection
+target. Ran clean, exit 0, confirming the catch above was specific to the
+id="book" rename and not a false positive triggered by touching any file
+under the branch. File restored; diff confirmed identical.
+
+VERIFICATION
+------------
+Tracked repo (C:\dev\rbh-site-data / C:\Dev\rbh-site-data) untouched
+throughout - all injection, restore and negative-control work was done
+against the /tmp scratch copy only.
+
+Full 37-checker suite:
+  - 36/36 clean re-run individually against the scratch copy (excluding
+    check-cdn-pins.js, which needs git ref history a `git archive` scratch
+    copy does not carry - the same documented exclusion every recent pass
+    has used).
+  - check-cdn-pins.js run separately against the tracked repo itself: clean,
+    2 warnings (standing Q45 second-hop finding: service.js and
+    core/site-data.js fetch branches.json from @main at run time), 6 known
+    (Q45 paste-template pin divergence) - matching the current baseline
+    exactly, no regression.
+
+branches.json sha256 reconfirmed identical throughout
+(a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9), in both
+the scratch copy and the tracked repo.
+
+RESULT
+------
+NO IN-REPO DEFECT FOUND. This closes a proof gap (check-fragment-targets.js
+had never been exercised by direct injection against this specific branch's
+own pages before this pass), not a live breach - the checker was already
+running against the generated estate on every invocation; what was missing
+was a targeted injection test proving it actually catches a fault on THIS
+branch's own pages rather than merely having never found one by chance.
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged by this pass: 154 total, 5
+open (Q149 item 2.2, Q151 item 6.1, Q152 infrastructure/rotation-cadence,
+Q153 item 4.6, Q154 infrastructure/misdirected paste-pack export), none
+specific to this item.
+
+Guard coverage for item 1.2 now extends to 15 checkers proven by direct
+injection against this specific branch's own data (up from 14). Two
+checkers remain never directly injection-tested against this branch:
+check-pharmacy-first-safety-net.js and check-pharmacy-first-symptoms.js - the
+forward note for a future pass.
+
+LIVE HALF: not attempted this pass. mcp__claude-in-chrome__list_connected_
+browsers returned an empty list at this run's own step 3 answer-pickup
+attempt (consistent with every run today); this checker in any case has no
+live-page component (it reads only this repo's own generated HTML), so
+there was no live claim to make either way this pass. Standing live findings
+for this item stand unclaimed and unchanged.

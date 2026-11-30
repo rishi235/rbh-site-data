@@ -45529,6 +45529,56 @@ appended to the line. Do not move them; the status page reads them in place.
       audits/hirshmans-ainsdale-item-1.2-quality-pass-2026-11-30-thirtythird.txt.
       Item 1.2 stays `[x]` (quality pass, not a state change). Done
       2026-11-30 (thirty-third pass).
+      Thirty-fourth quality pass, 2026-11-30 (Cowork scheduled run, ~23:43Z
+      pickup). FRESH ANGLE: tools/check-fragment-targets.js, the first of the
+      three checkers the thirty-third pass named as never directly
+      injection-tested against this branch. METHOD: scratch copy via
+      `git archive HEAD` into a disposable /tmp directory (this run's own
+      bash tool again confirmed EPERM unlinking .git/index.lock on the
+      FUSE mount, same standing pattern; lock cleared via
+      mcp__Windows-MCP__PowerShell against the canonical C:\Dev\rbh-site-data
+      checkout); branches.json sha256 confirmed identical to the standing
+      anchor (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684
+      fac12360b9) before any work. BASELINE clean on the untouched scratch
+      copy (177 pages, 1536 ids, 186 fragment links, 187 JS buttons).
+      INJECTION on the scratch copy's own
+      modules/service/pages/pharmacy-first-hirshmans-ainsdale.html: the
+      booking card's id="book" renamed to id="book-card", leaving the
+      page's own href="#book" call-to-action pointing at nothing. CAUGHT,
+      first attempt, both rule 1 (TARGET) and rule 2 (CTA) fired on the same
+      page: "href=\"#book\" but no element on this page declares id=\"book\"."
+      and "carries no resolving same-page fragment link at all.", exit 1.
+      RESTORED; diff confirmed byte-identical to the original; re-run clean,
+      same counts as baseline. NEGATIVE CONTROL: an unrelated, compliant
+      cosmetic edit (a trailing HTML comment) to the same branch's
+      shingles-treatment-hirshmans-ainsdale.html, a file not involved in the
+      injection, ran clean, confirming the catch above was specific to the
+      id="book" rename and not a false positive from touching any file under
+      the branch. branches.json sha256 unchanged throughout. VERIFICATION:
+      tracked repo untouched throughout (all work done on the /tmp scratch
+      copy only). Full 37-checker suite re-run: 36/36 clean against the
+      scratch copy (excluding check-cdn-pins.js, same documented
+      ref-history exclusion); check-cdn-pins.js run separately against the
+      tracked repo itself: clean, 2 warnings (standing Q45 second hop), 6
+      known - matching the current baseline exactly, no regression. NO
+      IN-REPO DEFECT FOUND - a proof gap closed (this checker had never been
+      exercised by direct injection against this branch's own pages
+      before), not a live breach. NO NEW QUESTION RAISED. QUESTIONS.json
+      unchanged: 154 total, 5 open (Q149, Q151, Q152, Q153, Q154), none
+      specific to this item. Guard coverage for item 1.2 now extends to 15
+      checkers proven by direct injection against this specific branch (up
+      from 14). Two checkers remain never directly injection-tested against
+      this branch: check-pharmacy-first-safety-net.js and
+      check-pharmacy-first-symptoms.js - the forward note for a future pass.
+      LIVE HALF: not attempted this pass,
+      `mcp__claude-in-chrome__list_connected_browsers` returned an empty
+      list at this run's own step 3 answer-pickup attempt (consistent with
+      every run today); this checker has no live-page component, so there
+      was no live claim to make either way this pass. Standing live
+      findings for this item stand unclaimed and unchanged. Full detail in
+      audits/hirshmans-ainsdale-item-1.2-quality-pass-2026-11-30-thirtyfourth.txt.
+      Item 1.2 stays `[x]` (quality pass, not a state change). Done
+      2026-11-30 (thirty-fourth pass).
 - [x] 1.1 Standardise brand-name spelling across all site data and pages
       (Fishlock vs Fishlocks, Coleman & Leigh vs Leighs, Gordon Short vs
       Shorts). Done 2026-08-04, commit 1ec8f7b. Canonical form fixed to
