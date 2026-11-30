@@ -38946,6 +38946,81 @@ directly rather than re-deriving the same facts by hand.
       open (Q149). Evidence: audits/coleman-leigh-walton-item-4.12-
       quality-pass-2026-11-29-twentyninth-wff-injection.txt. Done
       2026-11-29 (twenty-ninth pass).
+      Thirtieth quality pass 2026-11-30 (Cowork scheduled run,
+      audit-backlog-worker, claude-sonnet-5): all three open worklist lines
+      reconfirmed [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60), unchanged.
+      QUESTIONS.json read directly: 153 total, 4 open (Q149, Q151, Q152,
+      Q153); Claude in Chrome tried twice for the answer-pickup fetch, both
+      "not connected", logged as unavailable per the standing convention,
+      no other route attempted. No autonomous-window section present in
+      AGENT_LOG.md. Rotation pool re-derived independently with a Python
+      block-bounded date scan of AGENT_WORKLIST.md's 50 header lines
+      (excluding the seven standing one-off items 1.1, 1.4, 2.2, 5.6, 5.7,
+      6.7, 6.8, and the three [BLOCKED] lines): oldest tie at 2026-11-29 =
+      {4.12, 4.13, 4.14, 4.15, 5.1, 5.2, 5.3, 5.4, 5.5, 6.1, 6.2, 6.3}
+      (4.6-4.11 and 1.2/1.3 had already moved to 2026-11-30 via five
+      earlier runs today). Lowest-numbered of the twelve: 4.12.
+      BASELINE unchanged: branches.json sha256 a547c26f...2360b9, pack
+      sha256 eedd7bd8...15beaa, both matching the 29th pass's own anchor.
+      Full 35-checker non-network suite 35/35 exit 0 on the tracked repo
+      before any work.
+      FRESH ANGLE: tools/check-seo-lengths.js, never named against this
+      item across 29 prior passes. Proved by direct injection on a
+      disposable `git archive HEAD` scratch copy under /tmp (tracked repo
+      never opened for writing): (1) Shingles title lengthened to 87
+      characters - FAILED cleanly on the 65-character limit; (2) Shingles
+      description shortened to 41 characters - FAILED cleanly on the
+      80-character minimum; (3) Sore throat's title swapped for Earache's
+      own exact title (61 characters, within limit) - FAILED cleanly as a
+      duplicate, naming both colliding sheet headings, not the same string
+      twice; (4) Sore throat's H1 swapped for Earache's own exact H1 -
+      FAILED cleanly as one branch repeating its own heading, naming the
+      branch id and both files. All four restored and sha256-reconfirmed
+      identical to baseline after every injection, the fourth matching the
+      known historical anchor for that exact file recorded by this item's
+      own 25th pass (926f673d...dca7e). NEGATIVE CONTROL: a cosmetic HTML
+      comment before </body> on the same page stayed clean, confirming the
+      rule reacts to H1/title/description content, not any edit. Full
+      35-checker suite re-run on the tracked repo afterwards: 35/35 exit 0;
+      git status --porcelain showed only the pre-existing untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris.
+      PROCESS NOTE: an initial attempt read check-seo-lengths.js's exit
+      code through a `grep -i walton` pipe and nearly mistook grep's own
+      "no match" exit 1 for the checker failing - the same pipe/tail
+      exit-status trap item 4.11's 32nd pass flagged earlier today. Caught
+      before drawing a wrong conclusion; the real exit code (0, clean) was
+      confirmed by re-running without the pipe.
+      HISTORICAL NOTE, not a defect: CLAUDE.md's "The heading nothing
+      compared" section records Cherry Lane Walton and Coleman and Leighs
+      Walton as a pair sharing byte-identical family-A H1s under Q44
+      (written 2026-08-11). Read today, both now carry their own brand in
+      the H1 ("... - Cherry Lane Pharmacy" vs "... - Coleman and Leighs
+      Pharmacy"), so rule 4c's cross-host WARN correctly finds nothing to
+      report - the underlying drift this narrative describes has since
+      been fixed elsewhere, CLAUDE.md's own text is a history note and
+      needs no correction.
+      RULE 4 COVERAGE NOTE: only rule 4a (same-branch repeat) was
+      exercisable against this branch; rule 4b (same-host collision) does
+      not apply, since Coleman and Leighs shares no website host with any
+      sister branch.
+      LIVE HALF: Claude in Chrome unreachable (as above); used this run's
+      own audits/live-hours-check-2026-11-30.json (already produced
+      earlier today by the scheduled task's non-browser sweep) in place of
+      a fresh fetch. colemanleigh_liverpool: homepage and contact-us.html
+      both state the correct two-session weekday hours (9am-6pm, closed
+      1-2pm) and Saturday/Sunday closed, matching branches.json exactly;
+      address and phone both match exactly; no locked-door fault. The
+      standing "Coleman & Leigh Pharmacy" ampersand footer spelling (Q1
+      repaste queue) reconfirmed present and unchanged, not re-logged as
+      new. Post A's pfLink status and the four inner pages' trading-name
+      drift not re-checked this pass, stand as last recorded.
+      NO IN-REPO DEFECT FOUND. check-seo-lengths.js is now proven by direct
+      injection against item 4.12's own pages and paste sheet, on rules 1,
+      2, 3 and rule 4a, a gap the 29 prior passes had left open. NO NEW
+      QUESTION RAISED; QUESTIONS.json unchanged, 4 of 153 open (Q149,
+      Q151, Q152, Q153). Evidence: audits/coleman-leigh-walton-item-4.12-
+      quality-pass-2026-11-30-thirtieth-seo-lengths.txt. Done 2026-11-30
+      (thirtieth pass).
 - [x] 4.13 Riddings Pharmacy Timperley pack. Done 2026-08-04.
       Quality pass 2026-08-10: the pack verified fact by fact against
       branches.json and rule by rule against TEMPLATE.md, and nothing in it

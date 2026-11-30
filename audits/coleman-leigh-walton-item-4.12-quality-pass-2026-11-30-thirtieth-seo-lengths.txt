@@ -1,0 +1,137 @@
+Item 4.12 (Coleman and Leighs Pharmacy, Walton) - thirtieth quality pass
+Run: Cowork scheduled run, audit-backlog-worker, claude-sonnet-5, 2026-11-30T15:44Z pickup
+Fresh angle: tools/check-seo-lengths.js, never named against this item across 29 prior passes.
+
+BASELINE (tracked repo, before any work)
+  branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+    (unchanged from the 29th pass's own anchor)
+  gbp-packs/coleman-leigh-walton.md sha256: eedd7bd883e6500dfb38f77ccf6a3ddb87d20ca2bdfa37cf531262b2bd15beaa
+    (unchanged from the 29th pass's own anchor)
+  Full 35-checker non-network suite (excl. check-cdn-pins.js, check-live-hours.js)
+  run individually against the tracked repo: 35/35 exit 0.
+  check-seo-lengths.js alone on the tracked repo: clean, exit 0.
+    177 paste-sheet entries across 6 sheets; titles 36-65 chars (limit 65);
+    descriptions 129-164 chars (window 80-165); 177 page H1s read, 0 sharing
+    an H1 with a page at another pharmacy.
+  NOTE ON METHOD: first attempt piped check-seo-lengths.js's output through
+  `grep -i walton` and read the pipe's own exit code (1, "no match") as the
+  checker's exit code - the exact tail/pipe exit-status trap item 4.11's own
+  32nd pass flagged. Caught before drawing a wrong conclusion; re-run without
+  the pipe confirmed the real exit code is 0.
+  HISTORICAL NOTE: CLAUDE.md's "The heading nothing compared" section
+  (written 2026-08-11) names Cherry Lane Walton and Coleman and Leighs
+  Walton as a pair publishing byte-identical family-A H1s under Q44. Read
+  live from the generated pages today: both now carry the brand in the H1
+  ("Shingles treatment in Walton - Cherry Lane Pharmacy" vs "... - Coleman
+  and Leighs Pharmacy" etc), so the two are no longer identical and the
+  checker correctly reports 0 cross-host H1 collisions. This is a narrative
+  section recording history, not a live claim, so no correction needed to
+  CLAUDE.md itself - noted here only so a future pass does not expect to
+  find that WARN and wonder why it is gone.
+
+GIT ARCHIVE SCRATCH COPY (tracked repo never opened for writing)
+  /tmp/scratch_412 via `git archive HEAD | tar -x`
+  branches.json sha256 on scratch copy: a547c26f...2360b9 (matches tracked)
+  modules/service/pages/SEO.md sha256 on scratch copy (baseline):
+    2d04b0440e976254070085325703e1a1928d9f5a0320e379fd332905b4628ee5
+  check-seo-lengths.js run on the unmodified scratch copy: clean, exit 0
+  (identical output to the tracked-repo baseline above).
+
+INJECTION 1 - RULE 1 (title length)
+  Changed the Coleman and Leighs Shingles entry's Page Title from
+  "Shingles treatment in Walton - Coleman and Leighs Pharmacy" (60 chars)
+  to "Shingles and post-shingles nerve pain treatment in Walton - Coleman
+  and Leighs Pharmacy" (87 chars).
+  Result: FAIL, exit 1. "shingles-treatment-coleman-leigh-walton ...: title
+  is 87 characters, over the 65 limit, so Google truncates it". Caught
+  first attempt. Restored from backup; sha256 reconfirmed identical
+  (2d04b0440e976254070085325703e1a1928d9f5a0320e379fd332905b4628ee5).
+
+INJECTION 2 - RULE 2 (description length, under minimum)
+  Changed the Coleman and Leighs Shingles entry's Page Description from
+  the full 160-character sentence to "Shingles treatment at Coleman and
+  Leighs." (41 characters).
+  Result: FAIL, exit 1. "description is only 41 characters, under the 80
+  minimum". Caught first attempt. Restored; sha256 reconfirmed identical.
+
+INJECTION 3 - RULE 3 (duplicate title across two of the branch's own pages)
+  Changed the Coleman and Leighs Sore throat entry's Page Title to the
+  Coleman and Leighs Earache entry's exact title ("Earache treatment in
+  Walton - Coleman and Leighs Pharmacy", 61 characters, itself within the
+  65-character limit so only the duplicate rule could fire).
+  Result: FAIL, exit 1. "duplicate title shared by 2 pages: Coleman and
+  Leighs Pharmacy (Walton) (Sore throat (modules/service/pages/SEO.md),
+  Coleman and Leighs Pharmacy (Walton) (Earache (modules/service/pages/
+  SEO.md)" [headings named verbatim by the checker]. Caught first attempt,
+  correctly naming both colliding sheet entries rather than the same string
+  twice (the exact bug the item 3.9 fifteenth pass's own fix in this file
+  addresses). Restored; sha256 reconfirmed identical.
+
+INJECTION 4 - RULE 4a (one branch repeats its own H1 across two pages)
+  Set sore-throat-treatment-coleman-leigh-walton.html's H1 to
+  earache-treatment-coleman-leigh-walton.html's exact H1 ("Earache
+  treatment for children in Walton - Coleman and Leighs Pharmacy").
+  Result: FAIL, exit 1. "one branch uses the same H1 on two of its own
+  pages - colemanleigh_liverpool: earache-treatment-coleman-leigh-walton.html
+  and sore-throat-treatment-coleman-leigh-walton.html". Caught first
+  attempt, correctly naming the branch id and both files (not a cross-
+  branch or cross-host collision). Restored by byte copy; sha256
+  reconfirmed identical to the known historical anchor for this exact file,
+  926f673d9f745199eb3b1c90cae5ab64759eb4605b3d648a3bc29246b07dca7e (matches
+  the value recorded by item 4.12's own 25th pass, 2026-11-20).
+
+NEGATIVE CONTROL
+  Added a cosmetic HTML comment ("<!-- fresh angle 4.12 negative control
+  -->") before </body> on sore-throat-treatment-coleman-leigh-walton.html,
+  leaving the H1 and SEO.md untouched.
+  Result: clean, exit 0 - confirming the rule reacts to H1/title/description
+  content specifically, not to any edit of the file. Restored; sha256
+  reconfirmed identical (926f673d...dca7e).
+
+FINAL STATE
+  Scratch copy's check-seo-lengths.js re-run clean after the last restore:
+  exit 0, output byte-identical to the baseline run.
+  Tracked repo: branches.json, gbp-packs/coleman-leigh-walton.md,
+  modules/service/pages/SEO.md and
+  modules/service/pages/sore-throat-treatment-coleman-leigh-walton.html all
+  sha256-reconfirmed unchanged from their baseline values above.
+  `git status --porcelain -- branches.json modules core gbp-packs tools
+  compliance` on the tracked repo showed only the single pre-existing
+  untracked debris file
+  modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak,
+  not created or touched by this run.
+  Full 35-checker non-network suite re-run on the tracked repo after all
+  injections: 35/35 exit 0.
+
+LIVE HALF
+  Claude in Chrome: tried twice (tabs_context_mcp, createIfEmpty), both
+  "not connected". Per the standing convention, no alternative interactive
+  or authenticated route attempted. Used this run's own
+  audits/live-hours-check-2026-11-30.json (already produced earlier today
+  by the scheduled task's own non-browser sweep, the same fallback item
+  4.12's 29th pass used) instead of a fresh fetch.
+  colemanleigh_liverpool entry: homepage and contact-us.html both state
+  Monday-Friday 9:00am-6:00pm with lunch closed 1-2pm, Saturday/Sunday
+  Closed - matching branches.json's two-session specification exactly.
+  Address "241 Walton Village, Liverpool, L4 6TH" and phone
+  "0151 525 3522" both match branches.json exactly. No locked-door fault.
+  The standing "Coleman & Leigh Pharmacy" ampersand footer spelling (Q1
+  repaste queue) is present in both page snippets, reconfirmed unchanged,
+  not re-logged as new. Post A's pfLink status and the four inner pages'
+  trading-name drift were not re-checked this pass (no new data source for
+  them today); they stand as last recorded.
+
+CONCLUSION
+  NO IN-REPO DEFECT FOUND. check-seo-lengths.js is now proven by direct
+  injection against item 4.12's own pages and paste sheet, on three of its
+  four rules (1, 2, 3) plus one leg of rule 4 (4a, same-branch repeat) - a
+  gap the 29 prior passes had left open. Rule 4's other two legs (4b same-
+  host collision, 4c cross-host WARN against Q44) do not apply to this
+  branch: Coleman and Leighs does not share a website host with any sister
+  branch, so 4b cannot be exercised here, and the live cross-host overlap
+  with Cherry Lane that 4c would have reported was separately found to be
+  already resolved (both H1s now carry their brand - see the historical
+  note above), so there was nothing live for 4c to catch this pass either.
+  No pack, generator, page or branches.json content changed. No new
+  question raised. QUESTIONS.json unchanged: 153 total, 4 open (Q149,
+  Q151, Q152, Q153), none specific to this item.
