@@ -19477,6 +19477,43 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       audits/*.json debris. Evidence in audits/riddings-item-3.10-quality-
       pass-2026-11-28-thirtyeighth.txt. Done 2026-11-28.
 
+      Quality pass 2026-11-30 (thirty-ninth run, Cowork scheduled run, 02:42Z
+      pickup). Selected as the lowest-numbered item in the stalest-tied
+      rotation group (2026-11-28, narrowed to 3.10-3.13/4.1-4.5 once item 3.9
+      moved to 2026-11-30 by the immediately preceding run). REPO HALF:
+      branches.json sha256 a547c26f...360b9 unchanged, matching every pass
+      today; all 35 non-network checkers clean (35/35); check-cdn-pins.js
+      clean separately (2 WARN/6 KNOWN, same set as every prior baseline,
+      nothing new); all 7 generators re-run, all 13 riddings_timperley
+      tracked files sha256-compared before/after regeneration - byte-
+      identical, zero diff; git status --porcelain -- modules core
+      branches.json gbp-packs tools compliance WEEBLY_FURNITURE_CHECKLIST.md
+      empty bar the one pre-existing untracked McCanns Sandringham
+      .goldenbak debris file. branches.json's riddings_timperley entry
+      re-read field by field, all unchanged and correct. LIVE HALF: no
+      browser connected this run (Claude in Chrome reported none); read
+      insect-bite-treatment-riddings-timperley.html live via direct
+      read-only HTTPS GET (Node https, same conduct as today's 3.6-3.9
+      passes) rather than skipping the live half - HTTP 200, the next of
+      the three pages this branch still had live-unread as of the
+      2026-11-28 pass. Title/H1, phone, address, eligibility cohort ("Age 1
+      and over") and both JSON-LD blocks (Block A page-specific and
+      correct, Block B the standing Q99 Weebly-injected sitewide block) all
+      match branches.json and the generator's static copy; no medicine
+      named, no superlative or efficacy claim (one case-insensitive "cure"
+      hit traced to the benign Weebly script variable `_W.securePrefix`,
+      not copy - false positive). STANDING LIVE-ONLY FINDING RECONFIRMED,
+      NOT NEW: Contact Us sidebar still gives "Cheshire" against
+      branches.json's "Greater Manchester" (open Q43), as on every
+      previously read page for this branch. NO IN-REPO DEFECT FOUND; NO
+      NEW LIVE DEFECT FOUND; NO NEW QUESTION RAISED. Live-read coverage now
+      extends to 10 of 12 generated pages (up from 9); sinusitis-treatment
+      and uti-treatment remain live-unread for a future pass. QUESTIONS.json:
+      2 open questions (Q149 item 2.2, Q151 item 6.1), unchanged; no
+      browser this run so portal answer-pickup could not run, left open,
+      not re-raised. Evidence in audits/riddings-item-3.10-quality-pass-
+      2026-11-30-thirtyninth.txt. Done 2026-11-30.
+
 - [x] 3.11 Gordon Short Chemist (Liverpool): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
       Quality pass 2026-08-11 (sixty-ninth run). All 12 pages re-read from

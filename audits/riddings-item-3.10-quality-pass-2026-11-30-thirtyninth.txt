@@ -1,0 +1,78 @@
+Item 3.10 (Riddings Pharmacy, Timperley) - thirty-ninth quality pass
+Run: Cowork scheduled run, audit-backlog-worker, 2026-11-30T02:42Z pickup
+Selection: no pickable unblocked worklist item (5.8/Q16, 6.4/Q60, 6.5/Q60 all still [BLOCKED]);
+quality-pass fallback applied. Rotation pool re-derived independently: excluded the standing
+out-of-rotation set (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the 3 blocked items. With item 3.9
+having just moved to 2026-11-30 by the immediately preceding run, the stalest-tied group narrowed
+to 9 items at 2026-11-28 (3.10 through 3.13, 4.1 through 4.5 - 4.1's own apparent 2026-12-28 date
+confirmed non-genuine, a known artefact quoting item 6.3's history, not this item's own date).
+3.10 wins the lowest-item-number tiebreak.
+
+REPO HALF
+- branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  (matches the standing anchor used by every pass today - 3.6 through 3.9).
+- All 35 non-network checkers (every tools/check-*.js except check-cdn-pins.js and
+  check-live-hours.js) run directly against the tracked repo: 35/35 exit 0.
+- check-cdn-pins.js run separately: clean, 2 WARN / 6 KNOWN, identical set to every prior
+  baseline today (Q45's two switch-template ref splits, the three emar/core asset refs with
+  nothing to compose an expected pin from, the @main branches.json runtime-fetch warning).
+  Nothing new.
+- All 7 generators re-run directly (build-branch-landing-pages, build-contraception-pages,
+  build-service-pages, build-switch-pages, build-travel-clinic-pages, build-weight-loss-pages,
+  build-weebly-furniture-checklist), all exit 0.
+- All 13 riddings_timperley tracked files (11 service-family pages, 1 switch page, 1 switch
+  banner .txt) sha256-compared before and after regeneration - byte-identical, zero diff.
+- git status --porcelain -- modules core branches.json gbp-packs tools compliance
+  WEEBLY_FURNITURE_CHECKLIST.md: empty throughout, bar the one standing pre-existing untracked
+  McCanns Sandringham .goldenbak debris file (unrelated to this branch).
+- branches.json's riddings_timperley entry re-read field by field: NAP (38 Riddings Road,
+  Timperley, Altrincham, WA15 6BP, 0161 973 2951, Riddings@rbhealth.co.uk), odsCode FDW90 /
+  nhsEmail pharmacy.FDW90@nhs.net pairing, nhsReviewUrl suffix, googleReviewUrl, pfLink host,
+  seoTown Timperley in serviceAreaList, 5 widget ids, single continuous Mon-Fri 09:00-18:00
+  session (no lunch split) - all unchanged and correct.
+
+LIVE HALF (no browser connected this run - Claude in Chrome list_connected_browsers returned
+an empty list; substituted a direct read-only HTTPS GET, Node `https`, same conduct as today's
+3.6/3.7/3.8/3.9 passes, rather than skipping the live half)
+Fetched https://www.riddingspharmacy.co.uk/insect-bite-treatment-riddings-timperley.html -
+HTTP 200. This is the next of the three pages this branch still had live-unread as of the
+2026-11-28 (thirty-eighth) pass (insect-bite, sinusitis, uti-treatment), picked as the first
+of the three in filename order.
+
+Findings, read in full:
+- Title "Infected insect bite treatment in Timperley - Riddings Pharmacy" / H1 "Infected insect
+  bite treatment in Timperley" - matches the generator's composed pattern exactly.
+- Phone 0161 973 2951 (visible) and tel:01619732951 both correct, no other branch's number.
+- Address "38 Riddings Road, Timperley, Altrincham, WA15 6BP" correct throughout (contact card,
+  map query, directions), matches branches.json.
+- Eligibility cohort "Age 1 and over" / "Anyone aged 1 and over" matches the generator's static
+  Pharmacy First copy for infected insect bites.
+- No medicine named (sanity scan for Mounjaro/Wegovy/Orlistat/Ozempic: empty, as expected -
+  this is a Pharmacy First page, not weight loss or travel clinic).
+- No superlative, results or efficacy claim. One case-insensitive "cure" hit traced to the
+  benign Weebly platform script variable `_W.securePrefix` - false positive, not copy.
+- Two JSON-LD blocks present. Block A: this repo's own schema, page-specific URL, field-for-
+  field identical to the generated page's own JSON-LD (name, telephone, address incl.
+  Greater Manchester, openingHoursSpecification). Block B: the Weebly-injected sitewide block
+  (homepage URL, minified single-line JSON) - the standing Q99 two-block pattern, already
+  fully swept 2026-09-27 and reconfirmed on multiple pages since; not a new finding here.
+- Email "Riddings@rbhealth.co.uk" (correct casing, matching branches.json) appears once.
+- Hours strings (9:00/09:00, 6:00pm/18:00, Mon-Fri) consistent with the single continuous
+  session, no lunch-split display gap to check for this branch.
+
+STANDING LIVE-ONLY FINDING RECONFIRMED, NOT NEW: the page's Contact Us sidebar still gives the
+county as "Cheshire" (1 occurrence) against branches.json's "Greater Manchester" (1 occurrence,
+correct, in JSON-LD) - open Q43, seen on every previously read page for this branch (homepage,
+Pharmacy First, contraception, shingles, impetigo, sore-throat).
+
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND. NO NEW QUESTION RAISED.
+
+Live-read coverage now extends to 10 of 12 generated pages for this branch (up from 9);
+sinusitis-treatment and uti-treatment remain live-unread for a future pass.
+
+QUESTIONS.json: 2 open questions (Q149, item 2.2; Q151, item 6.1), both unchanged this run.
+No browser connected, so the portal answer-pickup step (step 3) could not run; logged as
+unavailable per the task's own instruction, no alternative route attempted, nothing re-raised.
+
+Item 3.10 stays [x] (quality pass, not a state change). No worklist item ticked or unblocked.
+Done 2026-11-30.
