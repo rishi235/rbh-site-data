@@ -14,7 +14,7 @@ LIVE HALF: attempted and completed (Claude in Chrome, read-only, single tab, not
 
 NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 152 total, 3 open (Q149, Q151, Q152), none related to item 3.1. Files changed this run: AGENT_WORKLIST.md (item 3.1's new thirty-fifth-pass paragraph), AGENT_LOG.md (this entry), audits/item-3.1-quality-pass-check-em-dashes-2026-11-30-thirtyfifth.txt (new evidence file). No generator, page, pack, checker or branches.json content changed. Item 3.1 stays [x] (quality pass, not a state change).
 
-STEP 9/10/11: committing via PowerShell, will push, publish status page and remove .agent-lock via PowerShell; commit hash and publish result to be recorded in the next entry's cross-check per standing convention, or amended below if this same entry is updated before commit.
+STEP 9/10/11: a stale, empty `.git\index.lock` (created by this run's own earlier `git fetch`/`git pull`, confirmed no git process holding it via `Get-Process`) was silently blocking `git add` on the PowerShell channel - `git status` and `git diff --cached` showed nothing staged after two add attempts with no error text. Removed it directly via PowerShell (`Remove-Item -Force`, safe since no concurrent git process existed), after which `git add` staged correctly. Committed via PowerShell as e300c7c ("Item 3.1 quality pass (35th): check-em-dashes independence from seo-pattern proven via body-copy injection"), pushed cleanly, branch confirmed up to date with origin/agents/audit-backlog immediately after. Status page published (tools/build-audit-status.js: "Published reports/digital/Digital_Audit_Status.html (47/48 done, 98%)"). .agent-lock removed via PowerShell (Remove-Item -Force), confirmed gone (Test-Path False).
 
 ---
 
