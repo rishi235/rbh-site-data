@@ -1,0 +1,16 @@
+PASS  TEST1a: 2026-12-25 (dates2026) present
+PASS  TEST1b: 2026-12-28 (dates2026) present
+PASS  TEST1c: 2027-01-01 (dates2027, the next-year key) present
+PASS  TEST1d: exactly 3 dates found, no extras
+PASS  TEST2a: order-reversed object still finds 2026-12-25
+PASS  TEST2b: order-reversed object still finds 2026-12-28
+PASS  TEST2c: order-reversed object still finds 2027-01-01
+PASS  TEST2d: exactly 3 dates found, no extras
+PASS  TEST3a: 2025-12-28 (dates2025, prior year) present
+PASS  TEST3b: 2026-01-02 (dates2026, same run year) present
+PASS  TEST3c: 2026-12-25 (far, dates2026) correctly EXCLUDED
+PASS  TEST3d: 2027-01-01 (far, dates2027) correctly EXCLUDED
+PASS  TEST3e: exactly 2 dates found
+PASS  TEST4 (harness self-test): broken single-key version correctly caught missing the second key
+
+All checks passed.

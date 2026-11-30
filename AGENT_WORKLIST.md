@@ -54644,6 +54644,64 @@ under item 4.10's own entry above.
       audits/verify-hostpages-cache-6.3-2026-11-29-twentyfourth.js,
       audits/verify-hostpages-cache-6.3-2026-11-29-twentyfourth-output.txt.
       Done 2026-11-29.
+      Quality pass 2026-11-30 (twenty-fifth): closed the twenty-fourth pass's
+      own forward note on tools/check-live-hours.js - the bank-holiday
+      nearDates-collection block (Object.keys(bh).filter(/^dates\d{4}$/)
+      .forEach(...)) had never been exercised with more than one dates<YYYY>
+      array present at once, so a cross-year boundary run was not proven to
+      surface dates from both years rather than only the first key iterated.
+      METHOD: scratch copy via `git archive HEAD | tar -x` into a disposable
+      native /tmp dir (outside the mounted connected folder); tracked repo
+      never opened for writing while building or running the harness.
+      branches.json sha256 (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c
+      03684fac12360b9, the standing anchor) reconfirmed identical in the
+      scratch copy before any work and unchanged in the tracked repo
+      afterward. The 6-line nearDates-collection block was copied VERBATIM
+      from tools/check-live-hours.js (confirmed by whitespace-stripped diff,
+      zero lines of difference) into a standalone function taking bh/runDay
+      as parameters instead of closing over the module's own data/report.date,
+      with the real NEAR_DAYS=14 literal reproduced alongside it. FOUR TESTS:
+      (1) a real cross-year boundary (dates2026 and dates2027 both present,
+      runDay 2026-12-20) correctly surfaced 2026-12-25, 2026-12-28 AND
+      2027-01-01 together, not just the first key's dates; (2) the identical
+      data with the two keys declared in REVERSED object-literal order
+      produced the same three dates, proving the result does not depend on
+      Object.keys iteration order; (3) a three-year span (dates2025,
+      dates2026, dates2027 all present) correctly included the near dates
+      from the first two years and excluded the far dates in dates2026 and
+      dates2027, proving the loop genuinely iterates every dates<YYYY> key
+      present rather than merely coping with exactly two; (4) HARNESS
+      SELF-TEST - a deliberately broken sibling function with
+      `.slice(0, 1)` inserted before the forEach (stopping after the first
+      matching key) was run against test 1's data and correctly caught
+      missing 2027-01-01, proving tests 1-3 actually discriminate correct
+      from broken behaviour rather than passing unconditionally. All 14
+      checks (4 sub-tests under test 1, 4 under test 2, 5 under test 3, 1
+      under test 4) passed, exit 0. RESULT: NO DEFECT FOUND - the real
+      nearDates-collection block already handles any number of dates<YYYY>
+      keys correctly, in any declaration order; this pass closed a proof
+      gap, not a live breach. tools/check-live-hours.js unchanged this pass.
+      Full 35-checker non-network suite (excl. check-cdn-pins.js,
+      check-live-hours.js) re-run individually against the tracked repo
+      afterward: 35/35 exit 0. check-cdn-pins.js re-run separately: clean, 2
+      warnings (both the standing Q45 second-hop finding), 6 known - byte-
+      identical to the standing baseline. branches.json sha256 reconfirmed
+      unchanged throughout. LIVE HALF: `mcp__claude-in-chrome__list_
+      connected_browsers` returned an empty list again this run (checked
+      once at step 3, answer pickup); no browser connected, no live read
+      attempted, no change to Q55's standing answered-but-not-actioned
+      status. NO NEW QUESTION RAISED. Evidence:
+      audits/verify-neardates-crossyear-6.3-2026-11-30-twentyfifth.js,
+      audits/verify-neardates-crossyear-6.3-2026-11-30-twentyfifth-output.txt.
+      FORWARD NOTE for the next pass: the nearDates-collection loop is now
+      proven for any number of dates<YYYY> keys in any order; the remaining
+      untested seam in this file's bank-holiday block is the `bh` FALSY path
+      (report.bankHolidays's "branches.json carries no bankHolidays block"
+      readerNote) and the nearDates.length-based readerNote branch choice
+      (the "very likely the bank holiday" vs "cannot be explained by one"
+      text) - both exist only as read code, never exercised by a dedicated
+      test with bh absent or with nearDates deliberately empty/non-empty.
+      Done 2026-11-30.
 
 - [ ] [BLOCKED] Q60 6.4 (low priority, cosmetic) McCanns nav button styling: on
       mccannspharmacy.co.uk (shared Aigburth/Sandringham site, Weebly), the
