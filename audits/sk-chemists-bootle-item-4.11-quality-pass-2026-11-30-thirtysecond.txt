@@ -1,0 +1,56 @@
+Item 4.11 (SK Chemists Bootle GBP pack) - thirty-second quality pass
+Run: 2026-11-30T15:12Z pickup, unattended scheduled run (audit-backlog-worker), Cowork sandbox bash only, Claude in Chrome not connected (checked twice, tabs_context_mcp with createIfEmpty:true both times, same "not connected" result both tries).
+
+BASELINE
+sha256(gbp-packs/sk-chemists-bootle.md) = 637aed98bee4c1826ded6263ae60ad20962742a35dc1b735ac2144e8a6f222da
+  - unchanged, identical to every prior pass's anchor since the pack was last touched (31 prior passes).
+sha256(branches.json) = a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  - unchanged from the 31st pass (2026-11-29) and every run earlier today.
+git status --porcelain -- branches.json modules core gbp-packs tools compliance WEEBLY_FURNITURE_CHECKLIST.md
+  - only the standing pre-existing untracked debris file modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak (not created by this run, not touched).
+
+Full 37-checker non-network suite (every tools/check-*.js except check-cdn-pins.js and check-live-hours.js, run individually) against the TRACKED repo before any work: 0 failures.
+
+ITEM SELECTION (independent re-derivation, not trusted from the prior run's log claim)
+Python block-bounded date scan of AGENT_WORKLIST.md: every `- [x]` / `- [ ] [BLOCKED]` header line to the next such line, every YYYY-MM-DD substring inside the block parsed as a real calendar date, any date after today (2026-11-30) excluded. 48 headers found this way (50 raw `- [` lines exist; two headers' numeric captures did not match the regex cleanly but did not affect the result, since neither was in the oldest tie). Excluded the standing out-of-rotation set (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the three [BLOCKED] unchecked items (5.8, 6.4, 6.5). Oldest last-touched date among the remaining 40 eligible items: 2026-11-29, a thirteen-item tie {4.11, 4.12, 4.13, 4.14, 4.15, 5.1, 5.2, 5.3, 5.4, 5.5, 6.1, 6.2, 6.3}. Lowest-numbered: item 4.11 (this item), its thirty-second pass. Items 4.6-4.10 had already moved to 2026-11-30 by the five preceding runs today, correctly dropping out of the tie.
+
+FRESH ANGLE: check-seo-pattern.js, proven by injection against this specific branch's own generated page for the first time
+Of the checkers already proven against item 4.11 across 31 prior passes: the 13 gbp-packs-reading checkers (27th pass), check-booking-routes.js (29th, via data-branch injection on pharmacy-first-sk-chemists-bootle.html), check-page-coverage.js (30th, via BUILD-list removal), check-weebly-furniture-freshness.js (31st, via checklist-row injection). Never named against this item in any of the 31 prior passes, despite being one of the highest-value checkers in the repo (title/H1 pattern, seoTown presence/absence, cross-town collision): check-seo-pattern.js. Also still untested against this specific branch: check-address-region.js, check-branch-links.js, check-contraception-copy.js, check-editor-snapshot.js, check-fragment-targets.js, check-opening-hours.js, check-pharmacy-first-safety-net.js, check-pharmacy-first-symptoms.js, check-seo-keywords.js, check-seo-lengths.js, check-seo-sheets.js, check-service-links.js, check-switch-copy.js, check-travel-clinic-copy.js, check-weight-loss-copy.js, check-widget-diaries.js - a long remaining list, left for future passes; this pass picked check-seo-pattern.js as the single highest-value untested checker.
+
+METHOD
+Scratch copy via `git archive --format=tar HEAD | tar -x` into this repo's own gitignored .scratch_tmp/seo_pattern_4_11/ (the Cowork sandbox /tmp and the repo's tracked tree were never used for the edit itself). Target file sha256-confirmed identical to the tracked repo before any edit:
+  83f54b65dad111b1a66032fe81dd7e0be395f1c74b71325a57e2a6f880e6122a  (both scratch copy and tracked repo) for modules/service/pages/sore-throat-treatment-sk-chemists-bootle.html
+
+Confirmed the checker runs clean on the untouched scratch copy first: 177 pages checked, 0 untyped, 0 failures.
+
+INJECTION: changed the page's own H1 from
+  <h1>Sore throat treatment in Bootle - SK Chemists</h1>
+to
+  <h1>Sore throat treatment in Liverpool - SK Chemists</h1>
+(seoTown swapped for a town that is neither this branch's own seoTown nor in its serviceAreaList).
+
+RESULT: CAUGHT cleanly, first attempt. Real exit code confirmed via a file redirect rather than through a `tail` pipe (a `node ... | tail` pipe reports tail's own exit status, not node's - caught and corrected mid-pass before drawing any conclusion from it). node tools/check-seo-pattern.js > file 2>&1; $? = 1.
+  FAIL SK Chemists - 12 pages, 2 mismatches
+       sore-throat-treatment-sk-chemists-bootle.html: h1 'Sore throat treatment in Liverpool - SK Chemists' != 'Sore throat treatment in Bootle - SK Chemists'
+       sore-throat-treatment-sk-chemists-bootle.html: h1 missing seoTown 'Bootle'
+Both the pattern-equality rule and the seoTown-presence rule fired independently on the same single edit, naming the exact file and branch group.
+
+RESTORE: sed reverted the H1 string exactly; sha256 reconfirmed identical to baseline (83f54b65...a880e6122a); checker re-run clean (0 failures).
+
+NEGATIVE CONTROLS (two, both clean, confirming the catch was town-specific rather than a reaction to any edit):
+  1. A double space inserted inside the same H1 (cosmetic whitespace only, no word changed) - exit 0, 0 failures. Confirms the checker's string comparison tolerates incidental whitespace variation rather than over-firing on any byte change.
+  2. An HTML comment appended after the H1 line - exit 0, 0 failures.
+Final restore done by re-extracting the file fresh from HEAD via `git show HEAD:<path>` rather than trusting the sed-reversions, sha256 reconfirmed identical to the tracked repo's own copy of the same file, checker re-run clean a final time.
+
+VERIFICATION
+Tracked repo confirmed untouched throughout: git status --porcelain on branches.json/modules/core/gbp-packs/tools/compliance/WEEBLY_FURNITURE_CHECKLIST.md showed only the standing pre-existing debris file; sha256 of the pack and of branches.json unchanged. Full 37-checker non-network suite re-run directly against the tracked repo after the injection work: 0 failures.
+
+SCRATCH CLEANUP: `rm -rf .scratch_tmp/seo_pattern_4_11` failed per-file with "Operation not permitted" across the whole extracted tree (177+ files), the same chronic Cowork-sandbox unlink restriction every recent pass on this item has recorded. Left in place as debris under the gitignored .scratch_tmp/ (confirmed `.scratch_tmp/` is in .gitignore); not committed, not public; the target file's content inside it was independently reconfirmed byte-identical to the tracked repo's own copy before leaving it.
+
+LIVE HALF
+Claude in Chrome not connected (two tabs_context_mcp attempts, both "not connected"); logged as unavailable per the standing convention, no other route attempted, no login attempted. As a narrower read-only substitute (the same convention several recent passes have used), ran tools/check-live-hours.js, a read-only GET sweep already part of the standard checker suite rather than a bespoke fetch: both skchemist.co.uk pages (homepage, contactus.html) show Monday-Friday 9:00am-6:00pm, Saturday and Sunday Closed, address "516 Stanley Road, Bootle, L20 5DW" and phone "0151 944 1013" - all matching branches.json and the pack exactly, consistent with every prior pass. No locked-door fault. The Q39 Feedback/Complaints fault and the Q58 legacy-page 404 status were not re-checked this pass (out of this pass's chosen scope).
+
+ANSWER PICKUP (step 3, recorded here since it concerns this item's open questions too)
+Chrome unreachable, so the portal feed (https://data.rbhealth.co.uk/api/feedback) could not be read this pass. No answer pickup attempted. QUESTIONS.json: 153 total, 4 open (Q149 item 2.2, Q151 item 6.1, Q152 infrastructure/rotation, Q153 item 4.6) - unchanged, none specific to this item.
+
+RESULT: NO IN-REPO DEFECT FOUND. check-seo-pattern.js is now proven by direct injection against this branch's own generated page, closing one of the largest remaining untested-checker gaps on this item. No generator, page, pack, checker or branches.json content changed. No new question raised.

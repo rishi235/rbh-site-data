@@ -37551,6 +37551,70 @@ directly rather than re-deriving the same facts by hand.
       FOUND. No new question. Evidence in
       audits/sk-chemists-bootle-item-4.11-quality-pass-2026-11-29-
       thirtyfirst.txt. Done 2026-11-29
+      Thirty-second quality pass, 2026-11-30 (Cowork scheduled run, 15:12Z
+      pickup, sandbox bash only, Claude in Chrome not connected - checked
+      twice, both "not connected"). Rotation pool re-derived independently
+      via a block-bounded date scan rather than trusted from the prior
+      run's own log claim: oldest tie at 2026-11-29 is {4.11, 4.12, 4.13,
+      4.14, 4.15, 5.1, 5.2, 5.3, 5.4, 5.5, 6.1, 6.2, 6.3}, 4.11 lowest-
+      numbered (4.6-4.10 had already moved to 2026-11-30 via the five
+      preceding runs today). BASELINE unchanged: sha256(gbp-packs/
+      sk-chemists-bootle.md) = 637aed98...22da, sha256(branches.json) =
+      a547c26f...2360b9, both matching every prior pass's anchor; git
+      status clean bar the one standing pre-existing debris file. Full
+      37-checker non-network suite (excl. check-cdn-pins.js/
+      check-live-hours.js) run individually against the tracked repo
+      first: 0 failures. FRESH ANGLE: tools/check-seo-pattern.js, never
+      named against this item across 31 prior passes despite being one of
+      the highest-value checkers in the repo. Scratch copy via `git
+      archive HEAD | tar -x` into the repo's own gitignored .scratch_tmp/
+      (target file sha256-confirmed identical to the tracked repo first).
+      INJECTION: changed the H1 on sore-throat-treatment-sk-chemists-
+      bootle.html from "...in Bootle - SK Chemists" to "...in Liverpool -
+      SK Chemists" (seoTown swapped for a town neither this branch's own
+      nor in its serviceAreaList) - CAUGHT cleanly, first attempt, exit 1
+      (confirmed via a file redirect rather than a `tail` pipe, which
+      would have reported tail's own exit code instead - caught and
+      corrected mid-pass), two independent rules fired on the one edit:
+      pattern-equality and seoTown-presence, both naming the exact file
+      and branch group. RESTORE: sed-reverted, sha256 reconfirmed
+      identical to baseline, checker clean again. TWO NEGATIVE CONTROLS:
+      a cosmetic double-space inside the same H1, and a trailing HTML
+      comment, both stayed clean (exit 0), confirming the catch was
+      town-specific rather than a reaction to any edit. Final restore
+      re-extracted fresh via `git show HEAD:<path>` rather than trusting
+      the sed reversions, sha256 reconfirmed identical to the tracked
+      repo's own copy. Full 37-checker suite re-run on the tracked repo
+      afterwards: 0 failures; tracked repo confirmed untouched throughout
+      (git status --porcelain unchanged, both anchors unchanged).
+      SCRATCH CLEANUP: `rm -rf` on the scratch directory failed per-file
+      with "Operation not permitted" across the whole extracted tree, the
+      same chronic sandbox unlink restriction prior passes on this item
+      have recorded; left in place as debris under the gitignored
+      .scratch_tmp/, content reconfirmed byte-identical to the tracked
+      repo before leaving it. LIVE HALF: Chrome unreachable (checked
+      twice); as a narrower read-only substitute, ran tools/check-live-
+      hours.js (already a read-only GET sweep, part of the standard
+      suite) - both skchemist.co.uk pages show Monday-Friday 9am-6pm,
+      Saturday/Sunday Closed, address and phone both matching branches.json
+      and the pack exactly, consistent with every prior pass; the Q39 and
+      Q58 live findings were not re-checked this pass. Step 3 answer
+      pickup not attempted (Chrome unreachable); QUESTIONS.json unchanged:
+      153 total, 4 open (Q149, Q151, Q152, Q153), none specific to this
+      item. NO IN-REPO DEFECT FOUND; check-seo-pattern.js is now proven by
+      direct injection against this branch's own generated page, closing
+      one of the largest remaining untested-checker gaps on this item
+      (check-address-region.js, check-branch-links.js, check-contraception-
+      copy.js, check-editor-snapshot.js, check-fragment-targets.js, check-
+      opening-hours.js, check-pharmacy-first-safety-net.js, check-pharmacy-
+      first-symptoms.js, check-seo-keywords.js, check-seo-lengths.js,
+      check-seo-sheets.js, check-service-links.js, check-switch-copy.js,
+      check-travel-clinic-copy.js, check-weight-loss-copy.js, check-widget-
+      diaries.js all remain untested against this specific branch, left
+      for future passes). No new question raised; no generator, page,
+      pack, checker or branches.json content changed. Evidence:
+      audits/sk-chemists-bootle-item-4.11-quality-pass-2026-11-30-
+      thirtysecond.txt. Done 2026-11-30
 - [x] 4.12 Coleman and Leighs Pharmacy Walton pack. Done 2026-08-04.
       Confirmed trading name used throughout; paste note to correct the
       live GBP name and any old spellings. Quality pass 2026-08-10: the
