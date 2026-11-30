@@ -158,3 +158,32 @@ Notes for the paster:
   unless special hours say otherwise. The dates are deliberately not retyped
   here so they cannot drift; read them from branches.json at paste time.
   Added on the item 4.5 quality pass, 2026-08-30.
+- LIVE NAME MISMATCH, found on the item 4.6 quality pass (29th), 2026-11-30,
+  by reading the public Google Maps listing read-only (no sign-in, nothing
+  clicked or typed): the profile is NOT published as "McCanns Chemist
+  Aigburth" as this pack and branches.json both say. It is published as
+  "McCann's Pharmacy - Travel Vaccination and Simple Weight Loss Clinic".
+  Address, phone and the split-lunch hours all matched branches.json exactly
+  on the same read, so this is a name-field issue only, not a wider data
+  fault. Three separate things are wrong with it at once: (1) "McCann's" with
+  an apostrophe and "Pharmacy" instead of "Chemist" both break the canonical
+  trading name Q1 settled and tools/check-brand-spelling.js pins - no repo
+  checker can see this because the live GBP name lives entirely outside this
+  repo; (2) the " - Travel Vaccination and Simple Weight Loss Clinic" suffix
+  is keyword-stuffing in the business-name field, against Google's own
+  Business Profile guidelines and a suspension risk; (3) it names "Simple
+  Weight Loss Clinic" specifically, in the single most-seen piece of text on
+  the whole profile, while that brand's status is parked pending a decision
+  - this is a live public exposure of a paused brand name, not a dormant one.
+  The sister Sandringham listing was read the same way and carries the
+  identical pattern ("McCanns Pharmacy - Sandringham - Travel Vaccination
+  and Simple Weight Loss Clinic"), so this is evidently a group-wide GBP
+  naming convention rather than a one-off typo on this branch; NAP on that
+  listing also matched branches.json. Not fixed here: GBP's business-name
+  field can only be changed by signing in and editing the live profile,
+  which is outside what a read-only, nothing-clicked browser pass or any
+  file in this repo can do, and whether to drop "Simple Weight Loss Clinic"
+  from a live listing is a brand decision, not a mechanical one. Raised as
+  Q153. Do not paste a "Name on GBP" field from this or any other pack
+  without first checking what the profile is actually publishing - the pack
+  states the intended name, not a confirmed-live one.

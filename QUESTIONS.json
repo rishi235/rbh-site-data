@@ -2453,5 +2453,20 @@
     "status": "open",
     "answer": null,
     "note": "Not blocking any worklist item - the rotation continues normally either way until this is answered. Raised now rather than left as another unactioned log note, since that pattern had already repeated roughly a dozen times without ever reaching a decision point."
+  },
+  {
+    "id": "Q153",
+    "date": "2026-11-30",
+    "item": "4.6",
+    "question": "Decision needed: the live Google Business Profile for McCanns Chemist Aigburth is not published under the trading name this pack and branches.json both state. It currently reads \"McCann's Pharmacy - Travel Vaccination and Simple Weight Loss Clinic\" instead of \"McCanns Chemist Aigburth\" - found by a read-only Google Maps read on the item 4.6 quality pass (29th), with address, phone and hours all otherwise matching branches.json exactly. That one field carries three separate issues at once: the trading-name spelling and form break the Q1/check-brand-spelling.js canonical form (McCanns, not McCann's; Chemist, not Pharmacy); the added suffix is keyword-stuffing in the business-name field, which is against Google's own Business Profile guidelines and a suspension risk; and it names \"Simple Weight Loss Clinic\" specifically, in the single most-seen piece of text on the whole profile, while that brand's status is parked pending a decision. The sister Sandringham listing was read the same way for comparison and carries the identical pattern, so this looks like a group-wide GBP naming convention rather than a one-off. Nothing in this repo and no read-only browser pass can change a live Google listing; this needs someone signed in to the Business Profile to edit it, and a decision on whether \"Simple Weight Loss Clinic\" belongs in a live public listing at all while that brand is paused.",
+    "options": [
+      "Rename both live listings to the canonical trading name only (\"McCanns Chemist Aigburth\" / \"McCanns Chemist Sandringham\"), dropping the keyword suffix entirely, and park the Simple Weight Loss mention until SWL's status is settled. Cleanest fix, ends the keyword-stuffing risk immediately, and removes the live SWL exposure as a side effect, but loses whatever search visibility the keyword suffix may currently be earning and needs sign-in access to both profiles.",
+      "Keep the travel/weight-loss keywords for search visibility but drop \"Simple Weight Loss Clinic\" specifically, replacing it with the generic \"Weight Loss Clinic\" wording this pack already uses elsewhere, so the live name stops naming the parked brand while keeping the rest. Smaller edit, keeps most of the current search value, but the keyword-stuffing guideline issue remains unaddressed and the name still is not the canonical trading name.",
+      "Leave both listings as they are until the wider GBP naming pattern is checked across all sixteen branches in one session, since Aigburth and Sandringham may not be the only two affected and a partial fix now could need redoing. No immediate action, but the Simple Weight Loss exposure and the guideline risk continue in the meantime, and nobody has scoped how many other listings are affected yet."
+    ],
+    "recommended": 0,
+    "status": "open",
+    "answer": null,
+    "note": "This repo-side fix is limited to documenting the discrepancy in gbp-packs/mccanns-aigburth.md (done this run); the live rename itself is a GBP dashboard edit outside anything this worker can perform read-only. A natural next step regardless of which option is chosen: check the same live-name question on the other fourteen GBP packs as their own quality passes come up, since the Sandringham comparison suggests this is a standing pattern, not a one-off."
   }
 ]

@@ -30936,6 +30936,64 @@ Quality pass 2026-11-30 (thirty-second, unattended scheduled run): FRESH
       remains 15 of the checkers proven by injection against this specific
       pack (unchanged - no new genuine target found), and the live half is
       now current as of 2026-11-29 rather than 2026-08-14.
+      Quality pass (twenty-ninth, 2026-11-30, Cowork scheduled run, quality-
+      pass fallback - all three remaining worklist lines still [BLOCKED];
+      rotation re-derived by splitting the file into per-item blocks and
+      taking the max genuine date mentioned anywhere in each block, not just
+      on its header line, excluding the standing out-of-rotation items (1.1,
+      1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the three known malformed/test date
+      strings; found an eighteen-item tie at 2026-11-29 (4.6-4.15, 5.1-5.5,
+      6.1-6.3), item 3.1 and 3.4/3.5 having moved to 2026-11-30 by the
+      immediately preceding runs today; lowest-numbered of the eighteen is
+      this item). BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged from the preceding pass; pack sha256
+      fdb1429d9701399ab9c2139db858a826d72efb5fe6307520476d0a4ba3c36693
+      unchanged before this run's own edit. Full 35-checker non-network
+      suite (all tools/check-*.js except check-cdn-pins.js and
+      check-live-hours.js) run against the tracked repo before any change:
+      35/35 exit 0. FRESH ANGLE: the 28th pass's own note records that all
+      ten checkers which actually read gbp-packs/*.md have already been
+      proven by injection against this specific pack, and that it had just
+      re-read the branch's own website live for the first time since
+      2026-08-14 - but no prior pass, across all 28, had ever read the
+      actual live Google Business Profile this pack exists to inform, only
+      the website. That listing is public and reachable read-only with no
+      sign-in, so it is a genuinely untried verification surface rather than
+      a repeat of the website check. LIVE GBP READ (Claude in Chrome,
+      read-only, one tab, nothing clicked, typed or submitted, closed
+      immediately after reading): navigated to Google Maps and read the
+      McCanns Chemist Aigburth listing as text. Address (112 Aigburth Rd),
+      phone (0151 727 3185) and hours (closes 1pm, reopens 2pm - the
+      split-lunch pattern) all matched branches.json exactly. ONE DEFECT
+      FOUND, NOT FIXABLE IN THIS REPO: the profile's actual published name is
+      "McCann's Pharmacy - Travel Vaccination and Simple Weight Loss
+      Clinic", not "McCanns Chemist Aigburth" as this pack and
+      branches.json both state. Three faults in the one field: wrong
+      trading-name spelling and form (breaks Q1/check-brand-spelling.js,
+      invisible to that checker because the live GBP name is outside this
+      repo entirely); keyword-stuffing in the name field itself (against
+      Google's own Business Profile guidelines); and a live, public naming
+      of "Simple Weight Loss Clinic" specifically, while that brand's status
+      is parked pending a decision. The sister Sandringham listing was read
+      the same way, for comparison only (not a full pass on item 4.7): same
+      pattern exactly ("McCanns Pharmacy - Sandringham - Travel Vaccination
+      and Simple Weight Loss Clinic"), NAP otherwise matching
+      branches.json, so this reads as a group-wide GBP naming convention
+      rather than a one-off typo on this branch - worth the same live-name
+      check on 4.7's own next pass. FIXED AT SOURCE: gbp-packs/
+      mccanns-aigburth.md now carries a dated note under "Notes for the
+      paster" recording the exact live name, the three faults in it, and a
+      warning not to treat any pack's stated "Name on GBP" line as
+      confirmed-live without checking first. The live profile name itself
+      cannot be changed by anything in this repo or by a read-only browser
+      pass - it needs sign-in to the Google Business Profile and a brand
+      decision on the Simple Weight Loss wording, so it is NOT fixed here.
+      Raised as Q153. VERIFICATION: full 35-checker suite re-run after the
+      pack edit, 35/35 exit 0; no em or en dash in the added text (checked
+      directly, not inferred); `git status --porcelain -- modules core
+      branches.json gbp-packs tools compliance` shows only
+      gbp-packs/mccanns-aigburth.md changed.
 - [x] 4.7 McCanns Chemist Sandringham pack. Done 2026-08-04. Carries the
       NOTE FOR PASTING that its description replaces the faulty live
       Hirshmans-copied text naming two POMs (Q4) in full.
