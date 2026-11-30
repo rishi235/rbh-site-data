@@ -27326,6 +27326,64 @@ now both done. Done 2026-11-30.
       match. NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Evidence:
       audits/item-4.3-hirshmans-quality-pass-2026-11-28.txt. Done
       2026-11-28
+      Quality pass 2026-11-30 (item-selection pool stalest, tied with 4.4
+      and 4.5 at 2026-11-28, 4.3 winning the lowest-item-number tiebreak):
+      REPO HALF - branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71
+      366e47bb27b4c27c03684fac12360b9, matching the standing anchor,
+      unchanged. Full 36-checker non-network suite run fresh before and
+      after the edit: 36/36 exit 0 both times. All 6 generators re-run;
+      this branch's 13 tracked module files (modules/service x11,
+      modules/switch x2) sha256-compared before and after regeneration -
+      byte-identical, zero diff, as expected since gbp-packs/ is
+      hand-authored and untouched by any generator.
+      FINDING AND FIX: running check-gbp-packs.js directly surfaced its
+      own WARN for hirshmans-ainsdale.md naming the already-ANSWERED Q72
+      (11/10/2026, same decision applied to fishlocks-ainsdale.md on item
+      4.1 and cherry-lane-walton.md on item 4.2, both earlier the same
+      day) - Post C (weight loss) and Post D (travel clinic) carried the
+      older drafting with none of the six clinic qualifiers. Applied Q72
+      in full (Rishi's recommended, portal-answered option): rewrote Post
+      C, Post D and the two private-services bullets onto the same
+      wording as the fourteen already-compliant packs, using
+      cherry-lane-walton.md (fixed that morning, same decision) as the
+      reference pattern, keeping this pack's own voice and every other
+      section (business description, Post A, Post B, photo list, the
+      Q4 McCanns-Sandringham-description note, the Post-A-repointed note,
+      the two-time-range hours note, the no-free-assessment note, the
+      bank-holiday note) entirely unchanged. Verified against
+      check-gbp-packs.js's own CLINIC_QUALIFIERS regexes before
+      committing: "private, paid service", "not right for everyone" /
+      "the pharmacist will advise", "supervised plan" (post and services
+      bullet) and "subject to availability and clinical suitability"
+      (post and services bullet). No medicine, vaccine or drug name
+      added; no efficacy or results claim added. Added a dated note in
+      the pack's own "Notes for the paster" section recording the change
+      and that a live post needs the same edit if already published.
+      Removed the now-stale "hirshmans_ainsdale::clinicQualifiers" entry
+      from KNOWN_CLINIC_QUALIFIER in tools/check-gbp-packs.js, leaving
+      the map intentionally empty with a comment recording all three Q72
+      branches are now fixed. Re-ran check-gbp-packs.js: clean, 0
+      failures, the hirshmans clinicQualifiers WARN gone, no stale-key
+      failure. Re-ran the full suite: still 36/36 clean.
+      git status --porcelain -- modules core branches.json gbp-packs
+      tools compliance showed only the two files intentionally changed
+      plus the one standing untracked McCanns Sandringham .goldenbak
+      debris file, before and after.
+      THIS WAS THE LAST OF THE THREE Q72 PACKS: all fifteen GBP packs now
+      carry the same qualified private/paid, not-right-for-everyone,
+      supervised-plan and availability/clinical-suitability wording, and
+      KNOWN_CLINIC_QUALIFIER no longer holds any Q72 entries.
+      LIVE HALF: Claude in Chrome unavailable this run (extension not
+      connected); the pack's own two post-button targets,
+      weight-loss-clinic-hirshmans-ainsdale.html and
+      travel-clinic-hirshmans-ainsdale.html, re-fetched by direct
+      read-only HTTPS GET (Node https, standard User-Agent, nothing
+      clicked/typed/submitted) and both still resolve 200, consistent
+      with the pack's own standing claim that these posts are clear to
+      publish. NO OTHER IN-REPO DEFECT FOUND. QUESTIONS.json unchanged by
+      this run: 151 total, 2 open (Q149, Q151), neither related to item
+      4.3. Item 4.3 stays [x] (quality pass with an applied fix, not a
+      worklist state change). Done 2026-11-30.
 - [x] 4.4 Scorah Chemists Bramhall pack. Done 2026-08-04. gbp-packs/
       scorah-bramhall.md. Facts from branches.json; services drawn from the
       branch widget set (BP checks, contraception, PF, weight loss, travel).

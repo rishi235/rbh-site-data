@@ -617,12 +617,12 @@ const CLINIC_QUALIFIER_Q72 = {
     "same wording is the decision Q72 asks; all three move together.",
 };
 const KNOWN_CLINIC_QUALIFIER = {
-  // fishlocks_ainsdale removed 2026-11-30 (item 4.1 quality pass) and
-  // cherrylane_liverpool removed 2026-11-30 (item 4.2 quality pass): Post C,
+  // fishlocks_ainsdale removed 2026-11-30 (item 4.1 quality pass),
+  // cherrylane_liverpool removed 2026-11-30 (item 4.2 quality pass) and
+  // hirshmans_ainsdale removed 2026-11-30 (item 4.3 quality pass): Post C,
   // Post D and the services bullets brought onto the same wording as the
-  // other twelve packs, per Rishi's Q72 answer (11/10/2026). hirshmans is
-  // the same decision and is not yet fixed.
-  "hirshmans_ainsdale::clinicQualifiers": CLINIC_QUALIFIER_Q72,
+  // other twelve packs, per Rishi's Q72 answer (11/10/2026). All three Q72
+  // branches are now fixed, so this map is intentionally empty.
 };
 const seenClinicQualifierKnown = {};
 
