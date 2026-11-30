@@ -33475,6 +33475,52 @@ directly rather than re-deriving the same facts by hand.
       state change).
       See audits/fishlocks-eccleston-item-4.8-weebly-furniture-freshness-
       injection-2026-11-29.txt.
+      Quality pass 2026-11-30 (Cowork scheduled run, audit-backlog-worker,
+      31st pass): rotation pool re-derived independently (block-bounded date
+      extraction over every item's own section text, excluding the 7
+      standing out-of-rotation items {1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8} and
+      the 3 blocked worklist lines {5.8, 6.4, 6.5}); stalest tied at
+      2026-11-29 alongside 4.9-4.15, 5.1-5.5, 6.1, 6.2, 6.3 (3.1, 3.4, 3.5 and
+      4.6 all dropped out of the tie earlier today, each re-verified by this
+      same run cadence); 4.8 wins the lowest-item-number tiebreak.
+      BASELINE: branches.json sha256 a547c26f...2360b9, pack sha256
+      5f2206db...001efa and WEEBLY_FURNITURE_CHECKLIST.md sha256
+      740c54cf...8ab50 all confirmed unchanged against the tracked repo. Full
+      35-checker non-network suite (every tools/check-*.js except
+      check-cdn-pins.js and check-live-hours.js) run individually: 35/35 exit
+      0; the only WARN anywhere touching this pack is the pre-existing Q64
+      post-town divergence in check-gbp-packs.js, unchanged. git status
+      --porcelain on branches.json/gbp-packs/modules/core/tools/compliance
+      clean.
+      FRESH ANGLE: the 2026-11-22 pass explicitly recorded that the live
+      GBP listing's hours strip only showed "Closed - Opens 9am Mon" and
+      that "the full week grid did not expand in the text read, so it is not
+      independently confirmed hour-by-hour" - a gap no later pass had closed.
+      Closed it this pass without clicking anything: Claude in Chrome's
+      read_page tool with filter "all" returns the accessibility tree,
+      which already carries the full week's hours (Monday through Sunday,
+      each as its own list item) behind the visually collapsed "Show opening
+      hours for the week" control, so the complete grid was readable without
+      expanding it. Result: Monday-Friday 9am-6pm, Saturday 9am-12pm, Sunday
+      closed - an exact match to branches.json's specification, with no
+      lunch-closure split (this branch is not one of the seven that close for
+      lunch). Cross-checked a third way against the live NHS.uk listing
+      (FKJ81): found its real "Contact details and opening times" URL via
+      read_page's interactive-element list (the section is a separate page,
+      not an in-page accordion) and navigated there directly - "Last
+      confirmed: 29 September 2026", hours identical to branches.json and the
+      GBP listing, address and phone (01257 451251) both matching too. A
+      plain Google search-snippet for the same query had surfaced a stale,
+      disagreeing cache of the NHS.uk hours (extended weekday hours, Saturday
+      to 5pm); opening the live NHS.uk page directly showed this was cached
+      search-index text, not a current-page defect, so no action follows from
+      it and no question raised - noted only so a future pass does not
+      re-walk the same dead end. NO IN-REPO DEFECT FOUND. NO NEW QUESTION
+      RAISED. Item 4.8 stays `[x]` (quality pass, not a state change). This
+      closes out the live-hours side of the item alongside the pack-content
+      side the 2026-11-20 pass already found exhausted.
+      See audits/fishlocks-eccleston-item-4.8-live-gbp-full-hours-2026-11-30
+      .txt.
 - [x] 4.9 Clear Chemist Aintree pack. Done 2026-08-04. No opening hours in
       branches.json so the pack says do not paste hours until confirmed
       and added; no Pharmacy First at Clear (no pfLink or widget), so

@@ -1,0 +1,93 @@
+Item 4.8 (Fishlocks Chemist Eccleston GBP pack) - 31st quality pass - 2026-11-30
+Cowork scheduled run, audit-backlog-worker.
+
+PURPOSE
+Close the standing gap first flagged by the 2026-11-22 pass: every earlier
+"live" check on this item read either this repo's own generated HTML pages or
+the Google Business Profile's COLLAPSED hours strip ("Closes 6 pm" /
+"Closed - Opens 9am Mon"). No prior pass had independently confirmed the
+live GBP listing's full week-by-week hours grid, because the grid is not in
+the plain page text until the hours control is expanded, and this task's
+browser rule is strictly read-only (never click, type or submit).
+
+METHOD
+Used mcp__claude-in-chrome__read_page with filter "all" (accessibility tree,
+includes non-visible/collapsed elements) against the live Google Maps place
+page reached via the pack's own googleReviewUrl
+(https://g.page/r/CYyjtWbSXqEkEAE/review). No click, type or submit at any
+point. One tab, closed immediately after reading. The full week table was
+present in the accessibility tree even though visually collapsed behind the
+"Show opening hours for the week" control, so no interaction was needed to
+read it.
+
+Same technique used a second time against the official NHS.uk listing
+(FKJ81): the "Contact details and opening times" section is a separate page,
+not an in-page accordion, so read_page (filter "interactive") was used only
+to find its real href
+(/services/pharmacy/fishlocks-pharmacy/FKJ81/contact-details-and-opening-times)
+before navigating there directly - again no click.
+
+FINDINGS - THREE-WAY MATCH, HOUR BY HOUR
+
+branches.json (fishlocks_eccleston.openingHours.specification):
+  Monday-Friday 09:00-18:00, Saturday 09:00-12:00, Sunday closed.
+  No lunch-closure split for this branch (closedDays: ["Sunday"] only).
+
+Live NHS.uk (nhs.uk/services/pharmacy/fishlocks-pharmacy/FKJ81/contact-details-and-opening-times,
+"Last confirmed: 29 September 2026"):
+  Monday 9am to 6pm / Tuesday 9am to 6pm / Wednesday 9am to 6pm /
+  Thursday 9am to 6pm / Friday 9am to 6pm / Saturday 9am to noon /
+  Sunday Closed.
+  Address and phone (01257 451251) also match branches.json exactly.
+
+Live Google Business Profile (accessibility tree, full week):
+  Monday 9 am-6 pm / Tuesday 9 am-6 pm / Wednesday 9 am-6 pm /
+  Thursday 9 am-6 pm / Friday 9 am-6 pm / Saturday 9 am-12 pm /
+  Sunday Closed.
+
+All three agree exactly, day by day. NO HOURS DEFECT ON THIS BRANCH.
+
+NOTE ON A GOOGLE SEARCH SNIPPET (not a live-page defect)
+A plain Google web-search result snippet for "Fishlocks Pharmacy Eccleston
+PR7 5SZ opening hours" surfaced a cached NHS.uk search-result description
+reading "Monday, Tuesdays, Wednesday, Friday 9am - 6.30pm Thursday 9am - 6pm
+Saturday 9am - 5pm", which disagrees with both branches.json and the current
+live NHS.uk page. Opening the live NHS.uk page directly (above) shows the
+correct, matching hours with an explicit "Last confirmed: 29 September 2026"
+date, so the snippet is stale/cached search-index text, not a live-page
+defect, and nothing in this repo or on the live NHS.uk page needs changing.
+Recorded here only so a future pass does not re-walk the same dead end from
+a search snippet.
+
+OTHER RECONFIRMATIONS (no new finding, consistent with 2026-11-22/24 passes)
+- Live GBP listing name is still "Fishlock Pharmacy - Travel Vaccination and
+  Simple Weight Loss Clinic" (Q37 brand-spelling drift + Q145 keyword-stuffed
+  name, both answered, awaiting a supervised Weebly/GBP session - not
+  actioned here, outside read-only scope).
+- Live GBP "Website" link points at the bare fishlockpharmacy.co.uk homepage,
+  matching branches.json's website field; it cannot yet point at the branch
+  landing page because that page is still a live 404 (known queued-paste
+  state, 5.3/5.4). Not a new defect - same root cause already tracked.
+- Address (Unit 3, The Carrington Centre, New Mill St, Eccleston, Chorley
+  PR7 5SZ) and phone (01257 451251) both match branches.json on the GBP
+  listing and on NHS.uk.
+
+REPO-SIDE BASELINE (unchanged from the 2026-11-29 pass)
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+gbp-packs/fishlocks-eccleston.md sha256: 5f2206db5434a385a131ae3d36f9570e319cc87adaf5854985e94a3e01001efa
+WEEBLY_FURNITURE_CHECKLIST.md sha256: 740c54cf3d713a57407f5519423a6139bca13113cd606e79ef082a4bc9a8ab50
+Full 35-checker non-network suite (every tools/check-*.js except
+check-cdn-pins.js and check-live-hours.js) run individually: 35/35 exit 0.
+Only pre-existing WARN: check-gbp-packs.js's standing Q64 post-town
+divergence on this pack (Eccleston vs Eccleston Chorley), unchanged, already
+logged, not actionable until Q64 is answered.
+git status --porcelain on branches.json/gbp-packs/modules/core/tools/compliance:
+clean (ignoring pre-existing unrelated debris in the repo root).
+
+OUTCOME
+NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Item 4.8 stays [x] (quality
+pass, not a state change). The standing live-hours-confirmation gap flagged
+by the 2026-11-22 pass is now closed: the full GBP week grid has been read
+and matches branches.json and NHS.uk exactly, with a method (read_page
+filter "all" against the collapsed hours control) future passes on any
+branch's GBP listing can reuse without needing to click.
