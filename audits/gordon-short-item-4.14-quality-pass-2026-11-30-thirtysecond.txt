@@ -1,0 +1,86 @@
+Item 4.14 (Gordon Short Chemist Crosby pack) - thirty-second quality pass, 2026-11-30
+Scheduled unattended run (audit-backlog-worker).
+
+BASELINE
+  branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  gbp-packs/gordon-short-crosby.md sha256: 36b001619c22641c077ae241b4947f72c48240f391b38e69995344d634b53ffa
+  Both match every prior anchor recorded against this item (unchanged since at least the 31st pass, 2026-11-29).
+  git status --porcelain clean of tracked changes (standing untracked debris only, unrelated to this item).
+
+FULL CHECKER SUITE (tracked repo, before any change)
+  35/35 non-network checkers (every tools/check-*.js except check-cdn-pins.js and
+  check-live-hours.js) run individually: exit 0 each.
+  check-cdn-pins.js run separately: clean, 2 WARN + 6 KNOWN, all already logged
+  (Q45 family), identical to every prior pass.
+
+FRESH ANGLE: tools/check-opening-hours.js
+  Never named against item 4.14 across 31 prior passes, despite being one of the
+  highest-value checkers in the repo (locked-door risk) and despite Gordon Short
+  Crosby being one of only seven branches in the estate with a genuine lunch-split
+  day on both its weekday and Saturday sessions - exactly the case this checker
+  exists to protect.
+
+  Scratch copy made via `git archive HEAD | tar -x` into the repo's own gitignored
+  .scratch_tmp/item-4.14-oh-test/repo/ (never touching the tracked checkout).
+  Scratch branches.json sha256-confirmed identical to the tracked repo before any
+  edit. Checker confirmed clean on the untouched scratch copy (exit 0).
+
+  INJECTION: gordonshorts_crosby's Monday-Friday afternoon session closing time
+  changed from 18:00 to 19:00 in the scratch branches.json only.
+  Result: CAUGHT cleanly, first attempt. Exit 1, 36 FAIL lines: all eleven
+  generated service pages (contraception, earache, impetigo, insect-bite,
+  pharmacy-first, shingles, sinusitis, sore-throat, travel-clinic, uti-treatment,
+  weight-loss-clinic) plus the switch page, each failing on JSON-LD opening hours
+  not matching branches.json, with both the page's own rendered hours (14:00-18:00
+  Mon-Fri) and the edited data (14:00-19:00 Mon-Fri) quoted side by side.
+
+  RESTORE: scratch branches.json overwritten from a pre-edit byte backup,
+  sha256-reconfirmed identical to the original (a547c26f...2360b9). Checker
+  re-run clean (exit 0).
+
+  NEGATIVE CONTROL: cherrylane_liverpool's Monday-Friday closing time changed the
+  same way (18:30 to 19:30), gordonshorts_crosby left untouched. Result: FAILed
+  correctly, naming only Cherry Lane Walton's own twelve generated pages; a grep
+  for "gordon" across the full failure output returned nothing beyond the
+  checker's own static list of the seven branches with split days, confirming no
+  misattribution.
+
+  RESTORE: scratch branches.json overwritten from backup again, sha256-reconfirmed
+  identical. Checker re-run clean (exit 0).
+
+  Tracked repo confirmed untouched throughout this whole sequence: git status
+  --porcelain unchanged, branches.json and gbp-packs/gordon-short-crosby.md sha256
+  both unchanged. Full 35-checker suite re-run on the TRACKED repo afterwards:
+  35/35 exit 0.
+
+SCRATCH CLEANUP
+  `rm -rf` on the scratch directory failed per-file with "Operation not permitted",
+  the same chronic sandbox unlink restriction many prior passes on other items have
+  recorded. Left in place as debris under the gitignored .scratch_tmp/ (confirmed
+  via `git check-ignore -v`, no effect on `git status`), content reconfirmed
+  byte-identical to the tracked repo before leaving it.
+
+LIVE HALF
+  Claude in Chrome unreachable (tabs_context_mcp, createIfEmpty:true - "Claude in
+  Chrome is not connected"); logged per procedure, no other route attempted, no
+  login attempted. ANSWER PICKUP (step 3) therefore also unavailable this run;
+  no other route attempted there either.
+  As a read-only substitute, used this run's own audits/live-hours-check-2026-11-30.json
+  (already produced earlier today by the scheduled task's non-browser GET sweep,
+  same convention as tools/check-live-hours.js - GET only, nothing clicked, typed
+  or submitted). gordonshortchemist.co.uk homepage and contact-us.html both state
+  the correct two-session hours: Monday-Friday 9:00am-6:00pm (closed 1-2pm),
+  Saturday 9:00am-5:00pm (closed 1-2pm), Sunday closed - matching branches.json
+  exactly on every day and every session. No locked-door fault. No new live
+  observation beyond what the 31st pass (2026-11-29) already recorded (switch page
+  naming correct, mojibake em dash status not re-checked this pass as the live
+  sweep used here only covers homepage and contact-us.html, not the switch page).
+
+RESULT
+  NO IN-REPO DEFECT FOUND. check-opening-hours.js is now proven by direct
+  injection against item 4.14's own branch record, on both the catch and the
+  negative-control side, closing one of the largest remaining untested-checker
+  gaps on this item (the same checker proven against item 4.13 earlier today, on
+  a different branch - independent value, not a repeat).
+  NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 153 total, 4 open (Q149,
+  Q151, Q152, Q153), none specific to this item.

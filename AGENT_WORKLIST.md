@@ -41895,6 +41895,71 @@ directly rather than re-deriving the same facts by hand.
       150 open (Q149). Evidence:
       audits/gordon-short-item-4.14-quality-pass-2026-11-29-thirtyfirst.txt.
       Done 2026-11-29.
+      Quality pass 2026-11-30 (thirty-second, unattended scheduled run): all
+      three remaining unchecked worklist items (5.8/Q16, 6.4/Q60, 6.5/Q60)
+      confirmed still [BLOCKED]; quality-pass fallback applied. Independent
+      block-bounded date scan of this file (every `- [x]`/`- [ ] [BLOCKED]`
+      header, every date substring parsed as a real calendar date): 48 headers,
+      oldest eligible last-touched date 2026-11-29, a ten-item tie {4.14, 4.15,
+      5.1, 5.2, 5.3, 5.4, 5.5, 6.1, 6.2, 6.3} once items 4.11, 4.12 and 4.13
+      had already moved to 2026-11-30 via three earlier runs today. Lowest-
+      numbered of the ten: item 4.14.
+      Baseline unchanged: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, pack
+      sha256 36b001619c22641c077ae241b4947f72c48240f391b38e69995344d634b53ffa,
+      both matching the thirty-first pass's own anchor exactly. Full 35-checker
+      non-network suite run individually against the tracked repo first: 35/35
+      exit 0. check-cdn-pins.js run separately: clean, 2 WARN/6 KNOWN, all
+      already logged (Q45 family), unchanged.
+      FRESH ANGLE: tools/check-opening-hours.js, never named against this item
+      across 31 prior passes despite being one of the highest-value checkers in
+      the repo (locked-door risk) and despite this branch being one of only
+      seven in the estate with a genuine lunch-split day on both its weekday and
+      Saturday sessions. Scratch copy via `git archive HEAD | tar -x` into the
+      repo's own gitignored .scratch_tmp/item-4.14-oh-test/ (scratch
+      branches.json sha256-confirmed identical to the tracked repo first;
+      checker confirmed clean on the untouched scratch copy). INJECTION:
+      gordonshorts_crosby's Monday-Friday afternoon session closing time
+      changed from 18:00 to 19:00 in the scratch branches.json only - CAUGHT
+      cleanly, first attempt, exit 1, 36 failures: rule 10 named all eleven
+      generated service pages plus the switch page by filename, quoting both
+      the page's JSON-LD (14:00-18:00) and the edited data (14:00-19:00) on
+      every one. RESTORE: scratch branches.json overwritten from a pre-edit
+      backup, sha256-reconfirmed identical, re-ran clean. NEGATIVE CONTROL:
+      cherrylane_liverpool's Monday-Friday closing time changed the same way
+      (18:30 to 19:30), Gordon Short untouched - FAILed correctly naming only
+      Cherry Lane Walton's own twelve pages; a grep for "gordon" across the
+      full failure output returned nothing beyond the checker's own static list
+      of the seven split-day branches, confirming no misattribution. Restored
+      again, sha256-reconfirmed identical, re-ran clean. Tracked repo confirmed
+      untouched throughout (git status --porcelain unchanged, both anchors
+      unchanged). Full 35-checker suite re-run on the tracked repo afterwards:
+      35/35 exit 0.
+      SCRATCH CLEANUP: `rm -rf` on the scratch directory failed per-file with
+      "Operation not permitted", the same chronic sandbox unlink restriction
+      many prior passes have recorded; left in place as debris under the
+      gitignored .scratch_tmp/ (confirmed via `git check-ignore -v`, no effect
+      on `git status`), content reconfirmed byte-identical to the tracked repo
+      before leaving it.
+      LIVE HALF: Claude in Chrome unreachable (tabs_context_mcp,
+      createIfEmpty:true - "not connected"); as a read-only substitute, used
+      this run's own audits/live-hours-check-2026-11-30.json (already produced
+      earlier today by the scheduled task's non-browser GET sweep, same
+      convention as check-live-hours.js). gordonshortchemist.co.uk homepage and
+      contact-us.html both state the correct two-session hours on every day -
+      Monday-Friday 9:00am-6:00pm (closed 1-2pm), Saturday 9:00am-5:00pm
+      (closed 1-2pm), Sunday closed - matching branches.json exactly. No
+      locked-door fault. No new observation beyond the 31st pass; switch-page
+      mojibake status not re-checked this pass (that sweep covers only the
+      homepage and contact-us.html).
+      NO IN-REPO DEFECT FOUND. check-opening-hours.js is now proven by direct
+      injection against item 4.14's own branch record on both the catch and
+      negative-control side (the same checker proven against item 4.13's own
+      branch earlier today - independent value, not a repeat). NO NEW QUESTION
+      RAISED. QUESTIONS.json unchanged: 153 total, 4 open (Q149, Q151, Q152,
+      Q153), none specific to this item. Evidence:
+      audits/gordon-short-item-4.14-quality-pass-2026-11-30-thirtysecond.txt.
+      Done 2026-11-30.
 - [x] 4.15 Tiffenbergs Chemist Aintree pack. Done 2026-08-04. Leads with
       Aintree per seoTown; lunch-closure hours flagged for GBP entry.
       Quality pass 2026-08-10: the pack verified fact by fact against
