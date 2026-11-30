@@ -17295,6 +17295,47 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       on 2026-09-01). Evidence logs in
       /outputs/audit-3.9-20261128/ (checker and build logs).
       Done 2026-11-28.
+      Quality pass 2026-11-30 (Cowork scheduled run, 02:12Z pickup). Picked
+      per the standing tie-break convention: worklist's 3 remaining unchecked
+      lines (5.8/Q16, 6.4/Q60, 6.5/Q60) all still [BLOCKED]; among completed
+      items, 3.9 through 4.5 tied stalest at 2026-11-28 (10 items, since 3.8
+      moved to 2026-11-30 by the immediately preceding run), lowest item
+      number wins. REPO HALF: branches.json sha256 a547c26f66fc2e8e766c0a-
+      161f5382d71366e47bb27b4c27c03684fac12360b9 unchanged. All 36 non-network
+      checkers (tools/check-*.js, excluding check-live-hours.js) run directly:
+      36/36 exit 0. All 8 build-*.js generators re-run directly: all exit 0.
+      git status --porcelain -- modules core branches.json gbp-packs tools
+      compliance empty except the same pre-existing unrelated untracked
+      debris file already on record - zero-diff, byte-identical regeneration;
+      all 12 of this branch's generated pages sha256-compared before/after,
+      byte-identical. branches.json's colemanleigh_liverpool entry re-read
+      field by field, all correct and unchanged. LIVE (no browser connected
+      this run; verified by direct read-only HTTP GET, Node https with a
+      standard browser header pair, same conduct as the three immediately
+      preceding runs' item 3.6/3.7/3.8 passes): fresh angle 1, genuinely new
+      for this item - Q139/Q140 follow-up. This branch's own sitemap.xml
+      lists medical-cannabis.html; opened it directly and found 4 "Curaleaf"
+      mentions, this branch's own correct NAP, and its own distinct Curaleaf
+      affiliate link, confirming Q140 for Coleman and Leighs specifically.
+      Fresh angle 2, reconfirms an already-fully-documented finding rather
+      than adding anything new - while reading the sitemap, noticed
+      weight-loss-clinic-walton.html (the legacy page) linked from both the
+      live homepage and the services grid, and confirmed this is exactly the
+      eleventh instance already recorded in full for this branch under item
+      5.8/Q103 on 2026-09-14 (same homepage nav/tile link context, same six
+      template elements, same outcome-slider and lead-price figures already
+      on file). The 4 occurrences of "weight-loss-clinic-walton" inside this
+      branch's own compliant generated page are all inside the shared Weebly
+      sitewide navigation JSON blob present on every page of the site, not
+      content this repo's generator introduces - no new link slot, nothing to
+      add to Q103. NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND (Curaleaf
+      page confirms Q140; legacy weight-loss page reconfirms existing
+      Q103/5.8 evidence in full). NO NEW QUESTION RAISED. QUESTIONS.json
+      unchanged: 151 total, 2 open (Q149 item 2.2, Q151 item 6.1), both
+      unrelated to this item. Item 5.8 stays [BLOCKED], no new evidence to
+      append. Evidence in
+      audits/coleman-leighs-item-3.9-quality-pass-2026-11-30.txt.
+      Done 2026-11-30.
 
 - [x] 3.10 Riddings Pharmacy (Timperley): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
