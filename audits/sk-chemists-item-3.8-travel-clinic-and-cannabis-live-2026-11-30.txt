@@ -1,0 +1,143 @@
+Item 3.8 quality pass, 2026-11-30 (Cowork scheduled run, audit-backlog-worker,
+~01:42Z pickup). SK Chemists, Bootle (skchemists_bootle).
+
+SCOPE OF THIS PASS
+
+Item already at full 37/37 checker-file coverage since 2026-11-21 (per the
+2026-11-24 log entry), so this pass's own contribution, per the convention the
+last several passes of this item have followed, is: (a) a fresh full repo-half
+re-verification against the current branch tip, and (b) a genuinely fresh live
+angle not yet read in this item's own history. No browser was connected this
+run (mcp__claude-in-chrome__list_connected_browsers returned an empty list),
+so the live half was done by direct read-only HTTP GET (Node https, a browser
+User-Agent and Accept header - the bare RBH-internal-hours-check UA used by
+tools/check-live-hours.js returns HTTP 406 on this host's sitemap endpoint,
+worked around with a standard browser UA/Accept pair; same conduct as the
+2026-11-30 00:42Z and 01:12Z runs' item 3.6 and 3.7 passes), not skipped.
+
+REPO HALF
+
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+- matches the standing estate-wide anchor every recent pass has recorded,
+unchanged.
+
+All 36 non-network checker files (every tools/check-*.js except
+check-live-hours.js) run directly: 36/36 exit 0, including check-cdn-pins.js
+run in the same pass (clean, same 2 WARN/6 KNOWN as every prior pass of this
+and every other item, none new - see the check-cdn-pins.js output quoted
+below).
+
+check-cdn-pins.js output (verbatim, trimmed to the summary line and finding
+list):
+  348 pin reference(s) across 177 generated page(s), 2 distinct ref(s):
+  5c7fa63, service-module-phase1; plus 12 reference(s) in 9 non-generated
+  file(s): 6 public paste, 3 runtime asset(s). 6 KNOWN entries (Q45 switch
+  paste template ref, 2x core/site-data.js @main no-PIN reports, 2x
+  modules/emar/weebly no-PIN reports), 2 WARN entries (service.js and
+  core/site-data.js fetching branches.json from @main at run time, the
+  second-hop booking-chain gap, Q45) - clean, 2 warning(s), 6 known issue(s)
+  awaiting a decision.
+
+All 7 non-status-page generators re-run directly (build-branch-landing-pages,
+build-contraception-pages, build-service-pages, build-switch-pages,
+build-travel-clinic-pages, build-weight-loss-pages,
+build-weebly-furniture-checklist): all exit 0. `git status --porcelain`
+against modules/, core/, branches.json, gbp-packs/, compliance/, tools/ and
+WEEBLY_FURNITURE_CHECKLIST.md showed only the one standing untracked debris
+file both before and after regeneration
+(modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak,
+unrelated to this branch) - zero-diff, byte-identical regeneration confirmed.
+
+All 13 of this branch's own generated files (11 service-family pages, 1 switch
+page, 1 switch banner .txt) sha256-compared before and after regeneration -
+byte-identical, zero diff:
+
+  492a79374ca7444665584ecde3a3a66ffecf7b7723914df603b84af4d7babdc8  contraception-sk-chemists-bootle.html
+  1c3813eb3018cd18abfa20769a7e5374b459a64c98a8b378267d51bde0e41575  earache-treatment-sk-chemists-bootle.html
+  0e24c06008d8e6fb0f55f14686c1bb003b84394852b47e9772a7a2d3e45fba78  impetigo-treatment-sk-chemists-bootle.html
+  9edf5e04ff3104ba559fb5193c8665ba103e41b4feb1b45da6fdfed9e398ed7c  insect-bite-treatment-sk-chemists-bootle.html
+  4befe14144fcbfee22b8838999a98a7ecf4c350db6ca741620980786cf0ea5bc  pharmacy-first-sk-chemists-bootle.html
+  12fa2ecbc9467d86595aef3531dca05d029b51c22e85fcf8c6740cae002a40c5  shingles-treatment-sk-chemists-bootle.html
+  bc281d57de197663a2f3bec4d824f50c53e0fba929e7fcdbf0b3777e0a0b55a7  sinusitis-treatment-sk-chemists-bootle.html
+  83f54b65dad111b1a66032fe81dd7e0be395f1c74b71325a57e2a6f880e6122a  sore-throat-treatment-sk-chemists-bootle.html
+  63536e201ddea67bd74e2f10367a74aa7c2f6caf5d5a74dbc26755419a474c0e  travel-clinic-sk-chemists-bootle.html
+  03add12e27bccb210aa20619987c8e8caa4c4ae32361653d4ac9828db98a718f  uti-treatment-sk-chemists-bootle.html
+  72aca61202aed26c5ca31244d883ab95594a8fcee2e1cffa856a03aeb7ceeab5  weight-loss-clinic-sk-chemists-bootle.html
+  074d9feb9f23cdd00b9ec7edd46c9bcf4712f5ce73728200471c19eeac9eaab6  switch/banners/switch-prescriptions-sk-chemists-bootle.txt
+  76cb247e662d7dc31c358d0716e2ad2bf41d3248a788ff83c6a640029002411d  switch-prescriptions-sk-chemists-bootle.html
+
+branches.json's skchemists_bootle entry re-read field by field directly: NAP
+(516 Stanley Road, Bootle, L20 5DW, Merseyside), phone (0151 944 1013),
+nhsEmail/odsCode pairing (pharmacy.FH575@nhs.net / FH575), nhsReviewUrl
+(.../sk-chemists/XFH575/leave-a-review), pfLink
+(https://www.skchemist.co.uk/pharmacy-first-sk-chemists-bootle.html),
+seoTown/townSlug (Bootle/bootle), serviceAreaList (Bootle, Sefton, Liverpool),
+5 widget ids (bloodPressure, contraception, pharmacyFirst, weightLoss,
+travelClinic) and the single continuous Mon-Fri 09:00-18:00 session (no lunch
+split for this branch, closedDays Saturday/Sunday) all unchanged and correct.
+
+LIVE HALF, FRESH ANGLE (direct read-only HTTP GET, Node https, browser
+User-Agent/Accept headers, nothing clicked, typed or submitted)
+
+(1) medical-cannabis.html, item-specific confirmation of the Q139/Q140
+pattern. This branch's own sitemap.xml (fetched directly, 200 OK, 30 <loc>
+entries) lists https://www.skchemist.co.uk/medical-cannabis.html, confirming
+for SK Chemists specifically what the 2026-11-30 01:12Z run's item 3.7 pass
+only confirmed at the sitemap level across all 10 trading hosts (that pass did
+not open any of the other 9 hosts' pages, only their sitemaps). Fetched and
+read the page itself (200 OK, 72,735 bytes): "Curaleaf" appears 3 times
+(matching the count the 3.7 pass found on Smartts's own page), the page's own
+NAP (516 Stanley Road, L20 5DW, 0151 944 1013, Bootle) all present and
+correct, and the referral link is
+https://welcome.curaleafclinic.com/?affiliate_id=c354d0fc-ac0d-4134-9f18-fa87206be0e2
+- a distinct affiliate_id from Smartts's own link, confirming each branch
+carries its own tracked referral rather than a shared one. This page is not
+generated or checked by anything in this repo (same shape as the switch/emar
+paste templates and the hey-ai-read-this.html/Q139 and medical-cannabis.html/
+Q140 pages CLAUDE.md already documents) - item-specific confirmation of an
+already-answered question (Q140: "all branches offer medical cannabis through
+Curaleaf and all sites have a Curaleaf page"), not a new finding.
+
+(2) travel-clinic-sk-chemists-bootle.html, first direct live read of this
+specific page across all prior passes of this item (earache was read live on
+2026-11-22 and weight-loss-clinic's JSON-LD specifically on 2026-11-23; this
+pass is the first to open the travel-clinic page). Fetched directly (200 OK,
+73,834 bytes). Title live reads "Travel Clinic at SK Chemists, Bootle - SK
+CHEMIST" - matches modules/service/pages/TRAVEL-CLINIC-SEO.md's Page Title
+exactly with only the already-documented Weebly site-title suffix appended,
+the same standing gap recorded on this item's 2026-08-12 pass (awaiting the
+queued 5.3/5.4 repaste), not new. H1 live reads "Travel Clinic at SK Chemists
+in Bootle" - matches the generator pattern. NAP (516 Stanley Road, Bootle,
+L20 5DW, 0151 944 1013) all correct in visible text.
+
+JSON-LD: the live page carries TWO ld+json blocks, not one - (1) a
+page-specific block, @type Pharmacy, url ending
+/travel-clinic-sk-chemists-bootle.html, full address including
+addressRegion Merseyside, matching this repo's own generated file field for
+field (the repo's own copy of this page carries exactly one block, confirmed
+by direct re-read, matching check-jsonld.js's one-block rule); (2) a second
+block, @type Pharmacy, url pointing at the site HOMEPAGE
+(https://www.skchemist.co.uk/) rather than this page, with no addressRegion -
+a sitewide/template block, not page-specific. This is the SAME standing
+pattern the 2026-11-23 pass of this item documented in detail for the
+weight-loss-clinic page (two blocks live, one correct and page-specific, one a
+sitewide template pointing at the homepage), now independently confirmed to
+extend to the travel-clinic page as well. Same root cause (a Weebly sitewide
+JSON-LD snippet layered on top of the repo's own correct per-page block,
+unrepasted), same remedy (a future repaste), not a new question - this
+sharpens the existing finding's scope rather than raising anything fresh.
+
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND (both live findings confirm
+or extend already-documented, already-answered or already-queued patterns:
+Q140 medical cannabis, and the 2026-11-23 two-block JSON-LD finding awaiting
+repaste). NO NEW QUESTION RAISED.
+
+QUESTIONS.json re-read directly before and after this pass: 151 total entries,
+2 open (Q149 item 2.2 since 2026-11-24, Q151 item 6.1 since 2026-11-29), both
+unchanged and unrelated to this item. No portal pickup attempted this run
+beyond the standard check (no browser connected -
+mcp__claude-in-chrome__list_connected_browsers returned an empty list; logged
+as unavailable per the task's own instruction, no alternative route tried, no
+login attempted anywhere).
+
+Done 2026-11-30.

@@ -15357,6 +15357,44 @@ Done 2026-10-14 (twenty-third pass).
       LIVE DEFECT FOUND, NO NEW QUESTION RAISED. QUESTIONS.json unchanged:
       150 total, 1 open (Q149, item 2.2, unrelated to this item). Done
       2026-11-28.
+      Quality pass 2026-11-30 (Cowork scheduled run, audit-backlog-worker,
+      ~01:42Z pickup). REPO HALF: branches.json sha256 a547c26f...12360b9
+      unchanged (standing anchor). All 36 non-network checkers run directly,
+      36/36 exit 0; check-cdn-pins.js clean, same 2 WARN/6 KNOWN as every
+      prior pass, none new. All 7 generators re-run directly; `git status
+      --porcelain` against modules/, core/, branches.json, gbp-packs/,
+      compliance/, tools/ and WEEBLY_FURNITURE_CHECKLIST.md showed only the
+      same pre-existing unrelated untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris both before and
+      after - zero-diff, byte-identical regeneration. All 13 of this branch's
+      own generated files sha256-compared before/after, byte-identical.
+      branches.json's skchemists_bootle entry re-read field by field, all
+      unchanged and correct. LIVE HALF, FRESH ANGLE: no browser connected
+      this run (list_connected_browsers empty); verified live by direct
+      read-only HTTP GET (Node https, browser User-Agent/Accept headers - the
+      bare check-live-hours.js UA returns 406 on this host) rather than
+      skipping the live half. (1) Item-specific Q139/Q140 follow-up: this
+      branch's own sitemap.xml lists medical-cannabis.html (not previously
+      opened for this item, only confirmed at sitemap level estate-wide by
+      the 3.7 pass); read it directly - 3 "Curaleaf" mentions, this branch's
+      own NAP, and its own distinct Curaleaf affiliate_id link, confirming
+      Q140 ("all branches ... all sites have a Curaleaf page") specifically
+      for SK Chemists. (2) travel-clinic-sk-chemists-bootle.html, first
+      direct live read of this specific page for this item (earache and
+      weight-loss-clinic were read on 2026-11-22/23; pfLink repeatedly):
+      title/H1 match the generator with only the already-documented Weebly
+      site-title suffix, NAP correct. JSON-LD: live carries TWO blocks (one
+      page-specific and correct, matching the repo's own single-block file
+      field for field; one a sitewide template block pointing at the site
+      homepage with no addressRegion) - the SAME standing two-block pattern
+      the 2026-11-23 pass documented for the weight-loss-clinic page,
+      independently confirmed to extend to the travel-clinic page too; same
+      root cause, same awaiting-repaste remedy, not a new question. NO
+      IN-REPO DEFECT FOUND, NO NEW LIVE DEFECT FOUND, NO NEW QUESTION RAISED.
+      QUESTIONS.json unchanged: 151 total, 2 open (Q149 item 2.2, Q151 item
+      6.1), both unrelated to this item. Evidence:
+      audits/sk-chemists-item-3.8-travel-clinic-and-cannabis-live-2026-11-30.txt.
+      Done 2026-11-30.
 - [x] 3.9 Coleman and Leighs Pharmacy (Liverpool): same treatment. Q1
       (trading name) was answered, so not blocked. Done 2026-08-04.
       12 pages, 0 mismatches.
