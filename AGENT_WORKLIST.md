@@ -36107,6 +36107,68 @@ directly rather than re-deriving the same facts by hand.
       earache, impetigo, insect-bite, shingles and uti-treatment remain
       live-unread for a future pass.
       Done 2026-11-29.
+      Thirtieth quality pass 2026-11-30 (unattended scheduled run,
+      audit-backlog-worker, Sonnet 5, Cowork sandbox bash only; Claude in
+      Chrome not connected this run). Stalest genuinely-open pool at
+      2026-11-29 (one-offs 1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8 excluded per
+      5.7's own 2026-08-30 self-correction note; 4.7 already moved to
+      2026-11-30 by the immediately preceding run): {4.10, 4.11, 4.12, 4.13,
+      4.14, 4.15, 5.1, 5.2, 5.3, 5.4, 5.5, 6.1, 6.2, 6.3}, 4.10 wins the
+      lowest-item-number tiebreak. Baseline unchanged: branches.json sha256
+      a547c26f...2360b9; pack sha256 ddb68512...cee86; git status --porcelain
+      on modules/core/branches.json/gbp-packs/tools/compliance empty; full
+      36-checker non-network suite (every tools/check-*.js except
+      check-live-hours.js) run individually, 36/36 exit 0. Per the 24th pass,
+      every checker reading gbp-packs/*.md is already proven by injection
+      against this pack, so no further injection round attempted. FRESH
+      ANGLE: the 29th pass's own closing line flagged, but did not action,
+      whether the live H1 brand-disambiguator drift found on
+      contraception-smartts-bootle.html / contraception-sk-chemists-bootle.html
+      also affects the other condition pages the two Bootle branches share.
+      Confirmed in-repo first (grep against the generated files, not memory):
+      all eight family-A pages the branches share (contraception, earache,
+      impetigo, insect-bite, shingles, sinusitis, sore-throat, uti-treatment)
+      carry the correct " - Smartts Chemist" / " - SK Chemists" H1 suffix in
+      the repo. LIVE HALF (read-only GET via curl, same
+      "RBH-internal-hours-check/1.0" User-Agent and conduct as
+      tools/check-live-hours.js and tools/sweep-broken-links.js - GET only,
+      nothing clicked, typed or submitted; Claude in Chrome not connected):
+      read all seven remaining family-A pages live on both
+      smarttschemist.co.uk and skchemist.co.uk. ALL FOURTEEN have had the
+      brand suffix stripped from the live H1, exactly reproducing the
+      contraception finding: earache "Earache treatment for children in
+      Bootle", impetigo "Impetigo treatment in Bootle", insect-bite
+      "Infected insect bite treatment in Bootle", shingles "Shingles
+      treatment in Bootle", uti-treatment "UTI treatment in Bootle",
+      sore-throat "Sore throat treatment in Bootle", sinusitis "Sinusitis
+      treatment in Bootle" - no brand on either domain, on any of the seven.
+      So the drift is estate-wide across the pair, not a one-off on
+      contraception: all eight family-A pages x two branches, sixteen live
+      pages in total, are missing the suffix. CONTRAST CHECK: the three
+      pages using the different "<Service> at <Brand> in <Town>" template
+      (pharmacy-first, travel-clinic, weight-loss-clinic) were also read
+      live on both domains and all six correctly carry the brand, because
+      that template folds the brand into the sentence itself rather than a
+      trailing clause a paster can drop - plausibly why only the family-A
+      pages drifted, not investigated further since no checker can see a
+      paster's intent, only the published HTML. NOT A REPO DEFECT: both
+      generators and both branches' paste sheets (modules/service/pages/SEO.md,
+      modules/service/pages/CONTRACEPTION-SEO.md) remain correct and
+      byte-identical; a regeneration reproduces the correct H1 on all sixteen
+      affected pages unchanged. Cross-referenced into item 5.6's repaste
+      queue (see that item's own entry), extending the 29th pass's
+      contraception-only addendum to all eight family-A pages. No new
+      question - same class of fault as the switch-page unpasted-title
+      pattern and the Q14 repaste note, no ambiguity about the correct
+      value. LIVE-READ COVERAGE: this pass brings Smartts Bootle's own
+      live-read coverage to 12 of 12 generated pages (earache, impetigo,
+      insect-bite, shingles and uti-treatment added to the prior passes'
+      seven); also reads nine of SK Chemists Bootle's twelve pages for the
+      first time via this item's own angle, left for item 4.11's own pass to
+      record formally per established convention. Full detail in
+      audits/smartts-bootle-item-4.10-quality-pass-2026-11-30-thirtieth.txt.
+      NO IN-REPO DEFECT FOUND, NO GENERATOR/PAGE/PACK/CHECKER/BRANCHES.JSON
+      CONTENT CHANGED, NO NEW QUESTION RAISED. Done 2026-11-30.
 - [x] 4.11 SK Chemists Bootle pack. Done 2026-08-04. Wording deliberately
       distinct from Smartts so the two Bootle profiles do not duplicate.
       Quality pass 2026-08-10: the pack verified fact by fact against
@@ -50329,6 +50391,24 @@ typed SEO title/og:title field keeps its own correct suffix. Repo source and
 paste sheets on both sides are correct; this is outstanding live repaste
 work, not a repo defect and not a new question. Full detail in
 audits/smartts-bootle-item-4.10-quality-pass-2026-11-29-twentyninth.txt and
+under item 4.10's own entry above.
+CROSS-REFERENCE added 2026-11-30 (item 4.10's thirtieth quality pass, not a
+pass on this item, no rotation state changed): the 2026-11-29 drift above
+is not limited to the contraception pair. The same live-paste drift - the
+pasted H1's brand-disambiguating suffix missing - is now confirmed on all
+eight family-A pages the two Bootle branches share (contraception, earache,
+impetigo, insect-bite, shingles, sinusitis, sore-throat, uti-treatment), on
+BOTH smarttschemist.co.uk and skchemist.co.uk: sixteen live pages in total,
+each missing its own " - Smartts Chemist" / " - SK Chemists" suffix, while
+the repo's generated source and both branches' paste sheets remain correct
+on every one of them (confirmed by grep against the freshly generated files,
+not memory). The three pages using the different "<Service> at <Brand> in
+<Town>" template (pharmacy-first, travel-clinic, weight-loss-clinic) were
+checked as a contrast and are unaffected on both domains, because that
+template folds the brand into the sentence rather than a droppable trailing
+clause. Outstanding Weebly repaste work only, not a repo defect and not a
+new question. Full detail in
+audits/smartts-bootle-item-4.10-quality-pass-2026-11-30-thirtieth.txt and
 under item 4.10's own entry above.
 - [x] 5.7 Q15 move the McCanns Sandringham local word from "Sandringham" to
       "St Michael's". Sandringham is the only seoTown in the estate that is

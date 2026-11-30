@@ -1,0 +1,130 @@
+Item 4.10 (Smartts Chemist Bootle GBP pack) - thirtieth quality pass
+Run: unattended scheduled run, audit-backlog-worker, Sonnet 5, Cowork sandbox bash only
+Date: 2026-11-30
+
+SELECTION
+All three unchecked AGENT_WORKLIST.md lines reconfirmed [BLOCKED] (5.8/Q16,
+6.4/Q60, 6.5/Q60) - zero pickable items, quality-pass fallback applied.
+Rotation pool re-derived independently from AGENT_WORKLIST.md's own inline
+dates (excluding the seven standing one-offs: 1.1, 1.4, 2.2, 5.6, 5.7, 6.7,
+6.8, per 5.7's own 2026-08-30 self-correction note). Oldest tie in the pool
+at 2026-11-29: {4.10, 4.11, 4.12, 4.13, 4.14, 4.15, 5.1, 5.2, 5.3, 5.4, 5.5,
+6.1, 6.2, 6.3} (4.7 excluded, already moved to 2026-11-30 by the immediately
+preceding run). Lowest item number: 4.10.
+
+BASELINE (unchanged from the 29th pass)
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+gbp-packs/smartts-bootle.md sha256: ddb68512f8ab6bafe8233a44659dddcee85baf2e36b26a9b95e8916cc70cee86
+git status --porcelain on modules/core/branches.json/gbp-packs/tools/compliance: empty
+HEAD: 5c5967f (immediately preceding run's item 4.7 commit)
+
+REPO HALF
+Full 36-checker non-network suite (every tools/check-*.js except
+check-live-hours.js) run individually: 36/36 exit 0. Per the 24th pass,
+every checker reading gbp-packs/*.md is already proven by injection against
+this specific pack, so no further injection round was attempted this pass.
+
+FRESH ANGLE (the natural next angle the 29th pass itself flagged, not
+actioned there): whether the live H1 brand-disambiguator drift found on
+contraception-smartts-bootle.html / contraception-sk-chemists-bootle.html
+(29th pass, 2026-11-29) also affects the other condition pages these two
+branches share.
+
+Confirmed in-repo (grep against the generated files, not memory) that all
+eight "family A" pages shared by Smartts Bootle and SK Chemists Bootle
+carry the brand-disambiguating H1 suffix correctly in the repo:
+
+  earache-treatment      "...in Bootle - Smartts Chemist" / "...- SK Chemists"
+  impetigo-treatment     "...in Bootle - Smartts Chemist" / "...- SK Chemists"
+  insect-bite-treatment  "...in Bootle - Smartts Chemist" / "...- SK Chemists"
+  shingles-treatment     "...in Bootle - Smartts Chemist" / "...- SK Chemists"
+  uti-treatment          "...in Bootle - Smartts Chemist" / "...- SK Chemists"
+  sore-throat-treatment  "...in Bootle - Smartts Chemist" / "...- SK Chemists"
+  sinusitis-treatment    "...in Bootle - Smartts Chemist" / "...- SK Chemists"
+  contraception          "...in Bootle - Smartts Chemist" / "...- SK Chemists"
+  (contraception reconfirmed, not re-counted as new)
+
+LIVE HALF (read-only GET via curl, User-Agent
+"RBH-internal-hours-check/1.0 (rbh-site-data tools; read-only audit)",
+the same convention tools/check-live-hours.js and tools/sweep-broken-links.js
+use - no click, no type, no submit, no login; Claude in Chrome not connected
+this run)
+
+All seven remaining shared "family A" pages read live on both domains:
+
+  https://www.smarttschemist.co.uk/earache-treatment-smartts-bootle.html
+    => "Earache treatment for children in Bootle" (suffix MISSING)
+  https://www.skchemist.co.uk/earache-treatment-sk-chemists-bootle.html
+    => "Earache treatment for children in Bootle" (suffix MISSING)
+  https://www.smarttschemist.co.uk/impetigo-treatment-smartts-bootle.html
+    => "Impetigo treatment in Bootle" (suffix MISSING)
+  https://www.skchemist.co.uk/impetigo-treatment-sk-chemists-bootle.html
+    => "Impetigo treatment in Bootle" (suffix MISSING)
+  https://www.smarttschemist.co.uk/insect-bite-treatment-smartts-bootle.html
+    => "Infected insect bite treatment in Bootle" (suffix MISSING)
+  https://www.skchemist.co.uk/insect-bite-treatment-sk-chemists-bootle.html
+    => "Infected insect bite treatment in Bootle" (suffix MISSING)
+  https://www.smarttschemist.co.uk/shingles-treatment-smartts-bootle.html
+    => "Shingles treatment in Bootle" (suffix MISSING)
+  https://www.skchemist.co.uk/shingles-treatment-sk-chemists-bootle.html
+    => "Shingles treatment in Bootle" (suffix MISSING)
+  https://www.smarttschemist.co.uk/uti-treatment-smartts-bootle.html
+    => "UTI treatment in Bootle" (suffix MISSING)
+  https://www.skchemist.co.uk/uti-treatment-sk-chemists-bootle.html
+    => "UTI treatment in Bootle" (suffix MISSING)
+  https://www.smarttschemist.co.uk/sore-throat-treatment-smartts-bootle.html
+    => "Sore throat treatment in Bootle" (suffix MISSING)
+  https://www.skchemist.co.uk/sore-throat-treatment-sk-chemists-bootle.html
+    => "Sore throat treatment in Bootle" (suffix MISSING)
+  https://www.smarttschemist.co.uk/sinusitis-treatment-smartts-bootle.html
+    => "Sinusitis treatment in Bootle" (suffix MISSING)
+  https://www.skchemist.co.uk/sinusitis-treatment-sk-chemists-bootle.html
+    => "Sinusitis treatment in Bootle" (suffix MISSING)
+
+ANSWER: yes, confirmed estate-wide across the pair, not a one-off on
+contraception. All eight family-A pages on both Bootle branches have had
+the brand suffix stripped from the pasted H1 live; the repo's own source
+and paste sheets are correct on all eight. 16 live pages affected in total
+(8 pages x 2 branches).
+
+CONTRAST CHECK (confirms the drift is specific to the family-A suffix
+template, not a blanket failure on these domains): the three pages that use
+the different "<Service> at <Brand> in <Town>" template - pharmacy-first,
+travel-clinic, weight-loss-clinic - were also read live on both domains and
+all six correctly carry their brand name in the H1:
+
+  pharmacy-first-smartts-bootle.html       "Pharmacy First at Smartts Chemist in Bootle"
+  pharmacy-first-sk-chemists-bootle.html   "Pharmacy First at SK Chemists in Bootle"
+  travel-clinic-smartts-bootle.html        "Travel Clinic at Smartts Chemist in Bootle"
+  travel-clinic-sk-chemists-bootle.html    "Travel Clinic at SK Chemists in Bootle"
+  weight-loss-clinic-smartts-bootle.html   "Weight Loss Clinic at Smartts Chemist in Bootle"
+  weight-loss-clinic-sk-chemists-bootle.html "Weight Loss Clinic at SK Chemists in Bootle"
+
+These six all carry the brand name as part of the sentence itself (the "at
+<Brand>" template), which a paste cannot drop without also dropping the
+service name, unlike the family-A " - <Brand>" suffix, which is a trailing
+clause a paster can omit without the rest of the sentence looking wrong.
+That is plausibly why the family-A pages are the ones that drifted and the
+"at <Brand>" pages are not; not investigated further, since it is
+not something a checker can verify from HTML it does not control.
+
+NOT A REPO DEFECT: both generators (modules/service/pages/* and the
+paste sheets in modules/service/pages/SEO.md and
+modules/service/pages/CONTRACEPTION-SEO.md) remain correct and
+byte-identical; a regeneration reproduces the correct disambiguated H1 on
+every one of the sixteen affected pages unchanged. This is outstanding
+live Weebly repaste work, the same class of fault as the switch-page
+unpasted-title pattern (runs 77 and 80) and the Q14 repaste note - no
+ambiguity about the correct value, so NO NEW QUESTION RAISED. Cross-
+referenced into item 5.6's repaste queue, extending the 29th pass's own
+contraception-only addendum to all eight family-A pages.
+
+LIVE-READ COVERAGE: this pass brings Smartts Bootle's live-read coverage to
+12 of 12 generated pages (earache, impetigo, insect-bite, shingles and
+uti-treatment added to the 28th/29th passes' seven), and incidentally reads
+nine of SK Chemists Bootle's twelve pages for the first time via this
+item's own angle (left for item 4.11's own pass to record formally, per
+established convention of not duplicating a sister item's rotation credit).
+
+NO IN-REPO DEFECT FOUND, NO GENERATOR/PAGE/PACK/CHECKER/BRANCHES.JSON
+CONTENT CHANGED, NO NEW QUESTION RAISED.
