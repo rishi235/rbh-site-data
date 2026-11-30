@@ -43070,6 +43070,81 @@ appended to the line. Do not move them; the status page reads them in place.
       2026-08-13 - worth a human decision on retiring or re-scoping this
       item's place in the rotation, or the schedule's frequency generally.
       Done 2026-11-29.
+      Quality pass 2026-11-30 (Cowork scheduled run, thirty-third pass):
+      REAL FINDING this time, first new one since 2026-08-13. Picked as the
+      lowest-numbered item among the genuinely least-recently-verified
+      in-rotation items (re-derived the rotation pool directly from this
+      file's own dated lines; item 1.2 had just moved to today's date from
+      its own thirty-first pass immediately before this run, leaving 21
+      items tied oldest at 2026-11-29 once the standing out-of-rotation set
+      1.1/1.4/2.2/5.6/5.7/6.7/6.8 and the three permanently [BLOCKED] lines
+      5.8/6.4/6.5 are excluded; 1.3 is lowest-numbered of the 21).
+      BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9,
+      unchanged. mccanns_sandringham field check direct from branches.json:
+      postalCode L17 4JP, streetAddress 1b Aigburth Road, addressLocality
+      Liverpool, phone 0151 727 3076 - correct. Direct grep for CH49 1SX
+      still confined to tools/check-postcodes.js's own narrative
+      registration, as every pass since 2026-08-13. Full 35-checker
+      non-network suite run directly on the tracked repo before any change:
+      35/35 exit 0.
+      FRESH ANGLE: every prior widening of this checker's extract() (case,
+      whitespace variants, &nbsp;, single- and double-layer percent
+      encoding) assumed a postcode's own letters and digits sit adjacent in
+      the text; none had tested an INVISIBLE Unicode character threaded
+      between them. METHOD: isolated scratch copy via `git archive HEAD |
+      tar -x` into a throwaway directory (tracked repo never opened for
+      writing during the test). INJECTION: replaced the visible
+      contact-line postcode on McCanns Sandringham's own branch landing
+      page (modules/branch/pages/pharmacy-mccanns-sandringham.html) with
+      McCanns Aigburth's real postcode, L17 7BP - the exact FOREIGN failure
+      shape this item exists to catch - with a zero-width space (U+200B)
+      threaded between every character, so the text renders identically to
+      a reader or a browser. CAUGHT NOTHING: check-postcodes.js ran clean,
+      exit 0, 0 failures, because PC_RE and PC_RE_LOOSE's character classes
+      do not admit an invisible code point inside the outward or inward
+      groups themselves (only the separator between the two groups had ever
+      been widened) - the postcode was not flagged as foreign, it was never
+      extracted as a postcode at all, so rules 1, 2, 3, 5 and 6 all had
+      nothing to see. A patient reading the live page would see a
+      plausible, wrong, completely unchecked address. NEGATIVE CONTROL: the
+      same zero-width character threaded through an ordinary word
+      ("Liverpool") on the same page ran clean, exit 0, confirming the gap
+      was specific to postcode extraction rather than a general crash.
+      FIX: tools/check-postcodes.js now strips a handful of zero-width and
+      invisible Unicode code points (U+200B/U+200C/U+200D/U+2060/U+FEFF -
+      the ones a copy-paste from Word, a PDF or a rich-text source can
+      carry) from the text before either view (plain or URL-decoded) is
+      built, rather than inside the regex itself, so every earlier
+      widening keeps working unchanged. Stripping only ever removes
+      characters that already render as nothing, so no genuine postcode
+      occurrence can be made to disappear or misread by this change.
+      RE-TESTED: the same injection, against the fixed checker, now fails
+      correctly - "FOREIGN modules/branch/pages/pharmacy-mccanns-
+      sandringham.html: owned by mccanns_sandringham (L17 4JP) but carries
+      L17 7BP (mccanns_aigburth)", exit 1. The negative control re-run
+      against the fixed checker still passes clean, exit 0. Full 35-checker
+      non-network suite re-run on the tracked, fixed repo: 35/35 exit 0,
+      same 3 pre-existing UNOWNED warnings as every prior pass (gbp-
+      packs/TEMPLATE.md, modules/branch/pages/INDEX.md and SEO.md), no new
+      failures introduced anywhere else. Scratch directories deleted after
+      use; tracked repo confirmed touched only in tools/check-postcodes.js
+      (29 lines added, comment plus the one new stripInvisible() helper and
+      its call site) - branches.json, every generator, every page and
+      every pack byte-identical throughout.
+      LIVE HALF NOT ATTEMPTED: Claude in Chrome reported not connected at
+      session start this run; logged per the task's own instruction rather
+      than worked around. Not material to this finding, which is a checker
+      blind spot proved entirely in-repo by injection.
+      NO NEW QUESTION raised against this item specifically - the finding
+      is fixed, not merely flagged. QUESTIONS.json: a separate, unrelated
+      new question (Q152) was raised this run about the audit rotation
+      itself (see AGENT_LOG.md), not about this item's own data or
+      checker. Guard coverage for this item's checker is now proven against
+      13 distinct encoding/format evasions since 2026-08-13 (case,
+      whitespace, &nbsp; numeric/named entities, single- and double-layer
+      percent encoding across four separators, and now zero-width Unicode
+      injection). Done 2026-11-30.
 - [x] 1.2 Verify Hirshmans address reads "56-62 Sherwood House, Station Road,
       Ainsdale" everywhere on the site. Done 2026-08-04. Repo and live site
       both verified correct; no changes needed. One cosmetic note logged

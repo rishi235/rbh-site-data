@@ -491,9 +491,38 @@ Object.keys(NARRATIVE_POSTCODES).forEach(function (pc) { INTEREST[norm(pc)] = 1;
 // encoded maps link had nothing. Decoding the common escapes to spaces in a
 // second view gives the boundary back; both views feed the same INTEREST
 // bound, so nothing new can be misread.
+//
+// Widened on the item 1.3 quality pass 2026-11-30 (thirty-third pass): every
+// prior widening (case, whitespace variants, &nbsp;, URL encoding, nested
+// percent-encoding) still assumed the postcode's own LETTERS AND DIGITS sit
+// next to each other in the text. Proved by injection that they need not:
+// a zero-width space (U+200B) threaded between every character of a real,
+// wrong postcode - visually and semantically identical to a reader or a
+// browser, which renders a ZWSP as nothing - defeated PC_RE and PC_RE_LOOSE
+// at once, on BOTH views, because neither regex's character classes admit
+// an invisible code point inside the outward or inward groups themselves
+// (only the separator between them was ever widened). Injected McCanns
+// Aigburth's own postcode (L17 7BP), ZWSP-threaded, into the visible
+// contact-line of McCanns Sandringham's branch landing page in place of its
+// correct L17 4JP - exactly the FOREIGN failure shape rule 3 exists for -
+// and the run stayed exit 0, 0 failures: the postcode was not merely
+// unattributed, it was never extracted as a postcode at all, so rules 1,
+// 2, 3, 5 and 6 all had nothing to see. A patient reading the page sees a
+// plausible, wrong, unchecked address. Fix: strip the handful of
+// zero-width/invisible code points a copy-paste from Word, a PDF or a rich
+// text source can carry (ZWSP, ZWNJ, ZWJ, word joiner, the BOM/ZWNBSP) from
+// the text before either view is built, not from inside the regex, so every
+// existing widening keeps working unchanged. Stripping only ever removes
+// characters that already render as nothing, so no legitimate postcode
+// occurrence can be made to disappear or misread by this change.
+function stripInvisible(s) {
+  return String(s).replace(/[​‌‍⁠﻿]/g, "");
+}
+
 function extract(text) {
   var found = {};
   var m;
+  text = stripInvisible(text);
   var views = [text];
   // Iterate the decode to a fixed point (bounded) so a postcode hidden
   // behind MORE than one layer of percent-encoding still surfaces -

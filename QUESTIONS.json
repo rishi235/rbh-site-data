@@ -2437,5 +2437,21 @@
     "status": "open",
     "answer": null,
     "note": "Not raised as blocking item 6.1's own completion criterion (item 6.1 itself has no generated-page or repo-data remedy to apply; a live-only platform defect outside this repo). This repo and this worker have no access to Clear's e-commerce platform or its sitemap generator, so nothing was changed. No in-repo defect found on any of the 13 estate domains' own generators or data; branches.json unchanged."
+  },
+  {
+    "id": "Q152",
+    "date": "2026-11-30",
+    "item": "infrastructure (worklist rotation / schedule cadence)",
+    "question": "Decision needed, formalising something roughly a dozen prior quality-pass log entries have noted in prose but nobody ever turned into an actual question: the worklist is, in practical terms, exhausted. 44 of 47 items are checked off; the remaining 3 (5.8/Q16, 6.4/Q60, 6.5/Q60) are permanently [BLOCKED] on a live Weebly session this unattended worker cannot perform, so every run since the questions were first all answered (around 2026-11-24) has fallen through to step 5's quality-pass fallback. That fallback cycles the same roughly 40 in-rotation items, re-verifying each every few days. Item 1.3 is the clearest example: this run was its thirty-third pass since 2026-08-04, and the checker-hardening work that closed every real gap in it finished on 2026-08-13 - every one of the next nineteen passes before this one found nothing (this run did find something, a genuine zero-width-Unicode encoding gap, which is now fixed - see AGENT_WORKLIST.md item 1.3 - so exhaustive re-verification is not worthless, just very low-yield per run). The cost is schedule time spent on low-probability re-checks of already-hardened checkers instead of on the three blocked items or on anything else that might be more valuable. This worker has no authority to change its own scheduled task's cadence or scope, so it is raised here rather than acted on.",
+    "options": [
+      "Leave the schedule exactly as is: unattended runs keep cycling quality passes across the full rotation indefinitely, accepting the low yield as the cost of continuous drift protection (a hardened checker can still regress if its own source changes) - safest, no change needed, but spends run time on the least productive items most often",
+      "Thin the rotation: once an item has had some number of consecutive clean passes with no finding since its last real fix (ten, say), move it to a slower cadence - still checked, just not every run - freeing most runs' 30-45 minutes for the three blocked items (closest to feasible would be re-attempting the Weebly session itself or at least re-confirming whether it can now be scheduled) or for a genuinely new kind of sweep this audit has not yet tried",
+      "Schedule or perform the supervised Weebly session that unblocks 5.8/6.4/6.5, which is the actual remaining work, rather than adjusting the quality-pass cadence around it - addresses the real gap directly but needs a human at a keyboard, which is outside this worker's remit entirely",
+      "Stop the unattended schedule once the rotation reaches a defined re-verification depth (e.g. every item has had at least one pass since the most recent real fix anywhere in the repo) and have it resume only when new work is added to AGENT_WORKLIST.md or an existing item is reopened - avoids indefinite low-yield cycling but means no further drift protection between additions"
+    ],
+    "recommended": 1,
+    "status": "open",
+    "answer": null,
+    "note": "Not blocking any worklist item - the rotation continues normally either way until this is answered. Raised now rather than left as another unactioned log note, since that pattern had already repeated roughly a dozen times without ever reaching a decision point."
   }
 ]
