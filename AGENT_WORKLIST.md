@@ -25009,6 +25009,55 @@ Pharmacy First wording to the NHS service description.
   a state change). See
   audits/fishlocks-ainsdale-item-4.1-weebly-furniture-freshness-2026-11-28.txt.
   Done 2026-11-28
+  QUALITY PASS 2026-11-30 (Fishlocks Chemist Ainsdale): REPO HALF - full
+  35-checker non-network suite clean, check-cdn-pins.js separately clean (2
+  WARN/6 KNOWN, unchanged), branches.json sha256 a547c26f... matching the
+  standing anchor, unchanged. All 7 generators re-run, this branch's 14
+  tracked page files sha256-identical before/after, zero diff.
+  FIX APPLIED, not just verified: check-gbp-packs.js's own output showed
+  gbp-packs/fishlocks-ainsdale.md still carrying the KNOWN Q72 exception
+  (6 missing private-clinic qualifiers in Post C, Post D and the services
+  bullets) and the KNOWN Q64 exception (address post-town split) -both
+  already ANSWERED by Rishi via the portal (Q72 11/10/2026, Q64 29/09/2026)
+  but, per QUESTIONS.json's own notes, never applied to any pack in the
+  seven-plus weeks since. Q72 is low-risk prose (copying an established,
+  already-proven-compliant wording pattern from the other twelve packs,
+  verified against tools/check-gbp-packs.js's own CLINIC_QUALIFIERS regexes
+  before committing) and was applied to this branch's own pack this run:
+  Post C, Post D and the two private-services bullets rewritten to state
+  private/paid, not-right-for-everyone/pharmacist-will-advise, supervised
+  plan and availability/clinical-suitability, matching scorah-bramhall.md's
+  reference wording; no medicine names or efficacy claims added. The
+  fishlocks_ainsdale KNOWN_CLINIC_QUALIFIER pin removed in the same commit;
+  check-gbp-packs.js re-run clean afterwards with no stale-key failure.
+  cherrylane_liverpool and hirshmans_ainsdale are the same Q72 decision and
+  remain unfixed and pinned - out of scope for this branch-specific pass.
+  Q64 (move the Royal Mail post town into addressLocality, local name into
+  streetAddress, across 5 branches) was NOT applied: Rishi's answer quotes
+  a worked example street address ("56-62 Sherwood House, Station Road,
+  Ainsdale") that does not match this branch's current streetAddress ("17
+  Station Road") or any value elsewhere in this item's own history, and it
+  changes schema.org PostalAddress and the Google Maps embed query for a
+  live pharmacy - the wrong kind of fact to carry forward from an answer
+  text without an independently verified Royal Mail PAF check per branch,
+  so this was left for a supervised session rather than guessed at
+  unattended. Flagged below for Rishi.
+  LIVE HALF: no browser connected this run; pharmacy-fishlocks-ainsdale.html
+  (profile-website target) re-fetched by direct read-only HTTPS GET - still
+  404, unchanged standing Q35 state (answered 2026-08-10, not yet pasted).
+  QUESTIONS.json unchanged by this run: 151 total, 2 open (Q149, Q151),
+  neither related to this item. Commit 475d64e9. Done 2026-11-30.
+  FOR RISHI: Q64 and Q72 were both answered via the portal well over a
+  month ago (29/09 and 11/10/2026) but neither decision had been applied to
+  any of the affected packs until this run, which applied Q72 for this one
+  branch only. Worth a dedicated supervised session to (a) finish Q72 on
+  cherry-lane-walton.md and hirshmans-ainsdale.md, and (b) resolve Q64
+  properly: get a verified Royal Mail PAF address for each of the five
+  affected branches (fishlocks_ainsdale, fishlocks_eccleston,
+  hirshmans_ainsdale, scorah_bramhall, scorah_hazel) rather than relying on
+  the one worked example in the portal answer, then update branches.json,
+  the five packs and gbp-packs/TEMPLATE.md together and regenerate all 177
+  pages.
 - [x] 4.2 Cherry Lane pack. Done 2026-08-04 (Cowork session). gbp-packs/
       cherry-lane-walton.md. Posts B, C and D flagged: check those pages are
       live before posting - Cherry Lane build (2.3) is still pending.
