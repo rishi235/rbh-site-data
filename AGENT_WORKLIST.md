@@ -51631,6 +51631,30 @@ under item 4.10's own entry above.
       next run: the 2026-11-27 cluster (1.2, 1.3, 3.1, 3.4, 3.5, 2.3, 6.6) -
       the next run should independently re-derive rather than trust this note
       alone, per standing practice.
+      RECONFIRMED 2026-11-30 (Cowork scheduled run, fifth quality pass; item
+      independently re-derived with a fresh Python date scan over every
+      completed item's own block, excluding the standing one-off set (1.1,
+      1.4, 2.2, 5.6, 5.7, 6.7, 6.8): 6.1 was the sole item last touched before
+      today (2026-11-29), every other pool item already carrying a 2026-11-30
+      date from earlier runs today. Both of 6.1's own blocking routes were
+      re-tried and both are still closed: the Ahrefs site-audit-projects tool
+      returned the same "Insufficient plan" error as every prior attempt, and
+      Claude in Chrome's list_connected_browsers returned empty, so no new
+      live read of Clear's sitemap-1-2.xml was possible this run and nothing
+      in Q151 has changed. Repo-side facts re-checked directly rather than
+      assumed: modules/ still holds only branch, emar, service and switch, no
+      sitemap generator of any kind exists in this repo, confirmed by a fresh
+      grep. Full 37-checker suite re-run individually (one more checker than
+      the fourth pass's 36, consistent with the estate's current tool count):
+      37/37 clean, no regressions. branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged, matching the fourth pass's anchor exactly. NO IN-REPO DEFECT
+      FOUND. NO NEW QUESTION RAISED; Q151 stands exactly as written. Rotation
+      pool for the next run: every other completed non-one-off item now
+      carries today's date, so once this entry lands 6.1 will itself be
+      today-dated and the next run should independently re-derive the pool
+      rather than assume one; if 6.1's live blockers are still unresolved by
+      then, the next genuinely stale candidate will need recomputing fresh.
 - [x] 6.2 Broken internal links: "Page has links to broken page" is the Done 2026-08-11
       single most common top issue across nearly every branch site in Site
       Audit. Run a full estate-wide broken-internal-link sweep (Site Audit
