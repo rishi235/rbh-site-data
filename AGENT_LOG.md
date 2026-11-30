@@ -14,7 +14,7 @@ LIVE HALF: attempted and completed (Claude in Chrome, read-only, single tab, not
 
 NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 152 total, 3 open (Q149, Q151, Q152), none related to item 3.5. Files changed this run: AGENT_WORKLIST.md (item 3.5's new thirty-fourth-pass paragraph), AGENT_LOG.md (this entry), audits/hirshmans-ainsdale-item-3.5-quality-pass-2026-11-30-thirtyfourth.txt (new evidence file). No generator, page, pack, checker or branches.json content changed. Item 3.5 stays [x] (quality pass, not a state change).
 
-STEP 9/10/11: commit, push, status publish and lock deletion recorded immediately below once each completed via `mcp__Windows-MCP__PowerShell` against the real host checkout at C:\Dev\rbh-site-data.
+STEP 9/10/11: committed via PowerShell as b2927e3 ("Item 3.5 quality pass (34th): Hirshmans Ainsdale em-dash protection proven by injection across page and GBP pack"), pushed cleanly (branch confirmed up to date with origin/agents/audit-backlog immediately after), status page published (tools/build-audit-status.js: "Published reports/digital/Digital_Audit_Status.html (47/48 done, 98%)"), .agent-lock removed via PowerShell (Remove-Item -Force), confirmed gone (Test-Path False).
 
 ---
 
