@@ -1,0 +1,96 @@
+Item 4.13 (Riddings Pharmacy Timperley pack) - thirty-second quality pass, 2026-11-30
+Fresh angle: tools/check-opening-hours.js, never before proven by direct injection
+against this branch across 31 prior passes, despite being one of the highest-value
+checkers in the repo (locked-door risk - a wrong hour sends a patient to a closed shop).
+
+BASELINE
+  branches.json sha256:            a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  gbp-packs/riddings-timperley.md sha256: 8cc587968d3f6b83a3509aa27151c7dc30172b626b9d0fed824630a775917c04
+  git status --porcelain (branches.json, tools/, gbp-packs/, modules/): blank except
+  the one standing pre-existing untracked debris file,
+  modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak (out of
+  scope, left untouched).
+
+Full 33-checker non-network suite (every tools/check-*.js except check-cdn-pins.js
+and check-live-hours.js, run individually, one node process per checker) against
+the tracked repo before any work: 33/33 exit 0.
+
+METHOD: scratch copy via `git archive HEAD -o .scratch_tmp/item-4.13-oh-test.tar`
+then `tar -xf` into the repo's own gitignored .scratch_tmp/item-4.13-oh-test/.
+Scratch branches.json sha256 confirmed identical to the tracked repo before any
+edit. Checker confirmed clean on the untouched scratch copy first (exit 0).
+
+INJECTION (positive): riddings_timperley's openingHours.specification[0].closes
+changed from "18:00" to "17:00" in the scratch branches.json only (a single-session
+Monday-Friday branch, no lunch split, so this is the simplest possible edit to the
+field). CAUGHT cleanly, first attempt, exit 1, 36 failures: rule 10 (JSON-LD
+opening hours) named all eleven generated service pages plus the switch page for
+riddings_timperley by filename, quoting both the page's JSON-LD (09:00-18:00) and
+the (edited) data (09:00-17:00) on every one.
+
+RESTORE: scratch branches.json overwritten from branches.json.bak (a pre-edit copy
+taken before the injection), sha256 reconfirmed identical
+(a547c26f...2360b9), checker re-run clean (exit 0).
+
+NEGATIVE CONTROL: fishlocks_ainsdale's openingHours.specification[0].opens changed
+from "08:45" to "09:30" in the same scratch branches.json (Riddings untouched).
+FAILED correctly, naming only Fishlocks Ainsdale's own pages (pharmacy-
+fishlocks-ainsdale.html, contraception/earache/impetigo/insect-bite... all
+fishlocks-ainsdale files) - grep for "riddings" across the full failure output
+returned nothing, confirming no misattribution.
+
+RESTORE: scratch branches.json overwritten from branches.json.bak again, sha256
+reconfirmed identical, checker re-run clean (exit 0).
+
+Tracked repo confirmed untouched throughout: sha256(branches.json) unchanged
+(a547c26f...2360b9), git status --porcelain unchanged (same one pre-existing
+debris file only). Full 33-checker suite re-run on the TRACKED repo afterwards:
+33/33 exit 0 (fail_count=0).
+
+SCRATCH CLEANUP: `rm -rf .scratch_tmp/item-4.13-oh-test` and the .tar file both
+failed per-file with "Operation not permitted" - the same chronic sandbox unlink
+restriction many prior passes on this repo have recorded. Left in place as debris
+under the gitignored .scratch_tmp/ (confirmed via `git check-ignore -v`, no effect
+on `git status`); content reconfirmed byte-identical to the tracked repo
+(branches.json sha256 a547c26f...2360b9) before leaving it.
+
+check-opening-hours.js is now proven by direct injection against item 4.13's own
+branch record, closing one of the largest remaining untested-checker gaps on this
+item. Still-untested checkers against this specific branch after this pass:
+check-address-region.js, check-contraception-copy.js, check-editor-snapshot.js,
+check-fragment-targets.js, check-page-coverage.js,
+check-pharmacy-first-safety-net.js, check-pharmacy-first-symptoms.js,
+check-seo-keywords.js, check-seo-lengths.js, check-seo-sheets.js,
+check-service-links.js, check-switch-copy.js, check-travel-clinic-copy.js.
+
+LIVE HALF (Claude in Chrome unreachable - checked twice, both "not connected";
+used the repo's own established read-only GET convention instead, same
+User-Agent and conduct as tools/check-live-hours.js and
+tools/sweep-broken-links.js: GET only, 15-20s timeout, nothing clicked, typed or
+submitted). Read, for the first time across 32 passes, one of this branch's
+previously live-unread pages:
+sinusitis-treatment-riddings-timperley.html (HTTP 200, 69166 bytes).
+  - Title "Sinusitis treatment in Timperley - Riddings Pharmacy" and H1
+    "Sinusitis treatment in Timperley" both correct (Timperley is not a shared
+    RBH town, so no brand suffix is required under the Q44 rule).
+  - data-branch="Riddings Pharmacy", data-service="Sinusitis treatment",
+    data-wa="447521775631" all correct.
+  - Phone 0161 973 2951 / tel:01619732951 both match; postcode WA15 6BP matches.
+  - JSON-LD @type is "Pharmacy" (not MedicalBusiness); streetAddress
+    "38 Riddings Road" and addressLocality "Timperley, Altrincham" both match
+    branches.json exactly.
+  - No em dash or en dash found anywhere on the page.
+  - RE-CONFIRMED, NOT NEW: the visible contact-card address reads "Timperley /
+    Cheshire / WA15 6BP" while the JSON-LD addressRegion is "Greater Manchester"
+    - the same standing finding tied to Q43 (answered, unsure) already recorded
+    against this branch's shingles, sore-throat and earache pages.
+
+Live-read coverage for item 4.13 now four of eleven generated pages (shingles,
+sore-throat, earache from earlier passes, sinusitis added this pass);
+contraception, impetigo, insect-bite, pharmacy-first, travel-clinic,
+uti-treatment and weight-loss-clinic remain live-unread for a future pass.
+
+NO IN-REPO DEFECT FOUND. NO GENERATOR/PAGE/PACK/CHECKER/BRANCHES.JSON CONTENT
+CHANGED. NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 153 total, 4 open
+(Q149 item 2.2, Q151 item 6.1, Q152 infrastructure/rotation, Q153 item 4.6),
+none specific to this item.

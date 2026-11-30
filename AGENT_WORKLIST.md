@@ -40473,6 +40473,62 @@ directly rather than re-deriving the same facts by hand.
       live-unread for a future pass. Evidence:
       audits/riddings-item-4.13-wff-injection-2026-11-29.txt. Done
       2026-11-29.
+
+      Thirty-second quality pass 2026-11-30: fresh angle
+      tools/check-opening-hours.js, never before proven by direct injection
+      against this branch across 31 prior passes despite being one of the
+      highest-value checkers in the repo (locked-door risk). Baseline:
+      branches.json sha256 a547c26f...2360b9 (matches every anchor today),
+      gbp-packs/riddings-timperley.md sha256 8cc58796...917c04 (matches the
+      31st pass's own anchor), git status --porcelain blank on both
+      throughout (one standing pre-existing untracked debris file only). Full
+      33-checker non-network suite run individually against the tracked repo
+      before any work: 33/33 exit 0. METHOD: scratch copy via git archive
+      HEAD -o .scratch_tmp/item-4.13-oh-test.tar then tar -xf into the repo's
+      own gitignored .scratch_tmp/item-4.13-oh-test/, scratch hash confirmed
+      matching the tracked repo first. INJECTION: riddings_timperley's single
+      Monday-Friday session closing time changed from "18:00" to "17:00" in
+      the scratch branches.json only - caught cleanly, first attempt, exit 1,
+      36 failures, rule 10 naming all eleven generated service pages plus the
+      switch page by filename and quoting both the page JSON-LD (09:00-18:00)
+      and the edited data (09:00-17:00) on every one. RESTORE: scratch
+      branches.json overwritten from a pre-edit backup, sha256-reconfirmed
+      identical, re-ran clean. NEGATIVE CONTROL: fishlocks_ainsdale's opening
+      time changed the same way (08:45 to 09:30), Riddings untouched - FAILed
+      correctly naming only Fishlocks Ainsdale's own pages; a grep for
+      "riddings" across the full failure output returned nothing, confirming
+      no misattribution. Restored again, sha256-reconfirmed identical,
+      re-ran clean. Tracked repo confirmed untouched throughout (git status
+      --porcelain unchanged, branches.json sha256 unchanged). Full
+      33-checker suite re-run on the TRACKED repo afterwards: 33/33 exit 0.
+      Scratch directory and tar file could not be removed ("Operation not
+      permitted", the same chronic sandbox unlink restriction many prior
+      passes have recorded); left in place as gitignored debris, content
+      reconfirmed byte-identical to the tracked repo before leaving it.
+      check-opening-hours.js is now proven by direct injection against this
+      item's own branch record. LIVE HALF: Claude in Chrome unreachable
+      (checked twice, both "not connected"); used the repo's own established
+      read-only GET convention instead (same User-Agent and conduct as
+      tools/check-live-hours.js and tools/sweep-broken-links.js), reading,
+      for the first time across 32 passes, this branch's
+      sinusitis-treatment-riddings-timperley.html (HTTP 200, 69166 bytes).
+      Title, H1, data-branch, data-service, data-wa, phone, postcode and
+      JSON-LD (type Pharmacy, streetAddress, addressLocality) all correct; no
+      em or en dash found. Re-confirmed, not new: the visible contact-card
+      address reads "Timperley, Cheshire" while JSON-LD addressRegion is
+      "Greater Manchester" - the same standing finding tied to Q43 (answered,
+      unsure) already recorded against this branch's other pages. Live-read
+      coverage now four of eleven pages (shingles, sore-throat, earache,
+      sinusitis); contraception, impetigo, insect-bite, pharmacy-first,
+      travel-clinic, uti-treatment and weight-loss-clinic remain live-unread.
+      ANSWER PICKUP (step 3): Claude in Chrome not connected (checked twice);
+      logged as unavailable per the task's own instruction, no other route
+      attempted. QUESTIONS.json unchanged: 153 total, 4 open (Q149, Q151,
+      Q152, Q153), none specific to this item. NO IN-REPO DEFECT FOUND. NO
+      GENERATOR/PAGE/PACK/CHECKER/BRANCHES.JSON CONTENT CHANGED. NO NEW
+      QUESTION RAISED. Evidence:
+      audits/riddings-item-4.13-opening-hours-injection-2026-11-30.txt. Done
+      2026-11-30.
 - [x] 4.14 Gordon Short Chemist Crosby pack. Done 2026-08-04. Split
       lunch-closure hours flagged for correct GBP entry.
       Quality pass 2026-08-10: the pack verified fact by fact against
