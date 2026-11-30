@@ -23780,6 +23780,45 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       question). NO IN-REPO DEFECT FOUND, NO NEW QUESTION RAISED. Evidence:
       audits/clear-aintree-item-3.13-quality-pass-2026-11-28-thirtyfifth.txt.
       Done 2026-11-28 (thirty-fifth pass).
+      Quality pass 2026-11-30 (Cowork scheduled run, ~04:12Z pickup,
+      thirty-sixth), picked as lowest-numbered item in the 2026-11-28
+      tied-oldest set once 3.6 through 3.12 had each been picked by one of
+      today's prior runs. REPO HALF: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged from the standing anchor; full 36-checker non-network suite
+      36/36 clean; check-cdn-pins.js clean separately against the tracked
+      repo (2 WARN/6 KNOWN, none new). FRESH ANGLE: tools/check-service-
+      links.js was modified 2026-11-29 (item 6.2's twenty-sixth pass,
+      commit c508754) to catch an unstamped "{{" token sitting inside an
+      ABSOLUTE-shaped href's host position, a gap the old relative-only
+      check missed; that fix had been proven only against a shared paste
+      template, never against this branch's own three pages, whose last
+      branch-specific check-service-links.js proof (2026-09-19, twentieth
+      pass) predates the fix by over two months. On a git-archive scratch
+      copy under /tmp (tracked repo never opened for writing; first
+      attempt mistakenly ran the TRACKED repo's own checker script against
+      scratch-copy files and found nothing, since the checker's REPO
+      constant resolves from its own __dirname, not the caller's cwd -
+      corrected by running the scratch copy's own tools/check-service-
+      links.js instead): appended
+      <a href="https://{{BRAND_HOST}}/injected-test-clear-aintree.html">
+      to switch-prescriptions-clear-aintree.html - CAUGHT first attempt,
+      naming the file and the raw href, link count rising 1000 to 1001.
+      CONTROL: an unrelated legitimate absolute href with no token,
+      appended to travel-clinic-clear-aintree.html, stayed clean. Both
+      files restored via git show HEAD:&lt;path&gt; and sha256-reconfirmed
+      identical to baseline. Guard coverage for item 3.13 stays at all 37
+      checker files (this is a re-proof against updated logic in one of
+      them, not a new checker added to the count). LIVE HALF: no browser
+      connected this run; direct read-only HTTPS GET (Node https, redirects
+      followed manually) reconfirmed switch-prescriptions-clear-aintree.html
+      still 301s to www.clearchemist.co.uk's own copy, which still returns
+      the store's branded 404 containing "0151 203 6535" - Q28/Q29's
+      standing resolution unchanged. NO IN-REPO DEFECT FOUND, NO NEW LIVE
+      DEFECT FOUND, NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 151
+      total, 2 open (Q149, Q151). Evidence:
+      audits/clear-aintree-item-3.13-quality-pass-2026-11-30-thirtysixth.txt.
+      Done 2026-11-30 (thirty-sixth pass).
 ## Phase 4 - GBP content packs (drafts only; agents cannot edit GBP)
 One pack per branch, saved to gbp-packs/<branch-slug>.md on this branch.
 Each pack: business description, extra categories to add, services section

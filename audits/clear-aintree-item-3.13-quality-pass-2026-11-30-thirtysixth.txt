@@ -1,0 +1,134 @@
+Item 3.13 (Clear Chemist, Aintree/Liverpool) - quality pass, thirty-sixth
+Cowork scheduled run, audit-backlog-worker, 2026-11-30T04:12Z pickup.
+
+SELECTION
+All worklist lines confirmed unchecked-and-not-blocked: none (only 5.8/Q16,
+6.4/Q60 and 6.5/Q60 remain unchecked, all three [BLOCKED]). Fell to the
+quality-pass fallback. Independently re-derived the least-recently-touched
+completed item from AGENT_WORKLIST.md's own dated entries (max date found
+per item block), excluding the standing one-off group (1.1, 1.4, 2.2, 5.6,
+5.7, 6.6, 6.7, 6.8, tracked as a separate rotation pool per the 2026-08-30
+correction recorded under item 6.8). Within the standard pool, items 3.6
+through 3.12 had each already been picked by one of today's prior runs
+(3.12 most recently, now dated 2026-11-30). The remaining stalest-tied
+group was 3.13, 4.2, 4.3, 4.4 and 4.5, all last touched 2026-11-28; 3.13
+wins the lowest-item-number tiebreak, exactly the item the immediately
+preceding run's own log entry flagged as next.
+
+LOCK AND GIT (reported fully in AGENT_LOG.md; summarised here): this
+session's Cowork sandbox bash tool cannot unlink any file in this mount
+(standing fault, INCIDENT-2026-11-16-sandbox-unlink-blocked.md). A
+.git/index.lock / .git/HEAD.lock pair left by the immediately preceding
+run's own git calls was cleared by the established rename-not-delete
+workaround (mv to a throwaway name), ps aux confirmed no live git process
+each time. git fetch/checkout/pull then ran clean, HEAD aa4bc32, matching
+origin/agents/audit-backlog, no divergence.
+
+ANSWER PICKUP (step 3): mcp__claude-in-chrome__list_connected_browsers
+returned an empty list - no browser connected this run. Logged as
+unavailable per the task's own instruction; no alternative route
+attempted. QUESTIONS.json confirmed unchanged: 151 total, 2 open (Q149
+item 2.2, Q151 item 6.1).
+
+AUTONOMOUS WINDOW (step 4): checked the top of AGENT_LOG.md before acting
+- no "Standing authorisation - autonomous window" section present. Normal
+rules applied throughout.
+
+REPO HALF
+branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9,
+matching the standing anchor recorded by the thirty-fifth pass, unchanged.
+Full 36-checker non-network suite (every tools/check-*.js except
+check-live-hours.js) run individually against the tracked repo: 36/36
+clean. check-cdn-pins.js run separately against the tracked repo (needs
+real git-ref resolution, so not meaningful against a plain file-archive
+scratch copy): clean, same 2 WARN + 6 KNOWN entries as every recent pass,
+none new (core/site-data.js and modules/service/service.js both still
+fetch branches.json from @main at run time, per the standing Q45 hop; the
+emar asset note is unchanged; nothing new found). Baseline sha256 of all
+three of this branch's own pages confirmed:
+  switch-prescriptions-clear-aintree.html:
+    0e5fd83d65fb15d516fd26dfbea776870da6dea2ee3385fc6e30ee881bd3bea6
+  weight-loss-clinic-clear-aintree.html:
+    240b32e42ef9b3050f75ba15d184bf30a711b9b4c81128eb1e939ec95e443224
+  travel-clinic-clear-aintree.html:
+    a42a3d3a3c607b3e856680fd2e882155a9b82de2a45a4433fb3dc6756ded4796
+
+FRESH ANGLE
+tools/check-service-links.js was modified on 2026-11-29 (commit c508754,
+item 6.2's twenty-sixth quality pass): the UNSTAMPED TOKEN check had been
+relative-href-only, so an absolute-shaped href carrying a "{{" token in
+its HOST position (e.g. https://{{BRAND_HOST}}/page.html) fell straight
+through to "external, out of scope by design" and was never caught. The
+fix moved the check to run on every href before the absolute/relative
+split. That fix was proven against modules/switch/weebly.html (a shared
+paste template) in the commit that introduced it, but never against this
+branch's own three pages specifically - the last branch-specific proof of
+check-service-links.js against Clear Chemist Aintree predates the fix by
+over two months (2026-09-19, twentieth pass, against the OLD relative-only
+logic, six injections covering RULE 1/2/3 but not this token path at all).
+
+Method: git archive HEAD extracted to a disposable directory under /tmp
+(the tracked repo was never opened for writing). First injection attempt
+ran the checker via its path IN THE TRACKED REPO against files edited in
+the scratch copy - this produced no effect at all (REPO is computed from
+__dirname, path.join(__dirname, ".."), so the checker always reads from
+wherever its own script sits, not from the caller's cwd). Caught before
+drawing any conclusion: re-ran the SCRATCH COPY'S OWN tools/check-
+service-links.js instead, confirming a clean baseline first (1000 links,
+423 estate links, 6 known issues, exit 0 - identical to the tracked
+repo's own baseline).
+
+TEST: appended
+  <a href="https://{{BRAND_HOST}}/injected-test-clear-aintree.html">injected test link</a>
+to the end of the scratch copy's switch-prescriptions-clear-aintree.html
+(these are Weebly paste fragments with no body/html wrapper, so
+append-to-end-of-file is the established injection point for this file
+family). Re-ran the scratch copy's checker: CAUGHT first attempt -
+  FAIL [unreplaced token] modules/switch/pages/switch-prescriptions-clear-aintree.html:
+  href "https://{{BRAND_HOST}}/injected-test-clear-aintree.html" still
+  carries an unstamped template placeholder
+link count rose 1000 to 1001, naming the file and the raw href exactly as
+the fix's own commit message described for its sample file.
+
+CONTROL: restored switch-prescriptions-clear-aintree.html from git's
+object store (git show HEAD:<path>, read-only), sha256-reconfirmed
+identical to baseline; re-ran the checker, clean (exit 0, back to the 6
+known issues, no mention of the removed line). Then appended an unrelated,
+legitimate absolute href with no token
+(https://www.nhs.uk/some-unrelated-legit-page.html) to
+travel-clinic-clear-aintree.html: checker stayed clean, no false-firing.
+Restored that file too, sha256-reconfirmed identical
+(a42a3d3a3c607b3e856680fd2e882155a9b82de2a45a4433fb3dc6756ded4796).
+
+Full 36-checker non-network suite re-run on the scratch copy after both
+restores: clean except check-cdn-pins.js, which fails there because a
+plain file-archive extraction is not a git repository and that checker's
+own ref-resolution logic needs one - expected and unrelated to this test,
+confirmed separately by check-cdn-pins.js's own clean run against the
+tracked repo (above). Tracked repo git status --porcelain -- modules core
+branches.json gbp-packs tools compliance confirmed empty throughout bar
+the one standing, pre-existing, unrelated debris file
+(modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak).
+Scratch directory deleted after use.
+
+Guard coverage for item 3.13 stays at all 37 checker files proven by
+direct injection against this branch's own pages at some point in this
+item's history; this pass is a RE-PROOF against updated logic in one of
+those 37 (check-service-links.js), not a new checker added to the count.
+
+LIVE HALF
+No browser connected this run (step 3 above). Re-confirmed live state by
+a direct read-only HTTPS GET (Node's https module, standard desktop
+User-Agent, redirects followed manually, nothing clicked or submitted):
+clearchemist.co.uk/switch-prescriptions-clear-aintree.html redirects
+(301) to www.clearchemist.co.uk/switch-prescriptions-clear-aintree.html,
+which returns the store's own branded 404 page (title "404 Not Found 1 |
+Clear Chemist"), containing "0151 203 6535" - matching branches.json and
+Q28/Q29's standing resolution, unchanged.
+
+RESULT
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND (standing Q29 state
+reconfirmed, not new). NO NEW QUESTION RAISED. QUESTIONS.json unchanged:
+151 total, 2 open (Q149, Q151), neither related to item 3.13. Item 3.13
+stays [x] (quality pass, not a state change). Done 2026-11-30.
