@@ -1,0 +1,88 @@
+Item 3.6 (McCanns Chemist, Aigburth and Sandringham) - quality pass 2026-11-30
+(Cowork scheduled run, 00:42Z pickup). Fresh angle: live rollout status of the
+5.7/Q15 "Sandringham" -> "St Michael's" retitle across every McCanns
+Sandringham page, not just the one page sampled by the 2026-11-23 pass.
+
+METHOD
+No Claude in Chrome browser connected this run (list_connected_browsers
+returned empty). Verified live by direct read-only HTTP GET from the sandbox's
+own network (Node https.get, same conduct as sweep-broken-links.js,
+check-live-hours.js and the 2026-11-30T00:12Z run's item 6.6 pass) rather than
+via a browser. Nothing clicked, typed or submitted anywhere.
+
+BASELINE (repo half)
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(matches every recent pass; unchanged this run).
+35/35 non-network checkers (every tools/check-*.js except check-cdn-pins.js
+and check-live-hours.js) exit 0.
+check-cdn-pins.js: clean, same 2 WARN / 6 KNOWN as every prior pass, none new.
+All 8 build-*.js generators re-run; all 28 modules/**/*mccanns* page files
+(excluding the standing pharmacy-first-mccanns-sandringham.html.goldenbak
+debris) sha256-compared before and after regeneration - byte-identical, zero
+diff. git status --porcelain shows no tracked-file changes, only the standing
+untracked audit/debris files already present at session start.
+
+NEW PAGE READ LIVE (never sampled by any of this item's 37 prior passes)
+earache-treatment-mccanns-sandringham.html, fetched in full
+(https://www.mccannspharmacy.co.uk/earache-treatment-mccanns-sandringham.html,
+HTTP 200, 73,060 bytes). Checked against branches.json's mccanns_sandringham
+record and the repo's own generated file:
+  - own JSON-LD block: name "McCanns Chemist", telephone "0151 727 3076",
+    address 1b Aigburth Road / Liverpool / L17 4JP / Merseyside / GB, url
+    the page's own URL - all match field for field.
+  - own tel: link and displayed phone: 0151 727 3076, matches, no other
+    branch's number used for this page's OWN contact details.
+  - postcode L17 4JP, street "1b Aigburth Road" both present and correct.
+  - title and H1 still read "...in Sandringham" / "Earache treatment for
+    children in Sandringham" - NOT yet repasted with the 5.7/Q15 retitle.
+    The repo's own generated file for this exact page already reads
+    "St Michael's" (modules/service/pages/earache-treatment-mccanns-
+    sandringham.html line 21: "Earache treatment for children in
+    St Michael's"), confirming this is a live-pasting gap, not a repo
+    defect.
+
+CROSS-CHECK: TWO NUMBERS AND TWO HOURS BLOCKS ON ONE PAGE - INVESTIGATED,
+NO DEFECT
+The page also displays 0151 727 3185 (Aigburth's number) and a second,
+separate "Opening Hours" block showing Saturday 9am-1pm/2pm-5pm (Aigburth's
+Saturday hours) alongside the Sandringham block showing Saturday and Sunday
+both Closed. Traced both to the shared sitewide footer/furniture widget
+("...two local NHS pharmacies in Aigburth, Liverpool... Aigburth: 112
+Aigburth Road... 0151 727 3185... Sandringham: 1b Aigburth Road...") and a
+second, separate JSON-LD @graph block in that same widget naming "McCanns
+Chemist Aigburth" with Aigburth's own address/phone. Checked both branches'
+openingHours.specification in branches.json directly: Aigburth is Mon-Fri
+09:00-13:00/14:00-18:00, Sat 09:00-13:00/14:00-17:00, closed Sunday only;
+Sandringham is Mon-Fri 09:00-13:00/14:00-18:00, closed Saturday AND Sunday.
+Both live blocks match their respective branch exactly. Not a locked-door
+fault - correctly rendered sitewide furniture describing both sister
+branches, outside this repo's generators, consistent with the "furniture"
+pattern already documented for this domain (Q39 "McCann's Pharmacy"
+apostrophe branding, Q144 "Sandrigham" footer typo).
+
+SCOPE SWEEP: WHICH SANDRINGHAM PAGES HAVE THE RETITLE LIVE
+Title/H1 fetched (HTTP 200 on all) for every other Sandringham-family page to
+establish how much of the 5.7/Q15 rollout remains:
+  contraception-mccanns-sandringham.html        - still "Sandringham"
+  insect-bite-treatment-mccanns-sandringham.html - still "Sandringham"
+  shingles-treatment-mccanns-sandringham.html    - still "Sandringham"
+  sinusitis-treatment-mccanns-sandringham.html   - still "Sandringham"
+  uti-treatment-mccanns-sandringham.html         - still "Sandringham"
+  impetigo-treatment-mccanns-sandringham.html    - still "Sandringham"
+  weight-loss-clinic-mccanns-sandringham.html    - still "Sandringham"
+  travel-clinic-mccanns-sandringham.html         - still "Sandringham"
+  switch-prescriptions-mccanns-sandringham.html  - H1 already "St Michael's"
+  pharmacy-first-mccanns-sandringham.html        - already "St Michael's"
+    (confirmed by the 2026-11-23 pass, not re-fetched this run)
+
+RESULT: of the 11 live McCanns Sandringham pages, only 2 (pharmacy-first and
+switch) carry the 5.7/Q15 retitle; the other 9 (earache, contraception,
+insect-bite, shingles, sinusitis, uti, impetigo, weight-loss-clinic,
+travel-clinic) still read "Sandringham" live. This is scope information for
+Rishi's next Weebly repaste session, not a new in-repo defect - the repo's
+own generated output for all 9 already carries "St Michael's" and is
+confirmed byte-identical across this run's regeneration.
+
+NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Progress note only, same
+category as the 2026-11-23 pass's finding (which went the other way: a page
+landing live with the retitle already applied).
