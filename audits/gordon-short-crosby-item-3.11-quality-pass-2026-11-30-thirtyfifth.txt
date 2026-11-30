@@ -1,0 +1,148 @@
+Item 3.11 quality pass (thirty-fifth), Gordon Short Chemist, Crosby
+Run: Cowork scheduled run, audit-backlog-worker, 2026-11-30
+Branch id: gordonshorts_crosby
+
+REPO HALF
+---------
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(matches the standing estate-wide anchor used by every pass today - unchanged)
+
+Full non-network checker suite (36 of 37 tools/check-*.js, excluding
+check-live-hours.js): 36/36 exit 0.
+
+Generators re-run: build-branch-landing-pages.js, build-contraception-pages.js,
+build-service-pages.js, build-switch-pages.js, build-travel-clinic-pages.js,
+build-weight-loss-pages.js, build-weebly-furniture-checklist.js.
+
+All 13 of this branch's own tracked files sha256-compared before/after
+regeneration - byte-identical:
+  modules/service/pages/contraception-gordon-short-crosby.html
+  modules/service/pages/earache-treatment-gordon-short-crosby.html
+  modules/service/pages/impetigo-treatment-gordon-short-crosby.html
+  modules/service/pages/insect-bite-treatment-gordon-short-crosby.html
+  modules/service/pages/pharmacy-first-gordon-short-crosby.html
+  modules/service/pages/shingles-treatment-gordon-short-crosby.html
+  modules/service/pages/sinusitis-treatment-gordon-short-crosby.html
+  modules/service/pages/sore-throat-treatment-gordon-short-crosby.html
+  modules/service/pages/travel-clinic-gordon-short-crosby.html
+  modules/service/pages/uti-treatment-gordon-short-crosby.html
+  modules/service/pages/weight-loss-clinic-gordon-short-crosby.html
+  modules/switch/pages/banners/switch-prescriptions-gordon-short-crosby.txt
+  modules/switch/pages/switch-prescriptions-gordon-short-crosby.html
+
+git status --porcelain against modules/, core/, branches.json, gbp-packs/,
+tools/, compliance/ before and after: only the one standing untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris file, unchanged.
+
+branches.json gordonshorts_crosby entry re-read field by field: NAP
+(159 College Road, Liverpool, L23 3AT, Merseyside, 0151 924 3449),
+odsCode FPD45 / nhsEmail pharmacy.FPD45@nhs.net pairing, nhsReviewUrl,
+pfLink, seoTown Crosby / serviceAreaList [Crosby, Waterloo, Sefton],
+5 widget ids, two-session lunch-split hours (Mon-Fri 09:00-13:00/14:00-18:00,
+Saturday 09:00-13:00/14:00-17:00, Sunday closed) - all unchanged and correct.
+
+LIVE HALF, FRESH ANGLE
+-----------------------
+No browser connected this run (mcp__claude-in-chrome__list_connected_browsers
+returned an empty list). Verified live by direct read-only HTTP GET (Node
+https module, standard browser User-Agent/Accept headers - this host's bare
+agent string otherwise triggers a 406 on some endpoints), same conduct as
+sweep-broken-links.js, check-live-hours.js and the 2026-11-30 item 3.6-3.10
+passes.
+
+(1) Q139/Q140 follow-up, item-specific first check for this branch:
+
+  GET https://www.gordonshortchemist.co.uk/sitemap.xml -> HTTP 200, 28 <loc>
+  entries, includes medical-cannabis.html.
+
+  GET https://www.gordonshortchemist.co.uk/medical-cannabis.html -> HTTP 200
+  (79,264 bytes). Title: "Medical Cannabis". 4 "Curaleaf" mentions (plus one
+  in the affiliate link slug). NAP on the page: phone 0151 924 3449 (matches,
+  both spaced and unspaced forms present), postcode L23 3AT (matches, 1
+  occurrence), street "159 College Road" (matches, 1 occurrence). Affiliate
+  link: https://welcome.curaleafclinic.com/?affiliate_id=3b831c7e-715a-4ba5-906e-e213dfb6fb78
+  - a distinct affiliate id from every other branch's own link already
+  recorded in this repo's history (Smartts, SK Chemists, Coleman and Leighs
+  each carry their own different id).
+
+  CONCLUSION: confirms Rishi's 2026-11-23 Q140 answer ("all branches offer
+  medical cannabis through Curaleaf and all sites have a Curaleaf page")
+  specifically for Gordon Short Chemist, for the first time in this item's
+  35-pass history. This page is not generated or checked by anything in this
+  repo (same shape as the switch/emar paste templates and hey-ai-read-this.html,
+  Q139). Not a new question - an already-answered question, now confirmed
+  for this specific branch.
+
+(2) Standing "Gordon Shorts" (plural) pre-repaste spelling drift - full
+    12/12 rollout sweep:
+
+  Background: CLAUDE.md's "The trading name, and the rename that no checker
+  would notice" section and Q1.1 (2026-08-04) settled the canonical spelling
+  as "Gordon Short" (singular), not "Gordon Shorts". tools/check-brand-spelling.js
+  pins this and catches any repo copy or paste sheet using the plural. The
+  fifteenth pass (2026-09-09) first found 3 live pages still reading
+  "Gordon Shorts Chemist" (sore-throat, impetigo, shingles), widening an
+  earlier partial finding from the seventh/fourteenth passes. No prior pass
+  of this item had fetched all 12 of this branch's own generated pages in
+  one sweep.
+
+  This pass fetched all 12 generated pages plus the homepage (13 GETs,
+  all HTTP 200) and read <title> and, where present, <h1>:
+
+    index.html                                   -> "Gordon Short Chemist" (correct)
+    pharmacy-first-gordon-short-crosby.html       -> "Gordon Short Chemist" (correct)
+    switch-prescriptions-gordon-short-crosby.html -> "Gordon Short Chemist" (correct)
+    travel-clinic-gordon-short-crosby.html        -> "Gordon Shorts Chemist" (WRONG - title, h1, JSON-LD name)
+    weight-loss-clinic-gordon-short-crosby.html   -> "Gordon Shorts Chemist" (WRONG - title, h1)
+    contraception-gordon-short-crosby.html        -> "Gordon Shorts Chemist" (WRONG - title)
+    earache-treatment-gordon-short-crosby.html    -> "Gordon Shorts Chemist" (WRONG - title)
+    insect-bite-treatment-gordon-short-crosby.html-> "Gordon Shorts Chemist" (WRONG - title)
+    impetigo-treatment-gordon-short-crosby.html   -> "Gordon Shorts Chemist" (WRONG - title)
+    shingles-treatment-gordon-short-crosby.html   -> "Gordon Shorts Chemist" (WRONG - title)
+    sinusitis-treatment-gordon-short-crosby.html  -> "Gordon Shorts Chemist" (WRONG - title)
+    sore-throat-treatment-gordon-short-crosby.html-> "Gordon Shorts Chemist" (WRONG - title)
+    uti-treatment-gordon-short-crosby.html        -> "Gordon Shorts Chemist" (WRONG - title)
+
+  RESULT: 2 of 12 generated pages now correctly read "Gordon Short Chemist"
+  singular live (pharmacy-first, switch) - this is progress since the
+  fifteenth/sixteenth passes (2026-09-09/09-11), which had not found either
+  of these two corrected yet; a repaste must have landed on at least these
+  two pages sometime in the intervening ~11 weeks. The homepage (not
+  generated by this repo) is also correct. The remaining 10 of 12 still read
+  the plural "Gordon Shorts Chemist" live, with travel-clinic and
+  weight-loss-clinic additionally carrying the error in their <h1> and
+  page-specific JSON-LD "name" field (the other 8 condition pages follow the
+  family-A pattern where the brand sits only in the title, not the H1, so the
+  error there is title-only).
+
+  Cross-checked, for every one of the 10 wrong pages, that the REPO's own
+  generated file, its paste sheet entry (SEO.md / TRAVEL-CLINIC-SEO.md /
+  WEIGHT-LOSS-SEO.md) and its JSON-LD source all read "Gordon Short Chemist"
+  (singular) correctly - confirmed field by field, no exceptions found.
+  check-brand-spelling.js remains clean against the whole repo. This is
+  entirely a live-paste gap, not a repo defect - the generator and the sheet
+  Rishi (or whoever pastes) would type from are both already correct.
+
+  CONCLUSION: this is not a new finding in kind - it sharpens an existing,
+  already-tracked, already-answered (Q1.1) finding from a partial sample
+  (3-6 pages, across several earlier passes) to a complete current count for
+  this branch: 10 of 12 generated pages still need the Weebly repaste to
+  pick up the corrected spelling, only 2 of 12 (pharmacy-first, switch) have
+  already received it. No new QUESTIONS.json entry raised - same remedy
+  class and same "awaiting a supervised Weebly session" status as the item
+  3.6 McCanns Chemist Sandringham St Michael's retitle rollout tracking
+  (logged 2026-11-30T00:42Z pickup).
+
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND (both live findings extend
+or reconfirm already-answered/already-tracked patterns). NO NEW QUESTION
+RAISED. QUESTIONS.json unchanged: 151 total, 2 open (Q149 item 2.2, Q151
+item 6.1), both unrelated to item 3.11.
+
+FOR RISHI: no new decision needed. The two open questions (Q149, Q151) are
+unchanged and still awaiting your portal answer or a supervised Weebly
+session. The concrete new piece of information is scope, not a decision:
+when Gordon Short Chemist's Weebly site is next repasted for the Q1.1
+"Gordon Short" (not "Gordon Shorts") spelling fix, 10 of its 12 generated
+pages still need it - only pharmacy-first and switch-prescriptions have
+already been corrected. Full list above.
