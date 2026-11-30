@@ -1,0 +1,112 @@
+Item 2.1 (Fishlocks Ainsdale) - thirty-seventh quality pass, 2026-11-30
+Scheduled run (audit-backlog-worker), Cowork sandbox bash for all file-read,
+git-read, scratch-copy injection and checker work; git commit/push/status-
+publish/lock handling via mcp__Windows-MCP__PowerShell against the real
+ProDeskAi checkout at C:\Dev\rbh-site-data, per Q148's answered resolution
+(the Cowork sandbox mount has a standing, chronic inability to unlink files
+it or git itself creates - confirmed again this run, see LOCK note in
+AGENT_LOG.md).
+
+PICKUP
+All 3 unchecked worklist lines reconfirmed [BLOCKED] by direct grep (5.8/Q16,
+6.4/Q60, 6.5/Q60). Quality-pass fallback applied. Rotation pool re-derived
+independently with a fresh Python block-bounded date-extraction sweep over
+all 50 header lines (47 checked, 3 unchecked-blocked), excluding the standing
+out-of-rotation set (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8). 20 items tied oldest
+at 2026-11-29 (down from 26 two runs ago and 21 one run ago, as each run
+advances one item's date to today). Lowest item number wins: 2.1 (Fishlocks
+Ainsdale), its own thirty-seventh pass.
+
+BASELINE
+branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, matching
+the standing anchor. Full 35-checker non-network suite (every tools/check-
+*.js except check-cdn-pins.js and check-live-hours.js) run individually
+against the tracked tree: 35/35 exit 0. check-cdn-pins.js run separately:
+clean, same 2 warnings / 6 known entries as every prior pass. check-gbp-
+pharmacy-first.js run alone on the tracked repo first: clean, "7 pathways
+read from the generator, 28 Pharmacy First blocks across 14 packs, all
+clean."
+
+FRESH ANGLE
+The thirty-sixth pass (2026-11-29) left 4 checkers never proven by injection
+against item 2.1 specifically: check-gbp-pharmacy-first.js, check-pharmacy-
+first-safety-net.js, check-pharmacy-first-symptoms.js, check-uk-spelling.js.
+This pass closes check-gbp-pharmacy-first.js, specifically its RULE 6 (the
+earache/adults mismatch), against gbp-packs/fishlocks-ainsdale.md - the pack
+this checker reads for Fishlocks Ainsdale's own Pharmacy First clinical
+copy, never previously injection-tested for this item.
+
+METHOD
+Scratch copy via `git archive HEAD | tar -x` into an isolated throwaway
+directory outside the tracked repo (/tmp, this session's own scratch area).
+branches.json and gbp-packs/fishlocks-ainsdale.md sha256-confirmed identical
+to the tracked repo before any change
+(6653bdc6c52913c0578d8a7480f0ae03f771b42c9ad1638d039fe44a8f577334 for the
+pack). check-gbp-pharmacy-first.js run clean against the untouched scratch
+copy first, same output as the tracked-repo baseline above.
+
+INJECTION: in the scratch copy's gbp-packs/fishlocks-ainsdale.md, Post A's
+Pharmacy First block ("## 5. Post drafts" / "### Post A - Pharmacy First")
+originally reads "...treat seven common conditions: sinusitis, sore throat,
+earache in children, impetigo, shingles, infected insect bites and
+uncomplicated water infections in women aged 16 to 64." Changed "earache in
+children" to "earache in adults" - the exact foreign-age-claim shape Rule 6
+exists for (earache is the NHS paediatric pathway, canon "Age 1 to 17" in
+tools/build-service-pages.js; attaching "adults" to it on a public Google
+profile would bring in patients the pharmacist cannot treat under Pharmacy
+First). CAUGHT, first attempt, exit 1, one failure naming the exact file and
+the clinical reason:
+
+  gbp-packs/fishlocks-ainsdale.md: Post A attaches "adults" to earache, but
+  the canon holds "Age 1 to 17" for that pathway
+  (tools/build-service-pages.js): it is the children and young people
+  service. Publishing it for adults on a Google profile brings in patients
+  the pharmacist cannot treat under Pharmacy First
+
+RESTORE: scratch copy discarded entirely and rebuilt fresh from `git archive
+HEAD` for the negative control (cleaner than reverting one line, since the
+scratch tree is disposable). sha256 of gbp-packs/fishlocks-ainsdale.md in the
+fresh scratch copy reconfirmed identical to the tracked repo.
+
+NEGATIVE CONTROL: appended a cosmetic, compliant HTML comment
+("<!-- cosmetic negative-control marker, item 2.1 run 37, no clinical
+content -->") immediately after the "## 4. Photo shot list" heading, well
+outside both Pharmacy First scopes (the Services bullet and Post A) and
+naming no condition, age or price. Ran clean, exit 0, same "all clean"
+summary as the baseline - confirming the Rule 6 catch above was specific to
+the earache/adults content, not an artefact of touching the file at all.
+
+Both scratch directories deleted after use (ordinary `rm -rf` in this
+session's own /tmp, not the Cowork-protected mount, so no restriction
+applied).
+
+VERIFICATION OF THE TRACKED REPO
+Confirmed untouched throughout: branches.json sha256 and gbp-packs/
+fishlocks-ainsdale.md sha256 both unchanged against the values recorded
+above; `git status --porcelain -- branches.json tools modules core
+gbp-packs compliance` showed only the pre-existing untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris file, unrelated to this pass. Full 35-checker non-network suite
+re-run clean on the tracked repo afterwards (35/35 exit 0); check-cdn-
+pins.js re-run separately, clean, same 2 warnings / 6 known entries.
+
+RESULT
+NO IN-REPO DEFECT FOUND. check-gbp-pharmacy-first.js itself was not edited
+this pass (read only) - this closes a proof gap, not a live breach. Guard
+coverage for item 2.1 now extends to check-gbp-pharmacy-first.js (Rule 6
+specifically); 3 checkers remain never-named against this item: check-
+pharmacy-first-safety-net.js, check-pharmacy-first-symptoms.js, check-uk-
+spelling.js.
+
+LIVE HALF
+Not attempted. Claude in Chrome reported "not connected" (extension
+unreachable) when checked at step 3 of this run, same failure mode as the
+last several runs. The two standing live-only findings for this item
+(Q37 legal-footer brand name; Q35 landing-page 404) are unchanged with
+nothing new to add.
+
+No generator, page, pack, checker content or branches.json content changed.
+QUESTIONS.json unchanged: 152 total, 3 open (Q149 item 2.2, Q151 item 6.1,
+Q152 infrastructure). No new question raised. Item 2.1 stays [x] (quality
+pass, not a state change).

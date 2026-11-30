@@ -2230,6 +2230,56 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       state change). Evidence:
       audits/fishlocks-ainsdale-item-2.1-quality-pass-2026-11-29-thirtysixth.txt.
       Done 2026-11-29.
+      QUALITY PASS 2026-11-30 (thirty-seventh, fallback rotation pick - all
+      worklist items either checked or [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60,
+      confirmed by direct grep), so step 5's quality-pass fallback applied.
+      Rotation pool re-derived independently (fresh Python block-bounded
+      date-extraction sweep over all 50 header lines), excluding the
+      standing out-of-rotation set (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and
+      the 3 blocked lines. 20 items tied oldest at 2026-11-29; lowest item
+      number wins: 2.1, this item's own thirty-seventh pass. Baseline:
+      branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged, matching the standing anchor; full 35-checker non-network
+      suite re-run fresh, 35/35 clean; check-cdn-pins.js run separately,
+      clean, same 2 warnings/6 known entries as every prior pass. Closed
+      another of the four previously never-named checkers against this
+      item: check-gbp-pharmacy-first.js, specifically its Rule 6
+      (earache/adults age-cohort mismatch). Injection on a scratch copy
+      only (git archive HEAD into an isolated /tmp directory, tracked repo
+      never opened for writing) changed gbp-packs/fishlocks-ainsdale.md's
+      Post A Pharmacy First block from "earache in children" to "earache in
+      adults" - FAILED cleanly, first attempt, one line naming the exact
+      file and the clinical reason (earache is the NHS paediatric pathway,
+      canon "Age 1 to 17"; attaching "adults" would bring in patients the
+      pharmacist cannot treat under Pharmacy First). Restored by discarding
+      and rebuilding the scratch copy fresh from git archive; sha256
+      reconfirmed identical (6653bdc6c52913c0578d8a7480f0ae03f771b42c9ad
+      1638d039fe44a8f577334). Negative control (cosmetic HTML comment added
+      after the "## 4. Photo shot list" heading, well outside both
+      Pharmacy First scopes, naming no condition/age/price) ran clean, exit
+      0, confirming the catch was content-specific. Scratch copies deleted
+      after use; tracked repo reconfirmed byte-identical throughout
+      (branches.json and the pack's own sha256 both unchanged,
+      `git status --porcelain -- branches.json tools modules core
+      gbp-packs compliance` showed only the pre-existing untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris, unrelated)
+      and the full 35-checker suite re-run clean afterwards on the tracked
+      repo. NO IN-REPO DEFECT FOUND - a proof gap closed, not a live
+      breach; check-gbp-pharmacy-first.js itself was not changed this pass
+      (read only). Guard coverage for item 2.1 now extends to check-gbp-
+      pharmacy-first.js; 3 checkers remain never-named against this item:
+      check-pharmacy-first-safety-net.js, check-pharmacy-first-symptoms.js,
+      check-uk-spelling.js. LIVE: not attempted this pass - Claude in
+      Chrome reported "not connected" (extension unreachable) when checked
+      at step 3; the standing live-only findings (Q37 legal-footer brand
+      name; Q35 landing-page 404) are unchanged with nothing new to add. No
+      generator, page, pack, checker content or branches.json content
+      changed. QUESTIONS.json unchanged, 152 total, 3 open (Q149, Q151,
+      Q152). No new question raised. Item 2.1 stays [x] (quality pass, not
+      a state change). Evidence:
+      audits/fishlocks-ainsdale-item-2.1-quality-pass-2026-11-30-thirtyseventh.txt.
+      Done 2026-11-30.
 - [x] 2.2 Fishlocks shared-domain split: branch-specific landing pages so
       Ainsdale and Eccleston each have their own local target page. Done 2026-08-04.
       New tools/build-branch-landing-pages.js generates modules/branch/pages/
