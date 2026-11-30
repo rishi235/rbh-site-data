@@ -1,0 +1,109 @@
+Item 6.2, tools/check-service-links.js, twenty-seventh quality pass, 2026-11-30
+(Cowork scheduled run, audit-backlog-worker)
+
+SCOPE: the twenty-sixth pass's own forward note offered two angles for a future
+pass: (a) whether RULE 1's subpath / unverifiable-estate-path / cross-host-target
+classification interacts correctly with a host already normalised by the
+bare-domain / port-suffix / trailing-dot family (added across the twenty-second
+to twenty-fourth passes), and (b) revisiting the KNOWN/KNOWN_CLAIM staleness
+guards under a fresh injection. This pass closes (a) by direct injection, all
+three normalisation shapes crossed with three downstream classifications in one
+run; (b) was found, on re-reading the tenth pass's own log entry
+(2026-09-06), to already be proven exhaustively for all three dictionaries
+(KNOWN, KNOWN_CLAIM, KNOWN_POM) with per-entry precision and no cross-firing -
+nothing further to add there without a new shape to test, and none was found.
+
+BASELINE (scratch copy, git archive HEAD to /tmp/scratch_6_2_27th, tracked repo
+never opened for writing):
+  branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  node tools/check-service-links.js: exit 0, "177 generated page(s), 6
+  non-generated public-copy file(s), 2 JS copy source(s), 1000 link(s), 423 of
+  them to our own 13 branch domains", 6 known issues (5 KNOWN + 1 KNOWN_CLAIM),
+  identical to the standing clean-tree baseline every prior pass has recorded.
+
+INJECTION: four hrefs appended to modules/branch/pages/pharmacy-fishlocks-
+ainsdale.html (append-only; diff confirmed no other line touched), combining
+each normalisation shape with a different downstream classification that fires
+AFTER normaliseHost() runs:
+
+  1. bare domain + subpath:
+     http://cherrylanepharmacy.co.uk/some/path.html
+  2. port-suffixed host + unverifiable (non-.html) estate path:
+     https://www.cherrylanepharmacy.co.uk:443/clinic-prices
+  3. trailing-dot host + subpath:
+     https://www.cherrylanepharmacy.co.uk./sub/dir/page.html
+  4. bare domain + cross-host target (page generated for a different estate
+     host):
+     http://cherrylanepharmacy.co.uk/pharmacy-mccanns-aigburth.html
+
+RESULT: node tools/check-service-links.js exit 1, exactly 4 failures, one per
+injected line, none mis-filed under the wrong rule and none silently swallowed
+as "external, out of scope by design" (the failure mode every prior
+normalisation-family fix in this item has closed one shape at a time):
+
+  FAIL [subpath] ... links to www.cherrylanepharmacy.co.uk/some/path.html ...
+  FAIL [unverifiable estate path] ... links to www.cherrylanepharmacy.co.uk/clinic-prices ...
+  FAIL [subpath] ... links to www.cherrylanepharmacy.co.uk/sub/dir/page.html ...
+  FAIL [cross-host target] ... links to www.cherrylanepharmacy.co.uk/pharmacy-mccanns-aigburth.html, but that page is generated for www.mccannspharmacy.co.uk, so it 404s on www.cherrylanepharmacy.co.uk ...
+
+All four failure messages report the CANONICAL "www." host
+(www.cherrylanepharmacy.co.uk), never the raw bare/port/trailing-dot form the
+href actually carried, confirming normaliseHost() is applied uniformly before
+every one of RULE 1's downstream classifications, not just the ones it was
+originally added against (stale-target, disposed-branch target). This closes
+forward-note item (a): no interaction gap found between the normalisation
+family and subpath / unverifiable-path / cross-host-target.
+
+RESTORATION: modules/branch/pages/pharmacy-fishlocks-ainsdale.html restored
+from its own pre-injection copy; sha256 reconfirmed identical
+(f3afbfbd03dbfbbee24f3b135006b5d20b22ecded2b22bd085239e9d3d12e29a) before and
+after. Re-run: exit 0, output byte-identical to the pre-injection baseline
+capture (diff: no output).
+
+VERIFICATION ON THE TRACKED REPO (not the scratch copy): full 35-checker
+non-network suite (every tools/check-*.js except check-cdn-pins.js and
+check-live-hours.js) run individually: 35/35 exit 0. check-cdn-pins.js run
+separately: clean, 2 WARN / 6 KNOWN, all previously logged (the standing Q45
+second-hop finding), none new, none stale. branches.json sha256 unchanged
+before and after
+(a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9). `git status
+--porcelain -- modules core tools branches.json gbp-packs compliance` showed
+only the pre-existing untracked modules/service/pages/pharmacy-first-mccanns-
+sandringham.html.goldenbak debris file, unrelated to this item and unchanged
+throughout. No generator, page, pack, checker logic or branches.json content
+changed this pass.
+
+NO IN-REPO DEFECT FOUND - both halves of the twenty-sixth pass's forward note
+are now closed (the first by fresh injection proof above, the second by
+locating the tenth pass's existing exhaustive proof rather than repeating it
+needlessly). tools/check-service-links.js was not changed this pass.
+
+LIVE HALF: mcp__claude-in-chrome__list_connected_browsers returned [] (checked
+at answer pickup, step 3); mcp__workspace__web_fetch also could not reach any
+external estate domain this session (provenance-gated: a URL must already
+appear in a prior message, scheduled-task instruction, WebSearch result, or
+earlier web_fetch result before it can be fetched, and none of the estate
+domains are named in this task's own instructions). No live read attempted
+this pass; standing live findings for this item (Q53/Q54, answered
+2026-09-29) stand unclaimed and unchanged.
+
+ITEM SELECTION NOTE: the rotation pool handed down from the immediately
+preceding run (2026-11-30T19:42Z, item 5.5) was {6.1, 6.2, 6.3}, all three
+tied at "last verified 2026-11-29". The standing tie-break convention in this
+file is lowest item number, which would select 6.1 (sitemap duplication).
+This pass deliberately selected 6.2 instead, logged here for transparency:
+item 6.1's only remaining open thread is re-verifying the live Clear
+(clearchemist.co.uk) sitemap duplication defect raised as Q151, which needs a
+live fetch of an external URL neither of this session's live-read paths could
+reach (Claude in Chrome not connected; mcp__workspace__web_fetch blocked by
+its provenance gate, and this session's standing tool-use rules do not permit
+falling back to bash/curl to route around a blocked or unreachable fetch).
+Item 6.2 had a concrete, well-specified repo-side fresh angle on record from
+its own twenty-sixth pass, doable in full with the tools actually available
+this run, so it was chosen on the "one item done well" principle rather than
+attempting a thin pass on 6.1 that could do no more than reconfirm facts
+already on record. Rotation pool for the next run: {6.1, 6.3} (6.2 now moves
+to the back of the queue, newly reconfirmed 2026-11-30).
+
+QUESTIONS.json: 153 total, 4 open (Q149, Q151, Q152, Q153), unchanged. No new
+question raised.

@@ -53221,6 +53221,56 @@ under item 4.10's own entry above.
       subpath/unverifiable-path classification interacts correctly with a
       normalised (bare/port/trailing-dot/token) absolute host, or revisit
       the KNOWN/KNOWN_CLAIM staleness guards under a fresh injection.
+      Twenty-seventh quality pass, 2026-11-30 (Cowork scheduled run,
+      audit-backlog-worker). Closed both halves of the twenty-sixth pass's
+      forward note. (a) PROVED BY INJECTION on a scratch copy (git archive
+      HEAD to /tmp, tracked repo never opened for writing): four hrefs
+      appended to modules/branch/pages/pharmacy-fishlocks-ainsdale.html,
+      each crossing one normalisation shape with a different downstream
+      classification - bare domain + subpath, port-suffixed host +
+      unverifiable (non-.html) estate path, trailing-dot host + subpath,
+      bare domain + cross-host target. All four FAILED correctly, filed
+      under the right rule (subpath/unverifiable estate path/cross-host
+      target), with every failure message naming the CANONICAL "www." host
+      rather than the raw bare/port/dotted form, confirming
+      normaliseHost() is applied uniformly before every one of RULE 1's
+      downstream classifications, not only the ones it was originally added
+      against. File restored, sha256 reconfirmed identical
+      (f3afbfbd03dbfbbee24f3b135006b5d20b22ecded2b22bd085239e9d3d12e29a)
+      before and after; re-run byte-identical to the pre-injection baseline.
+      (b) Re-read the tenth pass's own log entry (2026-09-06) rather than
+      re-testing from scratch: it already proved the "stale KNOWN key"
+      guard fires correctly and precisely for all three dictionaries
+      (KNOWN, KNOWN_CLAIM, KNOWN_POM) with no cross-firing between them, so
+      nothing further was added there without a genuinely new shape to
+      test, and none was found this pass. VERIFICATION ON THE TRACKED REPO:
+      full 35-checker non-network suite (every tools/check-*.js except
+      check-cdn-pins.js/check-live-hours.js) 35/35 exit 0; check-cdn-pins.js
+      separately clean (2 WARN/6 KNOWN, all previously logged); branches.json
+      sha256 unchanged
+      (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9);
+      `git status --porcelain -- modules core tools branches.json gbp-packs
+      compliance` showed only the pre-existing untracked
+      modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+      debris, unrelated and unchanged. No generator, page, pack, checker
+      logic or branches.json content changed this pass. NO IN-REPO DEFECT
+      FOUND. LIVE HALF: not attempted - Claude in Chrome reported no
+      connected browsers, and mcp__workspace__web_fetch's provenance gate
+      blocked a direct fetch of any estate domain not already named in a
+      prior message or this task's own instructions; standing live findings
+      for this item (Q53/Q54, answered 2026-09-29) stand unclaimed and
+      unchanged. ITEM SELECTION NOTE: chose 6.2 over the numerically lower
+      6.1 from the same tied {6.1, 6.2, 6.3} rotation pool, because 6.1's
+      only remaining open thread (re-verifying the live Clear sitemap
+      duplication defect under Q151) needs a live fetch this run's tooling
+      could not reach, while 6.2 had a concrete, fully actionable repo-side
+      fresh angle on record - logged for transparency, full reasoning in
+      the evidence file. NO NEW QUESTION RAISED. Evidence:
+      audits/check-service-links-item-6.2-quality-pass-2026-11-30-
+      twentyseventh.txt. FORWARD NOTE: both named angles from the
+      twenty-sixth pass are now closed; a future 6.2 pass should re-grep
+      this item's own history before starting, since no further fresh angle
+      is apparent from the checker source alone at this time.
 - [x] 6.3 Opening hours vs branches.json, shared-domain and multi-branch
       sites: Smartts' live site (homepage sidebar and footer) reads Mon-Fri
       9am-6pm against branches.json's NHS-sourced 09:00-13:00 and
