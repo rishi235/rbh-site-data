@@ -5389,6 +5389,66 @@ Quality pass 2026-11-29 (thirty-fourth, unattended scheduled run,
       passes. Evidence in
       audits/item-3.1-quality-pass-check-uk-spelling-2026-11-29-thirtyfourth.txt.
       Done 2026-11-29.
+Quality pass 2026-11-30 (thirty-fifth, unattended scheduled run,
+      audit-backlog-worker, Cowork sandbox): clean, no in-repo defect found.
+      Rotation pool re-derived directly from AGENT_WORKLIST.md's own dated
+      lines (standing out-of-rotation items and the three permanently
+      [BLOCKED] lines excluded, three known-bad malformed date substrings
+      "2026-12-28"/"2026-12-25"/"2026-13-03" excluded from date parsing as
+      previously recorded): 19 items tied oldest at 2026-11-29, lowest-
+      numbered 3.1, picked per the standing tie-break convention. Baseline:
+      full 35-checker non-network suite clean on the tracked repo (35/35
+      exit 0); branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged. FRESH ANGLE: tools/check-em-dashes.js, confirmed never
+      previously named against item 3.1 across 34 prior passes. Scratch
+      copy via `git archive HEAD | tar -x` under .scratch_tmp/, confirmed
+      byte-identical first (earache-treatment-fishlocks-ainsdale.html
+      sha256 c1ba5cea1ba7d80837646ed17e7fcd9cb8dcccd20b16fec966f45b31c640f25b).
+      INJECTION 1: an em dash planted directly into the page's own H1 -
+      CAUGHT by check-em-dashes.js (exit 1, line 21 named) and also by
+      check-seo-pattern.js (exit 1, its own h1-mismatch rule), so this edit
+      alone does not prove independence from the pattern checker.
+      INJECTION 2 (independence test): an em dash planted instead into a
+      BODY paragraph well outside the title/H1/meta description (the
+      step-1 "Book or call in" text, line 89) - CAUGHT by check-em-dashes.js
+      (exit 1, exact line named) while check-seo-pattern.js stayed clean on
+      the identical edit (exit 0, 0 failures - it only ever reads title, h1
+      and meta description, never body paragraphs), proving check-em-dashes'
+      protection of this item's pages is independent of, and broader than,
+      the dedicated pattern checker. NEGATIVE CONTROL: the same body line
+      with a benign, dash-free insertion left check-em-dashes.js clean (exit
+      0). Both injections restored by byte copy from tracked HEAD, sha256
+      reconfirmed identical after each restore. VERIFICATION: full
+      35-checker suite re-run on the restored scratch copy, 35/35 exit 0;
+      `git status --porcelain -- modules core branches.json gbp-packs tools
+      compliance` empty bar the one pre-existing
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris file; full
+      35-checker suite re-run clean on the tracked repo afterwards (35/35);
+      branches.json sha256 unchanged throughout. LIVE HALF: Claude in
+      Chrome, read-only, single tab, closed after use. The earache page's
+      live <title> matches the family A pattern; its H1 (confirmed via a
+      targeted accessibility-tree element read) still reads the bare
+      "Earache treatment for children in Ainsdale" with no brand suffix,
+      although Fishlocks Ainsdale shares its seoTown with Hirshmans
+      Ainsdale and the current generator (Q44's searchH1() fix) composes
+      this page's h1 WITH the brand suffix. NOT A NEW FINDING - the same
+      standing Q44 rollout gap an earlier pass already recorded on this
+      branch's UTI page (live H1 "UTI treatment in Ainsdale", no brand
+      suffix, "not yet live pending a Weebly paste"), now reconfirmed on a
+      second page at the same branch. NO IN-REPO DEFECT FOUND, NO NEW
+      QUESTION RAISED. Item 3.1 stays `[x]` (quality pass, not a state
+      change). QUESTIONS.json unchanged: 152 total, 3 open (Q149, Q151,
+      Q152, none related to this item; portal answer pickup unavailable
+      this run - Claude in Chrome redirected to the Cloudflare Access login
+      wall with no stored session, logged per the task's own instruction,
+      no login attempted). Guard coverage for item 3.1 now spans
+      check-seo-pattern.js, check-seo-lengths.js, check-seo-keywords.js,
+      check-address-region.js, check-brand-spelling.js,
+      check-branch-identity.js, check-uk-spelling.js and
+      check-em-dashes.js across its 35 passes. Evidence in
+      audits/item-3.1-quality-pass-check-em-dashes-2026-11-30-thirtyfifth.txt.
+      Done 2026-11-30.
 - [x] 3.2 Scorah Chemists (Bramhall and Hazel Grove): put the town and
       service words into every page title, description and heading,
       regenerate, check the result. Done 2026-08-04. check-seo-pattern:

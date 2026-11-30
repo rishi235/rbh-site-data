@@ -1,0 +1,112 @@
+Item 3.1 quality pass (35th), 2026-11-30 (unattended scheduled run, audit-backlog-worker)
+===========================================================================================
+
+SELECTION
+---------
+Rotation pool re-derived directly from AGENT_WORKLIST.md's own dated item
+lines (own Python parse, header regex matching every `- [x]`/`- [ ] [BLOCKED]`
+item line; every YYYY-MM-DD date substring validated as a real calendar date
+via datetime.date, with three known-bad malformed date substrings excluded by
+exact match: "2026-12-28", "2026-12-25" (syntactically valid but previously
+confirmed-fake in prior passes), and "2026-13-03" (invalid month, rejected by
+datetime.date itself)). 50 item headers found: 47 checked, 3 permanently
+[BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60). Standing out-of-rotation set excluded
+(1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8). 40 items eligible; 19 tied oldest at
+2026-11-29 (3.1, 4.6-4.15, 5.1-5.5, 6.1-6.3). Lowest-numbered: item 3.1,
+picked per the standing tie-break convention (its 35th quality pass).
+
+BASELINE
+--------
+branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(standing anchor, unchanged). Full 35-checker non-network suite (every
+tools/check-*.js except check-cdn-pins.js and check-live-hours.js) run
+directly against the tracked repo before any change: 35/35 exit 0.
+
+FRESH ANGLE
+-----------
+tools/check-em-dashes.js, confirmed never previously named against item 3.1
+across 34 prior passes (the seven checkers already used for this item are
+check-seo-pattern.js, check-seo-lengths.js, check-seo-keywords.js,
+check-address-region.js, check-brand-spelling.js, check-branch-identity.js
+and check-uk-spelling.js).
+
+METHOD
+------
+Scratch copy via `git archive HEAD | tar -x` into .scratch_tmp/run-3.1-qp35/
+(gitignored working area). Target file sha256-confirmed identical to the
+tracked repo before any edit:
+  modules/service/pages/earache-treatment-fishlocks-ainsdale.html
+  c1ba5cea1ba7d80837646ed17e7fcd9cb8dcccd20b16fec966f45b31c640f25b
+Checkers resolve their own repo root from __dirname (REPO = path.join(__dirname,
+"..")), so each test ran the SCRATCH COPY's own tools/check-*.js against the
+SCRATCH COPY's own tree, never the tracked repo's script against tracked data.
+
+INJECTION 1 (H1 itself): planted an em dash into the page's own <h1> line
+("Earache treatment for children [EM DASH] in Ainsdale - Fishlocks Chemist").
+- check-em-dashes.js: CAUGHT, exit 1, exact file and line (21) named, em dash
+  identified.
+- check-seo-pattern.js (cross-check, same single edit): ALSO caught, exit 1,
+  on its own unrelated rule (h1 string no longer equals the composed
+  pattern). This shows the two checkers both react to an H1 edit but does not
+  by itself prove check-em-dashes' catch is independent of the pattern
+  checker, since any edit to the h1 breaks the literal-match rule too.
+Restored from tracked HEAD, sha256 reconfirmed identical.
+
+INJECTION 2 (body copy, independence test): planted an em dash into a BODY
+paragraph well outside the title/H1/meta description ("Book a Pharmacy First
+appointment online [EM DASH] or call us...", the step-1 paragraph, line 89).
+- check-em-dashes.js: CAUGHT, exit 1, exact file and line (89) named, em dash
+  identified.
+- check-seo-pattern.js (same single edit): STAYED CLEAN, exit 0 ("177 pages
+  checked, 0 untyped, 0 failures") - it only reads title, h1 and meta
+  description, never body paragraphs. This proves check-em-dashes.js's
+  protection of this item's generated pages is independent of, and broader
+  than, the dedicated title/H1 pattern checker: it catches a defect in the
+  SAME generator's output that the pattern checker structurally cannot see.
+
+NEGATIVE CONTROL: the same body-copy line edited with a benign, dash-free
+insertion ("...or call us instead...") left check-em-dashes.js clean, exit 0,
+confirming the catches above are dash-specific, not line-specific or
+edit-specific.
+
+Both injections restored by byte copy from tracked HEAD; sha256 reconfirmed
+identical after each restore and at the end
+(c1ba5cea1ba7d80837646ed17e7fcd9cb8dcccd20b16fec966f45b31c640f25b).
+
+VERIFICATION
+------------
+Full 35-checker suite re-run on the restored scratch copy: 35/35 exit 0.
+Full 35-checker suite re-run directly on the tracked repo afterwards:
+35/35 exit 0. `git status --porcelain -- modules core branches.json
+gbp-packs tools compliance` showed only the one standing pre-existing
+untracked debris file this run did not touch
+(modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak).
+branches.json sha256 unchanged throughout. Scratch directory left under the
+gitignored .scratch_tmp/ (mount cannot unlink; not committed, not public).
+
+LIVE HALF
+---------
+Claude in Chrome, read-only, single tab, nothing clicked/typed/submitted,
+closed after use. Read www.fishlockpharmacy.co.uk/earache-treatment-fishlocks-
+ainsdale.html live. Page <title> reads "Earache treatment in Ainsdale -
+Fishlocks Chemist" (the family A title pattern, unaffected by Q44). The H1
+itself (confirmed via a targeted accessibility-tree element read, not just
+flattened page text) reads the bare "Earache treatment for children in
+Ainsdale" with NO brand suffix, although Fishlocks Ainsdale shares its
+seoTown with Hirshmans Ainsdale and the current generator (seo-pattern.js's
+searchH1(), per the Q44 fix) therefore composes this page's h1 WITH the
+brand suffix ("... - Fishlocks Chemist") - confirmed in the tracked repo's
+own generated file. This is the SAME standing Q44-rollout gap a much
+earlier pass already recorded on a different page at this same branch
+(uti-treatment-fishlocks-ainsdale.html, live H1 "UTI treatment in Ainsdale"
+with no brand suffix, logged as "not yet live pending a Weebly paste").
+NOT A NEW FINDING - reconfirmed on a second page at the same branch; Q44
+remains answered (2026-08-30) and the Weebly repaste still outstanding, as
+already tracked.
+
+RESULT
+------
+NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Guard coverage for item 3.1
+now spans check-seo-pattern.js, check-seo-lengths.js, check-seo-keywords.js,
+check-address-region.js, check-brand-spelling.js, check-branch-identity.js,
+check-uk-spelling.js and check-em-dashes.js across its 35 passes.
