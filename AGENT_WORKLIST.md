@@ -45441,6 +45441,50 @@ appended to the line. Do not move them; the status page reads them in place.
       NO NEW QUESTION RAISED. QUESTIONS.json: 151 total, 2 open (Q149, Q151),
       both unchanged by this pass. Item 1.2 stays `[x]` (quality pass, not a
       state change). Done 2026-11-30.
+      Thirty-second quality pass, 2026-11-30 (Cowork scheduled run, 22:12Z
+      pickup). FRESH ANGLE: tools/check-pharmacy-first-eligibility.js, one of
+      the five checkers the thirty-first pass named as never directly
+      injection-tested against this branch. METHOD: scratch copy via
+      `git archive HEAD` into a disposable /tmp directory outside the mounted
+      connected folder; branches.json sha256 confirmed identical to the
+      standing anchor (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684
+      fac12360b9) before any work. BASELINE clean on the untouched scratch
+      copy. INJECTION on modules/service/pages/shingles-treatment-hirshmans-
+      ainsdale.html, the eligibility cohort <li>: "Adults aged 18 and over"
+      changed to "Adults aged 16 and over" (a plausible one-year editor
+      drift off the real NHS shingles cohort). CAUGHT, first attempt, two
+      failures: rule 5 (eligibility cohort line missing verbatim) and rule 7
+      (states age 16, not in the NHS criteria for shingles). RESTORED; sha256
+      reconfirmed identical to the original
+      (37e057d37f4228ba2449a99c1575a557fdb851716f63721e74d120a219c68811);
+      re-run clean. NEGATIVE CONTROL: an unrelated, compliant cosmetic edit to
+      the same page's trust bar (appended ", always happy to help" to a
+      trust-item span) ran clean, confirming the catch is content-specific and
+      not a false positive from touching the file at all. File restored a
+      second time, sha256 reconfirmed identical. VERIFICATION: tracked repo
+      untouched throughout. Full 37-checker suite re-run: 36/36 clean against
+      the scratch copy (excluding check-cdn-pins.js, which needs git ref
+      history a `git archive` scratch copy does not carry, the same
+      documented exclusion other recent passes use); check-cdn-pins.js run
+      separately against the tracked repo itself: clean, 2 warnings (standing
+      Q45 second hop), 6 known - matching the current baseline exactly.
+      branches.json sha256 unchanged throughout, both scratch and tracked.
+      NO IN-REPO DEFECT FOUND - a proof gap closed (this checker had never
+      been exercised against this branch's own files before), not a live
+      breach. NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 153 total, 4
+      open (Q149, Q151, Q152, Q153), none specific to this item. Guard
+      coverage for item 1.2 now extends to 13 checkers proven by direct
+      injection against this specific branch (up from 12). Four checkers
+      remain never directly injection-tested against this branch:
+      check-editor-snapshot.js, check-fragment-targets.js, check-pharmacy-
+      first-safety-net.js and check-pharmacy-first-symptoms.js - a clear next
+      target for a future pass. LIVE HALF: not attempted this pass,
+      `mcp__claude-in-chrome__list_connected_browsers` returned an empty list
+      at this run's own step 3 answer-pickup attempt; standing live findings
+      for this item stand unclaimed and unchanged. Full detail in
+      audits/hirshmans-ainsdale-item-1.2-quality-pass-2026-11-30-thirtysecond.txt.
+      Item 1.2 stays `[x]` (quality pass, not a state change). Done
+      2026-11-30 (thirty-second pass).
 - [x] 1.1 Standardise brand-name spelling across all site data and pages
       (Fishlock vs Fishlocks, Coleman & Leigh vs Leighs, Gordon Short vs
       Shorts). Done 2026-08-04, commit 1ec8f7b. Canonical form fixed to

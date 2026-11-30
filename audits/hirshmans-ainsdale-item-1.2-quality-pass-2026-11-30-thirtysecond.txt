@@ -1,0 +1,78 @@
+Item 1.2 (Hirshmans Ainsdale), thirty-second quality pass, 2026-11-30 (Cowork scheduled run, 22:12Z pickup).
+
+FRESH ANGLE: tools/check-pharmacy-first-eligibility.js, one of five checkers the
+thirty-first pass named as never directly injection-tested against this branch
+(the other four: check-editor-snapshot.js, check-fragment-targets.js,
+check-pharmacy-first-safety-net.js, check-pharmacy-first-symptoms.js - all
+Pharmacy First/editor-tooling checkers, still untested after this pass and
+left as the forward note below).
+
+METHOD: scratch copy via `git archive HEAD | tar -x` into a disposable native
+/tmp directory outside the mounted connected folder (tracked repo never opened
+for writing while building or exercising the test). branches.json sha256
+confirmed identical to the standing anchor before any work:
+  a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+
+BASELINE: node tools/check-pharmacy-first-eligibility.js on the untouched
+scratch copy - clean (7 pinned conditions, 98 condition pages, 14 overview
+pages, 15 GBP packs, 6 branch landing pages, 0 failures).
+
+Target file: modules/service/pages/shingles-treatment-hirshmans-ainsdale.html
+Original sha256: 37e057d37f4228ba2449a99c1575a557fdb851716f63721e74d120a219c68811
+
+INJECTION: line 69, the eligibility cohort <li>, changed from
+"Adults aged 18 and over" to "Adults aged 16 and over" (a plausible editor-drift
+one age-year off the real NHS shingles cohort, 18 and over).
+
+RESULT: CAUGHT, first attempt, two failures:
+  FAIL modules/service/pages/shingles-treatment-hirshmans-ainsdale.html:
+       eligibility cohort line missing from the page (rule 5)
+       expected: Adults aged 18 and over
+  FAIL modules/service/pages/shingles-treatment-hirshmans-ainsdale.html:
+       states age 16 which is not in the NHS criteria for shingles (18) (rule 7)
+       Adults aged 16 and over
+
+RESTORATION: file restored from the saved pre-injection copy; sha256
+reconfirmed identical to the original (37e057d3...18); re-run clean, exit 0.
+
+NEGATIVE CONTROL: an unrelated, compliant cosmetic edit to the same page's
+trust bar (appended ", always happy to help" to the "Pharmacy First, no
+charge to be seen" trust-item span, a form of words none of this checker's
+rules bars) ran clean, exit 0 - confirming the catch above is content-specific
+to the age wording and not a false positive triggered by any edit to the file.
+File restored a second time; sha256 reconfirmed identical.
+
+VERIFICATION: tracked repo untouched throughout (scratch copy only). Full
+37-checker suite re-run individually against the scratch copy, excluding
+check-cdn-pins.js (which needs git ref history the scratch copy, built from
+`git archive`, does not carry - the same documented exclusion other recent
+passes have used): 36/36 exit 0. check-cdn-pins.js run separately against the
+tracked repo itself (which does carry full git history): clean, 2 warnings
+(the standing Q45 second-hop finding), 6 known - matching the current baseline
+exactly. branches.json sha256 unchanged throughout (scratch and tracked both
+a547c26f...2360b9).
+
+NO IN-REPO DEFECT FOUND. This closes a proof gap (check-pharmacy-first-
+eligibility.js had never been exercised against this specific branch's own
+files before), not a live breach - the real page was correct before, during
+and after this pass.
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 153 total, 4 open (Q149,
+Q151, Q152, Q153), none specific to this item.
+
+Rotation / forward note: guard coverage for item 1.2 now extends to 13
+checkers proven by direct injection against this specific branch (up from 12):
+check-pharmacy-first-eligibility.js joins check-switch-copy.js, check-weight-
+loss-copy.js, check-branch-identity.js, check-opening-hours.js, check-
+booking-routes.js, check-page-coverage.js, check-seo-keywords.js, check-
+jsonld.js, check-seo-pattern.js, check-contraception-copy.js, check-seo-
+lengths.js and check-whatsapp-route.js, check-travel-clinic-copy.js. Four
+checkers remain never directly injection-tested against this branch:
+check-editor-snapshot.js, check-fragment-targets.js, check-pharmacy-first-
+safety-net.js and check-pharmacy-first-symptoms.js - a clear next target.
+
+LIVE HALF: not attempted this pass. mcp__claude-in-chrome__list_connected_
+browsers returned an empty list at this run's own step 3 answer-pickup
+attempt - logged as unavailable, no alternative route tried, no login
+attempted. Standing live findings for this item stand unclaimed and
+unchanged; no new live claim made.
