@@ -1,0 +1,102 @@
+Item 1.2 (Hirshmans Chemist, Ainsdale) - thirty-third quality pass
+Run: Cowork scheduled run, audit-backlog-worker, 2026-11-30, pickup ~23:12Z
+
+SCOPE SELECTION
+Thirty-second pass (earlier today, 22:12Z pickup) named four checkers never
+directly injection-tested against this branch: check-editor-snapshot.js,
+check-fragment-targets.js, check-pharmacy-first-safety-net.js and
+check-pharmacy-first-symptoms.js. This pass takes the first of the four:
+check-editor-snapshot.js.
+
+METHOD
+Scratch copy via `git archive HEAD | tar -x` into a disposable directory
+outside the mounted connected folder (/tmp/rbh-scratch-1.2-p33), the same
+method the thirty-second pass used, chosen because this session's bash tool
+cannot delete or rename files on the FUSE-mounted connected folder (confirmed
+again this run: `rm` on a freshly created test file in the tracked checkout
+returned EPERM), so all injection and restore work has to happen on a copy
+that supports normal file operations, never on the tracked checkout.
+
+HEAD at run start: 3827a49729315c467b3641eedb50efac2dd96141 (agents/audit-backlog,
+up to date with origin, confirmed by `git fetch` + `git pull --ff-only`).
+
+branches.json sha256 confirmed identical to the standing anchor before any
+work: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9.
+
+BASELINE
+check-editor-snapshot.js run clean against the untouched scratch copy: 16
+branches both sides, lastUpdated 2026-11-27 both sides, no drift.
+
+INJECTION
+tools/check-editor-snapshot.js compares branches.json against the embedded
+`const DATA` snapshot inside tools/branches-editor.html field by field. The
+Hirshmans Ainsdale record is one of the 16 branches that snapshot carries, so
+a plausible injection is a single-field edit to branches.json that the editor
+tool's own stale snapshot would not reflect - exactly the drift this checker
+exists to make loud (see the checker's own header comment, raised as Q12 on
+the item 3.3 pass, 2026-08-09).
+
+Changed, in the scratch copy's branches.json only:
+  hirshmans_ainsdale.phone: "01704 577376" -> "01704 577378"
+(a plausible single-digit transcription slip, not a structural change)
+
+RESULT: CAUGHT, first attempt.
+  DRIFT  hirshmans_ainsdale.phone: snapshot "01704 577376", branches.json "01704 577378"
+Exit code 1, as expected.
+
+RESTORE
+Field reverted in the scratch copy. sha256 reconfirmed identical to the
+original: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9.
+Re-run: clean, exit 0.
+
+NEGATIVE CONTROL
+Appended a harmless trailing HTML comment to
+modules/service/pages/shingles-treatment-hirshmans-ainsdale.html in the
+scratch copy (a file check-editor-snapshot.js never reads - it only reads
+branches.json and tools/branches-editor.html). Re-ran the checker: still
+clean, confirming the catch above was specific to the branches.json field
+change and not a false positive from touching any file under the branch.
+branches.json sha256 unchanged throughout (confirmed again after the negative
+control edit).
+
+FULL SUITE VERIFICATION
+36/36 other checkers clean against the scratch copy (check-cdn-pins.js
+excluded - a `git archive` scratch copy carries no ref history, the same
+documented exclusion every recent pass on this item has used).
+check-cdn-pins.js run separately against the tracked repo itself: clean, 2
+warnings (standing Q45 second hop - service.js and core/site-data.js fetching
+branches.json from @main at runtime), 6 known issues (Q45 paste-template pin
+divergence) - matching the current baseline exactly, no change.
+
+LIVE HALF
+Not attempted this pass. mcp__claude-in-chrome__tabs_context_mcp reported
+"Claude in Chrome is not connected" at this run's own step 3 answer-pickup
+attempt and again when checked directly for this item. Logged as unavailable
+per the task's own instruction; no alternative route tried, no login
+attempted anywhere. This checker in any case has no live-page component - it
+is a repo-internal comparison between branches.json and the editor tool's
+embedded snapshot, so there is no live claim to make either way for this
+specific angle. Standing live findings for this item (Weebly furniture notes
+on record from earlier passes) stand unclaimed and unchanged.
+
+OUTCOME
+NO IN-REPO DEFECT FOUND. A proof gap closed (check-editor-snapshot.js had
+never been exercised by direct injection against this branch's own data
+before), not a live breach. Guard coverage for item 1.2 now extends to 14
+checkers proven by direct injection against this specific branch (up from
+13). Three checkers remain never directly injection-tested against this
+branch: check-fragment-targets.js, check-pharmacy-first-safety-net.js and
+check-pharmacy-first-symptoms.js - the clear next targets for a future pass.
+
+Tracked repo (agents/audit-backlog) untouched throughout this pass except for
+this audit file, the AGENT_WORKLIST.md tick-date update and the AGENT_LOG.md
+entry for this run. branches.json unchanged, HEAD unchanged until this run's
+own commit.
+
+QUESTIONS.json: 154 total, 5 open (Q149, Q151, Q152, Q153, Q154), none
+specific to this item, none answered this run (Claude in Chrome not
+connected; pickup logged as unavailable per step 3, no alternative route
+tried).
+
+Scratch directory /tmp/rbh-scratch-1.2-p33 is local sandbox scratch space,
+not part of the tracked repo, and is not committed.
