@@ -71,9 +71,10 @@ NHS services first:
 - NHS vaccinations: seasonal vaccination services as commissioned.
 Private services:
 - Travel clinic: destination-specific advice on your vaccination needs,
-  with vaccines and antimalarials supplied privately.
+  with vaccines and antimalarials supplied privately, subject to
+  availability and clinical suitability.
 - Weight loss clinic: pharmacist-led private consultations and ongoing
-  support as part of a structured weight management service.
+  support as part of a supervised plan.
 - Blood testing: private blood tests with fast results.
 - Private consultation room: confidential advice on your medicines.
 
@@ -119,17 +120,20 @@ Button: Learn more -> https://www.cherrylanepharmacy.co.uk/switch-prescriptions-
 Thinking about losing weight with proper support? Our pharmacist-led weight
 loss clinic at Cherry Lane Pharmacy in Walton starts with a private, no
 pressure consultation. We talk through your health, your goals and the
-options available, and we support you at every step with regular check-ins.
-Confidential, judgement-free and led by professionals who know your
-medicines. Book your consultation today.
+options available, and we support you at every step as part of a supervised
+plan, with regular check-ins. This is a private, paid service and it is not
+right for everyone - the pharmacist will advise. Confidential, judgement-
+free and led by professionals who know your medicines. Book your
+consultation today.
 Button: Book -> https://www.cherrylanepharmacy.co.uk/weight-loss-clinic-cherry-lane-walton.html
 
 ### Post D - Travel clinic
 Going somewhere? Get your jabs sorted before you go. The travel clinic at
 Cherry Lane Pharmacy in Walton covers your destination, trip length and
-vaccination needs, with vaccines and antimalarials supplied privately.
-Convenient appointments including Saturdays, no GP visit needed. Book your
-travel consultation today.
+vaccination needs, with the vaccines and antimalarials that are right for
+your trip, subject to availability and clinical suitability. Convenient
+appointments including Saturdays, no GP visit needed. Book your travel
+consultation today.
 Button: Book -> https://www.cherrylanepharmacy.co.uk/travel-clinic-cherry-lane-walton.html
 
 Notes for the paster:
@@ -148,3 +152,13 @@ Notes for the paster:
   unless special hours say otherwise. The dates are deliberately not retyped
   here so they cannot drift; read them from branches.json at paste time.
   Added on the item 4.5 quality pass, 2026-08-30.
+- Q72 applied (item 4.2 quality pass, 2026-11-30): Post C, Post D and the
+  two private-services bullets rewritten onto the same wording as the other
+  twelve packs, per Rishi's portal answer (11/10/2026) - private/paid,
+  not-right-for-everyone, supervised plan and availability/suitability
+  qualifiers all now present. If Post C or Post D is already live on this
+  branch's Google profile, the live post needs the same edit, not just this
+  pack. tools/check-gbp-packs.js's KNOWN_CLINIC_QUALIFIER entry for
+  cherrylane_liverpool removed in the same commit. hirshmans_ainsdale is the
+  same Q72 decision and still carries the older wording as of this date -
+  not fixed by this run, scope was this branch's own pack only.

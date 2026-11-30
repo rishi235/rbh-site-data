@@ -26107,6 +26107,57 @@ checker logic, generator, page, pack or branches.json content changed; no
 new question raised. Evidence:
 audits/cherry-lane-item-4.2-map-embeds-injection-2026-11-28-twentyninth.txt.
 Done 2026-11-28
+Quality pass 2026-11-30 (thirtieth, Cowork scheduled run): rotation-pool pick
+- items 3.6 through 3.13 and 4.1 were each taken by an earlier run the same
+day, 4.1 freshly done this morning applying Q72 for Fishlocks Ainsdale, so
+the remaining stalest group was 4.2 through 4.5 at 2026-11-28; 4.2 wins the
+lowest-item-number tiebreak. REPO HALF: branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 unchanged
+from the twenty-ninth pass. Full 37-checker non-network suite run fresh:
+37/37 exit 0. All relevant generators re-run (service, switch, weight loss,
+travel clinic, contraception, branch landing); this branch's 15 tracked
+page/pack-adjacent files sha256-compared before and after regeneration -
+byte-identical, zero diff. FINDING AND FIX: running check-gbp-packs.js
+directly surfaced its own WARN for cherry-lane-walton.md naming the same
+already-ANSWERED-but-unapplied Q72 (11/10/2026) the item 4.1 pass found and
+fixed this morning for Fishlocks Ainsdale - 6 private-clinic qualifiers
+missing (weightLossPaid, weightLossSuitability, weightLossSupervised,
+travelSuitability, servicesWeightLossSupervised, servicesTravelSuitability).
+Cross-checked against tools/check-gbp-packs.js's CLINIC_QUALIFIERS regex
+definitions before drafting anything, then rewrote gbp-packs/cherry-lane-
+walton.md's Post C (weight loss), Post D (travel clinic) and the two
+private-services bullets onto the same wording as the other twelve
+compliant packs, using gbp-packs/fishlocks-ainsdale.md (fixed this morning)
+as the reference pattern and keeping Cherry Lane's own existing voice and
+phrasing elsewhere unchanged. Added, verified against the checker's own
+regexes before committing: "private, paid service", "not right for
+everyone" / "the pharmacist will advise", "supervised plan" (both in the
+post and in the services-section bullet), and "subject to availability and
+clinical suitability" (both in the post and in the services-section
+bullet). No medicine, vaccine or drug name added; no efficacy or results
+claim added - consistent with the house weight loss standard's Regime 1
+posture for a GBP post. Added a dated note in the pack's own "Notes for the
+paster" section recording what changed, why, and that a live post needs the
+same edit if already published. Removed the now-stale
+"cherrylane_liverpool::clinicQualifiers" entry from KNOWN_CLINIC_QUALIFIER
+in tools/check-gbp-packs.js (comment updated to record the removal and that
+hirshmans_ainsdale is the same decision, still unfixed). Re-ran
+check-gbp-packs.js: clean, the cherry-lane-walton clinicQualifiers WARN
+gone, no stale-key failure. Re-ran the full 37-checker suite afterwards:
+still 37/37 clean. `git status --porcelain -- modules core branches.json
+gbp-packs tools compliance` showed only the two files intentionally changed
+plus the one standing untracked McCanns Sandringham .goldenbak debris file,
+before and after. LIVE HALF: no browser connected this run (Claude in
+Chrome reported not reachable); the two post button targets this edit
+touches, weight-loss-clinic-cherry-lane-walton.html and
+travel-clinic-cherry-lane-walton.html, both re-fetched by direct read-only
+HTTPS GET (Node https, standard User-Agent, nothing clicked/typed/
+submitted) and both still resolve 200, unchanged standing state. No other
+in-repo defect found. QUESTIONS.json unchanged by this run (no new question
+raised, no status flipped): 151 total, 2 open (Q149, Q151), neither related
+to item 4.2. FOR RISHI: hirshmans-ainsdale.md still needs the identical,
+low-risk Q72 prose edit; fishlocks-ainsdale.md and cherry-lane-walton.md are
+now both done. Done 2026-11-30.
 - [x] 4.3 Hirshmans pack. Done 2026-08-04 (Cowork session). gbp-packs/
       hirshmans-ainsdale.md. Includes note to check the live Hirshmans GBP
       description for POM medicine names when pasting (see Q4).
