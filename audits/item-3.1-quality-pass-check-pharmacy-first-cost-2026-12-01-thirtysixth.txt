@@ -1,0 +1,71 @@
+Item 3.1 quality pass - 2026-12-01 (36th pass)
+Fresh angle: tools/check-pharmacy-first-cost.js, confirmed never previously
+named against item 3.1 (Fishlocks Chemist, Ainsdale) across its 35 prior
+passes, per a full grep of the item's own AGENT_WORKLIST.md block against
+all 36 tools/check-*.js filenames.
+
+Method: disposable scratch copy via `git archive -o item31.tar HEAD` then
+`tar -xf` into .scratch_tmp/item31pass (avoids the sandbox-bridge unlink
+fault; all file edits done via mcp__Windows-MCP__PowerShell with absolute
+paths throughout, after an early mistake using a relative path with
+System.IO.File silently targeted the wrong working directory and was
+caught by a hash check before any real test ran - corrected per the
+INCIDENT-2026-11-16-sandbox-unlink-blocked.md guidance).
+
+BASELINE: branches.json sha256
+A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9 unchanged
+throughout. Tracked repo: full 35-checker non-network suite (excl.
+check-live-hours.js, check-weebly-furniture-freshness.js), 35/35 exit 0,
+including check-pharmacy-first-cost.js clean (112 Pharmacy First pages, 16
+GBP packs, 6 branch landing pages, all stating the free claim, the
+prescription-charge caveat, no cost qualifier, no price).
+
+INJECTION 1 (rule 4, cost qualifier): on
+modules/service/pages/earache-treatment-fishlocks-ainsdale.html, changed
+the hero pill from "Age 1 to 17 - Free NHS service in Ainsdale" to
+"Age 1 to 17 - Low-cost NHS service in Ainsdale". CAUGHT, first attempt,
+exit 1, rule 4 named, exact sentence quoted. Restored by byte copy from
+tracked HEAD; sha256 reconfirmed identical
+(c1ba5cea1ba7d80837646ed17e7fcd9cb8dcccd20b16fec966f45b31c640f25b) before
+and after.
+
+INJECTION 2 (rule 3, caveat): on
+modules/service/pages/shingles-treatment-fishlocks-ainsdale.html, dropped
+the second half of the FAQ cost sentence ("If you are supplied a medicine,
+the usual NHS prescription charge applies unless you are exempt."), leaving
+only the free-claim half. CAUGHT, first attempt, exit 1, rule 3 named.
+Restored and sha256-reconfirmed identical.
+
+INJECTION 3 (rule 5, price pattern): on
+modules/service/pages/uti-treatment-fishlocks-ainsdale.html, appended
+". Consultations priced from [GBP]15" after "no GP appointment needed".
+CAUGHT, first attempt, exit 1, rule 5 named ("priced from" pattern quoted).
+Restored and sha256-reconfirmed identical.
+
+NEGATIVE CONTROL: on the same earache page, reworded "Be assessed by a
+pharmacist, with no GP appointment needed" to "Be seen quickly by a
+pharmacist, with no GP appointment needed" (outside the cost claim
+entirely). Ran clean, exit 0 - confirming the three catches above were
+content-specific to the cost rules, not an artefact of any edit to the
+file.
+
+VERIFICATION: all three injection targets restored from tracked HEAD and
+sha256-reconfirmed identical to the tracked repo's own copies after every
+restore. Full 34-checker suite (excl. check-live-hours.js,
+check-weebly-furniture-freshness.js, check-cdn-pins.js, which needs live
+git-ref resolution the scratch copy's extracted-tar form cannot provide)
+re-run on the restored scratch copy: 34/34 exit 0. Tracked repo `git status
+--porcelain -- modules core branches.json gbp-packs tools compliance`:
+only the pre-existing untracked pharmacy-first-mccanns-sandringham.html
+.goldenbak debris file, nothing else. branches.json sha256 unchanged
+throughout. Scratch directory deleted afterwards.
+
+LIVE HALF: not attempted - Claude in Chrome reported not connected at step
+3 (answer pickup); no standing live-only findings specific to this item's
+cost claim.
+
+RESULT: NO IN-REPO DEFECT FOUND. A proof gap closed, not a live breach.
+Guard coverage for item 3.1 now spans check-seo-pattern.js,
+check-seo-lengths.js, check-seo-keywords.js, check-address-region.js,
+check-brand-spelling.js, check-branch-identity.js, check-uk-spelling.js,
+check-em-dashes.js and check-pharmacy-first-cost.js across its 36 passes.

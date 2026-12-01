@@ -5553,6 +5553,43 @@ Quality pass 2026-11-30 (thirty-fifth, unattended scheduled run,
       check-em-dashes.js across its 35 passes. Evidence in
       audits/item-3.1-quality-pass-check-em-dashes-2026-11-30-thirtyfifth.txt.
       Done 2026-11-30.
+      2026-12-01 (36th pass, Cowork scheduled run): worklist fully checked/
+      blocked bar the three permanent [BLOCKED] items, so the quality-pass
+      fallback applied; item 3.1 was the lowest-numbered item with no
+      2026-12-01 paragraph yet after excluding items already picked by
+      earlier runs today. Baseline: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged; full 35-checker non-network suite 35/35 exit 0 on the
+      tracked repo. FRESH ANGLE: tools/check-pharmacy-first-cost.js,
+      confirmed never previously named against item 3.1 across 35 prior
+      passes. Proved by direct fault injection on a disposable
+      `git archive`-plus-`tar` scratch copy (tracked repo never opened for
+      writing; all edits via absolute-path .NET file APIs after an early
+      relative-path mistake was caught by a hash check and corrected, per
+      INCIDENT-2026-11-16-sandbox-unlink-blocked.md): (1) changed the
+      earache page's hero pill to "Low-cost NHS service" - caught, rule 4;
+      (2) dropped the prescription-charge caveat from the shingles page's
+      FAQ answer - caught, rule 3; (3) appended a "priced from" sentence to
+      the UTI page - caught, rule 5. Negative control (a benign reword of
+      the earache page's "How it works" line, outside the cost claim) ran
+      clean. All three injection targets restored from tracked HEAD and
+      sha256-reconfirmed identical afterwards. Full 34-checker suite
+      (excl. check-live-hours.js, check-weebly-furniture-freshness.js,
+      check-cdn-pins.js) re-run clean on the restored scratch copy
+      (34/34); tracked repo `git status --porcelain` showed only the
+      pre-existing untracked .goldenbak debris file throughout. LIVE HALF:
+      not attempted - Claude in Chrome reported not connected at step 3.
+      NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach. Item
+      3.1 stays `[x]` (quality pass, not a state change). QUESTIONS.json
+      unchanged this pass (portal answer pickup unavailable - Chrome
+      extension not connected, logged per the task's own instruction, no
+      other route attempted). Guard coverage for item 3.1 now spans
+      check-seo-pattern.js, check-seo-lengths.js, check-seo-keywords.js,
+      check-address-region.js, check-brand-spelling.js,
+      check-branch-identity.js, check-uk-spelling.js, check-em-dashes.js
+      and check-pharmacy-first-cost.js across its 36 passes. Evidence in
+      audits/item-3.1-quality-pass-check-pharmacy-first-cost-2026-12-01-thirtysixth.txt.
+      Done 2026-12-01.
 - [x] 3.2 Scorah Chemists (Bramhall and Hazel Grove): put the town and
       service words into every page title, description and heading,
       regenerate, check the result. Done 2026-08-04. check-seo-pattern:
