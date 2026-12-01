@@ -34511,6 +34511,35 @@ directly rather than re-deriving the same facts by hand.
       side the 2026-11-20 pass already found exhausted.
       See audits/fishlocks-eccleston-item-4.8-live-gbp-full-hours-2026-11-30
       .txt.
+      Quality pass 2026-12-01 (44th): repo-side proof by fault injection
+      using check-map-embeds.js, confirmed never previously named against
+      item 4.8 (19 other checkers already in its history, item 4.1's own
+      quality pass the same day having just closed the equivalent gap for
+      check-branch-links.js there). Proved on a disposable git-archive
+      scratch copy only, never the tracked repo: set fishlocks_eccleston's
+      streetAddress to a wrong unit number on the scratch copy's
+      branches.json. check-map-embeds.js caught it first attempt, exit 1,
+      failing rule 3 ("the address") on all 13 of Eccleston's generated
+      pages (the 11 service pages, the switch page and the branch landing
+      page), each failure naming the branch, the wrong value and the
+      correct value branches.json actually holds. Confirmed throughout by
+      sha256 (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac1236
+      0b9, unchanged before and after) and by git status --porcelain
+      showing no change to the tracked repo. The scratch directory would
+      not delete via the Linux sandbox bridge's rm -rf (unlink() blocked on
+      this FUSE mount, per INCIDENT-2026-11-16-sandbox-unlink-blocked.md);
+      removed instead via mcp__Windows-MCP__PowerShell's Remove-Item
+      against the real C:\dev\rbh-site-data host checkout, confirmed gone
+      and the branches.json hash still unchanged by the same host-side
+      call. Full suite re-run against the tracked repo afterwards: all 37
+      tools/check-*.js exit 0, and check-cdn-pins.js separately clean at
+      its standing 2 WARN/6 KNOWN, no regressions. NO IN-REPO DEFECT FOUND
+      - a proof gap closed, not a live breach. LIVE HALF: not attempted
+      this pass, Claude in Chrome was unavailable at step 3 of this run
+      (same unavailability already logged at the top of AGENT_LOG.md); no
+      new live finding beyond what the 2026-11-30 pass already recorded.
+      NO NEW QUESTION RAISED. Item 4.8 stays `[x]` (quality pass, not a
+      state change).
 - [x] 4.9 Clear Chemist Aintree pack. Done 2026-08-04. No opening hours in
       branches.json so the pack says do not paste hours until confirmed
       and added; no Pharmacy First at Clear (no pfLink or widget), so
