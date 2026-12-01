@@ -1,0 +1,145 @@
+Item 4.3 (Hirshmans Chemist, Ainsdale) - quality pass 2026-12-01
+Checker under test: tools/check-url-scheme.js (RULE 1 INSECURE, RULE 2/3 GBPSITE/MAPPED)
+
+CONTEXT
+-------
+The 2026-11-24 pass on this item recorded two checkers as "untested against
+this specific pack file": check-url-scheme.js and check-weight-loss-copy.js.
+This pass closes the first by direct injection and corrects the record on
+the second (see FINDING below).
+
+BASELINE
+--------
+branches.json sha256 (tracked repo):
+  a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  (matches the standing anchor used across this audit)
+
+Full 36-checker non-network suite (every tools/check-*.js except
+check-live-hours.js) run individually against the tracked repo before any
+work: 36/36 exit 0.
+
+check-url-scheme.js baseline against the tracked repo:
+  222 published file(s) scanned, 59 branches.json URL value(s),
+  16 GBP table row(s), 0 insecure URL(s) outside narrative surfaces,
+  149 quoted in narrative surfaces, 0 held under KNOWN:
+  0 failure(s), 0 warning(s).
+
+METHOD
+------
+Scratch copy built via `git archive HEAD -o repo.tar` then `tar -xf` into a
+disposable directory under this session's own outputs mount
+(/sessions/exciting-intelligent-cray/mnt/outputs/scratch-4.3), a separate
+writable mount from the tracked rbh-site-data checkout, which has the
+standing sandbox EPERM-on-unlink fault recorded in
+INCIDENT-2026-11-16-sandbox-unlink-blocked.md. The tracked repo was never
+opened for writing during injection or restoration. branches.json sha256
+reconfirmed identical in the scratch copy before any work
+(a547c26f...2360b9) and in the tracked repo both before and after.
+
+gbp-packs/hirshmans-ainsdale.md sha256 at baseline (both copies):
+  10f822f6362703bf6987c727bceadeb98945a58d1e354ad4fec585e7a9ee36c5
+GBP_MANUAL.md sha256 at baseline (both copies):
+  8c8639dec3109c9d271bf41d392d7d54ece48aed7f88a6eaa555df88eb465398
+
+TEST 1 (RULE 1, INSECURE) - gbp-packs/hirshmans-ainsdale.md
+-------------------------------------------------------------
+Changed the pack's own "Website:" line from
+  https://www.hirshmanspharmacy.co.uk
+to
+  http://www.hirshmanspharmacy.co.uk
+
+Result: CAUGHT, first attempt, exactly 1 failure:
+  FAIL  INSECURE gbp-packs/hirshmans-ainsdale.md: published surface carries
+  http://www.hirshmanspharmacy.co.uk. An insecure estate URL on a live page
+  is a crawlable duplicate of the https page, which is item 6.6.
+
+Restored by sed back to https; sha256 reconfirmed
+10f822f6362703bf6987c727bceadeb98945a58d1e354ad4fec585e7a9ee36c5, and
+independently reconfirmed identical by a second restoration via
+`git show HEAD:gbp-packs/hirshmans-ainsdale.md` into a fresh copy (same
+hash both ways). Re-run: clean, 0 failures.
+
+NEGATIVE CONTROL: appended an inert trailing HTML comment to the same file
+(no URL touched; file hash genuinely changed to
+7bd384a235131c8db402c11389a3e482dff1f28aa590b0b45d41d9d5c89e66c3) - checker
+stayed clean, 0 failures, confirming the catch above was genuine and not an
+artefact of editing the file at all.
+
+TEST 2 (RULE 2/3, GBPSITE/MAPPED) - GBP_MANUAL.md, Hirshmans row
+-------------------------------------------------------------------
+Changed the Hirshmans row in the section 5 table from
+  | Hirshmans | https://www.hirshmanspharmacy.co.uk/ | correct |
+to
+  | Hirshmans | http://www.hirshmanspharmacy.co.uk/ | correct |
+
+Result: CAUGHT, first attempt, exactly 1 failure:
+  FAIL  GBPSITE  GBP_MANUAL.md:96: Hirshmans publishes
+  http://www.hirshmanspharmacy.co.uk/ but branches.json
+  hirshmans_ainsdale.website is https://www.hirshmanspharmacy.co.uk.
+  Differs on SCHEME (http:// against https://).
+
+This names the branch (hirshmans_ainsdale) explicitly and is the first time
+RULE 2 has been proven by injection against this specific branch's own
+GBP_MANUAL.md row (previously proven only generically, per the standing
+log for other branches/passes).
+
+Restored by sed back to https; sha256 reconfirmed
+8c8639dec3109c9d271bf41d392d7d54ece48aed7f88a6eaa555df88eb465398, and
+independently reconfirmed identical via `git show HEAD:GBP_MANUAL.md`.
+Re-run: clean, 0 failures.
+
+NEGATIVE CONTROL: appended an inert trailing HTML comment to the same file
+(hash genuinely changed) - checker stayed clean, 0 failures, confirming the
+catch was genuine.
+
+FULL SUITE RE-RUN
+-----------------
+Scratch copy, after restoration: 35/36 exit 0. check-cdn-pins.js FAILs on
+the documented, unrelated .git-less-scratch-copy artefact every prior pass
+using the git-archive method has recorded (no .git directory in the
+scratch copy for its ref-resolve checks to resolve against) - not a
+regression; the same three FAIL lines this artefact always produces
+(ref '5c7fa63' does not resolve; service.js/core/site-data.js cannot
+resolve 'main' at run time).
+
+Tracked repo, throughout: `git status --porcelain -- modules core
+branches.json tools gbp-packs compliance GBP_MANUAL.md` showed only the
+pre-existing unrelated untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris, before and after. branches.json sha256 unchanged throughout. Full
+36-checker suite re-run directly against the tracked repo afterwards:
+36/36 exit 0, no regression.
+
+Scratch directory deleted after use (writable mount, ordinary rm -rf, no
+EPERM).
+
+FINDING: THE 2026-11-24 FORWARD NOTE WAS IMPRECISE ON ONE OF ITS TWO NAMES
+---------------------------------------------------------------------------
+check-weight-loss-copy.js was named alongside check-url-scheme.js as
+"untested against this specific pack file". Read in full and grepped: its
+ten page-level rules (1-10) read only modules/service/pages, and its one
+pack-adjacent rule (11) reads only modules/branch/pages (the six branch
+landing pages) - composed by tools/build-branch-landing-pages.js. Both of
+its two mentions of the literal string "gbp-packs" are prose, pointing at
+check-gbp-packs.js's own separate CLINIC_QUALIFIERS/POM_CLASS enforcement
+(the Q72 wording fixed on this item's own 2026-11-30 pass), not fs reads of
+its own. There is no code path in check-weight-loss-copy.js that ever opens
+a file under gbp-packs/, so it was never a candidate for "injection-tested
+against this specific pack file" in the first place - the forward note
+named the wrong checker for that half of the claim. check-url-scheme.js was
+the one genuinely in scope and untested, and this pass closes it.
+
+RESULT
+------
+NO IN-REPO DEFECT FOUND. check-url-scheme.js already protects this
+branch's own GBP website field correctly on both surfaces it reads for
+this branch (the pack file's own Website line under RULE 1, and the
+GBP_MANUAL.md state table row under RULE 2/3), now proven by direct
+injection with negative control on both, for the first time against this
+specific item. No generator, page, pack, checker logic or branches.json
+content changed.
+
+check-weight-loss-copy.js is removed from this item's own "still to test
+against this pack" pool: it was never in scope for gbp-packs content, so
+naming it as a forward note again would repeat an imprecise claim rather
+than track a real gap.

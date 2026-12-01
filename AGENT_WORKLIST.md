@@ -27870,6 +27870,77 @@ thirtyfirst.txt. Done 2026-12-01.
       this run: 151 total, 2 open (Q149, Q151), neither related to item
       4.3. Item 4.3 stays [x] (quality pass with an applied fix, not a
       worklist state change). Done 2026-11-30.
+      Quality pass 2026-12-01 (item-selection pool: the only 3 unchecked
+      lines, 5.8/Q16, 6.4/Q60, 6.5/Q60, all still [BLOCKED], none pickable;
+      quality-pass fallback applied; eligible items tied stalest at
+      2026-11-30 excluding the seven standing out-of-rotation items and the
+      eleven items already picked by earlier Cowork runs today (1.3, 3.8,
+      3.9, 4.2, 4.4, 5.3, 5.4, 5.5, 6.1, 6.3, 6.6); tie-broken by lowest
+      case-insensitive "quality pass" mention count ascending: 4.3, 4.5, 4.6
+      and 4.10 tied at 32, lowest item number wins on an exact tie, per this
+      item's own established practice): closes half of the 2026-11-24 pass's
+      forward note, which named check-url-scheme.js and
+      check-weight-loss-copy.js as "untested against this specific pack
+      file". FINDING FIRST: check-weight-loss-copy.js was the wrong name for
+      that claim - read in full and grepped, its ten page-level rules read
+      only modules/service/pages and its one pack-adjacent rule (11) reads
+      only modules/branch/pages (the six branch landing pages); its two
+      mentions of the literal string "gbp-packs" are both prose pointing at
+      check-gbp-packs.js's own separate CLINIC_QUALIFIERS/POM_CLASS
+      enforcement (this item's own Q72 fix, 2026-11-30), not a read of its
+      own. It has no code path that ever opens a file under gbp-packs/, so
+      it was never a candidate for this test and is dropped from this
+      item's forward-note pool rather than carried forward again.
+      check-url-scheme.js was the one genuinely in scope (gbp-packs is in
+      its own PUBLISHED_DIRS for RULE 1, and it reads GBP_MANUAL.md's
+      section 5 table against branches.json for RULE 2/3) and untested, and
+      this pass closes it. METHOD: scratch copy via `git archive HEAD` then
+      `tar -xf` into a disposable directory under this session's own
+      outputs mount (a separate writable mount from the tracked checkout,
+      which carries the standing sandbox EPERM-on-unlink fault); tracked
+      repo never opened for writing during injection or restoration.
+      branches.json sha256 a547c26f...2360b9 (standing anchor) reconfirmed
+      identical in the scratch copy before any work and in the tracked repo
+      both before and after. Full 36-checker non-network suite run
+      individually against the tracked repo beforehand: 36/36 exit 0;
+      check-url-scheme.js baseline clean (222 published files, 0 failures,
+      0 warnings). TEST 1 (RULE 1, INSECURE): on the pack's own "Website:"
+      line, changed https to http - CAUGHT, exactly 1 failure, naming this
+      exact file and URL and citing item 6.6 as the consequence. Restored by
+      sed and independently re-verified via `git show HEAD:...`; sha256
+      10f822f6...e36c5 both ways. NEGATIVE CONTROL: an inert trailing HTML
+      comment (hash genuinely changed) left the checker clean, confirming
+      the catch was genuine. TEST 2 (RULE 2/3, GBPSITE/MAPPED): on
+      GBP_MANUAL.md's own Hirshmans row, changed the scheme from https to
+      http - CAUGHT, exactly 1 failure, naming the row, the branch id
+      hirshmans_ainsdale and the SCHEME divergence - the first time RULE 2
+      has been proven by injection against this specific branch's own
+      GBP_MANUAL.md row. Restored by sed and independently re-verified via
+      `git show HEAD:...`; sha256 8c8639de...465398 both ways. NEGATIVE
+      CONTROL: an inert trailing comment left the checker clean. Full
+      36-checker suite re-run on the scratch copy afterwards: 35/36 exit 0,
+      check-cdn-pins.js FAILs on the documented, unrelated
+      .git-less-scratch-copy artefact every prior pass using this method
+      has recorded - not a regression. Tracked repo confirmed untouched
+      throughout (`git status --porcelain -- modules core branches.json
+      tools gbp-packs compliance GBP_MANUAL.md` showed only the pre-existing
+      unrelated untracked pharmacy-first-mccanns-sandringham.html.goldenbak
+      debris, before and after); full 36-checker suite re-run directly
+      against the tracked repo afterwards: 36/36 exit 0, no regression.
+      Scratch directory deleted after use. NO IN-REPO DEFECT FOUND -
+      check-url-scheme.js already protects this branch's GBP website field
+      correctly on both the pack file and the manual's state table, now
+      proven by direct injection with negative control on both, for the
+      first time against this specific item. No generator, page, pack,
+      checker logic or branches.json content changed. LIVE HALF: not
+      attempted - `mcp__claude-in-chrome__list_connected_browsers` returned
+      an empty list, checked once at step 3 per the task's instruction not
+      to try any other route; no change to any standing live finding for
+      this branch. QUESTIONS.json unchanged: 154 total, 5 open (Q149, Q151,
+      Q152, Q153, Q154), none specific to this item. NO NEW QUESTION
+      RAISED. Evidence: audits/hirshmans-ainsdale-item-4.3-url-scheme-
+      injection-2026-12-01.txt. Item 4.3 stays [x] (quality pass, not a
+      worklist state change). Done 2026-12-01.
 - [x] 4.4 Scorah Chemists Bramhall pack. Done 2026-08-04. gbp-packs/
       scorah-bramhall.md. Facts from branches.json; services drawn from the
       branch widget set (BP checks, contraception, PF, weight loss, travel).
