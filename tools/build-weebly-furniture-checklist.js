@@ -215,24 +215,41 @@ var KNOWN_FINDINGS = {
   },
   scorah_bramhall: {
     site: "scorah-chemists.co.uk (shared with Hazel Grove)",
-    source: "Q43 (OPEN - see note below)",
+    source: "Q43 (ANSWERED 2026-09-29 - see note below)",
     items: [
       'Site-wide footer strip reads "Bramhall: 61 North Park Road, ' +
         'Bramhall, SK7 3LQ" - the house number is truncated, should read ' +
         '"61-63 North Park Road" in full. This part is unambiguously wrong ' +
-        "and safe to fix regardless of the open county question below. " +
+        "and safe to fix regardless of the county wording below. " +
         "Also found truncated the same way in the shared Pharmacy First " +
         "page's own Bramhall contact section, alongside an unspaced phone " +
-        '"01614393744" (should read "0161 439 3744").',
-      "DECISION PENDING, do not change without checking QUESTIONS.json Q43 " +
-        'first: the Weebly contact block above the footer reads "61-63 ' +
+        '"01614393744" (should read "0161 439 3744"). Confirmed live again ' +
+        "2026-12-01 (item 4.4 quality pass): same truncation ALSO appears " +
+        'inside a site-wide JSON-LD "@graph" schema block injected on every ' +
+        "page of this domain (Posts A to D all checked), not only in " +
+        "visible text - that block's Bramhall entry carries " +
+        '"streetAddress":"61 North Park Road" and omits addressRegion ' +
+        "entirely (Hazel Grove's entry in the same block is correct on " +
+        "every other field and also has no addressRegion, so the missing " +
+        "region looks like this schema block's own design rather than a " +
+        "typo). This matters more than the visible-text version because " +
+        "Google reads structured data for entity resolution before visible " +
+        "copy (see CLAUDE.md's JSON-LD section) - worth fixing in the same " +
+        "session as the visible text, not assumed covered by it.",
+      'ANSWERED: the Weebly contact block above the footer reads "61-63 ' +
         'North Park Road, Bramhall, Cheshire SK7 3LQ" - branches.json and ' +
-        'this branch\'s own JSON-LD both say "Greater Manchester". Rishi\'s ' +
-        "2026-09-01 portal reply did not pick an option outright (\"Unsure - " +
-        "historically Timperly and Bramhall sat in Cheshire so people still " +
-        'associate as such... need advise as cheshire travel clinic works ' +
-        'well for bramhall"), so Q43 is still open. Fix the house number, ' +
-        "leave the county word exactly as it reads until Q43 is answered.",
+        'this branch\'s own generated-page JSON-LD both say "Greater ' +
+        'Manchester". Rishi answered via the portal 2026-09-29: "Fix both ' +
+        "on scorah-chemists.co.uk at the next supervised Weebly session, " +
+        "and check the same two things on the other 13 sites while in " +
+        "there. The truncated house number is a NAP mismatch against the " +
+        "Google profile and against every generated page on the same " +
+        "domain, and Cheshire has now been found twice, so it is likely a " +
+        'pattern rather than one typo." Fix the house number and correct ' +
+        'the county to "Greater Manchester" (this tool\'s whole premise is ' +
+        "printing the value branches.json already holds right) at the next " +
+        "supervised session, and sweep the other 13 sites for the same " +
+        "two faults while in there, per that answer.",
       "Site-wide footer strip reads \"Bramhall opening hours: Mon-Fri " +
         "9am-6pm, Sat 9am-1pm, Sun closed\" with en dashes - " +
         "should be plain hyphens, matching the Q7 fix. This homepage has " +
@@ -255,16 +272,21 @@ var KNOWN_FINDINGS = {
   },
   scorah_hazel: {
     site: "scorah-chemists.co.uk (shared with Bramhall)",
-    source: "Q43 (OPEN - see note below)",
+    source: "Q43 (ANSWERED 2026-09-29 - see note below)",
     items: [
       "The shared Pharmacy First page's Hazel Grove contact section prints " +
         'the phone and NHS email unspaced/uncapitalised: "Phone:01625872267" ' +
         '(should read "01625 872267", spaced, matching branches.json) and ' +
         '"Email:pharmacy.FKD04@nhs.net" run together with the label, no ' +
         "space after the colon.",
-      "Same county question as Bramhall applies here if this branch's own " +
+      "Same county fault as Bramhall applies here if this branch's own " +
         "furniture states a county - branches.json holds Greater " +
-        "Manchester; check Q43 before changing any county wording.",
+        'Manchester. ANSWERED (Q43, 2026-09-29): correct to "Greater ' +
+        'Manchester" at the next supervised Weebly session, same sweep as ' +
+        "Bramhall's. The site-wide JSON-LD \"@graph\" block confirmed live " +
+        "2026-12-01 (item 4.4 quality pass) has no addressRegion field for " +
+        "either branch, so there is no county value to correct there, only " +
+        "the field to add if the next session chooses to.",
       "Shares the one homepage and footer with Bramhall, so the footer " +
         "en-dash finding noted under scorah_bramhall above (\"Hazel Grove " +
         "opening hours: Mon-Fri 9am-6pm, Sat & Sun closed\") " +
@@ -281,10 +303,11 @@ var KNOWN_FINDINGS = {
     source: "worklist item 4.3 quality-pass notes",
     items: [
       'The contact block reads "Timperley, Cheshire" - branches.json holds ' +
-        'addressRegion "Greater Manchester". Same open county question as ' +
-        "Scorah (Q43's reasoning was partly anchored on this branch too - " +
-        'Rishi\'s reply named "Timperly and Bramhall" together) - check Q43 ' +
-        "before changing.",
+        'addressRegion "Greater Manchester". Same county fault as Scorah ' +
+        "(Q43's reasoning was partly anchored on this branch too - " +
+        'Rishi\'s reply named "Timperly and Bramhall" together). ANSWERED ' +
+        '(Q43, 2026-09-29): correct to "Greater Manchester" at the next ' +
+        "supervised Weebly session, same sweep as Scorah's.",
       "This branch's switch page is still sitting on a pre-Phase-3 paste " +
         "more broadly: the live page is at the old permalink switch-" +
         "prescriptions.html rather than the branch-specific URL, its H1 " +

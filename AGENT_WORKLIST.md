@@ -28875,6 +28875,88 @@ No new in-repo defect found, no new question raised; QUESTIONS.json
 unchanged at 151 total, 2 open (Q149, Q151, both unrelated to this item).
 Files changed: AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md (this
 run's entry).
+Quality pass 2026-12-01 (twenty-ninth, unattended scheduled run): item
+selection independently re-derived via a Python scan of every `- [x]` block's
+own latest dated entry, excluding the seven standing out-of-rotation items
+(1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the six items already picked by
+earlier runs today (1.3, 6.1, 6.6, 5.4, 5.5, 5.3). 4.4 and 6.3 tied oldest
+at 2026-11-30 with the same "quality pass" mention count (28); lowest item
+number tiebreak selected 4.4, same convention as every prior tie on this
+item.
+LIVE HALF, the fresh angle this pass: the live half had been skipped for
+four consecutive passes (2026-11-24, 11-28, 11-30 all logged "not attempted"
+or Chrome-unavailable; the last genuine live read was 2026-11-22), so this
+pass put its time there. Claude in Chrome was unavailable again this run
+(tabs_context_mcp reported not connected); fell back to a plain read-only
+HTTP GET via this session's own shell, same convention as the 2026-09-01
+ninth pass's "fell back to plain fetch()". All five standing URLs fetched:
+the profile-website target (pharmacy-scorah-bramhall.html) still 404s,
+unchanged since first found 2026-08-11, over sixteen weeks now; Post A
+(pharmacy-first-scorah-bramhall.html), Post B (switch-prescriptions-scorah-
+bramhall.html), Post C (weight-loss-clinic-scorah-bramhall.html) and Post D
+(travel-clinic-scorah-bramhall.html) all resolve 200.
+CHANGE FOUND: Post B's "How switching works" lead sentence, tracked as
+mojibake since 2026-09-02 and re-confirmed unchanged on the 09-15 and
+(by carry-forward) every pass since, now reads correctly: "...it usually is
+not. We make the first step quick and easy." - checked byte-for-byte against
+modules/switch/pages/switch-prescriptions-scorah-bramhall.html's own text,
+identical. Read as a live repaste resolving the finding, not a repo change
+(nothing in modules/switch touched this pass; branches.json sha256 unchanged,
+see below).
+UNCHANGED, reconfirmed: Posts C and D's Weebly-native footer still prints
+"Bramhall<br />Cheshire SK7 3LQ" against this branch's own addressRegion
+"Greater Manchester" (Q43); the site-wide footer and Post A's own contact
+section still truncate the house number to "61 North Park Road" (Q43).
+NEW DETAIL on an existing finding, not a new defect: fetched Posts A to D
+and found the truncated house number and the missing county are not only in
+visible text - a site-wide JSON-LD "@graph" schema block (confirmed by grep
+to be injected by Weebly furniture, not written by any generator in this
+repo) carries both Scorah branches as separate Pharmacy entries on every
+page of the domain. Its Bramhall entry has "streetAddress":"61 North Park
+Road" (same truncation) and no addressRegion field at all; its Hazel Grove
+entry is correct on every other field (name, phone, email, postcode, hours)
+and also has no addressRegion, so the missing field looks like this block's
+own design rather than a second typo. Cross-checked against this repo's own
+per-page JSON-LD on the same pages (Block A, generated, correct in full) and
+against branches.json for both branches - both agree with each other and
+disagree only with this one Weebly-injected block. Not a repo defect (no
+generator here writes "@graph"; grep across modules/, tools/, core/ found it
+only in the unrelated modules/emar/emar.js). Worth fixing at the same
+supervised session as the visible text, since Google reads structured data
+for entity resolution ahead of visible copy (CLAUDE.md's JSON-LD section).
+IN-REPO FIX, SEPARATE FROM THE LIVE FINDINGS ABOVE: Q43 has in fact been
+answered since 2026-09-29 (Rishi, via the portal: fix both the house number
+and the county pattern at the next supervised Weebly session, sweeping the
+other 13 sites for the same two faults while in there), but
+tools/build-weebly-furniture-checklist.js had stood labelled
+"Q43 (OPEN - see note below)" with prose reading "Q43 is still open" for
+this branch and scorah_hazel, and "check Q43 before changing" for
+riddings_timperley, for the roughly two months since that answer landed -
+nobody had gone back to update the generator's own text once the decision
+was made. Fixed across all three KNOWN_FINDINGS entries: each now reads
+ANSWERED, states the resolution (correct to "Greater Manchester", matching
+branches.json, at the next supervised session), and scorah_bramhall's entry
+also carries this pass's new JSON-LD detail above.
+WEEBLY_FURNITURE_CHECKLIST.md regenerated from the edited generator; diff
+reviewed, touches only the three affected entries' prose, no other branch's
+section changed. QUESTIONS.json: Q43 (answered) given a dated addendum
+recording this pass's live findings and the stale-label fix, rather than a
+new question - the decision itself was not reopened. Total questions
+unchanged at 154; 5 open (Q149/2.2, Q151/6.1, Q152/infrastructure,
+Q153/4.6, Q154/infrastructure), none related to this item.
+REPO-SIDE VERIFICATION: full 36-checker non-network suite (every
+tools/check-*.js except check-live-hours.js) run individually before and
+after the two file edits, 36/36 clean both times. branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 unchanged
+throughout, matching the standing anchor. No injection test run this pass
+(the fresh-angle budget went to the live half above); guard coverage for
+this item stays at 24 of 37 checkers proven by injection, unchanged from
+the 2026-11-30 pass.
+No in-repo defect found beyond the stale Q43 label fixed above; no new
+question raised. Files changed: tools/build-weebly-furniture-checklist.js
+(three KNOWN_FINDINGS entries), WEEBLY_FURNITURE_CHECKLIST.md (regenerated),
+QUESTIONS.json (Q43 addendum), AGENT_WORKLIST.md (this paragraph),
+AGENT_LOG.md (this run's entry).
 - [x] 4.5 Scorah Chemists Hazel Grove pack. Done 2026-08-04. gbp-packs/
       scorah-hazel-grove.md. Facts from branches.json; same service set as
       Bramhall (BP checks, contraception, PF, weight loss, travel). Paster

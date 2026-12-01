@@ -1,0 +1,150 @@
+item 4.4 (Scorah Chemists Bramhall GBP pack) - quality pass 2026-12-01
+(twenty-ninth pass, unattended scheduled run, audit-backlog-worker)
+
+ITEM SELECTION
+Independently re-derived via a Python scan over every `- [x]` block in
+AGENT_WORKLIST.md: for each block, every YYYY-MM-DD token capped at today
+(2026-12-01) was extracted and the maximum taken as the block's own
+last-verified date. Excluded the seven standing out-of-rotation items
+(1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the six items already picked by
+earlier runs today (1.3, 6.1, 6.6, 5.4, 5.5, 5.3 - all now dated
+2026-12-01). Remaining items tied oldest at 2026-11-30; tie broken by
+lowest case-insensitive "quality pass" mention count within each item's
+own block, the established proxy for re-verification depth: 4.4 and 6.3
+tied at 28, next lowest 4.2 at 30. Lowest item number wins on an exact
+tie, per this item's own established practice (see the 2026-11-17 and
+2026-11-29 passes' notes) - picked 4.4.
+
+REPO-SIDE BASELINE
+branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9,
+matching the standing anchor, confirmed unchanged before and after this
+pass's edits. Full 36-checker non-network suite (every tools/check-*.js
+except check-live-hours.js) run individually: 36/36 clean both before and
+after the two file edits below.
+
+LIVE HALF (the fresh angle this pass)
+The live half had been skipped for four consecutive passes (2026-11-24,
+2026-11-28 and 2026-11-30 all logged either "not attempted" or Chrome
+unavailable; the last genuine live read was 2026-11-22, nine days before
+this pass). Claude in Chrome was unavailable again this run
+(tabs_context_mcp: not connected) - logged and carried on per procedure,
+no other route attempted, no login attempted. Fell back to a plain
+read-only HTTP GET via this session's own shell (same convention recorded
+on the 2026-09-01 ninth pass: "fell back to plain fetch()").
+
+All five standing URLs fetched:
+  https://www.scorah-chemists.co.uk/pharmacy-scorah-bramhall.html  -> 404
+  https://www.scorah-chemists.co.uk/pharmacy-first-scorah-bramhall.html -> 200
+  https://www.scorah-chemists.co.uk/switch-prescriptions-scorah-bramhall.html -> 200
+  https://www.scorah-chemists.co.uk/weight-loss-clinic-scorah-bramhall.html -> 200
+  https://www.scorah-chemists.co.uk/travel-clinic-scorah-bramhall.html -> 200
+
+Finding 1 (CHANGE, resolves a long-tracked live-paste-lag): Post B's
+"How switching works" lead sentence, tracked as rendering the pre-Q7 em
+dash as mojibake since 2026-09-02 and re-confirmed unchanged on 2026-09-15
+(and carried forward unverified on every pass since, through 2026-11-22),
+now reads live:
+
+  "Most people put off switching pharmacy because they assume it will be
+  a hassle. With Scorah Chemists in Bramhall, it usually is not. We make
+  the first step quick and easy."
+
+Checked byte-for-byte against this repo's own
+modules/switch/pages/switch-prescriptions-scorah-bramhall.html - identical.
+Read as a live repaste resolving the finding, not a repo change: nothing
+in modules/switch was touched this pass, and branches.json's sha256 is
+unchanged (see baseline above).
+
+Finding 2 (UNCHANGED, reconfirmed): Posts C and D's Weebly-native footer
+still prints "Bramhall<br />Cheshire SK7 3LQ" against this branch's own
+addressRegion "Greater Manchester" in branches.json (Q43). The site-wide
+footer strip and Post A's own contact section still truncate the house
+number to "61 North Park Road" instead of "61-63 North Park Road" (Q43).
+Both exactly as recorded on every pass since 2026-08-11/08-12.
+
+Finding 3 (NEW DETAIL on an existing finding, not a new live defect, not
+a repo defect): fetched the raw HTML of Posts A-D and searched for every
+JSON-LD block (`<script type="application/ld+json">`). Each page carries
+TWO such blocks:
+  - This repo's own per-page Pharmacy schema (the pattern check-jsonld.js
+    already guards) - correct in full on every page checked, Bramhall's
+    own address, phone and "Greater Manchester" all present and accurate.
+  - A SEPARATE, site-wide `{"@context":"https://schema.org","@graph":[...]}`
+    block, present and byte-identical across Posts A, B, C and D (so
+    confirmed site-wide on this domain, not page-specific), listing BOTH
+    Scorah branches as Pharmacy entries. Its Bramhall entry carries
+    "streetAddress":"61 North Park Road" (same truncation as the visible
+    text) and has NO addressRegion field at all - not a wrong value, an
+    absent one. Its Hazel Grove entry is correct on every other field
+    (name "Scorah Chemists Hazel Grove", phone "01625 872267", email
+    "Hazel@rbhealth.co.uk", postcode "SK7 6BG", Mon-Fri 9-6 hours matching
+    branches.json's closedDays:["Saturday","Sunday"] for that branch) and
+    also has no addressRegion field, so the omission looks like this
+    block's own design, not a second typo specific to Bramhall.
+  Confirmed this "@graph" block is not written by any generator in this
+  repo: `grep -rln "@graph" modules/ tools/ core/` returns only the
+  unrelated modules/emar/emar.js (the separate Borough Care eMAR tool).
+  So this is Weebly-side furniture, outside every checker's reach, same
+  family as the rest of Q43 - but worth recording precisely because it is
+  structured data rather than visible copy: Google reads JSON-LD for
+  entity resolution ahead of visible text (CLAUDE.md's "JSON-LD block"
+  section), so this is arguably the more consequential half of the same
+  underlying fault, not a cosmetic duplicate of it.
+
+IN-REPO FIX (separate from the live findings above)
+Q43 was in fact answered by Rishi via the portal on 2026-09-29: "Fix both
+on scorah-chemists.co.uk at the next supervised Weebly session, and check
+the same two things on the other 13 sites while in there. The truncated
+house number is a NAP mismatch against the Google profile and against
+every generated page on the same domain, and Cheshire has now been found
+twice, so it is likely a pattern rather than one typo." Despite this,
+tools/build-weebly-furniture-checklist.js had stood labelled
+"Q43 (OPEN - see note below)" for the scorah_bramhall and scorah_hazel
+entries, with prose stating "Q43 is still open" and "check Q43 before
+changing any county wording", and the riddings_timperley entry read
+"check Q43 before changing" - all written when Q43 was genuinely open
+(before 2026-09-01) and never updated once the answer landed, roughly two
+months of drift in the generator's own text. A human reading the
+generated WEEBLY_FURNITURE_CHECKLIST.md during that window would have been
+told, wrongly, that the county fix was still awaiting a decision.
+
+Fixed this pass across all three KNOWN_FINDINGS entries in
+tools/build-weebly-furniture-checklist.js: each now reads "ANSWERED" with
+the 2026-09-29 date, states the resolution in full (correct the county
+wording to "Greater Manchester", matching branches.json, at the next
+supervised session covering all 14 sites), and the scorah_bramhall entry
+also carries Finding 3's new JSON-LD detail above.
+WEEBLY_FURNITURE_CHECKLIST.md regenerated (node
+tools/build-weebly-furniture-checklist.js); diff reviewed by hand, touches
+only the three affected entries' prose, no other branch's section changed.
+
+QUESTIONS.json: Q43 (status already "answered") given a dated addendum
+recording this pass's live findings (the Post B repaste, the unchanged
+footer/house-number faults, the new JSON-LD detail) and the stale-label
+fix, rather than filed as a new question - the underlying decision was
+not reopened, only the repo's own record of it corrected. Total questions
+unchanged at 154; 5 open (Q149/item 2.2, Q151/item 6.1,
+Q152/infrastructure, Q153/item 4.6, Q154/infrastructure), none related to
+this item.
+
+VERIFICATION
+Full 36-checker non-network suite re-run after both file edits
+(tools/build-weebly-furniture-checklist.js, WEEBLY_FURNITURE_CHECKLIST.md):
+36/36 clean. branches.json sha256 unchanged throughout
+(a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9). No
+generator, page, pack or branches.json content changed - only the
+furniture-checklist generator's own KNOWN_FINDINGS text and its generated
+output, plus QUESTIONS.json's Q43 addendum.
+
+No injection test run this pass (the fresh-angle budget went to the live
+half and the stale-label fix above); guard coverage for this item stays
+at 24 of 37 checkers proven by injection against this specific branch,
+unchanged from the 2026-11-30 pass.
+
+NO NEW IN-REPO DEFECT FOUND beyond the stale Q43 label, fixed above.
+NO NEW QUESTION RAISED.
+
+Files changed this pass: tools/build-weebly-furniture-checklist.js (three
+KNOWN_FINDINGS entries), WEEBLY_FURNITURE_CHECKLIST.md (regenerated),
+QUESTIONS.json (Q43 addendum), AGENT_WORKLIST.md (item 4.4's new dated
+paragraph), AGENT_LOG.md (this run's entry), audits/item-4.4-quality-pass-2026-12-01.txt (this file).
