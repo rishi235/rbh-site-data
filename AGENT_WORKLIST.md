@@ -15715,6 +15715,72 @@ Done 2026-10-14 (twenty-third pass).
       6.1), both unrelated to this item. Evidence:
       audits/sk-chemists-item-3.8-travel-clinic-and-cannabis-live-2026-11-30.txt.
       Done 2026-11-30.
+      Quality pass 2026-12-01 (Cowork scheduled run, audit-backlog-worker).
+      Rotation pool at pickup: all items tied at last-touch 2026-11-30 once
+      the nine items already picked by earlier runs today (4.2, 4.4, 1.3,
+      5.3, 5.4, 5.5, 6.1, 6.3, 6.6) and the seven standing out-of-rotation
+      items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) were excluded; tie broken by
+      lowest "quality pass" mention count ascending, lowest item number on
+      an exact tie: 3.8, 4.3, 4.5 and 4.6 all tied at 32, item 3.8 picked.
+      BASELINE: branches.json sha256 A547C26F...12360B9 (standing anchor)
+      unchanged; full 36-checker non-network suite run individually against
+      the tracked repo beforehand, 36/36 exit 0.
+      FRESH ANGLE: this item reached full 37/37 checker-FILE coverage on
+      the 2026-11-21 pass, but ten of those checkers were only run clean
+      that day, never injection-tested against this branch specifically.
+      tools/check-pharmacy-first-cost.js (added 2026-08-13, item 4.15) was
+      one of the ten and had never been picked up since. METHOD: scratch
+      copy via `git archive -o <tar> HEAD` then `tar -xf` into a disposable
+      directory under $env:TEMP (not the tracked checkout, not a mounted
+      connected folder); tracked repo never opened for writing during
+      injection or restoration. branches.json sha256 reconfirmed identical
+      in the scratch copy before any work and in the tracked repo both
+      before and after. TEST 1 (RULE 3, prescription-charge caveat): on
+      this branch's own pharmacy-first-sk-chemists-bootle.html, the FAQ
+      caveat sentence was replaced with "there is no further cost to you."
+      - CAUGHT, exactly 1 failure, naming this exact file and rule 3.
+      Restored by byte copy; sha256 reconfirmed identical
+      (4BEFE14144FCBFEE22B8838999A98A7ECF4C350DB6CA741620980786CF0EA5BC).
+      Full 36-checker suite re-run on the scratch copy with the injection
+      in place: exactly 2 failures, check-pharmacy-first-cost.js and
+      check-cdn-pins.js (the latter the documented, unrelated .git-less-
+      scratch-copy artefact every prior pass on this item has recorded),
+      confirming an isolated catch. TEST 2 (RULE 4, cost qualifier): on
+      this branch's own uti-treatment-sk-chemists-bootle.html, the hero
+      pill "Free NHS service in Bootle" was changed to "Affordable NHS
+      service in Bootle" - CAUGHT, exactly 1 failure, naming this exact
+      file, the exact word, and rule 4. Restored by byte copy; sha256
+      reconfirmed identical
+      (03ADD12E27BCCB210AA20619987C8E8CAA4C4AE32361653D4AC9828DB98A718F).
+      NEGATIVE CONTROL: an inert trailing HTML comment added to the same
+      UTI page (file hash genuinely changed, no cost wording touched) left
+      the checker clean, confirming both catches were genuine. Restored
+      again, sha256 reconfirmed identical. Scratch copy's two touched files
+      compared byte-for-byte against the tracked repo's own copies: no
+      differences. Tracked repo `git status --porcelain` on modules/,
+      core/, tools/, branches.json, gbp-packs/, compliance/ showed only the
+      same pre-existing unrelated untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris. branches.json
+      sha256 reconfirmed unchanged throughout. Full 36-checker suite
+      re-run directly against the tracked repo afterwards: 36/36 exit 0, no
+      regression. Scratch directory and tar file deleted after use.
+      NO IN-REPO DEFECT FOUND - tools/check-pharmacy-first-cost.js already
+      protects this branch's Pharmacy First overview page (rule 3) and its
+      UTI condition page (rule 4), now proven by direct injection with
+      negative control for the first time against this specific branch. No
+      generator, page, pack, checker logic or branches.json content
+      changed. NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 5 open
+      (Q149 item 2.2, Q151 item 6.1, Q152 infrastructure, Q153 item 4.6,
+      Q154 infrastructure), none specific to this item. LIVE HALF: not
+      attempted this pass - mcp__claude-in-chrome__list_connected_browsers
+      returned an empty list, logged as unavailable per the task's own
+      instruction, no other route attempted. Evidence:
+      audits/sk-chemists-item-3.8-pharmacy-first-cost-injection-2026-12-01.txt.
+      FORWARD NOTE: check-service-links.js and check-travel-clinic-copy.js
+      both have a natural SK-specific injection point (this branch's own
+      service-tile links and its own travel-clinic page) and have never
+      been injection-tested here; either is a reasonable next pick. Done
+      2026-12-01.
 - [x] 3.9 Coleman and Leighs Pharmacy (Liverpool): same treatment. Q1
       (trading name) was answered, so not blocked. Done 2026-08-04.
       12 pages, 0 mismatches.

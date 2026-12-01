@@ -786,3 +786,61 @@ attempted, build-audit-status.js not run (nothing changed locally to
 publish, and Q124's credential-scope gap applies regardless). Lock check
 below releases this run's own .agent-lock by overwriting it (cannot
 unlink), per the standing fallback.
+
+## Recurrence, 2026-12-01 ~04:42 UTC (scheduled firing, audit-backlog-worker)
+
+Same structural signature recurring in a brand-new session, over two weeks
+after this file's last entry and well after the branch had been healthy and
+current through many intervening successful runs today (per AGENT_LOG.md,
+including a "fifth pickup" earlier today that committed and pushed cleanly).
+This confirms the fault is per-session (this session's own sandbox-to-mount
+bridge), not a standing defect in the branch, the repo, or the credential.
+
+LOCK (step 1): no `.agent-lock` present at session start (prior runs today
+had released theirs by renaming to `.agent-lock.RELEASED-*`, consistent with
+the standing fallback for sessions that cannot unlink). Created a fresh
+`.agent-lock` (2026-12-01T04:42:42Z) without difficulty - creating a new file
+is not the blocked operation, only removing/replacing an existing one is.
+
+`.git/index.lock` was present at session start, dated 04:17:20Z (0 bytes) -
+left over from an earlier session today's own checker-suite run per that
+session's AGENT_LOG.md entry, which described it as having "appeared later"
+and "not blocked any git command" for THAT session. For this session it was
+25 minutes old at first check, under the 1-hour staleness threshold, no git
+process running (confirmed via `ps aux`) - so not yet "stale" by the task's
+own rule, but it still fully blocked `git checkout` with the familiar
+"Unable to create '.../.git/index.lock': File exists" error.
+
+`rm -f .git/index.lock` failed with `Operation not permitted`. A second,
+cleaner probe - `touch` a brand-new file this session had never touched
+before, then `rm -f` it immediately - also failed with `Operation not
+permitted`. That is the same methodology and the same result as every
+confirmation in this file's November history: the fault is not the lock
+file's age or origin, this session's bridge cannot unlink anything at all.
+
+No remediation attempted beyond the two read-only/safe probes above - no
+ref surgery, pack-refs, gc, or re-clone, consistent with the standing
+instruction that none of those have ever helped and each only adds debris.
+`git fetch origin` was not separately re-tried after the checkout failure
+since the blocking fact (cannot create/replace index.lock) would be
+unchanged; `git status` (read-only, no lock needed) confirms the branch is
+clean otherwise - only the pre-existing untracked `audits/*.json` debris and
+one untracked `modules/service/pages/*.goldenbak` file, neither created by
+this session.
+
+No worklist item was attempted (no commit possible). Step 3 (answer
+pickup) was not attempted beyond noting QUESTIONS.json currently has 5
+questions with status "open" - finding an answer would not have been
+actionable this run regardless, since applying it needs a commit. Step 10
+was attempted anyway, since it does not depend on local git writes:
+`node tools/build-audit-status.js` ran and reported "Publish skipped: no
+credential found in the origin remote URL" - a separate, already-tracked
+issue (the credential-scope/remote-URL gap this file's Q124 references),
+not caused by and not related to this session's unlink bug. It made no
+local file changes (confirmed via `git status` before/after).
+
+This run's own `.agent-lock` cannot be removed on exit for the same
+structural reason; per the standing fallback used by every blocked run in
+this file's history, it is left in place with its own correct timestamp
+(2026-12-01T04:42:42Z) rather than force-removed, so the next session's
+45-minute staleness check reads it accurately.

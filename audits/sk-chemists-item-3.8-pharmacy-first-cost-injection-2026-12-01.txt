@@ -1,0 +1,109 @@
+Item 3.8 (SK Chemists Bootle) - quality pass, 2026-12-01
+Fresh-angle injection test: tools/check-pharmacy-first-cost.js against this
+specific branch, proved for the first time.
+
+CONTEXT
+-------
+Item 3.8 reached full checker-FILE coverage (37 of 37 tools/check-*.js run
+directly against this branch) on the 2026-11-21 pass. Running a checker
+clean is not the same as proving it would catch a real defect on THIS
+branch's own pages: per the 2026-11-19 pass, guard coverage by INJECTION
+stood at 27 of the (then) 35 non-network checkers. tools/check-pharmacy-
+first-cost.js (added 2026-08-13, item 4.15) was one of the ten checkers
+the 2026-11-21 pass ran clean but did not injection-test, and no pass since
+has picked it up specifically for SK Chemists Bootle. This pass closes that
+gap for this checker.
+
+BASELINE
+--------
+branches.json sha256 A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9
+(standing anchor) confirmed unchanged before and after this pass's work.
+Full 36-checker non-network suite (all tools/check-*.js except check-live-
+hours.js) run individually against the tracked repo before any work: 36/36
+exit 0.
+
+METHOD
+------
+Scratch copy via `git archive -o <tar> HEAD` then `tar -xf` into a disposable
+native directory under $env:TEMP (sk38-costcheck-scratch), outside the
+tracked checkout and outside any mounted connected folder. The tracked repo
+at C:\Dev\rbh-site-data was never opened for writing during injection or
+restoration; only read (for the git archive and the final diff/sha256
+checks). branches.json sha256 reconfirmed identical in the scratch copy
+before any work (A547C26F...) and in the tracked repo both before and after.
+
+TEST 1 (RULE 3, prescription-charge caveat). Target:
+modules/service/pages/pharmacy-first-sk-chemists-bootle.html, this branch's
+own Pharmacy First overview page. The FAQ answer's caveat sentence ("the
+usual NHS prescription charge applies unless you are exempt") was replaced
+with "there is no further cost to you." - CAUGHT, exactly 1 failure, naming
+this exact file and rule 3:
+  FAIL [caveat] modules/service/pages/pharmacy-first-sk-chemists-bootle.html:
+  carries no NHS prescription-charge sentence (rule 3) ...
+Restored by byte copy from a pre-injection backup; sha256 reconfirmed
+identical to the original (4BEFE14144FCBFEE22B8838999A98A7ECF4C350DB6CA741620980786CF0EA5BC)
+before and after. Full 36-checker suite (excl. check-live-hours.js) re-run
+on the scratch copy with the injection in place: exactly 2 failures,
+check-pharmacy-first-cost.js and check-cdn-pins.js (the latter the
+documented, unrelated .git-less-scratch-copy artefact every prior pass on
+this item has recorded, not caused by this injection) - confirming the
+caveat injection was caught by the one checker it should be caught by and
+nothing else.
+
+TEST 2 (RULE 4, cost qualifier). Target:
+modules/service/pages/uti-treatment-sk-chemists-bootle.html, this branch's
+own UTI condition page. The hero pill "Women aged 16 to 64 . Free NHS
+service in Bootle" was changed to "... Affordable NHS service in Bootle" -
+CAUGHT, exactly 1 failure, naming this exact file, the exact word, and
+rule 4:
+  FAIL [qualifier] modules/service/pages/uti-treatment-sk-chemists-bootle.html:
+  describes NHS Pharmacy First as "Affordable" ... (rule 4) ...
+Restored by byte copy; sha256 reconfirmed identical to the original
+(03ADD12E27BCCB210AA20619987C8E8CAA4C4AE32361653D4AC9828DB98A718F).
+
+NEGATIVE CONTROL. Same uti-treatment-sk-chemists-bootle.html, with a trailing
+inert HTML comment appended ("negative control: inert comment, no cost
+wording touched") that touches no cost-claim text - file hash genuinely
+changed from the original, but check-pharmacy-first-cost.js stayed clean
+(exit 0), confirming both catches above were genuine responses to the cost
+wording and not an artefact of editing the file at all. Restored again;
+sha256 reconfirmed identical to the original.
+
+VERIFICATION AFTER RESTORATION
+-------------------------------
+Scratch copy's two touched files compared byte-for-byte against the tracked
+repo's own copies (fc.exe): no differences, both identical. Tracked repo
+`git status --porcelain` on modules/, core/, tools/, branches.json, gbp-
+packs/, compliance/ showed only the same pre-existing unrelated untracked
+debris file already on record
+(modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak).
+branches.json sha256 reconfirmed unchanged
+(A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9). Full
+36-checker non-network suite re-run directly against the tracked repo
+afterwards: 36/36 exit 0, no regression. Scratch directory and tar file
+deleted after use.
+
+RESULT
+------
+NO IN-REPO DEFECT FOUND. tools/check-pharmacy-first-cost.js already protects
+SK Chemists Bootle's own Pharmacy First overview page (rule 3, the
+prescription-charge caveat) and its own UTI condition page (rule 4, cost
+qualifiers), now proven by direct injection with negative control for the
+first time against this specific branch. No generator, page, pack, checker
+logic or branches.json content changed. No new question raised.
+
+GUARD COVERAGE
+---------------
+check-pharmacy-first-cost.js moves from "run clean, not injection-tested"
+to "proven by direct injection" for item 3.8. The other nine checkers the
+2026-11-21 pass ran clean without injection-testing remain in that weaker
+state for this item: check-editor-snapshot.js, check-fragment-targets.js,
+check-gbp-pharmacy-first.js, check-page-coverage.js, check-service-links.js,
+check-travel-clinic-copy.js, check-uk-spelling.js, check-url-scheme.js,
+check-weebly-furniture-freshness.js.
+
+FORWARD NOTE for the next pass on this item: check-service-links.js and
+check-travel-clinic-copy.js both have a natural SK-specific injection point
+(this branch's own service-tile links and its own travel-clinic page) and
+have never been injection-tested here; either is a reasonable next pick for
+continuing this same fresh-angle line of work.
