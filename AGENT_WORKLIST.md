@@ -25824,6 +25824,52 @@ Pharmacy First wording to the NHS service description.
   the one worked example in the portal answer, then update branches.json,
   the five packs and gbp-packs/TEMPLATE.md together and regenerate all 177
   pages.
+      Quality pass 2026-12-01 (forty-third, item untouched earlier today):
+      repo half re-verified clean - branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged throughout, all 35 non-network checkers plus
+      check-cdn-pins.js (2 WARN/6 KNOWN, standing) exit clean before and
+      after this pass, git status clean bar the usual pre-existing
+      untracked debris. FRESH ANGLE: check-branch-links.js, confirmed never
+      previously named against item 4.1 by diffing the item's own
+      accumulated checker list against every tools/check-*.js filename (17
+      checkers already named: check-address-region, check-app-membership,
+      check-brand-spelling, check-cdn-pins, check-em-dashes,
+      check-gbp-packs, check-gbp-pharmacy-first, check-live-hours,
+      check-pharmacy-first-cost, check-pharmacy-first-eligibility,
+      check-pharmacy-first-safety-net, check-pharmacy-first-symptoms,
+      check-postcodes, check-uk-spelling, check-url-scheme,
+      check-weebly-furniture-freshness, check-weight-loss-copy). Proved by
+      direct fault injection on a disposable git-archive scratch copy
+      under .scratch_tmp (tracked repo never opened for writing, confirmed
+      by sha256 comparison of branches.json before and after, and by git
+      status --porcelain showing no change to it): truncated
+      fishlocks_ainsdale's googleReviewUrl from
+      "https://g.page/r/Cfl0iMf3cgGaEAE/review" to
+      "https://g.page/r/Cfl0iMf3cgGaEAE" (dropping the trailing /review
+      segment the checker's own rule requires) - caught, first attempt,
+      exit 1, naming the exact branch, field and bad value. Restored and
+      reconfirmed clean on the scratch copy, then the scratch copy deleted
+      in full. One encoding near-miss caught before it could be
+      misreported: the restore step's own PowerShell string replace
+      corrupted an unrelated em dash inside the file's schemaNote field on
+      the SCRATCH copy only (a git-archive/tar extraction followed by a
+      PowerShell re-encode is lossy for that one non-ASCII character) -
+      confirmed via git diff --no-index against the tracked file that this
+      divergence existed solely in .scratch_tmp and never touched
+      branches.json itself, then the whole scratch directory was deleted
+      rather than reused. NO IN-REPO DEFECT FOUND - a proof gap closed (18
+      of 37 checkers now proven by injection against this item), not a
+      live breach. Live half not attempted this pass (Claude in Chrome
+      reported "not connected" at the run's step 3; no new live finding to
+      add beyond the standing Q35 profile-website-404 state already on
+      record). QUESTIONS.json unchanged: 8 open (Q149, Q151, Q152, Q153,
+      Q154, Q155, Q156, Q157), none touched by this pass, NO NEW QUESTION
+      RAISED. FOR RISHI: this is at least the sixth scheduled run logged
+      today against a worklist down to the same 3 permanently-blocked
+      items; Q152 (open, recommending the rotation's cadence be thinned)
+      remains the standing observation most worth a decision, and is not
+      repeated as a new finding here.
 - [x] 4.2 Cherry Lane pack. Done 2026-08-04 (Cowork session). gbp-packs/
       cherry-lane-walton.md. Posts B, C and D flagged: check those pages are
       live before posting - Cherry Lane build (2.3) is still pending.
