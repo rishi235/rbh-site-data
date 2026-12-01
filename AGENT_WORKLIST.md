@@ -39560,6 +39560,53 @@ directly rather than re-deriving the same facts by hand.
       Q151, Q152, Q153). Evidence: audits/coleman-leigh-walton-item-4.12-
       quality-pass-2026-11-30-thirtieth-seo-lengths.txt. Done 2026-11-30
       (thirtieth pass).
+      Thirty-first quality pass 2026-12-01 (Cowork scheduled run,
+      audit-backlog-worker, claude-sonnet-5). Rotation pool re-derived
+      independently: oldest tie at 2026-11-30 after excluding the seven
+      standing items and the sixteen items already picked by earlier runs
+      today (1.3, 3.8, 3.9, 4.2, 4.3, 4.4, 4.5, 4.6, 4.10, 5.3, 5.4, 5.5,
+      6.1, 6.3, 6.6, 3.12); 24 eligible, tie-broken by lowest "quality
+      pass" mention count ascending: 4.12 lowest at 33. BASELINE unchanged:
+      branches.json sha256 a547c26f...2360b9. Full 35-checker non-network
+      suite 35/35 exit 0 on the tracked repo before any work; check-cdn-
+      pins.js separately clean (2 WARN, 6 KNOWN, as recorded). FRESH ANGLE:
+      tools/check-contraception-copy.js, never named against this item
+      across thirty prior passes, and genuinely applicable since this
+      branch holds a live contraception widget and generated page. Proved
+      by direct injection on a disposable `git archive HEAD` scratch copy
+      under outputs (tracked repo never opened for writing): (1) a price
+      ("from £25 per consultation") spliced into the "Is it free?" FAQ
+      answer - CAUGHT on both [verbatim] and [free]; (2) the consent
+      sentence reversed to "Your GP is always informed..." - CAUGHT on
+      [verbatim] and [consent] in both directions (missing the required
+      sentence and matching the reversed-direction phrase); (3) the
+      templated "Seen privately by your local Walton team" bullet swapped
+      to another branch's town, "Bramhall" - CAUGHT on [verbatim], naming
+      the unresolved line. NEGATIVE CONTROL: a harmless HTML comment before
+      </body> stayed clean (exit 0, same single accepted KNOWN safeguarding
+      breach as baseline). All four edits restored from an untouched
+      pristine copy and sha256-reconfirmed identical
+      (d167fefd...feeb5d1f7) after every injection. Full 35-checker suite
+      re-run on the scratch copy afterwards: 35/35 exit 0; branches.json
+      sha256 unchanged. check-cdn-pins.js not re-run on the scratch copy -
+      it fails there on any content because `git archive` strips .git and
+      the checker cannot resolve its pinned refs without real git history,
+      a known artifact of the scratch method, not a finding; separately
+      confirmed clean on the tracked repo both before and after (never
+      touched). LIVE HALF: Claude in Chrome not connected (empty browser
+      list); used this run's own audits/live-hours-check-2026-12-01.json
+      in place of a fresh fetch - colemanleigh_liverpool's homepage and
+      contact-us.html both state the correct two-session hours and
+      Saturday/Sunday closed, matching branches.json exactly, no
+      locked-door fault; the standing "Coleman & Leigh Pharmacy" ampersand
+      footer spelling (Q1 repaste queue) reconfirmed present and unchanged,
+      not re-logged as new. NO IN-REPO DEFECT FOUND.
+      check-contraception-copy.js is now proven by direct injection against
+      item 4.12's own generated page, on rules 3, 5 and 6, a gap thirty
+      prior passes had left open. NO NEW QUESTION RAISED; QUESTIONS.json
+      unchanged, 6 of 155 open (Q149, Q151, Q152, Q153, Q154, Q155).
+      Evidence: audits/coleman-leigh-walton-item-4.12-quality-pass-2026-12-01-
+      thirtyfirst.txt. Done 2026-12-01 (thirty-first pass).
 - [x] 4.13 Riddings Pharmacy Timperley pack. Done 2026-08-04.
       Quality pass 2026-08-10: the pack verified fact by fact against
       branches.json and rule by rule against TEMPLATE.md, and nothing in it
