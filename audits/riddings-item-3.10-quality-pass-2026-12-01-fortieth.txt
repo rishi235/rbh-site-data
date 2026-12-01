@@ -1,0 +1,56 @@
+Item 3.10 (Riddings Pharmacy, Timperley) - quality pass (fortieth), 2026-12-01
+
+PICK: lowest quality-pass mention count (41) among rotation-pool items not touched
+today (excluding out-of-rotation 1.1/1.4/2.2/5.6/5.7/6.7/6.8, excluded permanently-
+blocked 5.8/6.4/6.5, and excluded items already touched today: 4.14, 5.1, 3.11).
+Candidates and counts: 3.2=78, 3.4=48, 3.5=46, 3.10=41, 3.13=45, 4.1=42, 4.8=42.
+
+REPO HALF
+- 35 non-network tools/check-*.js files run directly: 35/35 exit 0.
+- check-cdn-pins.js run separately: clean, 2 WARN / 6 KNOWN, identical to every
+  prior baseline (Q45 switch-template ref split x2, three emar/core asset refs
+  with no generator PIN, @main branches.json runtime-fetch warning x2).
+- branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  (unchanged, matches every pass since 2026-11-30).
+- git status --porcelain -- modules core branches.json gbp-packs tools compliance
+  WEEBLY_FURNITURE_CHECKLIST.md: empty bar the pre-existing untracked
+  modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak debris
+  file (unchanged by this run).
+
+LIVE HALF
+- Claude in Chrome: navigate to https://data.rbhealth.co.uk/api/feedback timed
+  out waiting for the extension ("tabs_context_mcp lookup did not respond within
+  8s") - logged as unavailable, no retry via another route, no login attempted.
+- Fallback: direct read-only HTTPS GET (PowerShell Invoke-WebRequest, single
+  request) to https://www.riddingspharmacy.co.uk/sinusitis-treatment-riddings-
+  timperley.html - the next of the two pages this branch had live-unread as of
+  the 2026-11-30 pass (sinusitis-treatment, uti-treatment). HTTP 200, 69171 bytes.
+- Title: "Sinusitis treatment in Timperley - Riddings Pharmacy"
+- H1: "Sinusitis treatment in Timperley"
+- Phone (visible): 0161 973 2951 (matches branches.json)
+- Address (visible): 38 Riddings Road, Timperley, Altrincham, WA15 6BP (matches)
+- Hours (visible): Monday-Friday 9:00am-6:00pm, Sat/Sun closed (matches, no lunch
+  split for this branch)
+- Eligibility cohort: "Age 12 and over" (matches generator static Pharmacy First
+  copy for sinusitis)
+- JSON-LD Block A (page-specific): addressRegion "Greater Manchester" - correct.
+- JSON-LD Block B (Weebly sitewide, standing Q99 pattern): no addressRegion field
+  present - consistent with every prior pass description.
+- No medicine named. No superlative or efficacy claim. No stock guarantee.
+
+FALSE POSITIVES TRACED AND CLEARED (not logged as findings):
+1. Digit run "016144881467" - traced to Weebly nav element id
+   "wsite-nav-577901016144881467" inside the page own navigation markup, not a
+   phone number. The real number 0161 973 2951 is present and correct elsewhere.
+2. Case-insensitive "result" hit - traced to the benign Google Consent Mode JS
+   variable named result inside the sitewide script block (var result =
+   dataLayerPush.apply(...)), not copy. Same class of false positive as the
+   2026-11-30 pass securePrefix hit matching "cure".
+
+STANDING FINDING RECONFIRMED, NOT NEW: the page Contact Us sidebar gives the
+county as "Cheshire" against branches.json "Greater Manchester" (open Q43),
+consistent with every previously read page on this branch.
+
+RESULT: NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND. NO NEW QUESTION RAISED.
+Live-read coverage: 11 of 12 generated pages for this branch (up from 10).
+uti-treatment-riddings-timperley.html remains live-unread for a future pass.

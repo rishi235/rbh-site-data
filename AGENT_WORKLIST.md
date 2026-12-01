@@ -20178,6 +20178,45 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       browser this run so portal answer-pickup could not run, left open,
       not re-raised. Evidence in audits/riddings-item-3.10-quality-pass-
       2026-11-30-thirtyninth.txt. Done 2026-11-30.
+      Quality pass (fortieth), 2026-12-01 (Cowork scheduled run, audit-backlog-worker, fourth pickup
+      today): picked as the rotation-pool item with the lowest quality-pass mention count (41, against
+      42-78 for the other six items not yet touched today) among items not excluded as out-of-rotation
+      (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) or already touched today (4.14, 5.1, 3.11). REPO HALF: all 35
+      non-network tools/check-*.js files run directly against the tracked checkout, 35/35 exit 0;
+      check-cdn-pins.js run separately, clean, same 2 WARN/6 KNOWN set as every prior baseline (Q45's two
+      switch-template ref splits, the three emar/core asset refs with no generator PIN to compose an
+      expected ref from, the @main branches.json runtime-fetch warning) - nothing new. branches.json
+      sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, unchanged, matching every
+      pass since 2026-11-30. git status --porcelain -- modules core branches.json gbp-packs tools
+      compliance WEEBLY_FURNITURE_CHECKLIST.md empty bar the one pre-existing untracked McCanns
+      Sandringham .goldenbak debris file (unchanged by this run).
+      LIVE HALF: Claude in Chrome reported not connected this run (navigate call timed out waiting on
+      the extension), so the live half used a direct read-only HTTPS GET (PowerShell Invoke-WebRequest,
+      single request, nothing clicked, typed or submitted), the same conduct as the 2026-11-30 pass when
+      no browser was available. Read sinusitis-treatment-riddings-timperley.html live in full - the next
+      of the two pages this branch still had live-unread as of the 2026-11-30 pass (sinusitis-treatment
+      and uti-treatment). HTTP 200. Title "Sinusitis treatment in Timperley - Riddings Pharmacy", H1
+      "Sinusitis treatment in Timperley", phone 0161 973 2951, address "38 Riddings Road, Timperley,
+      Altrincham, WA15 6BP", hours Mon-Fri 9:00am-6:00pm / Sat-Sun closed, and eligibility cohort "Age 12
+      and over" all match branches.json and the generator's static Pharmacy First copy exactly. Both
+      JSON-LD blocks read: Block A (this repo's page-specific schema) carries addressRegion "Greater
+      Manchester", correct; Block B (the standing Q99 Weebly-injected sitewide block) carries no
+      addressRegion field at all, consistent with every prior pass's description of Block B. No medicine
+      named, no superlative or efficacy claim, no stock guarantee. Two apparent hits traced and cleared
+      as false positives before being logged as findings: a "016144881467"-shaped digit run is a Weebly
+      nav element id ("wsite-nav-577901016144881467"), not a phone number - the real phone number
+      0161 973 2951 appears correctly elsewhere on the page; and the one case-insensitive "result" hit is
+      the benign Google Consent Mode JS variable `result` in the sitewide script block, not copy - the
+      same class of false positive the 2026-11-30 pass hit on `_W.securePrefix` matching "cure". STANDING
+      LIVE-ONLY FINDING RECONFIRMED, NOT NEW: the Contact Us sidebar still gives "Cheshire" against
+      branches.json's "Greater Manchester" (open Q43), as on every previously read page for this branch.
+      NO IN-REPO DEFECT FOUND; NO NEW LIVE DEFECT FOUND; NO NEW QUESTION RAISED. Live-read coverage now
+      extends to 11 of 12 generated pages (up from 10); uti-treatment-riddings-timperley.html remains
+      live-unread for a future pass. QUESTIONS.json: 8 open questions (Q149, Q151, Q152, Q153, Q154,
+      Q155, Q156, Q157), unchanged from the prior run today; Claude in Chrome unavailable so the portal
+      answer-pickup in step 3 could not run either, consistent with this run's own live-half finding
+      above - left open, not re-raised. Evidence in audits/riddings-item-3.10-quality-pass-2026-12-01-fortieth.txt.
+      Done 2026-12-01.
 
 - [x] 3.11 Gordon Short Chemist (Liverpool): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
