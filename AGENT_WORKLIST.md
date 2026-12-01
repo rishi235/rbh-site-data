@@ -17722,6 +17722,57 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       append. Evidence in
       audits/coleman-leighs-item-3.9-quality-pass-2026-11-30.txt.
       Done 2026-11-30.
+      Quality pass 2026-12-01 (thirty-third, Cowork scheduled run). Picked per
+      the standing tie-break convention: worklist's 3 remaining unchecked
+      lines (5.8/Q16, 6.4/Q60, 6.5/Q60) all still [BLOCKED]; among completed
+      items, tied stalest at 2026-11-30 with 4.3, 4.5, 4.6 and 4.10 (32
+      "quality pass" mentions each), lowest item number wins. BASELINE:
+      branches.json sha256 a547c26f...2360b9 unchanged; full 36-checker
+      non-network suite run directly beforehand: 36/36 exit 0. FRESH ANGLE: a
+      grep of this item's full history for every tools/check-*.js filename
+      found all 36 named at least once, but check-switch-copy.js's only
+      mention was prose about a generator fix made on a different item, never
+      an injection test against this branch's own switch page in 32 prior
+      passes. METHOD: scratch copy via `git archive HEAD | tar -x` into a
+      disposable directory on a separate mount (never the tracked working
+      tree); branches.json sha256 reconfirmed identical throughout; restored
+      by byte copy, sha256-verified both sides after each restore. TEST 1
+      (RULE 8, town): the switch page's pill "...pharmacy in Walton" changed
+      to "...in Aintree" - CAUGHT, 4 failures, naming the file, confirming the
+      pill no longer names this branch's own town, and correctly identifying
+      Aintree as two OTHER branches' town (tiffenbergs_longmoor and
+      clearchemist_aintree). NEGATIVE CONTROL: an inert trailing HTML comment
+      touching no fact ran clean, confirming the catch was genuine. Restored;
+      sha256 reconfirmed identical. TEST 2 (RULE 6, time-claim, plus RULE 3,
+      verbatim): "This takes about 30 seconds" changed to "...60 seconds" -
+      CAUGHT, 3 failures, naming the file, the page-internal inconsistency and
+      the estate-wide "30 on 15 pages, 60 on 1" mismatch. Restored; sha256
+      reconfirmed identical. Full 36-checker suite re-run on the scratch copy
+      afterwards: 35/36 exit 0, check-cdn-pins.js FAILs on the documented,
+      unrelated .git-less-scratch-copy artefact every prior pass on this item
+      has recorded (no .git directory in the scratch copy for its ref-resolve
+      checks to resolve against) - not a regression. Tracked repo confirmed
+      untouched throughout (`git status --porcelain -- modules core
+      branches.json tools gbp-packs compliance` showed only the same
+      pre-existing unrelated untracked pharmacy-first-mccanns-sandringham.
+      html.goldenbak debris); full 36-checker suite re-run directly against
+      the tracked repo afterwards: 36/36 exit 0, no regression. Scratch
+      directory deleted after use. NO IN-REPO DEFECT FOUND -
+      check-switch-copy.js already correctly protects this branch's switch
+      page on RULE 3, RULE 6 and RULE 8, now proven by direct injection with
+      negative control for the first time against this specific branch. No
+      generator, page, pack, checker logic or branches.json content changed.
+      GUARD COVERAGE: 34 of 36 checkers now injection-proven against this
+      item's own pages (up from 33); check-pharmacy-first-eligibility.js
+      remains the one never proven by direct injection here (read around, not
+      through, on an earlier pass) - left as a forward note. LIVE HALF: not
+      attempted, no Chrome browser connected this session (checked once at
+      step 3, per the task's instruction not to try any other route). NO NEW
+      QUESTION RAISED. QUESTIONS.json unchanged: 154 total, 5 open (Q149,
+      Q151, Q152, Q153, Q154), none specific to this item. Item 5.8 stays
+      [BLOCKED], no new evidence to append. Evidence in
+      audits/coleman-leighs-item-3.9-quality-pass-2026-12-01-thirtythird.txt.
+      Done 2026-12-01.
 
 - [x] 3.10 Riddings Pharmacy (Timperley): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.

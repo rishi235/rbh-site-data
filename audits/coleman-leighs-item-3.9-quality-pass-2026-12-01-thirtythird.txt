@@ -1,0 +1,121 @@
+Item 3.9 (Coleman and Leighs Pharmacy, Walton / colemanleigh_liverpool)
+Quality pass, thirty-third, 2026-12-01 (Cowork scheduled run, audit-backlog-worker)
+
+PICK RATIONALE
+Worklist's 3 remaining unchecked lines (5.8/Q16, 6.4/Q60, 6.5/Q60) all still
+[BLOCKED], none pickable. Quality-pass fallback applied. Own Node scan over
+every top-level item block in AGENT_WORKLIST.md, excluding the seven standing
+out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the ten items
+already picked by earlier runs today (1.3, 3.8, 4.2, 4.4, 5.3, 5.4, 5.5, 6.1,
+6.3, 6.6). Eligible pool tied stalest at last-touch 2026-11-30; tie broken by
+lowest "quality pass" mention count ascending: 3.9, 4.3, 4.5, 4.6 and 4.10 all
+tied at 32 mentions, lowest item number wins on an exact tie, per this item's
+own established practice. Picked item 3.9.
+
+BASELINE
+branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(standing anchor) unchanged throughout. Full 36-checker non-network suite
+(tools/check-*.js excluding check-live-hours.js) run individually against the
+tracked repo beforehand: 36/36 exit 0. check-switch-copy.js baseline: "OK - 15
+switch page(s), 33 line(s) of body copy, 15 banner(s)..., 11 rules, 3 accepted
+breach(es) pinned to a question."
+
+FRESH ANGLE
+A grep of this item's entire ~1,940-line AGENT_WORKLIST.md history for every
+tools/check-*.js filename found all 36 checkers named at least once, but
+tools/check-switch-copy.js's only mention (in the 2026-08-30 pass, line ~52 of
+the extracted section) was prose about a generator fix made on a DIFFERENT
+item (the 193rd/194th runs' script-stripping fix), not an injection test
+against this branch's own switch page. check-pharmacy-first-eligibility.js
+was explicitly recorded as read AROUND, not through, on an earlier pass. Of
+the two, check-switch-copy.js was picked: it is "the page that asks for the
+most" per CLAUDE.md (name, date of birth, a contact method), has 11 rules, and
+had never had a single rule proven by direct injection against
+switch-prescriptions-coleman-leigh-walton.html in 32 prior passes on this
+item.
+
+METHOD
+Scratch copy via `git archive HEAD -o repo.tar` then `tar -xf` into a
+disposable directory under this session's own outputs mount (a different
+mount from the tracked repo; never the tracked working tree). branches.json
+sha256 reconfirmed identical in the scratch copy before any work, and in the
+tracked repo both before and after. Restoration by direct byte copy from the
+tracked repo's own working copy (not a text round trip), confirmed via
+sha256sum both sides after each restore.
+
+TEST 1 (RULE 8, town): on this branch's own
+modules/switch/pages/switch-prescriptions-coleman-leigh-walton.html, the pill
+"Your local independent pharmacy in Walton" was changed to "...in Aintree" -
+CAUGHT, 4 failures: a [verbatim] (RULE 3) mismatch naming the exact missing
+sentence, a [town] failure naming the file and confirming the pill no longer
+names Walton (this branch's own town), and two further [town] failures
+correctly identifying Aintree as tiffenbergs_longmoor's and
+clearchemist_aintree's town respectively, not this branch's - exactly the
+"two branches ending up competing for one place" consequence the rule's own
+comment describes. Restored by byte copy; sha256 reconfirmed identical
+(1aa1b997...2610aa both sides); re-run clean.
+
+NEGATIVE CONTROL: an inert HTML comment appended before </body> on the same
+page (file hash genuinely changed, no town or claim wording touched) left the
+checker clean (exit 0, same OK summary), confirming the catch above was
+genuine and not an artefact of touching the file at all. Restored again;
+sha256 reconfirmed identical.
+
+TEST 2 (RULE 6, time-claim, and RULE 3, verbatim): on the same page, "This
+takes about 30 seconds" was changed to "...60 seconds" - CAUGHT, 3 failures: a
+[verbatim] mismatch naming the exact sentence, a [time-claim] failure naming
+the file and stating the page itself now carries two different seconds
+figures, and an estate-wide [time-claim] failure stating 30 appears on 15
+pages and 60 on 1 - exactly the "same number on every page" rule. Restored by
+byte copy; sha256 reconfirmed identical; re-run clean.
+
+Full 36-checker non-network suite re-run on the scratch copy after both
+injections and restores: 35/36 exit 0, check-cdn-pins.js FAILs with "ref does
+not resolve in git" / "branches.json fetch ref does not resolve" - this is the
+documented, unrelated .git-less-scratch-copy artefact every prior pass on this
+item has recorded (the scratch copy has no .git directory, so the ref-resolve
+checks have nothing to resolve against); not a regression, not touched.
+
+Tracked repo confirmed untouched throughout:
+`git status --porcelain -- modules core branches.json tools gbp-packs
+compliance` showed only the same pre-existing unrelated untracked
+pharmacy-first-mccanns-sandringham.html.goldenbak debris file already on
+record from prior passes. branches.json sha256 and the switch page's own
+sha256 both reconfirmed unchanged after the run. Full 36-checker suite
+re-run directly against the tracked repo afterwards: 36/36 exit 0, no
+regression. Scratch directory deleted after use.
+
+RESULT
+NO IN-REPO DEFECT FOUND. tools/check-switch-copy.js already correctly
+protects this branch's switch page on RULE 3 (verbatim), RULE 6 (time-claim)
+and RULE 8 (town), now proven by direct injection with negative control for
+the first time against this specific branch. No generator, page, pack,
+checker logic or branches.json content changed.
+
+GUARD COVERAGE
+check-switch-copy.js joins the set of checkers now injection-proven against
+this item's own pages (previously proven, per this item's history: check-nap,
+check-cdn-pins, check-whatsapp-route, check-seo-keywords,
+check-pharmacy-first-safety-net, check-opening-hours, check-app-membership,
+check-widget-diaries, check-url-scheme, check-uk-spelling, check-seo-sheets,
+check-pharmacy-first-symptoms, check-pharmacy-first-cost, check-page-coverage,
+check-jsonld, check-gbp-pharmacy-first, check-fragment-targets,
+check-em-dashes, check-editor-snapshot, check-booking-routes,
+check-address-region, check-branch-links, check-seo-lengths, check-gbp-packs,
+check-branch-identity, check-map-embeds, check-seo-pattern, check-postcodes,
+check-weight-loss-copy, check-travel-clinic-copy, check-brand-spelling,
+check-weebly-furniture-freshness, check-service-links,
+check-contraception-copy). Remaining checker never proven by direct injection
+against this specific branch: check-pharmacy-first-eligibility.js (explicitly
+read around, not through, on an earlier pass) - left as a forward note for a
+future pass.
+
+LIVE HALF
+Not attempted this pass - no Chrome browser connected this session
+(`mcp__claude-in-chrome__list_connected_browsers` returned an empty list,
+checked once at step 3 per the task's instruction not to try any other
+route). No change to any standing live finding for this branch.
+
+QUESTIONS.json: unchanged, 154 total, 5 open (Q149 item 2.2, Q151 item 6.1,
+Q152 infrastructure, Q153 item 4.6, Q154 infrastructure), none specific to
+this item. NO NEW QUESTION RAISED.
