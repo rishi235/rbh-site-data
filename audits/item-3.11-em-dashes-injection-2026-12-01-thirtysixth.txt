@@ -1,0 +1,52 @@
+Item 3.11 quality pass (thirty-sixth), 2026-12-01, run via mcp__Windows-MCP__PowerShell
+against the canonical C:\Dev\rbh-site-data checkout on the real ProDeskAi host (not the
+Cowork Linux sandbox bash bridge, which remains subject to
+INCIDENT-2026-11-16-sandbox-unlink-blocked.md).
+
+Picked by the step-5 quality-pass fallback: all pickable worklist items remain complete,
+the 3 permanently-blocked items (5.8/Q16, 6.4/Q60, 6.5/Q60) are unchanged and still
+blocked on Rishi's own action in Weebly, and item 3.11 was the lowest "quality pass"
+mention count among items not already touched today (item 4.14 and item 5.1 were both
+picked by earlier runs today and excluded).
+
+FRESH ANGLE: of the 36 checkers in tools\, four had never been named anywhere in item
+3.11's accumulated history: check-em-dashes, check-gbp-packs, check-gbp-pharmacy-first,
+check-pharmacy-first-eligibility. Proved check-em-dashes against this item's own GBP pack
+(gbp-packs\gordon-short-crosby.md) by direct fault injection on a disposable git-archive
+scratch copy under .scratch_tmp (extracted via git archive HEAD -o ... .tar + 	ar -x,
+since a direct git archive | tar -x pipe produced an empty directory in this shell).
+Injected a literal U+2014 em dash into the pasted Business Description line ("Pharmacy"
+followed by the dash, then "First,"). check-em-dashes caught it on the first run, exit 1,
+naming the exact file, line and character. (A second FAIL on line 1 for a U+FEFF BOM also
+appeared; that was an artefact of PowerShell's Set-Content -Encoding utf8 adding a BOM
+to the scratch file, not a real finding - noted here so it is not mistaken for one.)
+Tracked repo confirmed untouched throughout via git diff --no-index against the real
+file (only the injected dash and the BOM differed) and git status --porcelain on the
+real path (clean). Scratch directory and tar archive deleted in full afterwards (native
+PowerShell channel, no unlink limitation on this host). Re-ran check-em-dashes against
+the tracked repo afterwards: clean, as before injection.
+
+SEPARATE METHODOLOGY NOTE: this run's first attempt at writing the AGENT_WORKLIST.md and
+AGENT_LOG.md entries used Get-Content -Raw / Set-Content -Encoding utf8, which added a BOM
+to AGENT_WORKLIST.md and corrupted pre-existing mojibake elsewhere in the file (visible as
+a changed "from £..." style sequence in the diff). Caught via git diff before committing
+the real commit, reverted locally with git reset --hard (not yet pushed, so no harm done),
+and redone using [System.IO.File]::ReadAllText/WriteAllText against an explicit
+UTF8Encoding($false) (no BOM), confirmed clean by a minimal git diff on both files
+afterwards. Left here as a standing caution for future runs on this host.
+
+The other three never-mentioned checkers (check-gbp-packs, check-gbp-pharmacy-first,
+check-pharmacy-first-eligibility) were not reached this run within the ~30-45 minute
+budget; left as the next fresh angle for whichever run next picks item 3.11's quality
+pass.
+
+Full 36-checker suite re-run against the tracked repo (non-network checkers; check-cdn-pins
+and check-live-hours skipped as network-dependent per standing convention): no regressions,
+all green.
+
+NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach. NO NEW QUESTION RAISED.
+QUESTIONS.json: 8 open (Q149, Q151, Q152, Q153, Q154, Q155, Q156, Q157), unchanged from the
+prior run today, all unrelated to item 3.11. Browser-based answer pickup (step 3) was
+attempted first and found Claude in Chrome not connected in this session; logged as
+unavailable per the task's own instruction, no other route attempted, no login attempted.
+Done 2026-12-01.

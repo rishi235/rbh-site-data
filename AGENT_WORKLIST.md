@@ -21604,6 +21604,23 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       audits/gordon-short-crosby-item-3.11-quality-pass-2026-11-30-thirtyfifth.txt.
       Done 2026-11-30.
 
+      Quality pass 2026-12-01 (thirty-sixth, Windows-MCP PowerShell against the real
+      ProDeskAi host checkout): fresh angle, four checkers never previously named for
+      this item (check-em-dashes, check-gbp-packs, check-gbp-pharmacy-first,
+      check-pharmacy-first-eligibility). Proved check-em-dashes by direct fault
+      injection on a disposable git-archive scratch copy: an em dash inserted into
+      gbp-packs\gordon-short-crosby.md's pasted Business Description line was caught
+      first attempt, exit 1, exact file/line/character named. Tracked repo confirmed
+      untouched throughout (git diff --no-index, git status --porcelain both clean);
+      scratch copy deleted in full afterwards. Full 36-checker suite (excl.
+      check-cdn-pins.js and check-live-hours.js, network-dependent) re-run clean, no
+      regressions. The other three never-mentioned checkers not yet reached - next
+      fresh angle for a future pass. NO IN-REPO DEFECT FOUND - proof gap closed, not a
+      live breach. NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 8 open (Q149,
+      Q151, Q152, Q153, Q154, Q155, Q156, Q157), none touched by this pass. Full detail
+      in audits/item-3.11-em-dashes-injection-2026-12-01-thirtysixth.txt. Done
+      2026-12-01.
+
 - [x] 3.12 Tiffenbergs Chemist (Liverpool): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches. Quality pass 2026-08-14.
       Quality pass 2026-08-30, both halves. Repo half: fresh independent
