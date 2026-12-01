@@ -55333,6 +55333,69 @@ under item 4.10's own entry above.
       item's own last dated line (1.1, 1.4, 5.6, 6.6, 6.7, 6.8 are the
       genuine rotation set; 2.2 and 5.7 stay excluded as documented one-
       offs) rather than assuming any one of them is still oldest.
+
+      Quality pass 2026-12-01 (Cowork scheduled run). ITEM SELECTION:
+      re-derived from scratch across the full completed-item pool (not just
+      the smaller 1.1/1.4/5.6/6.6/6.7/6.8 set this item's own prior notes
+      named), since the large "productive" pool (1.2, 1.3, 2.1, 2.3,
+      3.1-3.13, 4.1-4.15, 5.1-5.5, 6.1-6.3) had every member already
+      touched on 2026-11-30 or 2026-12-01 - this item's own last dated line
+      (2026-11-30, 00:12Z pickup) was the earliest timestamp in that whole
+      cohort, making it the genuine oldest; also the highest-numbered item
+      in the pool, which cuts against the low-number tie-break bias Q152
+      already flags. REPO HALF: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged, matching the standing anchor. Full 35-checker non-network
+      suite re-run fresh: 35/35 exit 0, including check-url-scheme.js, the
+      checker this item's own fault wrote. check-cdn-pins.js run
+      separately: clean, same 2 warnings / 6 known entries as every prior
+      pass (none new, none stale). git status --porcelain on
+      branches.json/modules/core/tools/gbp-packs/compliance showed only the
+      one standing pre-existing untracked debris file
+      (pharmacy-first-mccanns-sandringham.html.goldenbak). LIVE HALF, FRESH
+      ANGLE: every pass since 2026-08-13 had re-checked only the three
+      branches the original GSC data flagged (Cherry Lane, Riddings,
+      McCanns). This pass extended the canonical-tag and
+      HTTP-to-HTTPS-redirect check to all 16 trading branches' websites -
+      13 distinct hosts once Scorah, McCanns and Fishlocks' shared sister
+      domains are de-duplicated - via direct read-only curl GETs (no
+      browser connected; mcp__claude-in-chrome__list_connected_browsers
+      returned []). RESULT: all 12 Weebly-hosted hosts estate-wide carry no
+      self-referencing canonical tag (only og:url, matching each page's own
+      URL) and all 12 redirect their http:// homepage to https:// with a
+      clean 301, consistent with the original three. Clear Chemist
+      (clearchemist.co.uk) is the one exception and the one branch NOT on
+      Weebly: it DOES carry a self-referencing canonical tag
+      (`<link rel="canonical" href="https://www.clearchemist.co.uk"/>`),
+      confirmed once a browser-shaped User-Agent was used (curl's default
+      UA drew a 403 from the site's own bot protection, an unrelated WAF
+      artefact, not a canonical finding - resolved by retrying with a
+      standard browser User-Agent string). NEW FINDING, sharpens rather
+      than contradicts the existing diagnosis: the missing canonical tag is
+      confirmed estate-wide across every Weebly-hosted domain (12/12, up
+      from the 3 originally sampled), and the one non-Weebly site has the
+      tag Weebly's own template omits - further evidence this is a Weebly
+      platform/template limitation, not a per-branch oversight, and that
+      the fix belongs in each Weebly site's SEO settings or header code
+      (already this item's stated blocker), not in this repo. The nine
+      corrected GBP website fields were not re-read this pass - needs
+      Rishi's own signed-in Google session, which this unattended run does
+      not have. NO IN-REPO OR LIVE DEFECT FOUND. The item remains blocked
+      on the same two Weebly-side actions, now with full-estate evidence
+      behind the canonical-tag half. NO NEW QUESTION RAISED; QUESTIONS.json
+      unchanged, 154 total, 5 open (Q149 item 2.2, Q151 item 6.1, Q152
+      infrastructure/rotation-cadence, Q153 item 4.6, Q154
+      infrastructure/misdirected paste-pack export) - answer pickup tried
+      first and unavailable this run (empty connected-browser list), no
+      other route tried, no login attempted. Evidence in
+      audits/item-6.6-canonical-tag-estate-wide-quality-pass-2026-12-01.txt.
+      Scratch curl output left under .scratch_tmp/item6.6-2026-12-01/
+      (gitignored; `rm -rf` blocked by the standing bash/FUSE
+      EPERM-on-unlink fault, independently reconfirmed this run). Rotation
+      pool for the next run: every item in the large pool now carries a
+      2026-11-30 or 2026-12-01 entry, so the next run should re-derive the
+      pool from scratch by each item's own last dated line rather than
+      assuming any one is still oldest.
 - [x] 6.7 Bank holiday awareness in the hours checkers: branches.json now
       carries a bankHolidays block (added 2026-08-27, Q79 answered) with
       gov.uk's 2026 England and Wales dates and tradingPolicy: "closed",
