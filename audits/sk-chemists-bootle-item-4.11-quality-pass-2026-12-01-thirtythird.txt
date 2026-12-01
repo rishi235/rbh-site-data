@@ -1,0 +1,66 @@
+Item 4.11 (SK Chemists Bootle pack), 33rd quality pass, 2026-12-01.
+Cowork scheduled run, Linux sandbox bash channel only, Claude in Chrome
+not connected.
+
+BASELINE (unchanged, matches all 32 prior passes):
+  sha256(branches.json)              = a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  sha256(gbp-packs/sk-chemists-bootle.md) = 637aed98bee4c1826ded6263ae60ad20962742a35dc1b735ac2144e8a6f222da
+  git status: clean (bar standing pre-existing untracked debris files,
+  unrelated and untouched)
+
+FULL SUITE: all 35 non-network checkers (excl. check-cdn-pins.js and
+check-live-hours.js) run individually against the tracked repo:
+0 failures.
+
+FRESH ANGLE: tools/check-branch-links.js, named in the 32nd pass's own
+list of checkers never tested against this specific branch across 32
+prior passes. Proved by direct fault injection on a disposable
+`git archive HEAD` scratch copy under the outputs mount (tracked repo
+never opened for writing; confirmed by git status --porcelain and a
+sha256 comparison of branches.json before and after, both clean).
+
+INJECTION: skchemists_bootle.nhsReviewUrl shortened from
+"https://www.nhs.uk/services/pharmacy/sk-chemists/XFH575/leave-a-review"
+to "https://www.nhs.uk/services/pharmacy/sk-chemists/XFH575" (the exact
+Gordon Short Crosby-shaped defect check-branch-links.js was written
+against, CLAUDE.md "The link fields inside branches.json").
+RESULT: CAUGHT cleanly, first attempt:
+  FAIL  skchemists_bootle.nhsReviewUrl: is
+  "https://www.nhs.uk/services/pharmacy/sk-chemists/XFH575". Expected
+  https://www.nhs.uk/services/pharmacy/<slug>/XFH575/leave-a-review.
+  Anything short of /leave-a-review lands the patient on the profile
+  page instead of the review form.
+
+NEGATIVE CONTROL: gordonshorts_crosby's own nhsReviewUrl read and
+confirmed unchanged/unaffected by the injection on a different branch
+(no misattribution).
+
+RESTORE: nhsReviewUrl written back to its original value; checker
+re-run clean (same single pre-existing WARN on clearchemist_aintree,
+unrelated to this branch, matches every prior pass). Scratch copy
+discarded. Tracked repo's own branches.json reconfirmed sha256-
+unchanged (a547c26f...2360b9) and git status --porcelain showed no
+tracked-file changes throughout.
+
+LIVE HALF: Claude in Chrome not connected. Used this run's own
+audits/live-hours-check-2026-12-01.json (already produced today by the
+scheduled task's non-browser sweep) as a read-only substitute: both
+skchemist.co.uk homepage and contactus.html show Monday-Friday
+9:00am-6:00pm, Saturday and Sunday closed, matching branches.json and
+the pack exactly, consistent with every prior pass. The Q34
+(pharmacy-first-service-bootle.html misspelling/sitemap) and Q58
+(legacy weight-loss page) live findings were not re-checked this pass.
+
+RESULT: NO IN-REPO DEFECT FOUND. check-branch-links.js is now proven by
+direct injection against this branch specifically, closing one more of
+the untested-checker gaps the 32nd pass listed. Remaining untested
+against this branch: check-address-region.js, check-contraception-
+copy.js, check-editor-snapshot.js, check-fragment-targets.js, check-
+opening-hours.js, check-pharmacy-first-safety-net.js, check-pharmacy-
+first-symptoms.js, check-seo-keywords.js, check-seo-lengths.js, check-
+seo-sheets.js, check-service-links.js, check-switch-copy.js, check-
+travel-clinic-copy.js, check-weight-loss-copy.js, check-widget-
+diaries.js.
+
+No generator, page, pack, checker or branches.json content changed.
+No new question raised.

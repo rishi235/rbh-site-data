@@ -38310,6 +38310,45 @@ directly rather than re-deriving the same facts by hand.
       pack, checker or branches.json content changed. Evidence:
       audits/sk-chemists-bootle-item-4.11-quality-pass-2026-11-30-
       thirtysecond.txt. Done 2026-11-30
+      Thirty-third quality pass, 2026-12-01 (Cowork scheduled run,
+      sandbox bash only, Claude in Chrome not connected). BASELINE
+      unchanged: sha256(branches.json) = a547c26f...2360b9,
+      sha256(gbp-packs/sk-chemists-bootle.md) = 637aed98...22da, both
+      matching every prior pass's anchor; git status clean bar the
+      standing pre-existing debris files. Full 35-checker non-network
+      suite (excl. check-cdn-pins.js/check-live-hours.js) run
+      individually against the tracked repo first: 0 failures. FRESH
+      ANGLE: tools/check-branch-links.js, named in the 32nd pass's own
+      list of checkers never tested against this branch. Proved by
+      direct injection on a disposable `git archive HEAD` scratch copy
+      under the outputs mount (tracked repo never opened for writing).
+      INJECTION: skchemists_bootle.nhsReviewUrl shortened to stop one
+      segment short of /leave-a-review, the exact Gordon Short-shaped
+      defect this checker exists to catch - CAUGHT cleanly, first
+      attempt, naming the branch and the exact expected form. NEGATIVE
+      CONTROL: gordonshorts_crosby's own nhsReviewUrl read and confirmed
+      unaffected. RESTORE: value written back, checker re-run clean
+      (same single pre-existing WARN on clearchemist_aintree, unrelated);
+      scratch copy discarded; tracked repo's branches.json reconfirmed
+      sha256-unchanged throughout. LIVE HALF: Chrome unreachable; used
+      this run's own audits/live-hours-check-2026-12-01.json (already a
+      read-only GET sweep, part of today's scheduled task) - both
+      skchemist.co.uk pages show Monday-Friday 9am-6pm, Saturday/Sunday
+      closed, matching branches.json and the pack exactly, unchanged
+      from every prior pass; the Q34 and Q58 live findings were not
+      re-checked this pass. NO IN-REPO DEFECT FOUND;
+      check-branch-links.js is now proven by direct injection against
+      this branch specifically. Remaining untested against this branch:
+      check-address-region.js, check-contraception-copy.js, check-editor-
+      snapshot.js, check-fragment-targets.js, check-opening-hours.js,
+      check-pharmacy-first-safety-net.js, check-pharmacy-first-
+      symptoms.js, check-seo-keywords.js, check-seo-lengths.js, check-
+      seo-sheets.js, check-service-links.js, check-switch-copy.js, check-
+      travel-clinic-copy.js, check-weight-loss-copy.js, check-widget-
+      diaries.js. No new question raised; no generator, page, pack,
+      checker or branches.json content changed. Evidence:
+      audits/sk-chemists-bootle-item-4.11-quality-pass-2026-12-01-
+      thirtythird.txt. Done 2026-12-01
 - [x] 4.12 Coleman and Leighs Pharmacy Walton pack. Done 2026-08-04.
       Confirmed trading name used throughout; paste note to correct the
       live GBP name and any old spellings. Quality pass 2026-08-10: the
