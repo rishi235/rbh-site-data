@@ -14324,6 +14324,35 @@ Done 2026-10-14 (twenty-third pass).
       unchanged: 151 total, 2 open (Q149 item 2.2, Q151 item 6.1), both unrelated
       to this item. Evidence in
       audits/smartts-item-3.7-quality-pass-2026-11-30.txt. Done 2026-11-30.
+      Quality pass 2026-12-01 (Cowork scheduled run, 37th-or-so pass): all 50
+      worklist items checked or [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60), quality-pass
+      fallback applied; rotation pool left four eligible items (3.2, 4.8, 3.7, 4.14
+      tied lowest at 37 "quality pass" mentions), tiebroken by lowest item number.
+      REPO HALF: branches.json sha256 unchanged (a547c26f...2360b9); full
+      35-checker non-network suite 35/35 clean including check-cdn-pins.js (same
+      2 WARN/6 KNOWN); all six generators re-run, zero-diff byte-identical
+      regeneration (git status clean bar the standing McCanns Sandringham
+      .goldenbak debris). FRESH ANGLE: all 37 checker files were already named
+      against this item, but check-pharmacy-first-safety-net.js had only ever run
+      as part of the full suite, never targeted by direct injection against this
+      branch's own pages. Proved on a disposable git-archive scratch copy (tracked
+      repo untouched, sha256-confirmed): (1) dropped "under 18" from the shingles
+      page's age-boundary point - caught, rule 6; (2) reworded the eye-rash point
+      with meaning preserved - also caught, rule 6, confirming the check is
+      word-for-word not semantic; (3) appended the UTI pathway's own
+      kidney-infection line onto the shingles page - caught, rule 7, correctly
+      naming the donor pathway. Negative control (a benign H2 reword outside the
+      safety-net block) ran clean. All injections restored and sha256-reconfirmed
+      identical; full 35-checker suite re-run clean on the scratch copy. LIVE HALF:
+      Claude in Chrome unreachable; direct read-only GET instead (curl, same
+      User-Agent convention as check-live-hours.js) of
+      shingles-treatment-smartts-bootle.html on the live site - HTTP 200, both
+      safety-net lines verbatim and matching the generated page. STANDING, NOT NEW:
+      visible hours still show one continuous "9:00am - 6:00pm" range, omitting the
+      branches.json lunch split - the same Q99 (answered) display gap reconfirmed.
+      NO IN-REPO DEFECT FOUND, NO NEW LIVE DEFECT FOUND, NO NEW QUESTION RAISED.
+      Evidence: audits/smartts-item-3.7-quality-pass-2026-12-01-safety-net.txt.
+      Done 2026-12-01.
 - [x] 3.8 SK Chemists (Bootle): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
       Quality pass 2026-08-12 (hundred-and-eighth run, second machine-era

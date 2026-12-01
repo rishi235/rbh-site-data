@@ -1,0 +1,110 @@
+Item 3.7 (Smartts Chemist, Bootle) - quality pass, 2026-12-01 (Cowork scheduled run)
+
+SELECTION
+All 50 top-level worklist items were either checked or [BLOCKED] (5.8/Q16,
+6.4/Q60, 6.5/Q60, each blocked on Rishi's own action), so the quality-pass
+fallback applied. Rotation pool re-derived independently: excluded the seven
+standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8), the three
+permanently blocked items, and the items already picked by today's 14 prior
+runs (confirmed by scanning today's "## run" entries for "Picked item"; the
+immediately preceding run's own entry recorded 38 items picked by its 13
+predecessors and picked 6.2 itself, leaving four eligible items unpicked
+today: 3.2, 3.7, 4.8, 4.14). Counted case-insensitive "quality pass"
+mentions within each item's own block directly against AGENT_WORKLIST.md:
+3.2=78, 4.8=42, 3.7=37, 4.14=37 (independently reproduced, matching the
+preceding run's own counts exactly). Two-way tie at 37 (3.7, 4.14); tiebroken
+by lowest item number. Picked item 3.7 (Smartts Chemist, Bootle), its
+37th-or-so quality pass.
+
+BASELINE
+HEAD a708b65b18083a6b08bc6d8b9f38a3c369c6a9e2, confirmed equal to
+origin/agents/audit-backlog before starting. branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, matching
+every recent pass's recorded baseline.
+
+REPO HALF
+Full 35-checker non-network suite (excl. check-live-hours.js,
+check-weebly-furniture-freshness.js) run directly against the tracked repo:
+35/35 exit 0, including check-cdn-pins.js (clean, 2 WARN/6 KNOWN, unchanged
+standing baseline - the Q45 switch/emar paste-template refs and the Q45
+branches.json-at-@main second hop, both already tracked and unchanged).
+All six generators (tools/build-*.js) re-run directly: all exit 0,
+git status --porcelain against modules/, core/, gbp-packs/ and
+WEEBLY_FURNITURE_CHECKLIST.md empty except the one pre-existing unrelated
+pharmacy-first-mccanns-sandringham.html.goldenbak debris file - zero-diff,
+byte-identical regeneration confirmed. branches.json sha256 reconfirmed
+unchanged throughout.
+
+FRESH ANGLE
+All 37 checker files had already been named at least once across this
+item's prior 37-or-so passes (confirmed at the twenty-seventh pass,
+2026-11-19), so this pass looked for a fresh angle inside an already-named
+checker's own rules rather than an unused checker file. Cross-referencing
+this item's own audit files against the checkers proven by direct fault
+injection specifically against Smartts Bootle content found that
+tools/check-pharmacy-first-safety-net.js, although long present in the repo
+and run clean every pass as part of the full suite, had never been
+specifically injection-tested against this branch's own pages - only named
+in passing as part of "full suite clean" runs.
+
+PROOF BY INJECTION
+Worked on a disposable git-archive scratch copy under /tmp (HEAD, tracked
+repo never opened for writing this step; confirmed by git status --porcelain
+and sha256 comparison of branches.json and the target page before/after,
+all clean). Target: modules/service/pages/shingles-treatment-smartts-
+bootle.html, which carries two safety-net points (an eye-rash urgent-care
+line and an under-18 age-boundary line).
+
+Test 1 - age-boundary drop: removed "under 18" from "Children and young
+people under 18 should see a GP". CAUGHT, first attempt: rule 6 ("a
+safety-net point is missing from the page"), exit 1.
+
+Test 2 - meaning-preserving reword: restored the original, then reworded
+(not removed) the eye-rash point - "A rash near or affecting the eye needs
+urgent help, contact your GP or NHS 111 the same day" became "If the rash is
+near or affects the eye, get urgent help by contacting your GP or NHS 111
+the same day" - same clinical meaning, different wording. CAUGHT, first
+attempt: rule 6 again, confirming the check is strictly word-for-word, not
+semantic.
+
+Test 3 - cross-condition contamination: restored the original, then
+appended the UTI pathway's own kidney-infection safety-net line ("A high
+temperature, pain in your back or side, or feeling very unwell can mean a
+kidney infection, contact your GP or call NHS 111") onto the shingles page.
+CAUGHT, first attempt: rule 7 ("carries a safety-net point that belongs to
+the uti pathway, not this one"), correctly naming the donor pathway.
+
+Negative control: reworded the page's own "How it works" H2 heading, outside
+the safety-net block entirely. Ran clean (exit 0), confirming the three
+catches above were content-specific to the safety-net rules, not an
+artefact of the test harness.
+
+All injections restored from the pristine tracked-repo copy and
+sha256-reconfirmed identical (0a3f73dd05957ae9a5c63c2eb0bf82ea189e3b34ad1c
+da9d76a9bbaab75700b9) after each restore. Full 35-checker suite (excl.
+check-cdn-pins.js, which needs live git-ref resolution the scratch copy's
+missing .git directory cannot provide, and the two network checkers)
+re-run on the scratch copy afterwards: 35/35 exit 0.
+
+LIVE HALF
+Claude in Chrome unreachable this run (checked via tabs_context_mcp before
+starting any other step; logged per the task's own instruction, no other
+route attempted, no login attempted). Used a direct read-only GET instead
+(curl, same User-Agent convention as tools/check-live-hours.js:
+"RBH-internal-hours-check/1.0 (rbh-site-data tools; read-only audit)")
+against https://www.smarttschemist.co.uk/shingles-treatment-smartts-
+bootle.html - HTTP 200, 80522 bytes. Both safety-net lines (eye-rash and
+under-18) found verbatim on the live page, matching the generated page
+exactly. STANDING, NOT NEW: the visible hours block on the live page still
+shows one continuous "9:00am - 6:00pm" range, omitting branches.json's own
+lunch split (09:00-13:00, 14:00-18:00) for this branch - the same Q99
+(answered) display gap reconfirmed again, not a new finding.
+
+RESULT
+NO IN-REPO DEFECT FOUND, NO NEW LIVE DEFECT FOUND, NO NEW QUESTION RAISED.
+Guard coverage for item 3.7 now specifically extends to
+check-pharmacy-first-safety-net.js by direct fault injection (previously
+only run as part of the full-suite pass, never targeted). QUESTIONS.json
+unchanged: 156 total, 7 open (Q149, Q151, Q152, Q153, Q154, Q155, Q156),
+none touched by this pass. Item 3.7 stays [x] (quality pass, not a state
+change).
