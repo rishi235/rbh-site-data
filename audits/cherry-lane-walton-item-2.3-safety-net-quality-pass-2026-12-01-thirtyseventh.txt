@@ -1,0 +1,125 @@
+Item 2.3 (Cherry Lane Pharmacy, Walton) - thirty-seventh quality pass
+2026-12-01, Cowork scheduled run, audit-backlog-worker
+
+BASELINE
+--------
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(matches standing anchor across all prior passes)
+
+Full 34-checker non-network suite run individually against the tracked repo
+(excludes check-live-hours.js, check-weebly-furniture-freshness.js and
+check-cdn-pins.js, all network-dependent): 34/34 exit 0.
+
+FRESH ANGLE
+-----------
+check-pharmacy-first-safety-net.js, named by the thirty-sixth pass
+(2026-11-30) as one of nine checkers never proven by direct injection
+against item 2.3 specifically. Remaining eight after this pass:
+check-editor-snapshot.js, check-fragment-targets.js,
+check-gbp-pharmacy-first.js, check-opening-hours.js,
+check-service-links.js, check-widget-diaries.js (the live-hours and
+weebly-furniture-freshness checkers are network-dependent and were
+already excluded from this count).
+
+METHOD
+------
+Disposable scratch copy via `git archive HEAD | tar -x` into
+/sessions/nice-epic-davinci/mnt/outputs/scratch_2.3_safetynet. Tracked
+repo never opened for writing at any point; branches.json sha256 and
+the sha256 of every file touched on the scratch copy were confirmed
+identical to the tracked repo's own copies both before the first
+injection and after the final restore.
+
+INJECTION 1 - rule 6 (verbatim) / rule 3 (lower boundary)
+Target: modules/service/pages/shingles-treatment-cherry-lane-walton.html
+Change: "Children and young people under 18 should see a GP" ->
+        "Children and young people should see a GP"
+Result: FAIL, first attempt, exit 1
+  "FAIL shingles-treatment-cherry-lane-walton.html: a safety-net point
+   is missing from the page (rule 6)
+   expected: Children and young people under 18 should see a GP"
+Restored via byte copy from the tracked repo. Re-run: clean, exit 0.
+sha256 after restore: 61dadd9d7f41337850147f72fd689cc1ee83c4ea044b95c
+54d44a253bf1db308 - matches tracked repo's copy of the same file.
+
+INJECTION 2 - rule 6 (verbatim), reword not removal
+Target: same page
+Change: "the pharmacist will guide you to the right care" ->
+        "the pharmacist will advise on the right care for you"
+   (meaning preserved, wording changed)
+Result: FAIL, first attempt, exit 1
+  "FAIL shingles-treatment-cherry-lane-walton.html: a safety-net point
+   is missing from the page (rule 6)
+   expected: If you are pregnant or have a weakened immune system, the
+   pharmacist will guide you to the right care"
+Confirms rule 6 is strictly word-for-word, not a presence/meaning check.
+Restored via byte copy. Re-run: clean, exit 0.
+
+NEGATIVE CONTROL
+-----------------
+Target: same page, H2 heading OUTSIDE the safety-net block
+Change: "How it works at Cherry Lane Pharmacy" ->
+        "How it works at Cherry Lane Pharmacy (NHS service)"
+Result: clean, exit 0. Confirms the two catches above were specific to
+the safety-net content, not an artefact of touching the file at all.
+Restored via byte copy; sha256 reconfirmed identical to the tracked
+repo's copy: 61dadd9d7f41337850147f72fd689cc1ee83c4ea044b95c54d44a253
+bf1db308.
+
+INJECTION 3 - rule 7 (cross-condition contamination)
+Target: modules/service/pages/uti-treatment-cherry-lane-walton.html
+Change: appended the shingles pathway's own safety-net point ("A rash
+near or affecting the eye needs urgent help, contact your GP or NHS
+111 the same day") onto the UTI page's safety-net list.
+Result: FAIL, first attempt, exit 1
+  "FAIL uti-treatment-cherry-lane-walton.html: carries a safety-net
+   point that belongs to the shingles pathway, not this one (rule 7)
+   A rash near or affecting the eye needs urgent help, contact your
+   GP or NHS 111 the same day"
+Restored via byte copy. sha256 after restore: 8de627d91f3c4c25b0433e
+62fbf682c4eb151fb3ed31317ac09763a905fd74bf - matches tracked repo's
+copy of the same file.
+
+VERIFICATION
+------------
+Full 34-checker non-network suite re-run on the fully-restored scratch
+copy after all injections: 34/34 exit 0, identical result to baseline.
+Tracked repo git status --porcelain showed no change to any tracked
+file throughout (only the standing pre-existing untracked debris).
+branches.json sha256 unchanged at every check.
+
+NO IN-REPO DEFECT FOUND. This pass closed a proof gap (a checker never
+tested against this item) rather than finding a live breach.
+
+LIVE HALF
+---------
+Claude in Chrome: list_connected_browsers returned an empty list, so
+no browser was reachable this run - logged as unavailable, no other
+route attempted, no login attempted.
+
+Used a direct read-only GET instead (curl, User-Agent
+"RBH-internal-hours-check/1.0 (rbh-site-data tools; read-only audit)",
+the same convention tools/check-live-hours.js uses) against the two
+pages this pass injected into:
+
+  https://www.cherrylanepharmacy.co.uk/shingles-treatment-cherry-lane-walton.html
+    HTTP 200. Carries "Children and young people under 18 should see
+    a GP" and "A rash near or affecting the eye needs urgent help,
+    contact your GP or NHS 111 the same day" verbatim.
+
+  https://www.cherrylanepharmacy.co.uk/uti-treatment-cherry-lane-walton.html
+    HTTP 200. Carries "If you are pregnant, under 16 or over 64, the
+    pharmacist will guide you to the right care" and "A high
+    temperature, pain in your back or side, or feeling very unwell can
+    mean a kidney infection, contact your GP or call NHS 111" verbatim.
+    Zero occurrences of the shingles eye-rash line - no cross-
+    contamination live, matching the generated page.
+
+No live-paste lag found on either page. Standing live-only findings
+(Q36 footer typo; the Pharmacy First overview "coming soon" instability
+history) not re-checked this pass.
+
+QUESTIONS.json: unchanged, 156 total, 7 open (Q149, Q151, Q152, Q153,
+Q154, Q155, Q156). NO NEW QUESTION RAISED.
+
+Item 2.3 stays [x] (quality pass, not a state change).

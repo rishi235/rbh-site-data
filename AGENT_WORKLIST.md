@@ -4043,6 +4043,62 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       152 total, 3 open (Q149, Q151, Q152). Full detail in
       audits/cherry-lane-walton-item-2.3-seo-keywords-quality-pass-2026-11-
       30-thirtysixth.txt. Done 2026-11-30.]
+      [Thirty-seventh quality pass, 2026-12-01 (Cowork scheduled run,
+      audit-backlog-worker): BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      (matches standing anchor); full 34-checker non-network suite (excl.
+      check-live-hours.js, check-weebly-furniture-freshness.js,
+      check-cdn-pins.js) run individually against the tracked repo: 34/34
+      exit 0. FRESH ANGLE: check-pharmacy-first-safety-net.js, one of the
+      nine checkers the thirty-sixth pass recorded as never proven by
+      injection against this item specifically (the other eight remain:
+      check-editor-snapshot.js, check-fragment-targets.js,
+      check-gbp-pharmacy-first.js, check-opening-hours.js,
+      check-service-links.js, check-widget-diaries.js, plus the two
+      network-dependent checkers). METHOD: scratch copy via `git archive
+      HEAD`, tracked repo never opened for writing; branches.json and both
+      target pages' sha256 confirmed identical to the tracked repo before
+      and after. THREE INJECTIONS on Cherry Lane's own condition pages,
+      each restored before the next: (1) RULE 6/3 verbatim+boundary -
+      shingles-treatment-cherry-lane-walton.html, dropped "under 18" from
+      "Children and young people under 18 should see a GP" - caught, first
+      attempt, rule 6, naming the file and the exact missing point, exit 1;
+      (2) RULE 6 verbatim - same page, reworded (not removed) the pregnancy/
+      immune-system point without changing its meaning - also caught under
+      rule 6, confirming the rule is strictly word-for-word, not just
+      presence; (3) RULE 7 cross-contamination - uti-treatment-cherry-lane-
+      walton.html, appended the shingles "rash near or affecting the eye"
+      point onto the UTI safety net - caught, first attempt, rule 7, naming
+      the file and correctly identifying the point as belonging to the
+      shingles pathway, exit 1. NEGATIVE CONTROL: an edit to the shingles
+      page's "How it works" H2 (outside the safety-net block entirely) ran
+      clean, exit 0, confirming the three catches were specific to the
+      safety-net content and not an artefact of touching the file. All
+      three injections restored via byte copy from the tracked repo;
+      sha256 reconfirmed identical for both pages after each restore
+      (shingles: 61dadd9d7f41337850147f72fd689cc1ee83c4ea044b95c54d44a25
+      3bf1db308; uti: 8de627d91f3c4c25b0433e62fbf682c4eb151fb3ed31317ac097
+      63a905fd74bf). VERIFICATION: tracked repo untouched throughout (all
+      work done on a disposable `git archive HEAD` copy under the outputs
+      mount); full 34-checker suite re-run clean on the scratch copy after
+      all testing; branches.json sha256 unchanged. NO IN-REPO DEFECT
+      FOUND - a proof gap closed, not a live breach. Guard coverage for
+      item 2.3 now extends to check-pharmacy-first-safety-net.js. LIVE
+      HALF: Claude in Chrome unavailable this run (list_connected_browsers
+      returned an empty list), so used a direct read-only GET (curl, same
+      User-Agent convention as tools/check-live-hours.js: "RBH-internal-
+      hours-check/1.0 (rbh-site-data tools; read-only audit)") against both
+      injection-target pages on cherrylanepharmacy.co.uk instead: both
+      HTTP 200, and both carry their own safety-net copy verbatim and
+      correctly, with the shingles eye-rash line confirmed absent from the
+      live UTI page (0 occurrences) - no live-paste lag on either page.
+      Standing live-only findings (Q36 footer typo; the Pharmacy First
+      overview "coming soon" instability history) not re-checked this
+      pass, nothing new to add. NO NEW QUESTION RAISED. QUESTIONS.json
+      unchanged, 156 total, 7 open (Q149, Q151, Q152, Q153, Q154, Q155,
+      Q156). Full detail in
+      audits/cherry-lane-walton-item-2.3-safety-net-quality-pass-2026-12-
+      01-thirtyseventh.txt. Done 2026-12-01.]
 
 ## Phase 3 - Town and service words in titles and headings (all pages)
 The core position fix from the audit. Work brand by brand, one item per run.
