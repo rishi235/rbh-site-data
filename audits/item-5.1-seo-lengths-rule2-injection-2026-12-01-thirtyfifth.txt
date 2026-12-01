@@ -1,0 +1,61 @@
+Item 5.1 quality pass, 2026-12-01 (thirty-fifth). Scratch-copy fault injection
+against tools/check-seo-lengths.js rule 2 (description length window, 80-165
+characters), continuing the thirty-fourth pass's forward note that rules 2 and
+4 remained untested against this item specifically.
+
+Method: git archive HEAD into a disposable directory under .scratch_tmp
+(item-5.1-seolengths-rule2-2026-12-01), native PowerShell/Windows-MCP channel
+against the real ProDeskAi host. Tracked repo never opened for writing.
+
+Baseline: 177 paste-sheet entries across 6 sheets, titles 36-65 chars,
+descriptions 129-164 chars, 0 shared H1s. modules/switch/pages/SEO.md
+sha256 0AE6E1443E66A472C3F175F0EB58E2F343DCC108656C5D81900FED89F6F3E68A,
+identical to the thirty-third and thirty-fourth passes' own recorded value -
+confirms nothing has moved since.
+
+Injection: truncated Gordon Short Chemist Crosby's Page Description (a branch
+not previously used for an injection against this item) from its normal
+~165-character sentence to "Switch now." (11 characters) - caught on the
+first attempt, exit 1, rule 2, naming the exact page
+(switch-prescriptions-gordon-short-crosby) and quoting the 11-character value.
+
+Restoration: line replaced back to its original text; git diff --no-index
+against HEAD's own copy of the file showed no content difference (only a
+CRLF/LF line-ending note from git, not a content change); re-run clean.
+
+Negative control: three trailing spaces appended to Clear Chemist Aintree's
+Meta Keywords line (not a title, description or permalink) - stayed clean,
+confirming the rule reacts to description-length content only, not to
+unrelated edits on the same sheet.
+
+Verification: tracked repo's branches.json sha256 unchanged throughout
+(A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9); git status
+on modules/tools/core/branches.json/gbp-packs/compliance showed only the
+pre-existing unrelated .goldenbak debris, before and after; full 36-checker
+non-network suite re-run directly against the tracked repo after the pass:
+36/36 exit 0; check-cdn-pins.js run separately: clean, 2 WARN/6 KNOWN, all
+previously logged and byte-identical in wording to every recent pass's own
+record.
+
+Result: no in-repo defect. The real switch pages' descriptions are correct,
+within length, and unique. check-seo-lengths.js rule 2 is now proven by
+direct injection against item 5.1 for the first time (35 of 37 checkers now
+proven against this item overall, counting the two rules of check-seo-lengths
+separately as the thirty-fourth and this pass have been doing: rules 1 and 3
+proven 2026-11-30, rule 2 proven today, rule 4 still open).
+
+No new QUESTIONS.json entry raised.
+
+Live half: not attempted this pass. mcp__claude-in-chrome__list_connected_browsers
+returned an empty list at the scheduled run's step 3 (no browser connected);
+logged as unavailable per the task's own instruction, no other route
+attempted, no login attempted. Standing live findings (item 5.5/Q13/Q45
+CDN-pin block, Q36 mailbox typo, Q39 Weebly furniture sweep) stand unclaimed
+and unchanged.
+
+Forward note: check-seo-lengths rule 4 (H1 uniqueness) remains the one
+untested rule within this checker specifically for item 5.1. Beyond that,
+the never-exercised-against-this-item list from the thirty-third pass
+(check-postcodes, check-branch-links, check-branch-identity, check-uk-spelling,
+check-url-scheme) still stands; none obviously apply to the switch-page
+family and would need a reasoned no-op note rather than a forced injection.

@@ -49178,6 +49178,48 @@ minus check-seo-pattern/check-seo-sheets/check-seo-lengths (all three now
 proven), is the next place to look. Evidence:
 audits/item-5.1-seo-lengths-injection-2026-11-30-thirtyfourth.txt.
 
+Quality pass 2026-12-01 (thirty-fifth). Took the thirty-fourth pass's own
+forward note: tools/check-seo-lengths.js rule 2 (description length window,
+80-165 characters), never previously exercised against this item by direct
+injection. Scratch copy only (git archive HEAD into .scratch_tmp/item-5.1-
+seolengths-rule2-2026-12-01/, native PowerShell/Windows-MCP channel against
+the real ProDeskAi host, tracked repo never opened for writing). Baseline
+clean, 177 paste-sheet entries, descriptions 129-164 chars;
+modules/switch/pages/SEO.md sha256 matched the thirty-third and
+thirty-fourth passes' own recorded value exactly
+(0ae6e1443e66a472c3f175f0eb58e2f343dcc108656c5d81900fed89f6f3e68a). Truncated
+Gordon Short Chemist Crosby's Page Description (a branch not previously used
+for an injection against this item) to "Switch now." (11 characters) -
+caught on the first attempt, exit 1, rule 2, naming the exact page and
+quoting the 11-character value. Restored by direct line replace; git diff
+--no-index against HEAD's own copy showed no content difference (only a
+CRLF/LF note from git); re-ran clean. Negative control (three trailing
+spaces on Clear Chemist Aintree's Meta Keywords line, no title, description
+or permalink touched) stayed clean, confirming the rule reacts to
+description-length content only. VERIFICATION: tracked repo's branches.json
+sha256 unchanged (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac
+12360b9); git status on modules/tools/core/branches.json/gbp-packs/compliance
+showed only the pre-existing unrelated .goldenbak debris, before and after;
+full non-network suite re-run directly against the tracked repo after the
+pass: 36/36 exit 0; check-cdn-pins.js run separately, clean (2 WARN/6 KNOWN,
+all previously logged, byte-identical to every recent pass's own record).
+RESULT: no in-repo defect, the real switch pages' descriptions are correct,
+within length and unique; check-seo-lengths.js rule 2 is now proven by direct
+injection against item 5.1 for the first time (35 of 37 checkers now proven
+against this item overall). No new QUESTIONS.json entry. LIVE HALF: not
+attempted this pass (Claude in Chrome reported no connected browsers at
+list_connected_browsers; not retried by another route); standing live
+findings (item 5.5/Q13/Q45 CDN-pin block, Q36 mailbox typo, Q39 Weebly
+furniture sweep) stand unclaimed and unchanged. FORWARD NOTE:
+check-seo-lengths rule 4 (H1 uniqueness) remains the one untested rule
+within this checker specifically for item 5.1; beyond that the
+never-exercised list from the thirty-third pass (check-postcodes,
+check-branch-links, check-branch-identity, check-uk-spelling,
+check-url-scheme) still stands and would need a reasoned no-op note rather
+than a forced injection, since none obviously apply to the switch-page
+family. Evidence:
+audits/item-5.1-seo-lengths-rule2-injection-2026-12-01-thirtyfifth.txt.
+
 - [x] 5.2 Q11 build branch landing pages for McCanns Aigburth, McCanns
       Sandringham, Scorah Bramhall and Scorah Hazel Grove by adding them to
       the BUILD list in tools/build-branch-landing-pages.js, same pattern as
