@@ -1,0 +1,161 @@
+Item 3.12 (Tiffenbergs Chemist, Aintree) - quality pass thirty-first, 2026-12-01
+(Cowork scheduled run, audit-backlog-worker, twelfth pickup today)
+
+SCOPE
+All pickable worklist items are already [x]; the three remaining unchecked
+lines (5.8/Q16, 6.4/Q60, 6.5/Q60) are all [BLOCKED] on a live Weebly session
+this worker cannot perform. Fell through to step 5's quality-pass fallback.
+Item selection: own Node scan of every top-level item block in
+AGENT_WORKLIST.md, excluding the seven standing out-of-rotation items (1.1,
+1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the fifteen items already picked by earlier
+runs today (1.3, 3.8, 3.9, 4.2, 4.3, 4.4, 4.5, 4.6, 4.10, 5.3, 5.4, 5.5, 6.1,
+6.3, 6.6). 25 remaining eligible items, all tied stalest at last-touch
+2026-11-30; tie-broken by lowest "quality pass" mention count ascending:
+3.12 and 4.12 tied lowest at 33, lowest item number wins on an exact tie.
+Picked item 3.12 (Tiffenbergs Chemist, Aintree), its thirty-first pass.
+
+FRESH ANGLE
+The thirtieth pass (2026-11-30) left guard coverage for this item at 28 of
+36 checkers proven by direct fault injection against this branch's own
+data, naming six as untested: check-editor-snapshot, check-fragment-
+targets, check-gbp-pharmacy-first, check-pharmacy-first-cost, check-
+service-links, check-url-scheme (the last two of those six flagged as
+possibly not applicable to a branch with no GBP pack under item 4).
+
+check-editor-snapshot.js and check-url-scheme.js are both whole-repo, not
+per-branch, checks (a single embedded-snapshot comparison; a global scan
+for http:// hrefs and a GBP_MANUAL.md table cross-check), so "proving them
+against Tiffenbergs specifically" is not a meaningful distinct exercise -
+noted, not claimed done. check-gbp-pharmacy-first.js and check-pharmacy-
+first-cost.js apply to GBP packs; Tiffenbergs has none under item 4, so
+both stay not-applicable, unchanged from the thirtieth pass. That leaves
+check-fragment-targets.js and check-service-links.js as the two genuinely
+per-page checkers in the remaining list, both tested this pass.
+
+METHOD
+Disposable scratch copy via `git archive HEAD | tar -x` into a native /tmp
+directory outside the connected mount (per the standing INCIDENT-2026-11-
+16-sandbox-unlink-blocked.md workaround; tracked repo never opened for
+writing during injection). branches.json sha256 a547c26f66fc2e8e766c0a161
+f5382d71366e47bb27b4c27c03684fac12360b9 (the standing anchor) reconfirmed
+identical in the scratch copy before any work, and in the tracked repo
+both before and after this pass.
+
+CHECK-FRAGMENT-TARGETS.JS
+Baseline on the scratch copy: clean, 186 fragment links resolved against
+1536 declared ids, 187 JS-driven href="#" buttons exempted.
+Injection 1: renamed pharmacy-first-tiffenbergs-aintree.html's own
+booking-card id from "book" to "booking", leaving the button's
+href="#book" pointing at nothing. CAUGHT on both rules: TARGET (the
+specific broken href) and CTA (the page now has no resolving fragment
+link at all, so rule 1 alone could not see the loss). Restored; diff
+against the pre-edit copy showed zero difference.
+Control: changed the phone number (tel: href and visible text) on
+sore-throat-treatment-tiffenbergs-aintree.html, an edit with nothing to
+do with ids or fragments. Ran clean, exit 0, confirming the catch above
+was a genuine rule hit and not noise from the scratch method. Restored;
+diff clean.
+
+CHECK-SERVICE-LINKS.JS
+Baseline on the scratch copy: clean, 1001 links read, 424 to our own 13
+branch domains, the same 6 KNOWN entries as the standing baseline (all on
+Smartts Bootle, none touching Tiffenbergs).
+None of the 12 Tiffenbergs pages carries any inter-page estate link at all
+(every href on them is either external, tel:, mailto:, a same-page
+fragment, or the page's own canonical JSON-LD url) - the same structural
+scope limit already recorded for other single-site brands with no sister
+sharing a host, so Rule 1 has no natural injection point here. Three
+synthetic injections were made instead, to prove the rule would catch a
+fault on this branch if one existed, not to claim a live gap:
+
+  1. Injected an ABSOLUTE link from weight-loss-clinic-tiffenbergs-
+     aintree.html to https://www.smarttschemist.co.uk/weight-loss-clinic-
+     bootle.html (a real existing KNOWN-held stale target). PASSED clean -
+     correctly so: an absolute href fully states its own host, so it is
+     judged against that host's own generated-page map regardless of
+     which site the link sits on, and the target page both exists and is
+     generated for the host named in the href. This is not a gap; a full
+     absolute URL crossing estate domains is a legitimate pattern (see
+     the checker's own "RULE 1 RESOLVES BY HOST" note, which is about
+     RELATIVE hrefs). The reference count on the existing KNOWN entry did
+     rise from 1 to 2, confirming the link was actually read and matched,
+     just correctly not treated as new.
+  2. Injected the SAME absolute-URL shape but to a page generated only
+     for Smartts' own host (pharmacy-first-smartts-bootle.html, not
+     Tiffenbergs'). Also PASSED clean, for the identical reason above -
+     an absolute link to a real page on the host it names is valid
+     irrespective of the linking page's own host.
+  3. Injected the same target as a RELATIVE href instead
+     (href="pharmacy-first-smartts-bootle.html") on the same Tiffenbergs
+     page. CAUGHT first attempt: FAIL [cross-host target] - "links to
+     www.tiffenbergschemist.co.uk/pharmacy-first-smartts-bootle.html, but
+     that page is generated for www.smarttschemist.co.uk, so it 404s on
+     www.tiffenbergschemist.co.uk". This is the fault shape the rule was
+     actually built for (relative hrefs carry no explicit host, so the
+     checker must infer one from the linking page).
+  4. Restored, then injected the exact known-bad claim text ("Support
+     that delivers results.") as a new paragraph on weight-loss-clinic-
+     tiffenbergs-aintree.html. CAUGHT first attempt: FAIL [claim] - a new
+     instance of the same banned wording on a different file is a fresh
+     failure even though the identical text already sits under an
+     existing KNOWN entry for a different file, confirming KNOWN claim
+     exemptions are keyed per-file, not per-text, as intended.
+Control: reworded an unrelated sentence on the same page ("Choose a time
+that suits you." -> "Pick a time that works for you."). Ran clean, exit 0,
+no new finding, no change to the 6 standing KNOWN entries.
+All four injections restored; each restore diffed against the untouched
+backup with zero lines of difference.
+
+RESULT
+NO IN-REPO DEFECT FOUND. Guard coverage for item 3.12 now 30 of 36
+checkers proven by direct injection against this branch's own data
+(check-fragment-targets.js and check-service-links.js newly counted).
+Remaining untested against this branch specifically: check-editor-
+snapshot, check-gbp-pharmacy-first, check-pharmacy-first-cost, check-url-
+scheme (4 of 36; the latter three are whole-repo or not-applicable-to-this-
+branch as explained above, so meaningful per-branch coverage is
+effectively already complete - noted for whoever reviews Q152, since it
+bears on how much further value per-branch re-verification of this item
+still has).
+
+VERIFICATION
+Full 35-checker suite (excl. check-cdn-pins.js, excl. check-live-hours.js,
+network-dependent) re-run on the scratch copy after the final restore:
+35/35 exit 0. Full 36-checker suite (incl. check-cdn-pins.js, excl.
+check-live-hours.js) re-run individually against the tracked repo: 36/36
+exit 0. Tracked repo git status --porcelain on modules, core, branches.
+json, gbp-packs, tools, compliance showed only the one standing
+pre-existing untracked debris file (pharmacy-first-mccanns-sandringham.
+html.goldenbak), unrelated and untouched. branches.json sha256 unchanged
+throughout. Scratch directory deleted after use.
+
+LIVE HALF
+Not attempted this pass. Claude in Chrome reported no connected browsers
+(checked at step 3, same as every pickup today); no alternative route
+attempted, no login attempted. The thirtieth pass's live H1 sweep (Q44
+brand-in-H1, all 12 pages) stands as the most recent live-half work on
+this item.
+
+ANSWER PICKUP (step 3, shared across this run)
+mcp__claude-in-chrome__list_connected_browsers returned an empty list - no
+browser connected. Logged as unavailable per the task's own instruction;
+no alternative route attempted, no login attempted. QUESTIONS.json read
+directly: 155 total, 6 open (Q149 item 2.2, Q151 item 6.1, Q152
+infrastructure/rotation-cadence, Q153 item 4.6, Q154 infrastructure,
+Q155 infrastructure/push-credential gap). No answer recorded, no item
+unblocked.
+
+AUTONOMOUS WINDOW (step 4)
+Grepped the top of AGENT_LOG.md directly for a "Standing authorisation -
+autonomous window" heading - none present (only prose mentions inside
+past runs' own step-4 entries recording the same negative finding).
+Normal rules applied; no autonomous decisions taken this run.
+
+NO NEW QUESTION RAISED this pass. Q152 (worklist rotation / schedule
+cadence, open since 2026-11-30) remains the standing recommendation worth
+Rishi's attention: the rotation is, in practical terms, exhausted, and
+this pass's own finding above - that per-branch coverage for this item is
+effectively complete bar three not-really-applicable checkers - is a
+fresh, concrete data point in favour of Q152's own recommended option
+(thin the rotation once an item has had several consecutive clean passes
+since its last real fix), not a reason to leave it open longer.

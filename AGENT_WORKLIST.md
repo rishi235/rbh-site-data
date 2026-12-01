@@ -22693,6 +22693,51 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       2 open (Q149, Q151), both unrelated. Evidence:
       audits/tiffenbergs-item-3.12-quality-pass-2026-11-30-thirtieth.txt.
       Done 2026-11-30 (thirtieth pass).
+      Quality pass thirty-first, 2026-12-01 (Cowork scheduled run, twelfth
+      pickup today). FRESH ANGLE: of the six checkers the thirtieth pass
+      left unproven by direct injection against this branch (check-editor-
+      snapshot, check-fragment-targets, check-gbp-pharmacy-first, check-
+      pharmacy-first-cost, check-service-links, check-url-scheme), two are
+      whole-repo rather than per-branch checks and two apply only to GBP
+      packs this branch does not have - leaving check-fragment-targets.js
+      and check-service-links.js as the only genuinely testable gap, both
+      covered this pass on a disposable git-archive scratch copy.
+      check-fragment-targets.js: renamed the pharmacy-first page's own
+      booking-card id from "book" to "booking" - CAUGHT on both rules
+      (broken TARGET, and the page losing its only call to action
+      entirely). Unrelated control (phone number edit) stayed clean.
+      check-service-links.js: no natural injection point exists on any of
+      the 12 Tiffenbergs pages, none of which carries an inter-page estate
+      link at all (single-site brand, same structural limit recorded for
+      other such brands). Four synthetic injections instead: an absolute
+      link to an existing KNOWN stale target correctly PASSED (absolute
+      hrefs are judged by their own stated host, so crossing estate
+      domains that way is valid, not a gap - the KNOWN entry's reference
+      count rose 1 to 2, proving it was read); the same absolute shape to
+      a real Smartts-only page also correctly PASSED for the same reason;
+      the identical target as a RELATIVE href instead was CAUGHT first
+      attempt (FAIL cross-host target), the actual fault shape the rule
+      exists for; and the exact known-bad claim text ("Support that
+      delivers results.") injected fresh onto a different Tiffenbergs page
+      was CAUGHT first attempt despite the identical wording already
+      sitting under an unrelated file's KNOWN exemption, confirming claim
+      exemptions are keyed per-file, not per-text. Unrelated control
+      (rewording a sentence) stayed clean. All four injections restored,
+      each diffed clean against its pre-edit backup. Guard coverage for
+      item 3.12 now 30 of 36, with the 6 remaining almost entirely not
+      meaningfully applicable to a single-site, no-GBP-pack branch - noted
+      as a data point for Q152 (rotation cadence), not acted on
+      autonomously. NO IN-REPO DEFECT FOUND. LIVE HALF: not attempted,
+      Claude in Chrome not connected (same as every pickup today); the
+      thirtieth pass's H1 sweep stands as the most recent live-half work.
+      Full 36-checker suite (excl. check-live-hours.js) re-run clean
+      against the tracked repo, 36/36; 35-checker suite re-run clean on
+      the scratch copy. branches.json sha256 unchanged throughout
+      (a547c26f...2360b9). QUESTIONS.json unchanged: 155 total, 6 open
+      (Q149, Q151, Q152, Q153, Q154, Q155), none touched. NO NEW QUESTION
+      RAISED. Evidence:
+      audits/tiffenbergs-item-3.12-quality-pass-2026-12-01-thirtyfirst.txt.
+      Done 2026-12-01 (thirty-first pass).
 - [x] 3.13 Clear Chemist (Liverpool): same treatment. Done 2026-08-04.
       Quality pass 2026-11-17 (run506), repo half only: full 35-checker suite clean, branches.json sha256 0385b7c2b2bca55d559903f718ad992fec40804a1f3ab1a1db8bac2ffdd527da unchanged. Fresh angle: check-weebly-furniture-freshness.js, never previously named against this item, proven by direct injection into clearchemist_aintree's phone field (caught, restored, negative control on shortCode clean). Guard coverage for 3.13 now covers all 35 non-network checkers. No in-repo defect. See audits/clear-aintree-item-3.13-quality-pass-2026-11-17.txt.
       Quality pass 2026-11-19 (run539, twenty-ninth), repo half only (live half not repeated - item 4.9 re-read clearchemist.co.uk/contact-us just one day earlier, nothing would be added): full 36-checker suite (excludes only check-live-hours.js, network-dependent) clean except the standing CH1 2AB postcode baseline; branches.json sha256 unchanged. Fresh angle: tools/check-cdn-pins.js, run individually clean against this repo before but never proven by direct injection against Clear Chemist Aintree's own pages across 28 prior passes - this session's full (non-shallow) clone let the checker's git-ref resolution actually run. Injected a mismatched/unresolvable ref (@deadbeef1234) into switch-prescriptions-clear-aintree.html's own switch.js pin - caught on both independent rules (pin-matches-generator, ref-resolves-in-git) first attempt. Restored, sha256-reconfirmed identical. Negative control (clearchemist_aintree.shortCode edited, a field this checker ignores) ran clean. Guard coverage for 3.13 now extends to all 36 non-network checkers. No in-repo defect. Step 3 answer pickup: portal feed read, newest entry still Q52 (2026-09-01), no Q139 answer. See audits/clear-aintree-item-3.13-cdn-pins-quality-pass-2026-11-19-twentyninth.txt.
