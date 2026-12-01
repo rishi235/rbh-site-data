@@ -1,0 +1,120 @@
+Item 4.2 (Cherry Lane Pharmacy, cherrylane_liverpool) - thirty-first quality pass, 2026-12-01
+Scheduled Cowork run, audit-backlog-worker.
+
+PURPOSE
+tools/check-branch-identity.js (11 rules: IDENTITY, OWNER, SCHEMANAME, AMBIGUOUS,
+SITEUNIQUE, SPLIT, DATA, OUTBOUND, SISTERLINK, SERVICELINK, SISTERLABEL) had never
+been named anywhere in item 4.2's own worklist history across the prior 30 passes,
+despite it being one of the most consequential checkers in the repo for this exact
+branch - rule 10 (SERVICELINK) was literally created on 2026-08-12 after a real
+incident on a Cherry Lane page (a Pharmacy First link repointed at Coleman and
+Leighs, the other Walton-area branch). A search of AGENT_WORKLIST.md and
+AGENT_LOG.md confirmed check-branch-identity.js had been measured as clean against
+this branch many times as a side effect of the full-suite run, but never proven by
+direct injection specifically against Cherry Lane's own pages. Guard coverage going
+into this pass: 22 of 37 checkers proven by injection against this branch (per the
+2026-11-28 pass's own count).
+
+Of the 11 rules, the ones that can fire against Cherry Lane specifically (it carries
+no sister branch - brandLabel "Cherry Lane Pharmacy" is unique in branches.json, so
+rules 4/5/6/9/11, all sister/shared-brand rules, structurally cannot fire for it):
+rule 1/2 (IDENTITY/OWNER - data-branch), rule 3 (SCHEMANAME), rule 7 (DATA, already
+true by construction), rule 8 (OUTBOUND - review link), rule 10 (SERVICELINK).
+Picked rule 10 first (the rule created because of an actual Cherry Lane incident),
+then rule 8 (OUTBOUND) while the scratch copy was already set up, since it is a
+different failure class (third-party review attribution) on the same branch.
+
+METHOD
+Isolated scratch copy via `git archive HEAD | tar -x` into /tmp/scratch42, a
+disposable native directory outside the mounted connected folder (no .git present,
+so restoration used a direct file copy/sed round-trip, not `git checkout`). The
+tracked repo at /sessions/sleepy-bold-gauss/mnt/rbh-site-data was never opened for
+writing during the injection or restoration. branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 (the standing
+anchor) reconfirmed identical in the scratch copy before any work, and in the
+tracked repo both before and after this pass.
+
+BASELINE
+Scratch copy, untouched: node tools/check-branch-identity.js -> clean, exit 0.
+177 pages matched, 177 with a module root, 177 with JSON-LD, 198 review links,
+6 branch landing links, 238 service page links, 6 sister-link labels read.
+
+TEST 1 - RULE 10 (SERVICELINK)
+Edited modules/service/pages/pharmacy-first-cherry-lane-walton.html in the scratch
+copy only: changed one condition tile's href from
+"earache-treatment-cherry-lane-walton.html" to
+"earache-treatment-coleman-leigh-walton.html" - the exact fault class the rule was
+created for (a Pharmacy First page linking to another branch's service page).
+CAUGHT immediately and only, 1 failure:
+  FAIL  modules/service/pages/pharmacy-first-cherry-lane-walton.html: links to
+  "earache-treatment-coleman-leigh-walton.html", a service page belonging to
+  colemanleigh_liverpool ("Coleman and Leighs Pharmacy"), but the page belongs to
+  cherrylane_liverpool ("Cherry Lane Pharmacy"). colemanleigh_liverpool is served
+  from www.colemanandleighspharmacy.co.uk and the link is relative, so it 404s and
+  the service route is dead.
+Correctly identified the cross-host "404/dead route" branch of the message (Cherry
+Lane and Coleman and Leighs are on different domains), as distinct from the
+same-host "silently books the wrong pharmacy" branch the rule's code also carries.
+Restored by reversing the sed edit; diff against the tracked repo's own copy of the
+file showed zero lines of difference; sha256 of the restored file
+(15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20) matched the
+tracked repo's copy exactly. Re-run: clean, exit 0, byte-identical report to the
+baseline.
+
+NEGATIVE CONTROL (for test 1)
+A cosmetic edit touching no href or JSON-LD field - appended an inert HTML comment
+immediately after the "Earache" tile heading text on the same page. Ran clean,
+exit 0, confirming the test 1 catch was a genuine hit on the link itself and not an
+artefact of editing the file at all. Restored (fallback copy, since the scratch
+extraction carries no .git for `git checkout`); diff against the tracked file
+showed zero lines of difference, sha256 reconfirmed identical.
+
+TEST 2 - RULE 8 (OUTBOUND, review link)
+Same scratch copy, same page. Changed the Google review link href from Cherry
+Lane's own "https://g.page/r/CRF-ODLpmvUAEAE/review" to Coleman and Leighs'
+"https://g.page/r/CVRiXrQr74lLEAE/review" (read directly from branches.json, not
+invented). CAUGHT immediately and only, 1 failure:
+  FAIL  modules/service/pages/pharmacy-first-cherry-lane-walton.html: publishes the
+  Google review link "https://g.page/r/CVRiXrQr74lLEAE/review", which belongs to
+  colemanleigh_liverpool ("Coleman and Leighs Pharmacy"), but the page belongs to
+  cherrylane_liverpool ("Cherry Lane Pharmacy"). A patient following it rates the
+  wrong shop, on a third-party profile neither this repo nor a repaste can move the
+  review back off
+Restored by reversing the edit; diff against the tracked repo's own copy showed
+zero lines of difference; sha256 matched exactly
+(15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20). Final clean run
+in the scratch copy: exit 0, byte-identical report to the original baseline.
+
+TRACKED REPO INTEGRITY
+`git status --porcelain -- branches.json modules core tools gbp-packs compliance`
+showed only the one standing, pre-existing untracked debris file
+(pharmacy-first-mccanns-sandringham.html.goldenbak), unrelated to this pass and not
+touched. branches.json sha256 unchanged throughout
+(a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9). Scratch
+directory deleted after use (`rm -rf /tmp/scratch42`, a native disposable path, not
+the tracked repo mount).
+
+FULL SUITE RE-RUN
+All 37 files matching tools/check-*.js, except check-live-hours.js (network-
+dependent), run individually against the tracked repo after this pass: 36/36 exit
+0, no new failure, no regression.
+
+RESULT
+NO IN-REPO DEFECT FOUND. A proof gap closed, not a live breach: check-branch-
+identity.js already protects Cherry Lane's service links and review link
+correctly; this is now proven by direct injection with negative control for the
+first time, on two of its rules. Guard coverage for item 4.2: 22 -> 24 of 37
+checkers now proven by injection against this specific pack/branch.
+
+No generator, page, pack, checker logic or branches.json content changed. No new
+question raised. QUESTIONS.json unchanged at pickup: 154 total, 5 open (Q149,
+Q151, Q152, Q153, Q154), none specific to item 4.2.
+
+FORWARD NOTE for a future pass on this item: rules 1/2 (IDENTITY/OWNER on
+data-branch) and 3 (SCHEMANAME) are the two remaining check-branch-identity.js
+rules that can fire against Cherry Lane and have still never been proven by direct
+injection against this branch specifically (rule 7/DATA is true by construction
+and not independently testable this way; rules 4/5/6/9/11 structurally cannot fire
+for a branch with no sister). check-jsonld.js already covers a related but distinct
+JSON-LD field on this branch (addressLocality, proven 2026-11-23); the JSON-LD
+"name" field itself, and the data-branch attribute, remain the gap.

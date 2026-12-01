@@ -26478,6 +26478,55 @@ raised, no status flipped): 151 total, 2 open (Q149, Q151), neither related
 to item 4.2. FOR RISHI: hirshmans-ainsdale.md still needs the identical,
 low-risk Q72 prose edit; fishlocks-ainsdale.md and cherry-lane-walton.md are
 now both done. Done 2026-11-30.
+Quality pass 2026-12-01 (thirty-first, Cowork scheduled run): rotation-pool
+pick via the item-selection method recent runs have used pending Q152 -
+every eligible item tied at last-touch 2026-11-30, tie-broken by lowest
+"quality pass" mention count; 4.2 had the fewest (30) once the seven items
+already picked by earlier runs today (6.3, 4.4, 5.3, 5.5, 5.4, 6.6, 6.1) and
+the seven standing out-of-rotation items were excluded. REPO HALF:
+branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684
+fac12360b9 unchanged from the thirtieth pass. FRESH ANGLE: a grep of this
+item's own history for every tools/check-*.js name found
+check-branch-identity.js had never been named anywhere in item 4.2's 30
+prior passes, despite owning rule 10 (SERVICELINK), the exact rule created
+on 2026-08-12 after a real Cherry Lane incident (a Pharmacy First link
+repointed at Coleman and Leighs). Guard coverage stood at 22 of 37 checkers
+proven by injection against this branch. Isolated /tmp scratch copy via
+`git archive HEAD`, tracked repo never opened for writing. TEST 1 (rule
+10/SERVICELINK): changed one condition tile href on
+pharmacy-first-cherry-lane-walton.html from
+"earache-treatment-cherry-lane-walton.html" to
+"earache-treatment-coleman-leigh-walton.html" - CAUGHT, exactly 1 failure,
+naming the exact file, the wrong branch and correctly flagging the
+cross-host 404 (Cherry Lane and Coleman and Leighs are on different
+domains). NEGATIVE CONTROL: an inert HTML comment touching no href ran
+clean. TEST 2 (rule 8/OUTBOUND): on the same page, changed the Google
+review link from Cherry Lane's own g.page id to Coleman and Leighs' real
+one (read from branches.json, not invented) - CAUGHT, exactly 1 failure,
+naming the exact wrong branch and the third-party-review-cannot-be-moved
+consequence. Both tests restored byte-for-byte (diff against the tracked
+repo's own copies showed zero lines of difference; sha256
+15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20 matched
+exactly both times). Tracked repo's branches.json sha256 reconfirmed
+unchanged throughout; `git status --porcelain` showed only the one standing
+pre-existing untracked debris file. Full 36-checker non-network suite
+(all tools/check-*.js except check-live-hours.js) re-run afterwards: 36/36
+exit 0, no regression. NO IN-REPO DEFECT - check-branch-identity.js already
+protects Cherry Lane's service links and review link correctly, now proven
+by direct injection with negative control for the first time. Guard
+coverage for item 4.2 now 24 of 37 checkers proven by injection against
+this specific pack/branch (up from 22). Live half not performed this pass
+(repo-side only). No checker logic, generator, page, pack or branches.json
+content changed; no new question raised. QUESTIONS.json unchanged at
+pickup: 154 total, 5 open (Q149, Q151, Q152, Q153, Q154), none specific to
+item 4.2. FORWARD NOTE: of check-branch-identity.js's rules that can fire
+against Cherry Lane (it has no sister branch, so rules 4/5/6/9/11 cannot
+fire for it), rules 1/2 (IDENTITY/OWNER on data-branch) and 3 (SCHEMANAME)
+remain unproven by direct injection against this branch specifically - a
+future pass could inject a wrong data-branch value or a wrong JSON-LD
+"name" on a Cherry Lane page to close that gap. Evidence:
+audits/cherry-lane-item-4.2-branch-identity-injection-2026-12-01-
+thirtyfirst.txt. Done 2026-12-01.
 - [x] 4.3 Hirshmans pack. Done 2026-08-04 (Cowork session). gbp-packs/
       hirshmans-ainsdale.md. Includes note to check the live Hirshmans GBP
       description for POM medicine names when pasting (see Q4).
