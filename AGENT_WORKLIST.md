@@ -31362,6 +31362,71 @@ Quality pass 2026-12-01 (thirty-third, unattended scheduled run): FRESH ANGLE
       directly, not inferred); `git status --porcelain -- modules core
       branches.json gbp-packs tools compliance` shows only
       gbp-packs/mccanns-aigburth.md changed.
+      Quality pass (33rd, 2026-12-01, Cowork scheduled run, quality-pass
+      fallback, tenth pickup today; AGENT_WORKLIST.md's own 3 remaining
+      lines, 5.8/6.4/6.5, all still [BLOCKED]; item selection excluded the
+      seven standing out-of-rotation items 1.1/1.4/2.2/5.6/5.7/6.7/6.8 and
+      the thirteen items already picked by earlier runs today
+      1.3/3.8/3.9/4.2/4.3/4.4/4.5/5.3/5.4/5.5/6.1/6.3/6.6; this item tied
+      4.10 at 32 "quality pass" mentions, lowest item number wins).
+      BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged (standing anchor); this branch's landing page sha256
+      1f797c1fb2446a424500ec95f1c8ff1b07ff1a670d6bbd1138ebb6838329af8d.
+      Full 35-checker non-network suite run individually against the
+      tracked repo first: 35/35 exit 0. FRESH ANGLE: the 28th pass had
+      already confirmed by direct source inspection that all ten checkers
+      genuinely reading gbp-packs/*.md are proven by injection against this
+      pack, leaving the PAGE side, not the pack side, as the only
+      untried surface. A grep of every "check-*.js" name across all 32
+      prior passes against this item found tools/check-jsonld.js never
+      once named, despite this branch owning 13 generated pages (12
+      service/switch pages plus its own branch landing page) each
+      carrying a JSON-LD block. METHOD: isolated scratch copy via
+      `git archive HEAD` then `tar -xf` into a disposable /tmp directory;
+      tracked repo never opened for writing during injection; both sha256
+      values reconfirmed identical in the scratch copy before any work.
+      check-jsonld.js baseline on the scratch copy: clean, 177 pages
+      checked, 0 failures. INJECTION: on
+      modules/branch/pages/pharmacy-mccanns-aigburth.html, changed only
+      the JSON-LD "telephone" field from this branch's own number
+      (0151 727 3185) to sister branch McCanns Chemist Sandringham's
+      (0151 727 3076), leaving the visible contact-card phone text on the
+      page untouched - CAUGHT cleanly, first attempt, exit 1, one failure
+      naming the file and both numbers. Also ran check-nap.js against the
+      same injected copy out of curiosity: it caught the same fault too
+      (it independently reads JSON-LD telephone on generated pages, not
+      only visible text as its own file header for the pack side implies)
+      - recorded here so a future pass does not assume this telephone
+      field is check-jsonld.js's alone; check-jsonld.js still adds
+      distinct coverage this item had never had tested (@type, name, url,
+      full postal address, areaServed, and the map iframe query, none of
+      which check-nap.js reads). NEGATIVE CONTROL: restored the page from
+      a pre-injection byte copy, sha256-reconfirmed identical, then added
+      an inert trailing HTML comment touching no identity field - ran
+      clean, 0 failures, confirming selectivity. Restored again from the
+      same byte copy, sha256-reconfirmed identical a second time. Full
+      35-checker suite re-run on the scratch copy after restore: 35/35
+      exit 0, no regression. Scratch directory and tarball removed after
+      use. Tracked repo confirmed untouched throughout and afterwards:
+      both sha256 values unchanged; `git status --porcelain -- modules
+      core branches.json gbp-packs tools compliance` showed only the one
+      pre-existing unrelated debris file
+      (modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak),
+      nothing touched this pass. NO IN-REPO DEFECT FOUND. Guard coverage
+      for item 4.6 now extends to check-jsonld.js on the page side (the
+      pack-side ten checkers were already exhausted as of the 28th pass).
+      LIVE HALF not run this pass (repo half only); the 2026-11-29/
+      2026-11-30 live verdicts, including open Q153, stand unrevised.
+      ANSWER PICKUP (step 3): `mcp__claude-in-chrome__list_connected_browsers`
+      returned an empty list, no connected browsers; logged as unavailable
+      per the task's own instruction, no other route attempted, no login
+      attempted. QUESTIONS.json unchanged: 154 total, 5 open (Q149, Q151,
+      Q152, Q153, Q154), none specific to this item. NO NEW QUESTION
+      RAISED. No generator, page, pack, checker or branches.json content
+      changed. Evidence recorded in this entry; no separate audits/ file
+      written this pass (the finding was negative and the method is fully
+      reproducible from the steps above). Done 2026-12-01.
 - [x] 4.7 McCanns Chemist Sandringham pack. Done 2026-08-04. Carries the
       NOTE FOR PASTING that its description replaces the faulty live
       Hirshmans-copied text naming two POMs (Q4) in full.
