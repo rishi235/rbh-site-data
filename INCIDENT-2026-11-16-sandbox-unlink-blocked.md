@@ -900,3 +900,44 @@ not be removed on exit for the same structural reason; left in place with
 its own correct timestamp (2026-12-01T17:12:45Z) rather than force-removed,
 per the standing fallback, so the next session's 45-minute staleness check
 reads it accurately.
+
+## Recovery, 2026-12-01 ~18:15 UTC (same session that recorded the 17:14 recurrence above)
+
+Same structural fault reproduced a fourth time via this session's own Cowork
+sandbox bash tool (dreamy-gifted-mccarthy mount) - confirmed by the same two
+probes as the 17:14 entry (m -f on a brand-new touched file, git add -n .
+triggering an unlink failure on its own freshly-created .git/index.lock) -
+before this run discovered and used a different tool in the same session:
+mcp__Windows-MCP__PowerShell, which operates directly on the real
+C:\Dev\rbh-site-data checkout on ProDeskAi with no sandbox bridge in the
+path. Remove-Item .git\index.lock, .git\HEAD.lock and a stray mangled
+probe directory all succeeded immediately with no error via this route,
+where every unlink via the sandbox bash tool had failed identically.
+
+This unblocked git entirely for the rest of the run: the previous session's
+real, completed item 4.15 work (left stranded uncommitted at 17:14 per the
+entry above) was committed (97b63e) and pushed cleanly via PowerShell,
+and this session's own item 6.2 quality-pass work was added, committed and
+pushed the same way. .agent-lock was also deleted cleanly on exit via
+Remove-Item - the first time in this incident's recorded history that a
+run actually removed it rather than overwriting it in place.
+
+This does not mean the Cowork sandbox-to-mount bridge's unlink bug is fixed;
+it reproduced identically a fourth time in this very session, on the same
+mount, during the same run, confirming it is still a structural property of
+that bridge specifically, not of the branch, the repo, the credential, or
+even this particular session's overall capability. What changed is that this
+run happened to have mcp__Windows-MCP__PowerShell available as a tool and
+tried it before giving up, consistent with the standing recommendation above
+(point 3) that native Windows/PowerShell access was always the fix, not a
+sandbox-side workaround. Future scheduled firings of this task should check,
+early, whether a native Windows PowerShell or filesystem tool is available in
+the session (this one happened to be mcp__Windows-MCP__PowerShell plus
+mcp__Windows-MCP__FileSystem, both listed as deferred tools and loadable via
+ToolSearch) and route git and file writes through it instead of the sandbox
+bash bridge, rather than repeating the confirm-and-stop or rename-and-leave
+patterns this file has documented at length. The plaintext GitHub personal
+access token flagged since the Tenth follow-up was not re-inspected this run
+(now reachable and rotatable via the working PowerShell session, but outside
+this run's scope); the standing ask to rotate it and move to a credential
+helper still stands.
