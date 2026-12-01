@@ -1,0 +1,127 @@
+Item 3.6 (McCanns Chemist, Aigburth and Sandringham) quality pass, 2026-12-01
+(thirty-ninth pass on this item). Unattended Cowork scheduled run,
+audit-backlog-worker, session mount /sessions/epic-nice-meitner/mnt/rbh-site-data.
+
+SELECTION: worklist exhausted (44/47 checked, 3 permanently [BLOCKED]:
+5.8/Q16, 6.4/Q60, 6.5/Q60). Quality-pass fallback. Rotation pool re-derived
+from AGENT_WORKLIST.md's own dated lines: out-of-rotation items
+(1.1,1.4,2.2,5.6,5.7,6.7,6.8) and the seventeen items already picked by
+earlier runs today (1.3,3.8,3.9,4.2,4.3,4.4,4.5,4.6,4.10,5.3,5.4,5.5,6.1,
+6.3,6.6,3.12,4.12) excluded. 23 items tied stalest at 2026-11-30; lowest
+"quality pass" mention count tied at 34 between 3.6, 4.7, 4.9, 4.11, 4.13;
+lowest item number wins the tie: 3.6.
+
+BASELINE:
+- branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  (unchanged from the 2026-11-30 pass's recorded value).
+- All 37 tools/check-*.js exit 0 (37/37 clean).
+- All generators re-run (build-branch-landing-pages, build-contraception-pages,
+  build-service-pages, build-switch-pages, build-travel-clinic-pages,
+  build-weight-loss-pages). All 28 modules/**/*mccanns* files (excluding the
+  standing .goldenbak debris) sha256-compared before and after: byte-identical,
+  zero diff.
+
+INFRASTRUCTURE SIDE-EFFECT NOTED (not an item 3.6 finding, but found while
+running the standard baseline regeneration step, and directly relevant to
+the already-open Q154): running build-service-pages.js and
+build-contraception-pages.js in this Linux-mounted sandbox recreated the
+phantom "C:/Users/rishi/OneDrive - RB Healthcare Ltd/Downloads/cowork/..."
+directory tree at the repo root that Q154 describes. This is not leftover
+debris from a single past session - both generators hardcode an absolute
+Windows path as a convenience-copy destination with no OS check, so EVERY
+run of these two generators in a non-Windows environment reproduces the
+same phantom tree. Confirmed by timestamp: CONTRACEPTION_SEO.md under that
+path now carries this run's mtime. The path is already covered by
+.gitignore (/C:/), so nothing was or could be committed. No file under
+that path was read, modified or deleted this run beyond the generators'
+own normal write. Added as a dated addendum to Q154 in QUESTIONS.json
+(not actioned - Q154's own options are about retention/deletion of
+existing content, and changing generator behaviour is a separate decision
+outside this quality pass's scope).
+
+FRESH LIVE-READ ANGLE (direct read-only HTTP GET via curl, no Chrome
+connected this run - list_connected_browsers / tabs_context_mcp both
+returned "not connected"; same conduct as the 2026-11-28 and 2026-11-30
+passes on this item): re-read all 11 generated Sandringham-family pages
+live on https://www.mccannspharmacy.co.uk/, checking <title>, <h1> and
+meta description together for the first time (prior passes on this item
+checked H1 only, or checked body copy/hero text only).
+
+sore-throat-treatment-mccanns-sandringham.html: the one Sandringham page
+never read live for the 5.7/Q15 retitle check across any of the 38 prior
+passes (the 2026-11-28 pass read the AIGBURTH sore-throat page, not this
+one; the 2026-11-30 sweep covered 9 other Sandringham pages but not this
+one). Confirmed: still reads "Sandringham" live in both <title> and <h1>,
+same unretitled state as the other 9 already logged. Corrects the running
+total from "9 of 11" to "10 of 11" pages with page-body/H1 still stale.
+
+GENUINE NEW FINDING: the two pages previously logged as "confirmed
+retitled" (pharmacy-first-mccanns-sandringham.html on 2026-11-23, and
+switch-prescriptions-mccanns-sandringham.html) are only HALF retitled live.
+Their <h1> does read "St Michael's" (matching the repo's generated output
+and SEO.md paste sheet), but their <title> tag and meta description both
+still read "Sandringham":
+
+  pharmacy-first-mccanns-sandringham.html
+    live <title>:  "Pharmacy First at McCanns Chemist, Sandringham - MCCANNS PHARMACY"
+    live <h1>:     "Pharmacy First at McCanns Chemist in St Michael's"
+    live meta description: "...McCanns Chemist in Sandringham. Free NHS treatment..."
+    repo SEO.md Page Title:       "Pharmacy First at McCanns Chemist, St Michael's"
+    repo SEO.md Page Description: "...McCanns Chemist in St Michael's. Free NHS..."
+
+  switch-prescriptions-mccanns-sandringham.html
+    live <title>:  "Switch Your Prescriptions - McCanns Chemist Sandringham - MCCANNS PHARMACY"
+    live <h1>:     "Switch your prescriptions to McCanns Chemist in St Michael's in under 30 seconds"
+    live meta description: "...McCanns Chemist in Sandringham in under 30 seconds. Local NHS
+      pharmacy -- we contact your GP and handle everything." (also still the
+      PRE-Q49 unhedged wording, not the Q49-hedged string confirmed live in
+      the page BODY hero-proof text on the 2026-11-24 pass - the hero-proof
+      fix reached the page body but not this separate SEO description field)
+    repo SEO.md Page Description: "...McCanns Chemist in St Michael's in under
+      30 seconds. Local NHS pharmacy. We contact your GP where needed and do
+      what we can."
+
+Per CLAUDE.md's own framing ("the title and description that reach Google
+are the ones a human types into Weebly > Pages > SEO Settings... not the
+page body"), the SEO title/description fields are the MORE search-relevant
+fields, not less, so this is a materially larger finding than "H1 not yet
+repasted": the Weebly SEO Settings panel for these two pages has never been
+touched since before both the 5.7/Q15 retitle and (for the switch page)
+before the Q49 wording fix, even though their page BODY was repasted at
+some point to pick up the retitled H1 and hero text.
+
+Revised full scope for the next Weebly session covering this branch's
+11 Sandringham-family pages: ALL 11 need their Weebly SEO title and
+description fields repasted from modules/service/pages/SEO.md and
+modules/switch/pages/SEO.md respectively; 10 of 11 also need their page
+body repasted for the H1; only pharmacy-first and switch have had the body
+repasted so far.
+
+NO IN-REPO DEFECT FOUND. Every repo-side artifact (generator output, SEO.md
+paste sheets, branches.json) is internally consistent and correct; the gap
+is entirely in what has and has not yet been pasted into Weebly. No
+generator, page, pack, checker or branches.json content changed.
+
+Answer pickup (step 3): mcp__claude-in-chrome__tabs_context_mcp returned
+"Claude in Chrome is not connected" - logged as unavailable, no alternative
+route attempted, no login attempted. QUESTIONS.json read directly: 155
+total, 6 open (Q149, Q151, Q152, Q153, Q154, Q155), unchanged.
+
+Autonomous window (step 4): grepped the top of AGENT_LOG.md for a
+"Standing authorisation - autonomous window" heading - none present.
+Normal rules applied.
+
+Git/push: committed locally on agents/audit-backlog. No credential found
+in this checkout (git remote -v shows a bare https URL with no embedded
+token on either origin or origin-https; no credential.helper, no
+.git-credentials, no gh CLI, no token in env) - same gap already tracked
+as Q155, not re-raised as a new question. tools/build-audit-status.js
+attempted; expected to fail the same way for the same reason.
+
+Sandbox note: .git/HEAD.lock and .git/index.lock were found present at
+various points this run (consistent with the standing
+INCIDENT-2026-11-16-sandbox-unlink-blocked.md pattern - this mount's
+unlink syscall is blocked, rename is not). Moved out of the way with mv
+into .git-lock-debris-quarantine-local-only/ rather than rm, per that
+incident file's documented workaround. Did not block any git read
+operation; git status and git log worked throughout.

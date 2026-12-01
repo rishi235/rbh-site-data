@@ -12736,6 +12736,64 @@ audits/mccanns-item-3.6-retitle-rollout-check-2026-11-30.txt. Rotation pool
 for the next run: 3.6 now carries a 2026-11-30 entry, so the next run
 should re-derive the pool from scratch (3.7-3.13, 4.1-4.5 are the
 remaining items still dated 2026-11-28).
+Quality pass 2026-12-01 (Cowork scheduled run, thirty-ninth). No pickable
+worklist item (all 3 remaining lines still [BLOCKED]: 5.8/Q16, 6.4/Q60,
+6.5/Q60), so took the quality-pass fallback. Rotation pool re-derived from
+AGENT_WORKLIST.md's own dated lines: out-of-rotation items
+(1.1/1.4/2.2/5.6/5.7/6.7/6.8) and the seventeen items already picked by
+earlier runs today (1.3, 3.8, 3.9, 4.2, 4.3, 4.4, 4.5, 4.6, 4.10, 5.3, 5.4,
+5.5, 6.1, 6.3, 6.6, 3.12, 4.12) excluded; 23 remaining eligible items all
+tied stalest at 2026-11-30, lowest "quality pass" mention count tied at 34
+between 3.6/4.7/4.9/4.11/4.13; 3.6 wins the lowest-item-number tiebreak.
+BASELINE: branches.json sha256 a547c26f...360b9 unchanged; 37/37 checkers
+exit 0; all six generators re-run, all 28 modules/**/*mccanns* files
+(excluding the standing .goldenbak debris) sha256-compared before and
+after regeneration - byte-identical, zero diff. FRESH ANGLE: no Claude in
+Chrome connected this run, so the live half used direct read-only HTTP GET
+(curl) as on the 2026-11-28/2026-11-30 passes. Read
+sore-throat-treatment-mccanns-sandringham.html live for the first time
+across all 39 passes of this item (the 2026-11-28 pass read the Aigburth
+version of this page, not Sandringham's) - still unretitled, same as the
+other 9 already logged, correcting the running total to 10 of 11
+Sandringham pages still stale on page body/H1. GENUINE NEW FINDING: the
+two pages previously logged as "confirmed retitled"
+(pharmacy-first-mccanns-sandringham.html and
+switch-prescriptions-mccanns-sandringham.html) turn out to be only
+half-repasted live - their H1 does read "St Michael's" but their <title>
+tag and meta description both still read "Sandringham", and the switch
+page's live meta description additionally still carries the pre-Q49
+unhedged "we contact your GP and handle everything" wording, distinct from
+the Q49-hedged string already confirmed live in that page's BODY hero-proof
+text on 2026-11-24. The repo's own SEO.md paste sheets for both pages
+already carry the correct St Michael's / Q49-hedged wording, so this is a
+live-paste-lag in the separate Weebly SEO Settings fields, not an in-repo
+defect. Revised scope for the next Weebly session: all 11 Sandringham-family
+pages need their SEO title and description fields repasted from
+modules/service/pages/SEO.md and modules/switch/pages/SEO.md; 10 of 11 also
+need the page body repasted for the H1 (only pharmacy-first and switch have
+had the body done so far). INFRASTRUCTURE SIDE-EFFECT NOTED (not an item
+3.6 finding; found during the standard generator-rebuild baseline step):
+running build-service-pages.js and build-contraception-pages.js in this
+Linux-mounted sandbox recreates the phantom "C:/Users/rishi/OneDrive..."
+directory tree Q154 already describes - confirmed this is not one-off
+debris but an actively-reproducing side effect of both generators hardcoding
+an absolute Windows path with no OS check, so it will recreate itself on
+every future run that does this baseline step in a non-Windows session.
+Already gitignored (/C:/), nothing committed. Added as a dated addendum to
+Q154; not actioned, since Q154's own options are about retention of
+existing content and changing generator behaviour is a separate decision.
+NO IN-REPO DEFECT FOUND; no generator, page, pack, checker or
+branches.json content changed. Answer pickup (step 3): no browser
+connected (Claude in Chrome not reachable), logged as unavailable, no
+alternative route tried. QUESTIONS.json re-read directly: 155 total, 6
+open (Q149, Q151, Q152, Q153, Q154, Q155), all unchanged - no answer found
+for any. No "Standing authorisation - autonomous window" section present
+at the top of AGENT_LOG.md at pickup, step 4 did not apply. NO NEW
+QUESTION RAISED - both findings are scope/root-cause information for
+already-open items (the 5.7/Q15 repaste queue and Q154), not fresh
+decisions. git push to origin/agents/audit-backlog: no credential found in
+this checkout (same gap as Q155, not re-raised). Full detail in
+audits/mccanns-item-3.6-seo-title-gap-2026-12-01.txt.
 - [x] 3.7 Smartts Chemist (Bootle): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches. Quality pass 2026-08-13. Done 2026-08-14.
 Quality pass 2026-08-11: all 12 Smartts pages re-read from source and clean.
