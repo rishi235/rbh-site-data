@@ -36611,6 +36611,58 @@ directly rather than re-deriving the same facts by hand.
       audits/smartts-bootle-item-4.10-quality-pass-2026-11-30-thirtieth.txt.
       NO IN-REPO DEFECT FOUND, NO GENERATOR/PAGE/PACK/CHECKER/BRANCHES.JSON
       CONTENT CHANGED, NO NEW QUESTION RAISED. Done 2026-11-30.
+      Quality pass 2026-12-01 (thirty-first): FRESH ANGLE -
+      tools/check-branch-identity.js had never been mentioned for this item across
+      30 prior passes, despite Smartts Bootle owning 12 generated pages each
+      carrying a data-branch attribute, a JSON-LD identity block, and (on several) a
+      Google review link. BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 (standing
+      anchor) unchanged; full 36-checker non-network suite run individually against
+      the tracked repo beforehand: 36/36 exit 0. METHOD: isolated scratch copy via
+      git archive HEAD then tar -x into a disposable /tmp directory; tracked repo
+      never opened for writing during injection or restoration; branches.json and
+      both target files' sha256 reconfirmed identical in the scratch copy before any
+      work and in the tracked repo both before and after. Smartts Bootle carries no
+      sister brand (brandLabel equals branchName), so rules 4/5/6/9/11 do not apply;
+      rules 8 and 10 were picked, the same pair already proven against Cherry Lane
+      (item 4.2) on 2026-11-24. TEST 1 (RULE 10, SERVICELINK): on
+      pharmacy-first-smartts-bootle.html's own UTI condition tile, changed the href
+      from uti-treatment-smartts-bootle.html to
+      uti-treatment-sk-chemists-bootle.html (same town, wrong brand/domain) -
+      CAUGHT, exactly 1 failure, naming both branches and the cross-domain 404
+      consequence. Restored by byte copy, sha256 reconfirmed identical. NEGATIVE
+      CONTROL: an inert trailing HTML comment (file hash genuinely changed) ran
+      clean, confirming the catch was genuine. Restored again, sha256 reconfirmed
+      identical. TEST 2 (RULE 8, OUTBOUND): on
+      switch-prescriptions-smartts-bootle.html's google-review-card button, swapped
+      Smartts' own Google review link for SK Chemists Bootle's real one (read from
+      branches.json) - CAUGHT, exactly 1 failure, naming both branches and the
+      irreversible third-party-review consequence. Restored by byte copy, sha256
+      reconfirmed identical. NEGATIVE CONTROL: an inert trailing HTML comment ran
+      clean, confirming the catch was genuine. Restored again, sha256 reconfirmed
+      identical. Full 36-checker suite re-run on the scratch copy afterwards: 35/36
+      exit 0, check-cdn-pins.js FAILs on the documented, unrelated
+      .git-less-scratch-copy artefact every prior pass using this method has
+      recorded - not a regression. Tracked repo confirmed untouched throughout: git
+      status --porcelain -- modules core branches.json tools gbp-packs compliance
+      showed only the same pre-existing unrelated untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris already on record.
+      Full 36-checker suite re-run directly against the tracked repo afterwards:
+      36/36 exit 0, no regression. Scratch directory and tarball deleted after use.
+      NO IN-REPO DEFECT FOUND - check-branch-identity.js already protects this
+      branch's own service-link routing (rule 10) and its Google review link (rule
+      8), now proven by direct injection with negative control for the first time
+      against this specific branch. Guard coverage for item 4.10 now extends to
+      check-branch-identity.js. Rules 1/2/3 (IDENTITY/OWNER/SCHEMANAME) remain the
+      one forward note still untested by injection against this branch. No
+      generator, page, pack, checker logic or branches.json content changed. LIVE
+      HALF not attempted this pass - Claude in Chrome not connected this session,
+      checked once at step 3 per the task's own instruction not to try any other
+      route; no change to any standing live finding for this branch, the family-A
+      brand-suffix drift recorded on the 2026-11-30 pass stands unrevised. Full
+      detail in
+      audits/smartts-bootle-item-4.10-branch-identity-injection-2026-12-01.txt. NO
+      NEW QUESTION RAISED. Done 2026-12-01.
 - [x] 4.11 SK Chemists Bootle pack. Done 2026-08-04. Wording deliberately
       distinct from Smartts so the two Bootle profiles do not duplicate.
       Quality pass 2026-08-10: the pack verified fact by fact against

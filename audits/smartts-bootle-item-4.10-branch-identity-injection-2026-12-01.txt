@@ -1,0 +1,118 @@
+item 4.10 (Smartts Chemist Bootle) - branch-identity injection test, 2026-12-01
+================================================================================
+
+Purpose
+-------
+Thirty prior quality passes on this item had never once named
+tools/check-branch-identity.js, despite Smartts Bootle owning 12 generated
+pages (pharmacy-first, the six Pharmacy First condition pages, uti-treatment,
+contraception, travel-clinic, weight-loss-clinic, and the switch page), each
+carrying a data-branch attribute, a JSON-LD identity block, and (on several)
+a Google review link - exactly the fields check-branch-identity.js exists to
+guard. This pass closes that gap by direct injection with negative control.
+
+Baseline
+--------
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(standing anchor, unchanged throughout)
+pharmacy-first-smartts-bootle.html sha256: ab76c6185f4a8d0021d10a637108d1b26dc828acebda336366df3d508096ea76
+switch-prescriptions-smartts-bootle.html sha256: e85658172c3e74b9ff35e73f4e80db3ca95d52ba5708b867db0b3a1319ba040d
+Full 36-checker non-network suite (all tools/check-*.js except
+check-live-hours.js) run individually against the tracked repo beforehand:
+36/36 exit 0.
+
+Method
+------
+Isolated scratch copy via `git archive HEAD -o repo.tar` then `tar -xf` into
+a disposable /tmp directory, separate from the tracked checkout. Tracked
+repo never opened for writing during injection or restoration. branches.json
+and both target files' sha256 reconfirmed identical in the scratch copy
+before any work, and in the tracked repo both before and after the whole
+test.
+
+Smartts Bootle carries no sister brand (brandLabel equals branchName), so
+rules 4/5/6/9/11 of check-branch-identity.js (sister-branch-specific) cannot
+fire against it. Rules 8 (OUTBOUND) and 10 (SERVICELINK) can, and were the
+two picked for this pass, following the same pattern already proven against
+Cherry Lane (item 4.2, also brand==branchName, no sister) on 2026-11-24.
+
+TEST 1 - RULE 10 (SERVICELINK)
+-------------------------------
+File: modules/service/pages/pharmacy-first-smartts-bootle.html
+Change: the UTI condition tile's href, from
+  uti-treatment-smartts-bootle.html
+to
+  uti-treatment-sk-chemists-bootle.html
+(same town - Bootle - but SK Chemists Bootle is a different brand on a
+different domain, www.skchemist.co.uk vs www.smarttschemist.co.uk)
+
+Result: CAUGHT, first attempt, exactly 1 failure:
+  FAIL  modules/service/pages/pharmacy-first-smartts-bootle.html: links to
+  "uti-treatment-sk-chemists-bootle.html", a service page belonging to
+  skchemists_bootle ("SK Chemists"), but the page belongs to smartts_bootle
+  ("Smartts Chemist"). skchemists_bootle is served from www.skchemist.co.uk
+  and the link is relative, so it 404s and the service route is dead.
+
+Restore: byte copy from pre-injection original; sha256 reconfirmed identical
+(ab76c618...). Re-ran check-branch-identity.js: clean, exit 0.
+
+Negative control: appended an inert trailing HTML comment (file hash
+genuinely changed, no href or identity field touched). Re-ran
+check-branch-identity.js: clean, exit 0 - confirms the catch above was a
+genuine content check, not an artefact of touching the file at all.
+Restored again; sha256 reconfirmed identical.
+
+TEST 2 - RULE 8 (OUTBOUND)
+----------------------------
+File: modules/switch/pages/switch-prescriptions-smartts-bootle.html
+Change: the google-review-card button's href, from Smartts Bootle's own
+Google review link (https://g.page/r/CVzJUbDqQwReEBM/review) to SK Chemists
+Bootle's real one (https://g.page/r/CeAIYeqSjIYBEAE/review, read directly
+from branches.json, not invented).
+
+Result: CAUGHT, first attempt, exactly 1 failure:
+  FAIL  modules/switch/pages/switch-prescriptions-smartts-bootle.html:
+  publishes the Google review link "https://g.page/r/CeAIYeqSjIYBEAE/review",
+  which belongs to skchemists_bootle ("SK Chemists"), but the page belongs to
+  smartts_bootle ("Smartts Chemist"). A patient following it rates the wrong
+  shop, on a third-party profile neither this repo nor a repaste can move the
+  review back off
+
+Restore: byte copy from pre-injection original; sha256 reconfirmed identical
+(e8565817...). Re-ran check-branch-identity.js: clean, exit 0.
+
+Negative control: appended an inert trailing HTML comment (file hash
+genuinely changed, no href or identity field touched). Re-ran
+check-branch-identity.js: clean, exit 0. Restored again; sha256 reconfirmed
+identical.
+
+Full-suite re-verification
+---------------------------
+Scratch copy, after both restores: 35/36 exit 0. The one failure,
+check-cdn-pins.js, is the documented .git-less-scratch-copy artefact every
+prior pass using this method has recorded (the checker's ref-resolve checks
+need a .git directory, which `tar -x` from `git archive` does not produce) -
+not a regression.
+
+Tracked repo, throughout and afterwards: `git status --porcelain -- modules
+core branches.json tools gbp-packs compliance` showed only the pre-existing,
+unrelated untracked modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris already on record from earlier sessions - nothing from this pass.
+branches.json sha256 unchanged (a547c26f...). Full 36-checker suite re-run
+directly against the tracked repo afterwards: 36/36 exit 0, no regression.
+Scratch directory and tarball deleted after use.
+
+Conclusion
+----------
+NO IN-REPO DEFECT FOUND. check-branch-identity.js already protects Smartts
+Bootle's own service-link routing (rule 10) and its Google review link
+(rule 8), now proven by direct injection with negative control for the
+first time against this specific branch. Guard coverage for item 4.10 now
+extends to check-branch-identity.js rules 8 and 10. Rules 1/2/3
+(IDENTITY/OWNER/SCHEMANAME) remain the forward note: they can still fire
+against a brand==branchName branch like this one (a page losing its
+data-branch entirely, or carrying some other branch's name outright), and
+have not yet been proven by injection against Smartts Bootle specifically.
+
+No generator, page, pack, checker logic, or branches.json content was
+changed. No new question raised.
