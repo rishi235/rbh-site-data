@@ -149,3 +149,27 @@ archive/
 /_delete_test_tmp.txt
 /_delete_test_tmp2.txt
 /_rmtest.txt
+
+# Found on item 5.2's quality pass, 2026-12-01: a git worktree
+# (.claude/worktrees/<name>/), checked out to its own branch by a concurrent
+# session using the superpowers:using-git-worktrees convention, was nested
+# inside this working copy. It carries its own copies of AGENT_LOG.md,
+# AGENT_WORKLIST.md and tools/check-postcodes.js, frozen at whatever commit
+# it branched from. That worktree is excluded from `git status`/`git
+# ls-files` by a /.claude/worktrees/ entry in .git/info/exclude, which is
+# local to this one checkout and never committed, so check-postcodes.js's
+# own .gitignore-derived debris filter (isDebris(), which deliberately reads
+# only .gitignore, not .git/info/exclude - see the long comment above it)
+# could not see the exclusion and read the nested worktree's stale file
+# copies as if they were live repo content: 5 UNKNOWN/MISATTRIB failures,
+# including the historical CH49 1SX example (narrative-exempt in THIS
+# checkout's own tracked files, but not inside a frozen worktree snapshot
+# that predates some other change) and a MISATTRIB on a stale AGENT_LOG.md
+# line. No real defect - nothing in the actual tracked repo changed. Adding
+# the pattern here, committed, is the fix the checker's own comment on its
+# gitignore-derived skip list calls for ("a genuinely new debris shape is
+# NOT in .gitignore yet... the correct prompt to add it there"), and unlike
+# .git/info/exclude this travels with every clone, so the same false
+# failure cannot recur on another machine or sandbox mount that creates a
+# worktree the same way.
+/.claude/worktrees/

@@ -50630,6 +50630,39 @@ audits/item-5.1-seo-lengths-injection-2026-11-30-thirtyfourth.txt.
       named against this item. NO NEW QUESTION RAISED. Evidence:
       audits/check-url-scheme-item-5.2-quality-pass-2026-11-30-thirtyfirst.txt.
       Done 2026-11-30 (thirty-first pass).
+      Quality pass 2026-12-01 (thirty-second, unattended scheduled run,
+      worked directly on the real host via Windows-MCP PowerShell rather
+      than a Cowork sandbox mount). BASELINE: branches.json sha256
+      a547c26f...2360b9 unchanged. Since the thirty-first pass left no
+      genuinely-in-scope checker against this item untested, ran the full
+      non-network checker suite as this pass's own fresh angle instead of a
+      single injection. ONE REAL DEFECT FOUND AND FIXED: check-postcodes.js
+      failed with 5 UNKNOWN/MISATTRIB findings, all against files under
+      .claude/worktrees/cool-pasteur-0878ab/ - a git worktree checked out
+      to its own branch by an unrelated concurrent session on this host
+      (last touched two minutes before this run started; not created or
+      touched by this run). That worktree carries frozen copies of
+      AGENT_LOG.md, AGENT_WORKLIST.md and tools/check-postcodes.js, and is
+      excluded from git status only via .git/info/exclude, a local,
+      uncommitted file the checker's own gitignore-derived debris filter
+      does not read (it deliberately reads only the committed .gitignore).
+      So the checker read a stale worktree snapshot as live repo content,
+      including the historical CH49 1SX NARRATIVE_POSTCODES example. No
+      actual repo content was wrong. FIX: added /.claude/worktrees/ to the
+      committed .gitignore with an explanatory comment, per the checker's
+      own stated remedy for a new debris shape. Did not touch
+      .git/info/exclude, the worktree, or its branch. VERIFICATION:
+      check-postcodes.js re-run clean (0 failures, 3 pre-existing warnings);
+      full 36-checker suite re-run 36/36 exit 0; branches.json sha256
+      reconfirmed unchanged; git status showed only .gitignore modified
+      plus the standing untracked .goldenbak debris. LIVE HALF: Claude in
+      Chrome unreachable (checked at the scheduled worker's own
+      answer-pickup step); used a direct read-only HEAD request instead
+      against all six of this item's branch landing URLs - all six still
+      404, unchanged since 2026-08-10/11; Q35 stands unclaimed, not
+      re-claimed as new. NO NEW QUESTION RAISED. Evidence:
+      audits/item-5.2-quality-pass-2026-12-01-thirtysecond.txt.
+      Done 2026-12-01 (thirty-second pass).
 - [x] 5.3 Q8 repoint the 11 Post A Pharmacy First links in the GBP
       packs, and paste those pages to Weebly in the same run.
       Done 2026-11-16/17 in a supervised session: all 11 generated Pharmacy

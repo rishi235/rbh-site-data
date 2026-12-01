@@ -1,0 +1,91 @@
+Item 5.2 quality pass, 2026-12-01 (thirty-second pass, Cowork scheduled run,
+audit-backlog-worker, worked directly against C:\Dev\rbh-site-data via
+Windows-MCP PowerShell on the real ProDeskAi host).
+
+ROTATION PICK: lowest "quality pass" mention count among the 18 eligible
+items not yet picked today (of a 40-item in-rotation pool). Counted by
+splitting AGENT_WORKLIST.md into its 50 top-level item blocks by line number
+and counting case-insensitive "quality pass" occurrences in each block's own
+text. 5.2 won outright at 35 (next-lowest 2.3/4.15/6.2 at 36).
+
+BASELINE: branches.json sha256
+A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9 confirmed
+matching the standing anchor, unchanged throughout this pass.
+
+FRESH ANGLE: the thirty-first pass (2026-11-30) left no genuinely-in-scope
+checker against this item untested by direct injection (37 named,
+check-booking-routes.js confirmed correctly out of scope). So this pass ran
+the full non-network checker suite as its baseline rather than a single
+injection, and check-postcodes.js failed:
+
+  UNKNOWN  .claude/worktrees/cool-pasteur-0878ab/AGENT_LOG.md: postcode
+           CH49 1SX is in no branches.json entry
+  MISATTRIB .claude/worktrees/cool-pasteur-0878ab/AGENT_LOG.md:467: line
+           names Hirshmans Chemist (PR8 3HW) but carries PR8 3HN
+           (fishlocks_ainsdale)
+  UNKNOWN  .claude/worktrees/cool-pasteur-0878ab/AGENT_WORKLIST.md,
+           status/index.html, tools/check-postcodes.js: same CH49 1SX
+
+ROOT CAUSE: a git worktree, `.claude/worktrees/cool-pasteur-0878ab/`,
+checked out to branch `claude/cool-pasteur-0878ab` (confirmed via
+`git worktree list`; last touched 2026-12-01T16:10:52, two minutes before
+this run started - evidently a concurrent, unrelated session on this same
+host, not created by this run and not touched by it). It carries its own
+frozen copies of AGENT_LOG.md, AGENT_WORKLIST.md, status/index.html and
+tools/check-postcodes.js from whatever commit it branched from. That
+worktree is excluded from `git status`/`git ls-files` by a
+`.claude/worktrees/` line in `.git/info/exclude` - confirmed by
+`git check-ignore -v`, which named that exact file and line - but
+`.git/info/exclude` is local to this one checkout and was never committed,
+and check-postcodes.js's own gitignore-derived debris filter (isDebris())
+deliberately reads only the committed `.gitignore`, not `.git/info/exclude`
+(see the long comment above GITIGNORE_LINES in the checker itself). So the
+exclusion was invisible to the checker, which read the nested worktree's
+stale snapshot as if it were live repo content.
+
+Not a live breach: nothing in the actual tracked repo was wrong. The
+checker was reading a frozen copy of this repo's own history (including the
+CH49 1SX historical example this repo's own NARRATIVE_POSTCODES list quotes
+deliberately) from inside a nested, separately-versioned checkout, exactly
+the "a checker was reading, and what it read did not mean what the rule
+assumed" shape CLAUDE.md records for the map-iframe and phone-number
+findings.
+
+FIX: added `/.claude/worktrees/` to the committed `.gitignore`, with a
+comment explaining why, following the checker's own stated remedy ("a
+genuinely new debris shape is NOT in .gitignore yet... the correct prompt to
+add it there rather than to this checker"). Did not touch
+`.git/info/exclude`, the worktree itself, or branch `claude/cool-pasteur-
+0878ab` - that worktree belongs to a concurrent session and this run has no
+business reading or writing inside it beyond the read-only scan the checker
+already did.
+
+VERIFICATION: node tools/check-postcodes.js re-run after the fix: 0 failures,
+3 warnings (all three pre-existing and already documented - gbp-packs/
+TEMPLATE.md and modules/branch/pages/INDEX.md and SEO.md, UNOWNED because
+they are multi-branch files, not a new finding). Full checker suite re-run
+(36 checkers, excl. check-live-hours.js): 36/36 exit 0. branches.json sha256
+reconfirmed unchanged. git status --porcelain showed only .gitignore
+modified and the pre-existing untracked pharmacy-first-mccanns-sandringham.
+html.goldenbak debris.
+
+LIVE HALF: Claude in Chrome unreachable (checked at the scheduled worker's
+own answer-pickup step: "Claude in Chrome is not connected"). Used a direct
+read-only HEAD request instead (Invoke-WebRequest, same read-only-audit
+User-Agent convention as tools/sweep-broken-links.js) against all six of
+this item's own branch landing URLs:
+
+  https://www.mccannspharmacy.co.uk/pharmacy-mccanns-aigburth.html       404
+  https://www.mccannspharmacy.co.uk/pharmacy-mccanns-sandringham.html    404
+  https://www.scorah-chemists.co.uk/pharmacy-scorah-bramhall.html        404
+  https://www.scorah-chemists.co.uk/pharmacy-scorah-hazel-grove.html     404
+  https://www.fishlockpharmacy.co.uk/pharmacy-fishlocks-ainsdale.html    404
+  https://www.fishlockpharmacy.co.uk/pharmacy-fishlocks-eccleston.html   404
+
+Unchanged since 2026-08-10/11; Q35 stands unclaimed, not re-claimed as new.
+
+RESULT: one real, genuinely new, in-repo-fixable finding (the gitignore gap,
+fixed) distinct from the checker-coverage work this item's prior 31 passes
+already completed. No change to branches.json, any generator, page, pack or
+checker RULE logic - only .gitignore gained a new committed pattern. No new
+question raised. Item 5.2 stays [x] (quality pass, not a state change).
