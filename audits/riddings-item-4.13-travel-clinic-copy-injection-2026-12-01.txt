@@ -1,0 +1,77 @@
+Item 4.13 (Riddings Pharmacy, Timperley) - 36th quality pass, 2026-12-01
+Fresh angle: tools/check-travel-clinic-copy.js, never previously named against this item.
+
+BASELINE
+- branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 (unchanged, matches every prior pass)
+- gbp-packs/riddings-timperley.md sha256: 8cc587968d3f6b83a3509aa27151c7dc30172b626b9d0fed824630a775917c04
+- Full 35-checker non-network suite (excl. check-cdn-pins.js, check-live-hours.js) run individually
+  against the TRACKED repo first: 0 failures.
+
+METHOD
+Disposable scratch copy made with git archive HEAD | tar -x into the outputs mount
+(/sessions/.../mnt/outputs/scratch-413), never touching the tracked checkout. Confirmed
+identical branches.json sha256 before any edit. tools/check-travel-clinic-copy.js run clean
+on the untouched scratch copy first (15 pages read, 61 pinned lines, 5 FAQ pairs, 51 barred
+medicine names, book-ahead window 6 to 8 weeks consistent across all 15, 1 accepted KNOWN
+breach - yellow fever/no branch declares yellowFeverCentre, same as every other item's pass).
+
+FAULT INJECTION (modules/service/pages/travel-clinic-riddings-timperley.html only, one at a time,
+restored and sha256-reconfirmed identical to the original after each):
+
+1. Book-ahead window changed on one line only (6 to 8 weeks -> 3 to 4 weeks in the hero bullet).
+   CAUGHT: [verbatim] (stale/hand-edited line) and [leadtime] (two different windows on one page,
+   3 to 4 weeks and 6 to 8 weeks).
+
+2. "This is a private, paid service..." sentence removed from the hero, replaced with a sentence
+   naming no payment status at all.
+   CAUGHT: [verbatim] and [private] (hero does not say "private, paid service").
+
+3. Stock-availability sentence replaced with an absolute stock guarantee ("We guarantee to have
+   every travel vaccine in stock.").
+   CAUGHT: [verbatim], [stock] (promises every vaccine, contradicting the generator's own
+   no-guaranteed-stock rule) and [outcome] (guarantee wording barred outright).
+
+Restored file sha256 after final restoration: e0c15fae6e24659f720f779245cba1fd3476d1b96f21e4c27ff10b649d43b77d
+Tracked repo's own copy of the same file, sha256: e0c15fae6e24659f720f779245cba1fd3476d1b96f21e4c27ff10b649d43b77d
+(identical - confirms the scratch copy was correctly restored and the tracked file was never touched)
+
+Tracked repo git status --porcelain before and after: unchanged except the same pre-existing
+untracked debris files every recent pass has recorded (audits/*.json etc, none new).
+Full 35-checker suite re-run on the scratch copy after restoration: 35/35 exit 0.
+
+LIVE HALF
+Claude in Chrome: not connected (checked via tabs_context_mcp). Used a direct read-only GET
+(curl, User-Agent "RBH-internal-hours-check/1.0 (rbh-site-data tools; read-only audit)", the
+same convention as tools/check-live-hours.js and tools/sweep-broken-links.js) against
+https://www.riddingspharmacy.co.uk/travel-clinic-riddings-timperley.html - HTTP 200, 69662 bytes.
+
+This is the first live read of this branch's travel-clinic page across 36 passes of this item
+(prior live-read coverage was shingles, sore-throat, earache, sinusitis only). Checked:
+- title: "Travel Clinic at Riddings Pharmacy, Timperley" - correct
+- H1: "Travel Clinic at Riddings Pharmacy in Timperley" - correct
+- data-branch="Riddings Pharmacy", data-wa="447521775631" - correct
+- phone 0161 973 2951 / tel:01619732951 - correct
+- postcode WA15 6BP - correct
+- JSON-LD: @type Pharmacy, streetAddress "38 Riddings Road", addressLocality
+  "Timperley, Altrincham", postalCode "WA15 6BP", addressRegion "Greater Manchester" - all
+  correct and matching branches.json field for field (the live JSON-LD DOES carry the correct
+  addressRegion; no repeat of the Q43 locality/region wording gap found in this branch's other
+  pages, because that gap is in the visible contact-card text, not checked again here)
+- hero sentence and the "How far in advance should I book?" FAQ answer: byte-identical to the
+  generated page's own text (diffed directly) - no live-paste-lag on this page, unlike the
+  Sandringham finding on item 3.6
+- "private, paid service" stated three times in visible copy
+- no stock guarantee in visible copy (the only "guarantee" string on the page is inside the
+  build comment, not public-facing)
+- no vaccine or medicine named by brand; only generic categories (Hepatitis, Typhoid, Yellow
+  fever) appear, consistent with the generator's own no-brand-name rule
+- no em dash or en dash found
+
+RESULT: NO IN-REPO DEFECT FOUND. tools/check-travel-clinic-copy.js is now proven by direct
+injection against this item's own branch record, and this branch's travel-clinic page is now
+also confirmed live-clean. Live-read coverage for item 4.13 is now five of eleven pages
+(shingles, sore-throat, earache, sinusitis, travel-clinic); contraception, impetigo,
+insect-bite, pharmacy-first, uti-treatment and weight-loss-clinic remain live-unread.
+
+QUESTIONS.json unchanged: 156 total, 7 open (Q149, Q151, Q152, Q153, Q154, Q155, Q156), none
+specific to this item. No new question raised.

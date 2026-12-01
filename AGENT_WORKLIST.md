@@ -41310,6 +41310,41 @@ directly rather than re-deriving the same facts by hand.
       QUESTION RAISED. Evidence:
       audits/riddings-item-4.13-opening-hours-injection-2026-11-30.txt. Done
       2026-11-30.
+      36th quality pass, 2026-12-01: baseline clean - branches.json sha256
+      a547c26f...2360b9 unchanged, gbp-packs/riddings-timperley.md sha256
+      8cc58796...7c04 unchanged, full 35-checker non-network suite run
+      individually against the tracked repo first, 0 failures. FRESH ANGLE:
+      tools/check-travel-clinic-copy.js, never previously named against this
+      item. Proved by direct fault injection on a disposable git archive HEAD
+      scratch copy under the outputs mount (tracked repo never opened for
+      writing, confirmed by git status --porcelain and sha256 unchanged):
+      (1) the "6 to 8 weeks" book-ahead window changed to "3 to 4 weeks" on
+      one line only - CAUGHT on [verbatim] and [leadtime] (two different
+      windows on one page); (2) the "This is a private, paid service..."
+      sentence removed from the hero - CAUGHT on [verbatim] and [private];
+      (3) the stock-availability sentence replaced with an absolute
+      guarantee - CAUGHT on [verbatim], [stock] and [outcome]. Restored and
+      sha256-reconfirmed identical (e0c15fae...d43b77d) to the tracked
+      repo's own copy after each. Full 35-checker suite re-run on the
+      scratch copy afterwards: 35/35 exit 0. LIVE HALF: Claude in Chrome not
+      connected; used a direct read-only GET (same User-Agent convention as
+      tools/check-live-hours.js) against this branch's travel-clinic page -
+      HTTP 200, 69662 bytes, the first live read of this page across 36
+      passes. Title, H1, data-branch, data-wa, phone, postcode and JSON-LD
+      (including addressRegion "Greater Manchester", correct) all match;
+      hero sentence and the booking-lead-time FAQ answer are byte-identical
+      to the generated page (no paste-lag, unlike the Sandringham finding on
+      item 3.6); "private, paid service" stated three times; no stock
+      guarantee or named medicine in visible copy; no em or en dash.
+      Live-read coverage now five of eleven pages (shingles, sore-throat,
+      earache, sinusitis, travel-clinic); contraception, impetigo,
+      insect-bite, pharmacy-first, uti-treatment and weight-loss-clinic
+      remain live-unread. NO IN-REPO DEFECT FOUND. NO
+      GENERATOR/PAGE/PACK/CHECKER/BRANCHES.JSON CONTENT CHANGED. QUESTIONS.json
+      unchanged: 156 total, 7 open (Q149, Q151, Q152, Q153, Q154, Q155,
+      Q156), none specific to this item. NO NEW QUESTION RAISED. Evidence:
+      audits/riddings-item-4.13-travel-clinic-copy-injection-2026-12-01.txt.
+      Done 2026-12-01.
 - [x] 4.14 Gordon Short Chemist Crosby pack. Done 2026-08-04. Split
       lunch-closure hours flagged for correct GBP entry.
       Quality pass 2026-08-10: the pack verified fact by fact against
