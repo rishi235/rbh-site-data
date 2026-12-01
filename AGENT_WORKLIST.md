@@ -50287,6 +50287,75 @@ audits/item-5.1-seo-lengths-injection-2026-11-30-thirtyfourth.txt.
       PF_TARGET_HOLD's own exception branch is now proven on both sides; no
       further named gap remains for this item from this pass. Done
       2026-11-30.
+      QUALITY PASS 2026-12-01 (Cowork scheduled run, audit-backlog-worker,
+      Sonnet 5; stalest completed item in the rotation pool, tied with ~34
+      others at last-touch 2026-11-30, tie-broken by lowest "quality pass"
+      mention count in this item's own block, 12, against the 28 of the
+      next lowest). BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      (matching the standing anchor); full 36-checker non-network suite
+      36/36 exit 0; check-cdn-pins.js separately clean, 2 WARN/6 KNOWN,
+      unchanged. FRESH ANGLE: no earlier pass had re-fetched all eleven of
+      this item's Pharmacy First Post A target pages in one single pass.
+      Chrome not connected this run, so used the repo's own established
+      read-only GET convention (curl, same User-Agent as
+      tools/check-live-hours.js/tools/sweep-broken-links.js - GET only,
+      nothing clicked, typed or submitted) against all eleven at once. All
+      eleven return HTTP 200. Checked each page's own generated JSON-LD
+      ("Block A") and, for the first time across this item's full set in
+      one pass, each page's second, Weebly-injected site-wide JSON-LD
+      ("Block B", the pattern Q99 tracks) for name/url accuracy.
+      FINDING 1 (closes part of an old finding): Coleman and Leighs' own
+      Block A now reads "Coleman and Leighs Pharmacy" throughout, including
+      its JSON-LD name - Q99's 2026-09-27 addendum had recorded this exact
+      block as still stale ("Coleman & Leigh Pharmacy"); this item's own
+      November repaste work has since fixed it, re-read today rather than
+      assumed.
+      FINDING 2 (reconfirmed, unchanged): Coleman and Leighs' Block B still
+      reads "Coleman & Leigh Pharmacy". No generator here writes Block B, so
+      the November repaste could not reach it. Not a repo defect. Appended
+      as a dated addendum to the already-answered Q99 rather than a new
+      question.
+      FINDING 3 (new, not previously logged anywhere in this audit): the
+      same live page's hand-pasted "flu banner" / switch-prompt widget
+      (Weebly site-wide Header Code) is running an OLDER paste than this
+      repo's own tracked source: live text "Change to Coleman & Leigh
+      Pharmacy in 30 seconds", while
+      modules/switch/pages/banners/switch-prescriptions-coleman-leigh-
+      walton.txt already specifies BRAND = "Coleman and Leighs Pharmacy"
+      (read directly, not assumed) - a live-paste-lag, not a repo defect.
+      Two HTML comments on the same page carry the same stale form but
+      render to nobody and are not indexed. ACTION TAKEN: added to
+      tools/build-weebly-furniture-checklist.js's
+      KNOWN_FINDINGS.colemanleigh_liverpool entry and regenerated
+      WEEBLY_FURNITURE_CHECKLIST.md (one new bullet; the existing entry
+      already flagged the SEO-footer span's own stale text "for visibility,
+      not actioned" - the banner and comments are a new location of the
+      same un-repasted state).
+      FINDING 4 (reconfirmed, unchanged): Smartts Bootle's page still shows
+      "9:00am - 6:00pm" with no lunch closure against branches.json's
+      confirmed split hours - standing, live-only, no repo file carries the
+      string.
+      FINDING 5 (minor, not claimed as fixed): the 2026-11-22 pass's
+      lowercase "smartts@rbhealth.co.uk" contact-card finding was not
+      reproduced on today's single read (only the correct capitalised form
+      found once); noted, not asserted resolved.
+      The other nine of the eleven target pages (Gordon Short, Riddings, SK
+      Chemists, both McCanns, both Scorah, Hirshmans, Tiffenbergs) read
+      correctly on both Block A and Block B, phone and trading name, no
+      drift found. VERIFICATION AFTER EDIT: full 36-checker suite re-run,
+      36/36 exit 0; check-cdn-pins.js re-run, clean, unchanged;
+      branches.json untouched, sha256 unchanged; git status shows only the
+      two intended files changed plus the standing untracked debris already
+      logged by prior passes. NO IN-REPO DEFECT FOUND beyond the
+      furniture-checklist gap closed above. NO NEW QUESTION RAISED.
+      QUESTIONS.json unchanged: 154 total, 5 open (Q149, Q151, Q152, Q153,
+      Q154), none specific to this item. Full detail in
+      audits/item-5.3-quality-pass-2026-12-01.txt. FORWARD NOTE: this item's
+      eleven branches are now the first full set checked for both Block A
+      and Block B together in one pass; the Smartts Bootle hours/email
+      mismatch and Q99's own fix decision remain open and need a Weebly
+      session. Done 2026-12-01.
 - [x] 5.4 Q9 add a signpost paragraph and a button to the new
       Pharmacy First page at the top of the old Cherry Lane Pharmacy First
       page, keeping the existing video and booking widget underneath.

@@ -345,6 +345,21 @@ var KNOWN_FINDINGS = {
         "element the twenty-eighth pass found on Smartts and Gordon " +
         "Short. Not read by any earlier pass. Confirmed live 2026-11-19 " +
         "(item 5.1, twenty-ninth pass).",
+      "The site-wide \"flu banner\" / switch-prompt widget (hand-pasted " +
+        "into Weebly's site-wide Header Code from this repo's own " +
+        "modules/switch/pages/banners/switch-prescriptions-coleman-leigh-" +
+        "walton.txt) is running an OLDER paste than the tracked file: the " +
+        "live banner reads \"Change to Coleman & Leigh Pharmacy in 30 " +
+        "seconds\", while the tracked .txt's own BRAND constant already " +
+        "reads \"Coleman and Leighs Pharmacy\" (confirmed by reading the " +
+        "file directly - this is a live-paste-lag, not a repo defect). " +
+        "Two HTML comments on the same live page (\"Google tag (gtag.js) " +
+        "- Coleman & Leigh's own GA4\" and \"RBH SEO footer (Coleman & " +
+        "Leigh)\") carry the same stale form but render to nobody and are " +
+        "not indexed, so they are noted only for completeness when the " +
+        "banner is next repasted. Not previously logged on this checklist " +
+        "or anywhere else in the audit. Confirmed live 2026-12-01 (item " +
+        "5.3, Q8 quality pass).",
     ],
   },
   gordonshorts_crosby: {

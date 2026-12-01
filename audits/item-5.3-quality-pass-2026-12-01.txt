@@ -1,0 +1,139 @@
+item 5.3 (Q8) quality pass, 2026-12-01
+Cowork scheduled run, audit-backlog-worker, Sonnet 5
+
+SELECTION
+All AGENT_WORKLIST.md unchecked lines confirmed [BLOCKED] (5.8/Q16, 6.4/Q60,
+6.5/Q60) - fallback quality-pass rotation applied. Stalest last-touch date
+among eligible completed items (excluding the 7 standing one-offs and the 5
+items already touched today: 1.3, 5.4, 5.5, 6.1, 6.6) was 2026-11-30, tied
+across ~34 items. Tie-broken by lowest case-insensitive "quality pass"
+mention count within each item's own AGENT_WORKLIST.md block, the established
+convention (pending Q152): item 5.3 had the fewest (12), clear of the next
+lowest (4.4/6.3, 28 each).
+
+BASELINE (before any edit)
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(matches the standing anchor). Full 36-checker non-network suite (every
+tools/check-*.js except check-live-hours.js): 36/36 exit 0.
+tools/check-cdn-pins.js run separately: clean, 2 warnings, 6 known issues,
+all previously logged (Q45), none new.
+
+FRESH ANGLE
+Previous passes on this item verified its eleven Pharmacy First Post A
+target pages individually, across several different runs in September. No
+single pass had re-fetched all eleven simultaneously. Chrome was not
+connected this run (as in several recent passes), so used this repo's own
+established read-only GET convention (curl, User-Agent matching
+tools/check-live-hours.js/tools/sweep-broken-links.js: GET only, nothing
+clicked, typed or submitted) to fetch all eleven live target pages in one
+pass.
+
+RESULT: all eleven return HTTP 200.
+  colemanleigh_liverpool  https://www.colemanandleighspharmacy.co.uk/pharmacy-first-coleman-leigh-walton.html
+  gordonshorts_crosby     https://www.gordonshortchemist.co.uk/pharmacy-first-gordon-short-crosby.html
+  smartts_bootle          https://www.smarttschemist.co.uk/pharmacy-first-smartts-bootle.html
+  riddings_timperley      https://www.riddingspharmacy.co.uk/pharmacy-first-riddings-timperley.html
+  skchemists_bootle       https://www.skchemist.co.uk/pharmacy-first-sk-chemists-bootle.html
+  mccanns_aigburth        https://www.mccannspharmacy.co.uk/pharmacy-first-mccanns-aigburth.html
+  mccanns_sandringham     https://www.mccannspharmacy.co.uk/pharmacy-first-mccanns-sandringham.html
+  tiffenbergs_longmoor    https://www.tiffenbergschemist.co.uk/pharmacy-first-tiffenbergs-aintree.html
+  hirshmans_ainsdale      https://www.hirshmanspharmacy.co.uk/pharmacy-first-hirshmans-ainsdale.html
+  scorah_bramhall         https://www.scorah-chemists.co.uk/pharmacy-first-scorah-bramhall.html
+  scorah_hazel            https://www.scorah-chemists.co.uk/pharmacy-first-scorah-hazel-grove.html
+
+Each page's own ("Block A") JSON-LD and visible hero/contact-card copy was
+checked against branches.json's phone and branchName/brandLabel: all eleven
+carry the correct trading name and phone with zero stale-name occurrences in
+the repo-generated content on ten of eleven, and the eleventh (Coleman and
+Leighs) is also now correct on Block A - see finding 1 below.
+
+Each page's second, Weebly-injected site-wide JSON-LD block ("Block B", the
+pattern Q99 tracks) was parsed and its name/url compared estate-wide for
+this item's eleven branches for the first time in one pass: correct on ten
+of eleven (gordonshorts_crosby, smartts_bootle, riddings_timperley,
+skchemists_bootle, hirshmans_ainsdale, tiffenbergs_longmoor, both McCanns via
+one shared @graph, both Scorah via one shared @graph); stale on the
+eleventh, Coleman and Leighs - see finding 2.
+
+FINDINGS
+
+1. GOOD NEWS, closes part of an old finding. Coleman and Leighs' own Block A
+   (this repo's generated pharmacy-first-coleman-leigh-walton.html, embedded
+   in the live page) now reads "Coleman and Leighs Pharmacy" throughout,
+   including its own JSON-LD name field. Q99's 2026-09-27 addendum (run 416)
+   had recorded this exact block as still showing the stale "Coleman & Leigh
+   Pharmacy" at that time, tying it to item 5.3/Q8's own 2026-08-11 finding.
+   The item's November repaste work (Done 2026-11-16/17, reconfirmed
+   2026-11-22) has resolved it - re-read today rather than assumed from the
+   September record.
+
+2. Reconfirmed, unchanged. Coleman and Leighs' Block B (the Weebly-injected
+   site-wide schema block Q99 tracks, url set to the homepage rather than
+   the page) still reads "name":"Coleman & Leigh Pharmacy" - the pre-item-1.1
+   trading name. No generator in this repo writes Block B (confirmed again
+   this pass), so the November repaste that fixed Block A could not and did
+   not reach it. Not a repo defect. Appended as a dated addendum to Q99
+   rather than a new question - Q99 already frames the decision and already
+   recommends checking before fixing, which the 2026-09-27 sweep completed
+   for all sixteen sites.
+
+3. NEW, not previously logged anywhere in this audit. The same live page
+   carries a hand-pasted "flu banner" / switch-prompt widget, loaded via
+   Weebly's site-wide Header Code, that is running an OLDER paste of this
+   repo's own banner script than the tracked source. Live widget text:
+   "Change to Coleman & Leigh Pharmacy in 30 seconds." This repo's tracked
+   file, modules/switch/pages/banners/switch-prescriptions-coleman-leigh-
+   walton.txt, already specifies BRAND = "Coleman and Leighs Pharmacy" -
+   confirmed by reading the file directly, not assumed. This is a
+   live-paste-lag like Block A was, not a repo defect: the tracked source is
+   already correct, the live site has simply not been repasted with the
+   current version. Two HTML comments on the same page ("Google tag
+   (gtag.js) - Coleman & Leigh's own GA4"; "RBH SEO footer (Coleman &
+   Leigh)") carry the same stale form but render to nobody and are not
+   indexed by Google, so they are noted only for completeness.
+   ACTION TAKEN: added this finding to tools/build-weebly-furniture-
+   checklist.js's KNOWN_FINDINGS.colemanleigh_liverpool entry (the mechanical
+   per-site repaste checklist Q39 approved), and regenerated
+   WEEBLY_FURNITURE_CHECKLIST.md. The site's existing entry there already
+   flagged the SEO-footer span's own "Coleman & Leigh Pharmacy" text (found
+   2026-10-20) "for visibility, not actioned" - the banner and the two
+   comments are a new, previously-unread location of the same underlying
+   un-repasted state.
+
+4. Reconfirmed, unchanged. Smartts Bootle's own target page still shows
+   "9:00am - 6:00pm" five times (Monday to Friday/Saturday lines), with no
+   1pm-2pm lunch closure shown, against branches.json's confirmed split
+   hours - the standing finding already flagged on this branch's GBP pack
+   and in this item's own 2026-08-11 evidence. Live-only, no repo file
+   carries the string, not actioned here.
+
+5. Minor, not claimed as a fix. The 2026-11-22 pass on this item recorded
+   the Smartts Bootle contact-card address block printing the branch email
+   in lowercase ("smartts@rbhealth.co.uk") against the footer's correct
+   capitalised form. Today's single read of the same page found only one
+   occurrence of the address, in the correct capitalised form
+   ("Smartts@rbhealth.co.uk"); the lowercase form was not reproduced. Not
+   asserting this is fixed - noting only what one read found, as a single
+   page revisit does not rule out another block elsewhere using the
+   lowercase form.
+
+VERIFICATION AFTER EDIT
+tools/build-weebly-furniture-checklist.js regenerated WEEBLY_FURNITURE_CHECKLIST.md
+cleanly (one new bullet, diff reviewed). Full 36-checker non-network suite
+re-run: 36/36 exit 0. check-cdn-pins.js re-run separately: clean, 2
+warnings/6 known, unchanged. branches.json untouched, sha256 unchanged.
+git status shows only the two intended files changed plus the standing
+untracked debris already logged by prior passes (unrelated to this pass).
+
+NO IN-REPO DEFECT FOUND beyond the furniture-checklist gap closed above. NO
+NEW QUESTION RAISED - finding 2 is an addendum to the already-answered Q99,
+findings 3-5 have no ambiguity about the correct value. QUESTIONS.json
+otherwise unchanged: 154 total, 5 open (Q149, Q151, Q152, Q153, Q154), none
+specific to this item.
+
+FORWARD NOTE: this item's eleven branches are now the first full set checked
+in one pass for both Block A and Block B together; a future pass on this
+item could extend the same single-pass method to the item's remaining
+sub-states (the Smartts Bootle hours/email mismatch has no repo-side fix
+available and needs a Weebly session) or to Q99's own still-open fix
+decision once Rishi picks an option.
