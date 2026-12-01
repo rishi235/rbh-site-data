@@ -1,0 +1,138 @@
+Item 5.5 (Q13 fast-forward service-module-phase1) - twenty-third quality pass
+Run: Cowork scheduled run, audit-backlog-worker, 2026-12-01
+
+ROTATION / SELECTION
+---------------------
+Own scan over every "- [x]"/"- [ ] [BLOCKED]" block in AGENT_WORKLIST.md
+(Node script, not trusted from any prior run's forward note alone): per item,
+every YYYY-MM-DD date token in its block, capped at today (2026-12-01), max
+taken as "last touched"; count of case-insensitive "quality pass" mentions
+as the re-verification-depth tiebreak (pending Q152, still open). Standing
+out-of-rotation set excluded: 1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8.
+
+All eligible items last-touched 2026-11-30 except 1.3, 5.4, 6.1 and 6.6
+(already picked by earlier runs today, now dated 2026-12-01). Among the
+2026-11-30 pool, lowest "quality pass" mention count wins: 5.5 (qp=6),
+ahead of 5.3 (qp=12), 4.4/6.3 (qp=28). Picked item 5.5.
+
+BASELINE
+--------
+branches.json sha256:
+  a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  (matches the standing anchor, unchanged)
+modules/service/service.js sha256:
+  eb9c47212719f7d5592b42faf4083c7ac233085303373d0da4397ba9a3930d6a
+core/site-data.js sha256:
+  8ba4a00c528c6b212ba79ec6e2bc9d3003a679fd845f4cca8690e9e4343574ec
+modules/switch/switch.js sha256:
+  3a1d7df1b5c52d8a388a6387cbfd4d2a50156b6efd62fe3087fa2dbcde312393
+
+Full 36-checker non-network suite (tools/check-*.js, excluding
+check-live-hours.js) run individually beforehand: 36/36 exit 0.
+
+node tools/check-cdn-pins.js baseline: clean, 2 warning(s), 6 known issue(s).
+  - 2 WARNs: service.js and core/site-data.js both fetch branches.json from
+    @main at run time, differing from agents/audit-backlog (standing Q45
+    second-hop finding, unchanged).
+  - 6 KNOWNs: the two KNOWN_PIN_REF entries (Q45, switch.css/switch.js @main
+    on modules/switch/weebly.html) plus 4 GENERATORLESS_MODULES/core
+    reports (core/site-data.js and modules/emar/* on the two paste
+    templates). All as every recent pass.
+
+Repo-side reconfirmation: origin/main and origin/service-module-phase1 both
+resolve to 5c7fa63, 0 commits apart; git diff on modules/service/service.js
+and service.css between phase1, main and HEAD empty across all three - the
+Q13/Q129 fix still holds.
+
+FRESH ANGLE
+-----------
+The twenty-second pass (2026-11-30) closed rule 4 (mutable-branch-ref-
+behind-main WARN) and rule 6's "content differs -> WARN" path, and left as
+its own forward note: the "ref does not resolve in git" FAIL inside rule 6
+(tools/check-cdn-pins.js lines ~474-479, the runtime DATA-fetch resolve
+check) had never been injection-tested - only rule 6's AGREEMENT case
+(ref resolves, content identical -> KNOWN) and the DIFFERS case (ref
+resolves, content differs -> WARN) had been proven. This is a different
+check from the twenty-first pass's "ref-resolution rule" proof (lines
+~346-353), which covers the PAGE-PIN rows (rules 2/3), not the runtime
+DATA-fetch rows (rule 6). The two "does not resolve in git" messages live
+in separate code paths in the same file and had been conflated once in a
+prior pass's own forward note; this pass closes the one that was actually
+still open.
+
+TEST (rule 6 resolve-failure branch)
+-------------------------------------
+Target: core/site-data.js line 9, the branches.json fetch URL, the simplest
+of the three EXTRA_RUNTIME/EXTRA_PASTE files carrying this pattern (the
+other is modules/service/service.js line 332; functionally equivalent,
+not both needed for one proof).
+
+Edited:
+  "https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/branches.json?v=" +
+to:
+  "https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main-Q13TEST-DOES-NOT-RESOLVE/branches.json?v=" +
+
+Ran node tools/check-cdn-pins.js. CAUGHT, first attempt, exit 1:
+
+  FAIL  core/site-data.js: fetches branches.json from ref
+        'main-Q13TEST-DOES-NOT-RESOLVE' at run time, and that ref does not
+        resolve in git
+
+Exact file and exact (mangled) ref named, matching the code path's intended
+message precisely. The core/site-data.js WARN that is present at baseline
+(content differs from main) correctly disappeared from this run's output,
+because the resolve check at the top of that rule's loop body returns
+early on failure and never reaches the content-diff comparison for that
+row - confirms the two checks are sequenced as the source implies, not
+run independently.
+
+RESTORE 1: reverted the single line via Edit. sha256 of core/site-data.js
+confirmed byte-identical to baseline (8ba4a00c...). git diff --stat empty.
+Re-ran node tools/check-cdn-pins.js: back to baseline exactly (clean, 2
+warnings, 6 known, exit 0).
+
+NEGATIVE CONTROL
+-----------------
+Added a harmless comment line near the top of core/site-data.js (no ref,
+no URL touched): "// Q13TEST negative control comment, harmless, no ref
+touched". Ran node tools/check-cdn-pins.js: clean, 2 warnings, 6 known,
+exit 0 - identical to baseline, confirming the FAIL above is not an
+artefact of touching the file at all, only of touching the ref.
+
+RESTORE 2: reverted the comment line via Edit. sha256 reconfirmed
+byte-identical to baseline. git status --porcelain core/site-data.js:
+empty (no tracked change left behind).
+
+FINAL VERIFICATION
+-------------------
+Full 36-checker non-network suite re-run individually after both restores:
+36/36 exit 0. branches.json sha256 unchanged (a547c26f...). No tracked
+file, generator, checker logic or branches.json content changed this pass.
+
+NO IN-REPO DEFECT FOUND - a proof gap closed (rule 6's resolve-failure
+branch), not a live breach; none found. check-cdn-pins.js itself was not
+edited this pass.
+
+GUARD COVERAGE NOW: every distinct FAIL/WARN/KNOWN code path in
+check-cdn-pins.js has been injection-proven by direct test across the
+21st, 22nd and this (23rd) pass: rule 1 (generator-pin mismatch), rule 2/3
+resolve-failure (page-pin rows), rule 2/3 content-diff FAIL, rule 4
+(behind-main WARN), rule 5 (paste-file pin mismatch), rule 6 resolve-
+failure (this pass), rule 6 content-agree KNOWN, rule 6 content-differ
+WARN, and both KNOWN_PIN_REF/KNOWN_DRIFT staleness rules. No remaining
+untested branch identified for a future pass on this specific checker;
+any further pass on item 5.5 should treat this as closed for injection
+coverage and instead re-confirm the live/CDN side (Claude in Chrome was
+unavailable again this run - see below) or fold into a routine repo-side
+reconfirmation.
+
+LIVE HALF
+----------
+Not attempted. mcp__claude-in-chrome__list_connected_browsers returned []
+and tabs_context_mcp reported the extension not connected, checked once
+at step 3 (same result used for both the answer-pickup check and this
+item's live-side decision, per the task's own instruction not to try any
+other route). No live CDN fetch performed this pass.
+
+QUESTIONS.json: unchanged, 154 total, 5 open (Q149, Q151, Q152, Q153,
+Q154), none specific to this item. NO NEW QUESTION RAISED.

@@ -50807,6 +50807,43 @@ audits/item-5.1-seo-lengths-injection-2026-11-30-thirtyfourth.txt.
       audits/cdn-pins-item-5.5-quality-pass-2026-11-30-twentysecond.txt.
       QUESTIONS.json unchanged: 153 total, 4 open (Q149, Q151, Q152, Q153),
       none specific to this item. NO NEW QUESTION RAISED. Done 2026-11-30.
+      QUALITY PASS 2026-12-01 (Cowork scheduled run, twenty-third pass on
+      this item). SELECTION: own scan over every item's dated tokens
+      (capped at today) and "quality pass" mention count, excluding the
+      standing out-of-rotation set; 5.5 tied oldest (2026-11-30) with the
+      fewest mentions (6) ahead of 5.3 (12). BASELINE: branches.json
+      sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      (standing anchor, unchanged); full 36-checker non-network suite run
+      individually beforehand: 36/36 exit 0; check-cdn-pins.js baseline
+      clean, 2 warnings, 6 known, matching every recent pass. FRESH ANGLE:
+      the twenty-second pass's own forward note - the "ref does not
+      resolve in git" FAIL inside rule 6 (the runtime DATA-fetch resolve
+      check, as opposed to the already-proven rule 2/3 page-pin resolve
+      check) had never been injection-tested, only rule 6's agree/differ
+      outcomes. CAUGHT, first attempt: changed core/site-data.js's
+      branches.json fetch ref from @main to
+      @main-Q13TEST-DOES-NOT-RESOLVE; checker FAILed exactly as the source
+      implies - "core/site-data.js: fetches branches.json from ref
+      'main-Q13TEST-DOES-NOT-RESOLVE' at run time, and that ref does not
+      resolve in git" - and the baseline WARN for that same row correctly
+      disappeared, confirming the resolve check short-circuits the
+      content-diff check rather than running alongside it. Restored;
+      sha256 byte-identical to baseline; re-run clean. NEGATIVE CONTROL: a
+      harmless comment added to the same file (no ref touched) left the
+      checker clean, confirming the FAIL was not an artefact of editing
+      the file at all. Restored again; sha256 reconfirmed byte-identical;
+      git status --porcelain clean. Full 36-checker suite re-run
+      afterwards: 36/36 clean; branches.json sha256 unchanged. NO IN-REPO
+      DEFECT FOUND - a proof gap closed, not a live breach; check-cdn-pins.js
+      itself was not changed this pass. GUARD COVERAGE: every distinct
+      FAIL/WARN/KNOWN branch in check-cdn-pins.js has now been
+      injection-proven across the 21st, 22nd and this pass - no untested
+      branch remains identified on this checker. LIVE HALF: not attempted
+      - Claude in Chrome reported not connected this run (checked once at
+      step 3; same check used for the answer-pickup attempt). Full detail:
+      audits/cdn-pins-item-5.5-quality-pass-2026-12-01-twentythird.txt.
+      QUESTIONS.json unchanged: 154 total, 5 open (Q149, Q151, Q152, Q153,
+      Q154), none specific to this item. NO NEW QUESTION RAISED. Done 2026-12-01.
 - [x] 5.6 Q14 shorten the one over-length page title in the estate: the
       Coleman and Leighs infected insect bite title ran to 70 characters
       against Google's 65, so the brand was the part being truncated away.
