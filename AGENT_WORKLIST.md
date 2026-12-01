@@ -2280,6 +2280,54 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       a state change). Evidence:
       audits/fishlocks-ainsdale-item-2.1-quality-pass-2026-11-30-thirtyseventh.txt.
       Done 2026-11-30.
+      QUALITY PASS 2026-12-01 (thirty-eighth, fallback rotation pick - all
+      worklist items either checked or [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60,
+      confirmed by direct grep), so step 5's quality-pass fallback applied.
+      Rotation pool re-derived from today's prior "Picked item" entries in
+      AGENT_LOG.md (1.2, 2.2, 2.3, 3.7, 4.15, 6.2 already picked today) minus
+      the thirteen items the top entry had found tied oldest with no
+      2026-12-01 paragraph yet; lowest item number among the remainder wins:
+      2.1, this item's own thirty-eighth pass. Baseline: branches.json
+      sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged, matching the standing anchor; full 34-checker non-network
+      suite re-run fresh, 34/34 clean; check-cdn-pins.js run separately,
+      clean, same 2 warnings/6 known entries as every prior pass; all six
+      generators re-run with zero-diff byte-identical regeneration
+      confirmed. Closed another of the three previously never-named checkers
+      against this item: check-pharmacy-first-symptoms.js. Injection on a
+      scratch copy only (git archive HEAD into /tmp, tracked repo never
+      opened for writing) against shingles-treatment-fishlocks-ainsdale.html:
+      (1) dropped its "Feeling generally unwell" symptom point - caught,
+      first attempt, rules 4 and 5 (missing point; list length disagrees
+      with the generator); (2) restored and sha256-reconfirmed, then
+      appended the UTI pathway's own "Cloudy wee, or blood in your wee"
+      symptom onto the same page - caught, first attempt, rules 5 and 6
+      (cross-pathway contamination, correctly naming uti as the donor).
+      Negative control (a cosmetic HTML comment prepended, outside the
+      symptoms block) ran clean, exit 0, confirming both catches were
+      content-specific. Restored a third time and sha256-reconfirmed
+      identical to the tracked repo's own copy
+      (d412de3a1a3d3be77957c71210ab2207c43487fd5785d631faa95350b1d21ef8)
+      throughout. Full 34-checker suite re-run clean on the scratch copy
+      afterwards; tracked repo confirmed untouched throughout (git status
+      --porcelain showed only the pre-existing untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris, unrelated;
+      branches.json sha256 unchanged). NO IN-REPO DEFECT FOUND - a proof gap
+      closed, not a live breach; check-pharmacy-first-symptoms.js itself was
+      not changed this pass (read only). Guard coverage for item 2.1 now
+      extends to check-pharmacy-first-symptoms.js; 2 checkers remain
+      never-named against this item: check-pharmacy-first-safety-net.js,
+      check-uk-spelling.js. LIVE: not attempted this pass - Claude in Chrome
+      reported no connected browser
+      (mcp__claude-in-chrome__list_connected_browsers returned an empty
+      list); the standing live-only findings (Q37 legal-footer brand name;
+      Q35 landing-page 404) are unchanged with nothing new to add. No
+      generator, page, pack, checker content or branches.json content
+      changed. QUESTIONS.json unchanged, 157 total, 8 open (Q149, Q151,
+      Q152, Q153, Q154, Q155, Q156, Q157). No new question raised. Item 2.1
+      stays [x] (quality pass, not a state change). Evidence:
+      audits/fishlocks-ainsdale-item-2.1-quality-pass-2026-12-01-thirtyeighth.txt.
+      Done 2026-12-01.
 - [x] 2.2 Fishlocks shared-domain split: branch-specific landing pages so
       Ainsdale and Eccleston each have their own local target page. Done 2026-08-04.
       New tools/build-branch-landing-pages.js generates modules/branch/pages/
