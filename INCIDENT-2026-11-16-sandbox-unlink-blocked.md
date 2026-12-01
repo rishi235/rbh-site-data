@@ -844,3 +844,59 @@ structural reason; per the standing fallback used by every blocked run in
 this file's history, it is left in place with its own correct timestamp
 (2026-12-01T04:42:42Z) rather than force-removed, so the next session's
 45-minute staleness check reads it accurately.
+
+## Recurrence, 2026-12-01 ~17:14 UTC (scheduled firing, audit-backlog-worker)
+
+Same structural signature again, in yet another new session (Cowork mount
+/sessions/amazing-determined-hypatia/mnt/rbh-site-data), discovered later
+in the run than usual - after the lock check (which creates rather than
+removes, so it succeeded normally) and after full worklist item 4.15 work
+had already been completed and written to AGENT_WORKLIST.md/AGENT_LOG.md,
+at the point of `git add`/`git commit`.
+
+A pre-existing `.git/index.lock` (0 bytes, first observed 17:14 this run,
+no git process running per `ps aux`) blocked `git checkout agents/audit-
+backlog` early in the run (the working copy was already on the correct,
+up-to-date branch, so this did not block step 2 in practice). It then
+blocked `git add`/`git commit` later: `git add` produced no staged changes
+(`git diff --cached --stat` empty despite no error being printed) and
+`git commit --dry-run` failed outright with the familiar "Unable to create
+'.../.git/index.lock': File exists" message.
+
+Two probes, same methodology as the prior two entries: `rm -f
+.git/index.lock` failed with `Operation not permitted`; a fresh `touch`
+of a brand-new file this session had never touched (`.probe_unlink_repo_
+2.txt` at the repo root) followed immediately by `rm -f` on that same file
+also failed with `Operation not permitted`. For comparison, the identical
+touch-then-rm probe against `/tmp` (outside the repo mount) succeeded
+cleanly. This confirms, a third time, that the fault is this session's own
+sandbox-to-mount bridge being unable to unlink anything inside the mounted
+repo working tree specifically, not the lock file's age, origin, or any
+property of the branch or repo itself.
+
+No ref surgery, pack-refs, gc or re-clone attempted, consistent with the
+standing instruction that none of those have ever helped and each only
+adds debris. AGENT_WORKLIST.md and AGENT_LOG.md were NOT reverted: unlike
+the prior two recorded occurrences, this one was discovered only after
+real, verified worklist work (item 4.15's thirtieth quality pass, proving
+tools/check-pharmacy-first-safety-net.js against Tiffenbergs Chemist
+Aintree by injection) had already been completed and written directly to
+this session's mount of the shared working copy at C:\dev\rbh-site-data.
+That content is real and correct, simply uncommitted; it is left in place
+for the next session with a working git bridge to `git add`/commit/push
+alongside its own work, the same handling Q155 recorded for an unpushed-
+but-real commit (a different cause - a missing push credential rather
+than a blocked local write - with the same safe resolution: the shared
+working copy keeps the work, so nothing is lost). The stray probe file
+`.probe_unlink_repo_2.txt` itself could not be removed for the same
+reason and is left in the working tree as additional debris alongside the
+long-standing `.goldenbak` and `audits/*.json` pile this file's history
+already tracks.
+
+`node tools/build-audit-status.js` was still attempted despite the local
+git block, since publishing does not need a local commit - result logged
+in this run's own AGENT_LOG.md entry. This run's own `.agent-lock` could
+not be removed on exit for the same structural reason; left in place with
+its own correct timestamp (2026-12-01T17:12:45Z) rather than force-removed,
+per the standing fallback, so the next session's 45-minute staleness check
+reads it accurately.

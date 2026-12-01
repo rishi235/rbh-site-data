@@ -43844,6 +43844,63 @@ appended to the line. Do not move them; the status page reads them in place.
       check-weebly-furniture-freshness.js, check-weight-loss-copy.js,
       check-whatsapp-route.js, check-widget-diaries.js - see the evidence
       file's own forward note for the full list.
+      Quality pass 2026-12-01 (thirtieth re-verification, Cowork scheduled
+      run, audit-backlog-worker): baseline confirmed (branches.json sha256
+      a547c26f...2360b9 matching the standing anchor; full 35-checker
+      non-network suite 35/35 clean beforehand; check-cdn-pins.js separately
+      clean, 2 WARN/6 KNOWN, unchanged). FRESH ANGLE: tools/check-pharmacy-
+      first-safety-net.js, one of the 18 checkers the 29th pass recorded as
+      never proven by injection against this item specifically (the same
+      checker had just been proven against item 2.3/Cherry Lane the same
+      day, under a different branch's own copy). METHOD: scratch copy via
+      `git archive HEAD | tar -x` into a disposable /tmp directory, tracked
+      repo never opened for writing; branches.json sha256-confirmed
+      identical to the standing anchor first; checker confirmed clean on the
+      untouched scratch copy. THREE INJECTIONS on Tiffenbergs' own condition
+      pages, each restored (sha256-reconfirmed identical to the tracked
+      repo's own copy) before the next: (1) RULE 6 - insect-bite-treatment-
+      tiffenbergs-aintree.html, removed "call" from "...is a serious
+      allergic reaction, call 999 now" - CAUGHT, first attempt, exit 1, rule
+      6, naming the file and the exact expected point; (2) RULE 7 cross-
+      contamination - sore-throat-treatment-tiffenbergs-aintree.html,
+      appended sinusitis's own safety-net point onto sore-throat's list -
+      CAUGHT, first attempt, exit 1, rule 7, naming the file and correctly
+      identifying the point's true owning pathway; (3) RULE 6 - earache-
+      treatment-tiffenbergs-aintree.html, reworded "Adults aged 18 and over
+      are not covered by this pathway" to "Adults are not covered by this
+      pathway" (dropping the boundary number) - CAUGHT, first attempt, exit
+      1, rule 6, naming the file and the exact expected point. NEGATIVE
+      CONTROL: a benign reword of earache's "How it works" H2, outside the
+      safety-net block entirely, ran clean, exit 0, confirming the three
+      catches were specific to safety-net content. All three files restored
+      and sha256-reconfirmed byte-identical to the tracked repo's own
+      copies. VERIFICATION: tracked repo untouched throughout (git status
+      --porcelain on modules, core, tools, branches.json, gbp-packs,
+      compliance showed only the standing untracked .goldenbak debris); full
+      35-checker suite re-run clean afterwards; check-cdn-pins.js separately
+      clean (2 WARN/6 KNOWN, unchanged); branches.json sha256 unchanged. NO
+      IN-REPO DEFECT FOUND; check-pharmacy-first-safety-net.js unchanged - a
+      proof gap closed, not a live breach. Guard coverage for item 4.15 now
+      extends to check-pharmacy-first-safety-net.js; 17 checkers remain
+      never-named against this item: check-address-region.js,
+      check-booking-routes.js, check-branch-links.js,
+      check-editor-snapshot.js, check-fragment-targets.js,
+      check-page-coverage.js, check-pharmacy-first-symptoms.js,
+      check-seo-keywords.js, check-seo-lengths.js, check-seo-pattern.js,
+      check-seo-sheets.js, check-service-links.js, check-switch-copy.js,
+      check-weebly-furniture-freshness.js, check-weight-loss-copy.js,
+      check-whatsapp-route.js, check-widget-diaries.js. LIVE HALF: not
+      attempted - Claude in Chrome reported not connected this run, and
+      mcp__workspace__web_fetch's provenance gate blocked a direct fetch of
+      either injection-target page's live URL (neither had appeared in this
+      run's own provenance set). No standing live-only findings against this
+      item specifically. NO NEW QUESTION RAISED. QUESTIONS.json unchanged:
+      156 total, 7 open (Q149, Q151, Q152, Q153, Q154, Q155, Q156). Files
+      changed this run: AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md,
+      audits/tiffenbergs-aintree-item-4.15-safety-net-quality-pass-2026-12-
+      01.txt (new evidence file). No generator, page, pack, checker or
+      branches.json content changed. Item 4.15 stays [x] (quality pass, not
+      a state change). Done 2026-12-01.
 - [x] 1.3 Sweep all pages for the McCanns Sandringham postcode error
       (CH49 1SX appearing anywhere; correct is L17 4JP). Done 2026-08-04.
       Repo, repo history and live site all clean; correct L17 4JP throughout.
