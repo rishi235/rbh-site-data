@@ -1,0 +1,26 @@
+PASS  T1a: bh=null -> readerNote exact text
+PASS  T1b: bh=null -> no region field
+PASS  T1c: bh=null -> no tradingPolicy field
+PASS  T1d: bh=null -> no withinDays field
+PASS  T1e: bh=null -> no nearThisRun field
+PASS  T1f: bh=null -> exactly one key
+PASS  T1g: bh=undefined -> same shape as bh=null
+PASS  T2a: nonempty nearDates -> 'very likely' text present
+PASS  T2b: nonempty nearDates -> tradingPolicy interpolated correctly
+PASS  T2c: nonempty nearDates -> region passed through unchanged
+PASS  T2d: nonempty nearDates -> tradingPolicy passed through unchanged
+PASS  T2e: nonempty nearDates -> withinDays is NEAR_DAYS
+PASS  T2f: nonempty nearDates -> nearThisRun is the same array, unchanged
+PASS  T2g: nonempty nearDates -> does NOT carry the 'no bank holiday falls within' text
+PASS  T3a: empty nearDates -> 'cannot be explained by one' text present
+PASS  T3b: empty nearDates -> does NOT carry the 'very likely' text
+PASS  T3c: empty nearDates -> still carries region/tradingPolicy/withinDays (bh-present shape, not bh-falsy shape)
+PASS  T3d: empty nearDates -> nearThisRun present and empty
+PASS  T3e: empty nearDates -> readerNote mentions NEAR_DAYS value (14)
+PASS  T4a: self-test catches broken fn on nonempty-nearDates case (missing tradingPolicy field)
+PASS  T4b: self-test catches broken fn on nonempty-nearDates case (wrong readerNote)
+PASS  T4c: self-test catches broken fn on empty-nearDates case (missing withinDays field)
+PASS  T4d: self-test catches broken fn on empty-nearDates case (wrong readerNote)
+PASS  T4e: self-test - broken fn matches correct fn on the bh=null case (same shape)
+
+24 checks, 0 failed.

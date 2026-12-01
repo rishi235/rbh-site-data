@@ -55194,6 +55194,68 @@ under item 4.10's own entry above.
       text) - both exist only as read code, never exercised by a dedicated
       test with bh absent or with nearDates deliberately empty/non-empty.
       Done 2026-11-30.
+      Quality pass 2026-12-01 (twenty-sixth): closed the twenty-fifth pass's
+      own forward note - the report.bankHolidays ASSEMBLY block in
+      tools/check-live-hours.js (lines 237-247, the bh-falsy ternary branch
+      and the nearDates.length-based readerNote choice) had never been
+      exercised by a dedicated test; only the upstream nearDates-collection
+      loop had (twenty-fifth pass). METHOD: scratch copy via `git archive
+      HEAD | tar -x` into a disposable native /tmp dir (outside the mounted
+      connected folder); tracked repo never opened for writing while
+      building or running the harness. branches.json sha256
+      (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, the
+      standing anchor) reconfirmed identical in the scratch copy before any
+      work and unchanged in the tracked repo afterward. The assembly block
+      was copied VERBATIM from tools/check-live-hours.js (confirmed by diff
+      against the tracked file, zero lines of difference) into a standalone
+      assembleBankHolidays(bh, nearDates) function, with the real
+      NEAR_DAYS=14 literal reproduced alongside it. 24 CHECKS across four
+      tests: (1) bh falsy (null and undefined) - the named seam - produces
+      ONLY a readerNote key with the exact Q79 wording and carries none of
+      region/tradingPolicy/withinDays/nearThisRun, which belong only to the
+      bh-present shape; (2) bh present with nearDates non-empty produces the
+      "very likely the bank holiday" text with tradingPolicy correctly
+      interpolated and all four fields passed through unchanged; (3) bh
+      present with nearDates empty produces the "cannot be explained by one"
+      text while still carrying region/tradingPolicy/withinDays (proving the
+      empty-nearDates case is not mistaken for the bh-falsy case, the two
+      shapes most likely to be conflated by a careless edit); (4) HARNESS
+      SELF-TEST - a deliberately broken sibling that always returns the
+      bh-falsy shape was run through tests 2 and 3's own assertions and
+      correctly caught on both (missing fields, wrong text), while also
+      confirmed indistinguishable from the correct function on test 1's own
+      case (bh=null), proving the chosen break is not a strawman that fails
+      everywhere. All 24 checks passed, exit 0. Cross-checked against real
+      data: branches.json's actual bankHolidays block (bh present,
+      dates2026 and dates2027 both populated) was loaded directly and
+      confirmed truthy, exercising the bh-present path against genuine data
+      as a sanity check alongside the synthetic tests. RESULT: NO DEFECT
+      FOUND - the real assembly block already produces the correct shape and
+      wording on all three branches; this pass closed the twenty-fifth
+      pass's proof gap, not a live breach. tools/check-live-hours.js
+      unchanged this pass. Full 35-checker non-network suite (excl.
+      check-cdn-pins.js, check-live-hours.js) re-run individually against
+      the tracked repo afterward: 35/35 exit 0. check-cdn-pins.js re-run
+      separately: clean, 2 warnings (both the standing Q45 second-hop
+      finding), 6 known - byte-identical to the standing baseline.
+      branches.json sha256 reconfirmed unchanged throughout. LIVE HALF: not
+      attempted this pass, consistent with the twenty-fourth and
+      twenty-fifth passes' own precedent - Claude in Chrome reported "not
+      connected" (extension unreachable) when checked at step 3 above; no
+      change to Q55's standing answered-but-not-actioned status. Scratch
+      copy deleted after use. NO NEW QUESTION RAISED. Evidence:
+      audits/verify-bankholidays-assembly-6.3-2026-12-01-twentysixth.js,
+      audits/verify-bankholidays-assembly-6.3-2026-12-01-twentysixth-output.txt.
+      FORWARD NOTE for the next pass: the report.bankHolidays assembly block
+      is now proven on all three branches (bh falsy, bh present with near
+      dates, bh present with no near dates). The remaining untested seam in
+      this file is the fetch/retry and error-capture path in collectHost()
+      for a branch whose site returns a non-200 status or times out - every
+      pass to date (including the live halves) has only exercised the
+      success path against live sites that all currently respond, so the
+      `error` field shape (read by the branches.forEach summary line further
+      down, "N fetch error(s)") has never been proven against a real or
+      synthetic failure. Done 2026-12-01.
 
 - [ ] [BLOCKED] Q60 6.4 (low priority, cosmetic) McCanns nav button styling: on
       mccannspharmacy.co.uk (shared Aigburth/Sandringham site, Weebly), the
