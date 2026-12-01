@@ -1,0 +1,173 @@
+Item 1.3 quality pass (thirty-fourth), 2026-12-01
+==================================================
+
+SELECTION
+---------
+All unchecked worklist lines remain [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) -
+quality-pass fallback applied per step 5. QUESTIONS.json: 154 total, 5 open
+(Q149, Q151, Q152, Q153, Q154), unchanged this run; answer pickup via Claude
+in Chrome was unavailable (extension not connected, two attempts), logged per
+the task's own instruction, no other route attempted.
+
+Per prior runs' own AGENT_LOG.md entries, the full non-out-of-rotation pool
+(all items except 1.1/1.4/2.2/5.6/5.7/6.7/6.8, and excluding the three
+permanently [BLOCKED] lines) had already been cycled through once on
+2026-11-30, with item 1.2 then picked three further times that same day by
+the standing lowest-numbered tie-break once every item was tied at the same
+date - a pattern the 2026-11-30 runs themselves flagged as uneven cycling
+(Q152, still open). Rather than mechanically re-apply the same tie-break on
+the first run of a new calendar day - which would hand item 1.2 a fourth
+consecutive pick purely because it is numerically lowest, not because it is
+actually the least-attended item - this run picked item 1.3, the next
+lowest-numbered pool item, as a deliberate correction toward fairer cycling
+in the same spirit as Q152's own concern. This is a judgement call within the
+normal discretion step 5 already grants a quality pass ("pick the least
+recently verified completed item"), not a new standing policy; logged here
+for transparency rather than raised as a fresh question, since Q152 already
+covers the broader point.
+
+HOUSEKEEPING NOTE: this run's own use of a PowerShell scratch file
+(`.scratch-item-1.3.txt`, written directly under the tracked repo root while
+reading this item's own history) was caught and deleted before any baseline
+check was taken - `git status` confirmed it was never committed and
+`node tools/check-postcodes.js` was re-run clean afterward. Recorded so the
+near-miss is visible, not because it reached a commit.
+
+BASELINE
+--------
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(unchanged from every pass since the standing anchor). mccanns_sandringham
+fields direct from branches.json: postalCode "L17 4JP", streetAddress "1b
+Aigburth Road", addressLocality "Liverpool", phone "0151 727 3076" - correct,
+unchanged. Direct grep for "CH49 1SX" across modules/, core/, gbp-packs/,
+compliance/, tools/, branches.json, status/ and QUESTIONS.json: confined to
+tools/check-postcodes.js's own NARRATIVE_POSTCODES registration, as every
+prior pass since 2026-08-13 has found. Full non-network checker suite (all
+tools/check-*.js except check-cdn-pins.js and check-live-hours.js) run
+directly on the tracked repo before any change: all exit 0. check-cdn-pins.js
+run separately: clean, 2 warnings, 6 known - matching the standing baseline
+exactly.
+
+FRESH ANGLE
+-----------
+The thirty-third pass (2026-11-30) found and fixed a real gap: a zero-width
+space (U+200B) threaded through a foreign postcode defeated extraction
+entirely, because stripInvisible() only ever widened the SEPARATOR between a
+postcode's outward and inward groups, never admitted an invisible code point
+INSIDE either group. The fix added five zero-width/BOM code points to
+stripInvisible() (ZWSP U+200B, ZWNJ U+200C, ZWJ U+200D, word joiner U+2060,
+BOM/ZWNBSP U+FEFF), framed in its own comment as "the handful of zero-width
+and invisible Unicode code points a copy-paste from Word, a PDF or a rich-text
+source can carry."
+
+That framing named the family but did not exhaust it. The SOFT HYPHEN
+(U+00AD) is in the same family by the checker's own stated test - it is what
+Word inserts at every optional hyphenation point, and every mainstream
+browser renders it as nothing when the word it sits inside does not wrap at
+that point - but it was not among the five added. This pass tested whether
+that specific, named-but-omitted member of the family was also a live gap,
+rather than assuming the thirty-third pass's fix was exhaustive because it
+was recent.
+
+METHOD
+------
+Scratch copy via `git archive -o archive.tar HEAD` then `tar -xf` into a
+disposable directory under %TEMP%, outside the tracked checkout (the
+`git archive | tar -x` piped form was tried first and silently produced zero
+files under PowerShell's pipeline, so the two-step archive-then-extract form
+was used instead - noted in case a future pass hits the same silent failure).
+branches.json sha256 confirmed identical to the tracked repo's anchor before
+any injection. Baseline run on the untouched scratch copy: clean, 0 failures,
+3 warnings (the same standing UNOWNED ones), 1490 text files scanned (fewer
+than the tracked repo's ~1577-1578 because the git archive carries no .git
+directory and none of the gitignored audit/debris files the working tree has
+accumulated - expected and immaterial to the test).
+
+INJECTION: McCanns Aigburth's own real postcode (L17 7BP) written into the
+scratch copy's modules/branch/pages/pharmacy-mccanns-sandringham.html, in
+place of the branch's correct L17 4JP, in the visible contact-line only
+(`<div class="contact-line"><p>...</p></div>`) - the JSON-LD postalCode and
+the map-query string were left untouched, confined to the exact same failure
+shape and the exact same file the thirty-third pass used, so this pass is a
+direct, controlled continuation of that one rather than a different claim. A
+soft hyphen (U+00AD) was threaded between every character of the injected
+postcode via a small Node script (PowerShell's own string handling of
+invisible Unicode is unreliable to type directly), producing
+"L­1­7­ ­7­B­P" - visually and semantically
+"L17 7BP" to a reader or a browser, since U+00AD renders as nothing outside
+an actual line-wrap point.
+
+RESULT (before fix): CAUGHT NOTHING. `node tools/check-postcodes.js` on the
+injected scratch copy exited 0, 0 failures, 3 warnings, 1490 files and 57
+distinct postcodes - identical in every count to the untouched baseline. The
+soft-hyphenated string was not flagged as foreign, misattributed or even
+unowned; it was never extracted as a postcode at all, so rules 1, 2, 3, 5 and
+6 all had nothing to see, the identical symptom the thirty-third pass
+documented for ZWSP. A patient reading the live page would see a plausible,
+wrong, completely unchecked address.
+
+NEGATIVE CONTROL: the same character (U+00AD) threaded through every letter
+of an ordinary word on the same page ("Liverpool" -> "L­i­v...")
+was injected alongside the postcode change. The checker still ran clean with
+no unrelated failure or crash, confirming the non-catch above is specific to
+U+00AD falling outside stripInvisible()'s character class, not a general
+fragility the checker has around that code point.
+
+FIX
+---
+tools/check-postcodes.js, stripInvisible(): added U+00AD to the existing
+character class alongside U+200B/U+200C/U+200D/U+2060/U+FEFF, with a dated
+comment recording this finding directly above the function (same convention
+every prior widening in this file uses). Confirmed via a small Node script
+reading the function's own source and printing each stripped code point's
+hex value: U+200B, U+200C, U+200D, U+2060, U+00AD, U+FEFF - six characters,
+the five pre-existing ones plus the new one, none dropped.
+
+RE-TEST: the fixed checker copied into the scratch copy (injected page and
+Liverpool control both still in place) now correctly fails:
+"FOREIGN modules/branch/pages/pharmacy-mccanns-sandringham.html: owned by
+mccanns_sandringham (L17 4JP) but carries L17 7BP (mccanns_aigburth)", exit 1,
+1 failure, same 3 standing warnings - the exact FOREIGN message shape rule 3
+is designed to produce, naming both branches correctly. The soft-hyphenated
+"Liverpool" control introduced no additional failure, confirming the fix did
+not turn the checker generally brittle around U+00AD, only sensitive to it
+where a postcode is concerned.
+
+VERIFICATION ON THE TRACKED REPO
+---------------------------------
+`git diff --stat`: tools/check-postcodes.js only, 25 insertions, 1 deletion
+(the widened character class plus its explanatory comment) - no generator,
+page, pack, branches.json or any other checker touched. branches.json sha256
+unchanged throughout: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9.
+Full non-network checker suite re-run directly on the tracked, fixed repo:
+all exit 0, no new failures anywhere else. check-cdn-pins.js run separately:
+clean, 2 warnings, 6 known - unchanged from this run's own pre-fix baseline,
+no regression. Scratch directory and temp injection scripts deleted after
+use; the tracked checkout was never opened for writing by the injection
+itself at any point, only by the single, deliberate fix to
+tools/check-postcodes.js.
+
+LIVE HALF
+---------
+Not attempted. Claude in Chrome reported not connected at this run's own
+step-3 answer-pickup attempt (two tries); logged per the task's instruction
+rather than worked around. This finding is a checker blind spot proved
+entirely in-repo by injection and is not material to the live page, pack or
+GBP listing, all independently re-verified clean within the last fortnight by
+prior passes.
+
+QUESTIONS / GUARD COVERAGE
+---------------------------
+NO NEW QUESTION raised against this item - the finding is fixed, not merely
+flagged. QUESTIONS.json unchanged by this item's own work: 154 total, 5 open
+(Q149, Q151, Q152, Q153, Q154), none specific to this item. Guard coverage
+for check-postcodes.js's invisible-character handling is now proven against
+six distinct code points (five from the thirty-third pass plus this one),
+within the same family the checker's own comment already named but had not
+exhausted. Standing forward note, repeated from every recent pass on this
+item: thirty-four passes since 2026-08-04, the large majority with no new
+finding - worth a human decision on retiring or re-scoping this item's place
+in the rotation, separate from and in addition to Q152's broader rotation
+question.
+
+Done 2026-12-01.

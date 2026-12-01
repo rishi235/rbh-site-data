@@ -515,8 +515,32 @@ Object.keys(NARRATIVE_POSTCODES).forEach(function (pc) { INTEREST[norm(pc)] = 1;
 // existing widening keeps working unchanged. Stripping only ever removes
 // characters that already render as nothing, so no legitimate postcode
 // occurrence can be made to disappear or misread by this change.
+//
+// Widened on the item 1.3 quality pass 2026-12-01 (thirty-fourth pass): the
+// thirty-third pass's own fix picked five zero-width/BOM code points from the
+// "copy-paste from Word, a PDF or a rich text source" family it named, but
+// left out the one member of that exact family that is not zero-width when
+// it fails to break a line - the SOFT HYPHEN (U+00AD), which Word inserts at
+// every optional hyphenation point and which every mainstream browser
+// renders as nothing when the word it sits inside does not wrap. Proved by
+// injection, on a scratch copy, the same FOREIGN failure shape and the same
+// branch as the prior pass: McCanns Aigburth's own postcode (L17 7BP),
+// soft-hyphen-threaded between every character, in place of McCanns
+// Sandringham's correct L17 4JP in the visible contact-line of
+// modules/branch/pages/pharmacy-mccanns-sandringham.html. Exit 0, 0
+// failures, same file and postcode counts as baseline - stripInvisible()'s
+// existing character class does not admit U+00AD, so the soft-hyphenated
+// string was never extracted as a postcode at all, the identical blind spot
+// the thirty-third pass fixed for ZWSP/ZWNJ/ZWJ/word-joiner/BOM, just one
+// code point over. NEGATIVE CONTROL: the same character threaded through an
+// ordinary word ("Liverpool") on the same page ran clean too, confirming the
+// checker does not crash or otherwise choke on U+00AD generally - the gap is
+// specific to it falling outside the stripped set. Fix: add U+00AD to the
+// same stripped set, in the same place, for the same reason - it already
+// renders as nothing to a reader, so stripping it cannot make a genuine
+// postcode occurrence disappear or misread.
 function stripInvisible(s) {
-  return String(s).replace(/[​‌‍⁠﻿]/g, "");
+  return String(s).replace(/[​‌‍⁠­﻿]/g, "");
 }
 
 function extract(text) {

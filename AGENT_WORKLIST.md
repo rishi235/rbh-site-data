@@ -44101,6 +44101,46 @@ appended to the line. Do not move them; the status page reads them in place.
       whitespace, &nbsp; numeric/named entities, single- and double-layer
       percent encoding across four separators, and now zero-width Unicode
       injection). Done 2026-11-30.
+      Quality pass 2026-12-01 (thirty-fourth pass): REAL FINDING, second
+      since 2026-08-13. Picked over item 1.2 (the lowest-numbered item by the
+      standing tie-break) as a deliberate correction toward fairer cycling,
+      per Q152's own open concern about item 1.2 being picked four runs in a
+      row on 2026-11-30 - see full reasoning in AGENT_LOG.md and
+      audits/mccanns-sandringham-item-1.3-quality-pass-2026-12-01-thirtyfourth.txt.
+      BASELINE clean, branches.json sha256 unchanged
+      (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9).
+      FRESH ANGLE: the thirty-third pass's own fix named "zero-width and
+      invisible Unicode code points a copy-paste from Word, a PDF or a
+      rich-text source can carry" but only added five of them to
+      stripInvisible() (ZWSP, ZWNJ, ZWJ, word joiner, BOM). The SOFT HYPHEN
+      (U+00AD) is in that exact named family - invisible whenever the word it
+      sits inside does not wrap - and was not among the five. Scratch-copy
+      injection (McCanns Aigburth's L17 7BP, soft-hyphen-threaded, in place
+      of McCanns Sandringham's correct L17 4JP in the same contact-line the
+      prior pass used) CAUGHT NOTHING before the fix: exit 0, identical
+      counts to baseline, the identical "never extracted as a postcode at
+      all" symptom the thirty-third pass documented for ZWSP. Negative
+      control (the same character threaded through "Liverpool" on the same
+      page) ran clean, confirming the gap was specific to the character
+      falling outside stripInvisible()'s set, not general fragility. FIX:
+      added U+00AD to the same character class, same place, same reasoning.
+      RE-TESTED: the injection now fails correctly ("FOREIGN ... owned by
+      mccanns_sandringham (L17 4JP) but carries L17 7BP (mccanns_aigburth)"),
+      exit 1; the negative control still passes clean on the fixed checker.
+      Tracked-repo diff confined to tools/check-postcodes.js (25 insertions,
+      1 deletion); branches.json and every generator/page/pack byte-identical
+      throughout. Full non-network checker suite re-run on the tracked, fixed
+      repo: all exit 0, no new failures; check-cdn-pins.js run separately:
+      clean, 2 warnings, 6 known, matching the standing baseline exactly.
+      LIVE HALF NOT ATTEMPTED: Claude in Chrome not connected this run
+      (two attempts); not material to an in-repo checker blind spot. NO NEW
+      QUESTION raised - the finding is fixed, not merely flagged.
+      QUESTIONS.json unchanged by this item's own work: 154 total, 5 open
+      (Q149, Q151, Q152, Q153, Q154). Guard coverage for check-postcodes.js's
+      invisible-character handling now proven against six distinct code
+      points. Thirty-four passes on this item since 2026-08-04 - standing
+      forward note repeated: worth a human decision on retiring or
+      re-scoping this item's place in the rotation. Done 2026-12-01.
 - [x] 1.2 Verify Hirshmans address reads "56-62 Sherwood House, Station Road,
       Ainsdale" everywhere on the site. Done 2026-08-04. Repo and live site
       both verified correct; no changes needed. One cosmetic note logged
