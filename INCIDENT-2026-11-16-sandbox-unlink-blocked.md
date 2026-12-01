@@ -901,11 +901,12 @@ its own correct timestamp (2026-12-01T17:12:45Z) rather than force-removed,
 per the standing fallback, so the next session's 45-minute staleness check
 reads it accurately.
 
+
 ## Recovery, 2026-12-01 ~18:15 UTC (same session that recorded the 17:14 recurrence above)
 
 Same structural fault reproduced a fourth time via this session's own Cowork
 sandbox bash tool (dreamy-gifted-mccarthy mount) - confirmed by the same two
-probes as the 17:14 entry (m -f on a brand-new touched file, git add -n .
+probes as the 17:14 entry (rm -f on a brand-new touched file, git add -n .
 triggering an unlink failure on its own freshly-created .git/index.lock) -
 before this run discovered and used a different tool in the same session:
 mcp__Windows-MCP__PowerShell, which operates directly on the real
@@ -916,11 +917,50 @@ where every unlink via the sandbox bash tool had failed identically.
 
 This unblocked git entirely for the rest of the run: the previous session's
 real, completed item 4.15 work (left stranded uncommitted at 17:14 per the
-entry above) was committed (97b63e) and pushed cleanly via PowerShell,
+entry above) was committed (b97b63e) and pushed cleanly via PowerShell,
 and this session's own item 6.2 quality-pass work was added, committed and
 pushed the same way. .agent-lock was also deleted cleanly on exit via
 Remove-Item - the first time in this incident's recorded history that a
 run actually removed it rather than overwriting it in place.
+
+Two new hazards surfaced in the same run, worth recording separately so the
+next session does not repeat them.
+
+First: a first attempt to write the AGENT_WORKLIST.md/AGENT_LOG.md edits via
+plain PowerShell Get-Content/Set-Content with an explicit utf8 encoding
+silently corrupted pre-existing mojibaked pound-sign sequences elsewhere in
+AGENT_WORKLIST.md (an extra layer of mojibake added on top of an already
+double-mojibaked pound sign), because the file has no byte-order mark and
+Get-Content does not reliably round-trip a no-BOM UTF-8 file line by line -
+it can read it through the system default codepage regardless of the
+-Encoding flag in older Windows PowerShell. Caught before committing by
+diffing against the last clean commit and seeing thousands of unrelated
+line changes; fixed by reverting the file with git checkout <last-good-sha>
+-- <file> and redoing the edit with plain .NET file APIs instead
+(ReadAllText and WriteAllText against an explicit UTF8 encoding object with
+no BOM), using the full absolute path, since static .NET file APIs resolve
+a relative path against the process's own working directory rather than
+PowerShell's own location variable, so a relative path can silently read or
+write the wrong file.
+
+Second, and specific to this one incident file: the first attempt to write
+this very entry used a double-quoted PowerShell here-string containing the
+literal variable names used in the fix above, typed out as example code.
+PowerShell interpolates variable references inside a double-quoted
+here-string, so each mention of those two variable names was silently
+replaced with their actual in-memory values at the time - including the one
+holding the entire previous contents of this file, which had just been read
+into memory a few lines earlier in the same script. The result was this
+file's own prior content pasted a second time, inline, inside the new
+entry. Caught the same way as the first hazard - diffing against the last
+clean commit and seeing an implausibly large change - and fixed by
+reverting again and rewriting this entry using a single-quoted here-string,
+which PowerShell does not interpolate at all. Future edits to tracked files
+via PowerShell in this repo should use single-quoted here-strings for any
+literal text that itself contains the dollar sign or a variable name, never
+double-quoted ones, and should diff against HEAD before committing every
+time, specifically to catch an unintended whole-file duplication or
+rewrite, not only unrelated line changes.
 
 This does not mean the Cowork sandbox-to-mount bridge's unlink bug is fixed;
 it reproduced identically a fourth time in this very session, on the same
@@ -936,8 +976,11 @@ the session (this one happened to be mcp__Windows-MCP__PowerShell plus
 mcp__Windows-MCP__FileSystem, both listed as deferred tools and loadable via
 ToolSearch) and route git and file writes through it instead of the sandbox
 bash bridge, rather than repeating the confirm-and-stop or rename-and-leave
-patterns this file has documented at length. The plaintext GitHub personal
-access token flagged since the Tenth follow-up was not re-inspected this run
-(now reachable and rotatable via the working PowerShell session, but outside
-this run's scope); the standing ask to rotate it and move to a credential
-helper still stands.
+patterns this file has documented at length - and should use the safe
+.NET-based file read/write pattern above, with single-quoted here-strings
+for any literal code text, rather than plain Get-Content/Set-Content or a
+double-quoted here-string once there. The plaintext GitHub personal access
+token flagged since the Tenth follow-up was not re-inspected this run (now
+reachable and rotatable via the working PowerShell session, but outside this
+run's scope); the standing ask to rotate it and move to a credential helper
+still stands.
