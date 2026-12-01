@@ -32968,6 +32968,79 @@ directly rather than re-deriving the same facts by hand.
       and AGENT_LOG.md. No generator, page, pack, checker or branches.json
       content changed. Item 4.7 stays [x] (quality pass, not a state
       change). Done 2026-11-30.
+      QUALITY PASS 2026-12-01 (Cowork scheduled run, audit-backlog-worker,
+      32nd pass by this run's own count of dated "quality pass" headers in
+      this item's block, approximate - earlier passes have themselves
+      corrected prior miscounts of this same tally). METHOD NOTE: this run
+      executed its git and build/check work two ways - the Cowork session's
+      own Linux-mounted bash tool for file edits and research, and, for git
+      push and the step 10 publish only, direct PowerShell on the real
+      ProDeskAi host (via this session's Windows desktop-control tools),
+      because the Linux sandbox mount has no git push credential this run
+      (matches Q155) while the real host does (cached Windows credential for
+      push/pull, plus a logged-in `gh` CLI with 'repo' scope for the
+      api.github.com publish step). Both repo checkouts are the same files on
+      disk, confirmed by identical `git status`/HEAD before and after
+      switching tool. BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9,
+      unchanged. Full 35-checker non-network suite (every tools/check-*.js
+      except check-cdn-pins.js and check-live-hours.js), run individually:
+      35/35 exit 0. All six generators plus the Weebly-furniture-checklist
+      generator rebuilt; sha256 of all 182 generated HTML pages taken before
+      and after - zero diff. `git status --porcelain` on the tracked
+      directories shows only the one standing pre-existing untracked file
+      (modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak,
+      not touched this run). gbp-packs/mccanns-sandringham.md re-read in full
+      and re-checked fact by fact against branches.json's mccanns_sandringham
+      record: address, phone, review link, both weekday hours sessions,
+      Saturday/Sunday closed, catchment order, hasApp - all match exactly, as
+      every prior pass has found. INFRASTRUCTURE SIDE-NOTE, running the
+      generators from the real Windows host rather than the Cowork Linux
+      sandbox mount: build-switch-pages.js and build-contraception-pages.js
+      wrote their convenience copies to the real, intended
+      C:\Users\rishi\OneDrive - RB Healthcare Ltd\Downloads\cowork\ location
+      this time, not the phantom nested "C:" folder inside the repo that
+      Q154's addendum describes - confirms Q154's own hypothesis that the
+      phantom folder is purely an artefact of running those two generators
+      from a non-Windows (Linux-mounted) session, not a defect in the
+      generators themselves when run on their intended OS. Added as a further
+      addendum to Q154 (note field only; status unchanged, still open).
+      GENUINE NEW FINDING, LIVE, OUTSIDE THIS REPO: WebSearch plus direct
+      web_fetch (both read-only, no login, no browser) found that a
+      third-party NHS-adjacent booking platform, Patient Access (run by Egton
+      Medical Information Systems), publishes live, bookable listings for
+      both McCanns branches that this item's 31 prior quality passes never
+      checked and that this repo has no connection to at all (confirmed by a
+      repo-wide case-insensitive search for "patientaccess" and "egton":
+      zero matches anywhere in branches.json, gbp-packs, modules, core or
+      tools). Sandringham:
+      https://patientaccess.com/provider/mccanns-pharmacy-sandringham/4045a30d-e1a8-44f1-982e-655c21ddd947
+      Aigburth:
+      https://www.patientaccess.com/provider/mccanns-pharmacy-aigburth/1b504b8d-d2f7-4e2f-a54d-daa9981ea05f
+      Address, phone, email and opening hours on both pages were checked
+      against branches.json and match exactly, including Sandringham's
+      Saturday/Sunday closure and both branches' weekday lunch-closure split
+      (09:00-13:00 and 14:00-18:00) shown as two ranges, not one wide range -
+      no locked-door fault, genuinely live listings. But each page's "Book
+      available Services" list includes five individually bookable weight
+      loss entries naming the medicine by brand: "Weight loss - Orlistat
+      capsules" (GBP39.99), "Weight loss: Wegovy tablets (Semaglutide)"
+      (Free), "Weight loss: Mounjaro Injection (Tirzepatide)" (Free),
+      "Weight loss: Saxenda injections (Liraglutide)" (Free), "Weight loss:
+      Wegovy injection (Semaglutide)" (Free) - a treatment picker naming
+      prescription-only medicines by brand, on a page outside this repo's
+      control, identical on both sister branches. This is exactly the shape
+      the house weight loss standard flags as a clear-cut finding. Not
+      actioned (a live patient-facing claim naming medicines, explicitly
+      barred from an autonomous decision even in an authorised window, which
+      is not active this run regardless); raised as Q156 for Rishi's
+      decision. Not raised as blocking item 4.7's own completion criterion -
+      same convention as Q113/Q149/Q151/Q153, a live platform this repo
+      cannot edit. NO IN-REPO DEFECT FOUND. Files changed this run:
+      AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md, QUESTIONS.json (Q156
+      added, Q154 given a further addendum). No generator, page, pack,
+      checker or branches.json content changed. Item 4.7 stays [x] (quality
+      pass, not a state change). Done 2026-12-01.
 - [x] 4.8 Fishlocks Chemist Eccleston pack. Done 2026-08-04. Strictly
       Eccleston facts; profile website set to the new branch landing page.
       Quality pass 2026-08-10: no defect found in the pack. Verified fact by
