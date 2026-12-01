@@ -35605,6 +35605,31 @@ directly rather than re-deriving the same facts by hand.
       none related to this item. Evidence: audits/clear-aintree-item-4.9-
       weight-loss-copy-injection-2026-11-30-thirtysecond.txt. Done
       2026-11-30
+      QUALITY PASS (2026-12-01, approx 33rd): baseline re-confirmed before
+      touching anything - branches.json unchanged (openingHours still null for
+      this branch, phone still 0151 203 6535), full 35-checker non-network
+      suite run fresh, 35/35 exit 0. gbp-packs/clear-aintree.md re-read in
+      full against branches.json field by field - no drift. LIVE HALF: Claude
+      in Chrome reported not connected again this run (per step 3's own
+      instruction, logged and not retried). Used WebSearch plus a direct
+      read-only web_fetch instead (no login, no browser) and found a THIRD
+      version of this branch's hours, worse than the two Q112 already holds.
+      NHS.uk's own listing for this branch (odsCode FD553, confirmed against
+      branches.json; https://www.nhs.uk/services/online-only-pharmacy/clear-
+      chemist/FD553/contact-details-and-opening-times; "Last confirmed: 24
+      June 2026") states Monday to Thursday 8am-6pm and FRIDAY, Saturday and
+      Sunday all Closed - the only one of the three public sources (the
+      branch's own website, the live Google Business Profile, and now NHS.uk)
+      to say the pharmacy does not trade on Fridays at all; the other two both
+      have it open Friday, just with disagreeing hours. Phone matches across
+      all three. No in-repo checker can see any of this, because branches.json
+      still holds no openingHours for this branch - confirmed null again, not
+      a defect this repo can fix. Added as an addendum to Q112 (status left
+      answered - this does not change Rishi's already-chosen direction, it
+      only adds urgency, since NHS.uk is a source patients commonly check
+      before a Friday visit and it is the one telling them not to come).
+      QUESTIONS.json: 156 total, 7 open, unchanged by this run. NO IN-REPO
+      DEFECT FOUND; item 4.9 stays [x]. Done 2026-12-01
 - [x] 4.10 Smartts Chemist Bootle pack. Done 2026-08-04. Medical cannabis
       framed as free eligibility consultation only, no claims.
       Quality pass 2026-08-10: every fact verified against branches.json and
