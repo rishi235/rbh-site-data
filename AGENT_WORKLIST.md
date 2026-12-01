@@ -42946,6 +42946,29 @@ directly rather than re-deriving the same facts by hand.
       Q153), none specific to this item. Evidence:
       audits/gordon-short-item-4.14-quality-pass-2026-11-30-thirtysecond.txt.
       Done 2026-11-30.
+      Quality pass 2026-12-01 (thirty-third): baseline clean, branches.json
+      sha256 A547C26F...2360B9 unchanged; full 36-checker suite run
+      individually against the tracked repo first, 36/36 exit 0. FRESH
+      ANGLE: check-pharmacy-first-safety-net.js, never previously proven by
+      injection against this item specifically. Proved on a disposable
+      git-archive scratch copy (tracked repo never opened for writing,
+      confirmed by sha256 and git status throughout): (1) dropped the
+      age-boundary safety-net point from the earache page - caught, first
+      attempt, rule 6; (2) appended the shingles pathway's own eye-rash
+      safety-net line onto the UTI page - caught, first attempt, rule 7,
+      correctly naming shingles as the donor. Negative control (a benign
+      reword of the earache page's own H2 heading, outside the safety-net
+      block) ran clean, confirming the catches were content-specific. Both
+      injections restored and sha256-reconfirmed identical; full
+      36-checker suite re-run clean on the scratch copy afterwards; scratch
+      directory deleted in full. LIVE HALF not attempted (no connected
+      browser this run). NO IN-REPO DEFECT FOUND - a proof gap closed, not
+      a live breach. Guard coverage for item 4.14 now extends to
+      check-pharmacy-first-safety-net.js (20 of 36 checkers proven by
+      injection against this item). NO NEW QUESTION RAISED. QUESTIONS.json
+      unchanged, 8 open, none specific to this item. Evidence:
+      audits/gordon-short-crosby-item-4.14-safety-net-quality-pass-2026-12-01.txt.
+      Done 2026-12-01.
 - [x] 4.15 Tiffenbergs Chemist Aintree pack. Done 2026-08-04. Leads with
       Aintree per seoTown; lunch-closure hours flagged for GBP entry.
       Quality pass 2026-08-10: the pack verified fact by fact against

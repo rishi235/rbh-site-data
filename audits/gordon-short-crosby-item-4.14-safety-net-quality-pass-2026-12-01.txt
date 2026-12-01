@@ -1,0 +1,70 @@
+Item 4.14 quality pass - Gordon Short Chemist Crosby pack
+Run: Sonnet 5, Cowork scheduled run, audit-backlog-worker, 2026-12-01 pickup
+Tooling: mcp__Windows-MCP__PowerShell against the canonical C:\Dev\rbh-site-data checkout
+
+BASELINE
+- branches.json sha256: A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9 (unchanged
+  throughout, matches the standing baseline recorded across every prior pass).
+- Full 36-checker suite (tools/check-*.js) run individually against the tracked repo before any
+  scratch work: 36/36 exit 0, no failures.
+
+FRESH ANGLE
+check-pharmacy-first-safety-net.js had never been proven by direct fault injection against item
+4.14 (Gordon Short Chemist, Crosby, id gordonshorts_crosby) specifically, despite 19 other checkers
+already being named against this item's prior passes (check-app-membership, check-branch-links,
+check-brand-spelling, check-cdn-pins, check-editor-snapshot, check-em-dashes, check-gbp-packs,
+check-gbp-pharmacy-first, check-jsonld, check-live-hours, check-map-embeds, check-nap,
+check-opening-hours, check-pharmacy-first-cost, check-pharmacy-first-eligibility, check-postcodes,
+check-uk-spelling, check-url-scheme, check-weebly-furniture-freshness).
+
+METHOD
+Scratch copy made via `git archive -o archive.tar HEAD` then `tar -xf` into
+.scratch_tmp\item-4.14-safety-net-2026-12-01 (two-step file-based form, not a PowerShell pipeline,
+per the standing caution that PowerShell's pipeline mangles binary tar stdout). Tracked repo never
+opened for writing; confirmed throughout by sha256 comparison and `git status --porcelain` showing
+only the pre-existing unrelated pharmacy-first-mccanns-sandringham.html.goldenbak debris file.
+
+Baseline on scratch: check-pharmacy-first-safety-net.js clean (98 condition pages checked, one
+standing WARN on impetigo already tracked under Q61, no FAIL).
+
+INJECTION 1 (rule 6, missing point): dropped
+"Adults aged 18 and over are not covered by this pathway" from
+earache-treatment-gordon-short-crosby.html's own "When to get different help" list.
+CAUGHT - first attempt, exit 1, rule 6, exact missing sentence quoted.
+Restored from backup, sha256-reconfirmed identical, re-ran clean.
+
+INJECTION 2 (rule 7, cross-pathway contamination): appended the shingles pathway's own eye-rash
+safety-net line ("A rash near or affecting the eye needs urgent help, contact your GP or NHS 111
+the same day") onto uti-treatment-gordon-short-crosby.html's own list.
+CAUGHT - first attempt, exit 1, rule 7, correctly naming shingles as the donor pathway.
+Restored from backup, sha256-reconfirmed identical, re-ran clean.
+
+NEGATIVE CONTROL: reworded earache page's own "How it works at Gordon Short Chemist" H2 heading to
+"How this service works at Gordon Short Chemist" - outside the safety-net block entirely.
+Ran clean, confirming the two catches above were content-specific to the safety-net rules rather
+than any incidental diff detection.
+
+RESTORE AND VERIFY: both target files restored to their pristine state and sha256-reconfirmed
+identical to the tracked repo's own copies (earache and uti pages both matched byte-for-byte).
+Full 36-checker suite re-run on the scratch copy afterwards: 36/36 exit 0.
+Scratch directory deleted in full (Remove-Item -Recurse -Force; confirmed via Test-Path False
+afterwards - no debris left behind this time).
+
+LIVE HALF
+Not attempted - Claude in Chrome reported no connected browsers this run
+(list_connected_browsers returned an empty list). No standing live-only findings specific to item
+4.14's safety-net copy to report.
+
+RESULT
+NO IN-REPO DEFECT FOUND. A proof gap closed, not a live breach. Guard coverage for item 4.14 now
+extends to check-pharmacy-first-safety-net.js (20 of 36 checkers now directly proven against this
+item by injection). 16 checkers remain never specifically injection-tested against this item:
+check-address-region.js, check-booking-routes.js, check-branch-identity.js,
+check-contraception-copy.js, check-fragment-targets.js, check-page-coverage.js,
+check-pharmacy-first-symptoms.js, check-seo-keywords.js, check-seo-lengths.js,
+check-seo-pattern.js, check-seo-sheets.js, check-service-links.js, check-switch-copy.js,
+check-travel-clinic-copy.js, check-weight-loss-copy.js, check-whatsapp-route.js,
+check-widget-diaries.js.
+
+No new question raised. QUESTIONS.json unchanged by this pass (portal pickup unavailable - no
+connected browser).
