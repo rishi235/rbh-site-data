@@ -46577,6 +46577,49 @@ appended to the line. Do not move them; the status page reads them in place.
       audits/hirshmans-ainsdale-item-1.2-quality-pass-2026-11-30-thirtyfourth.txt.
       Item 1.2 stays `[x]` (quality pass, not a state change). Done
       2026-11-30 (thirty-fourth pass).
+      Thirty-fifth quality pass, 2026-12-01 (Cowork scheduled run). FRESH
+      ANGLE: check-pharmacy-first-symptoms.js, the second of the two
+      checkers the thirty-fourth pass named as never directly
+      injection-tested against this branch (the other,
+      check-pharmacy-first-safety-net.js, was proven against other branches
+      elsewhere in today's rotation). METHOD: scratch copy via `git archive
+      HEAD` into a disposable /tmp directory; branches.json sha256
+      confirmed identical to the standing anchor throughout. BASELINE clean
+      (98 condition pages checked, exit 0). INJECTION on the scratch copy's
+      modules/service/pages/shingles-treatment-hirshmans-ainsdale.html: one
+      symptom point word-changed from "Feeling generally unwell" to
+      "Feeling generally very unwell indeed" (same list length and
+      position, a realistic hand-edit slip). CAUGHT, first attempt: rule 4
+      (verbatim match) fired, exit 1, naming the exact expected/actual
+      mismatch. NEGATIVE CONTROL: a cosmetic, compliant HTML comment
+      appended to the same branch's
+      insect-bite-treatment-hirshmans-ainsdale.html (uninvolved file) left
+      the checker clean except for the real injection, confirming the catch
+      was specific. RESTORED both files by direct copy from a pre-injection
+      backup (git archive output is not a working tree, so `git checkout
+      --` is unavailable there); diffed byte-identical against both the
+      backup and the tracked repo. VERIFICATION: checker re-run clean
+      post-restore; full 35-checker suite re-run against the scratch copy,
+      35/35 clean; check-cdn-pins.js run separately against the tracked
+      repo (its own convention), clean, 2 warnings/6 known, matching the
+      standing baseline exactly, no regression. NO IN-REPO DEFECT FOUND - a
+      proof gap closed (never injection-tested against this branch before),
+      not a live breach. Guard coverage for item 1.2 now extends to both
+      checkers the 34th pass had flagged as untested; no further named gap
+      remains from that list. LIVE HALF: not attempted, Claude in Chrome
+      reported not connected at this run's own step 3 answer-pickup attempt;
+      this checker has no live-page component, so there was no separate
+      live claim to make. Standing live findings for this item (the Q41
+      cosmetic Ainsdale/Southport note) stand unclaimed and unchanged.
+      QUESTIONS.json: 7 open (Q149, Q151, Q152, Q153, Q154, Q155, Q156),
+      none specific to this item; no new question raised. Note for future
+      runs: this pass found no 2026-12-01 entry anywhere in item 4.14's own
+      block, despite an earlier log narrative today claiming 4.14 had
+      already been completed today - flagging the discrepancy rather than
+      relying on it. Full detail in
+      audits/hirshmans-ainsdale-item-1.2-quality-pass-2026-12-01-thirtyfifth.txt.
+      Item 1.2 stays `[x]` (quality pass, not a state change). Done
+      2026-12-01 (thirty-fifth pass).
 - [x] 1.1 Standardise brand-name spelling across all site data and pages
       (Fishlock vs Fishlocks, Coleman & Leigh vs Leighs, Gordon Short vs
       Shorts). Done 2026-08-04, commit 1ec8f7b. Canonical form fixed to
