@@ -1,0 +1,140 @@
+Item 5.4 (Cherry Lane Pharmacy, Walton - Pharmacy First signpost/button on the
+old bridge page), twenty-second quality pass, 2026-12-01 (Cowork scheduled run).
+
+SELECTION
+Worklist is exhausted in the normal sense: 47 of 50 items checked, the
+remaining 3 (5.8/Q16, 6.4/Q60, 6.5/Q60) permanently [BLOCKED] on a live
+Weebly session this worker cannot perform. Quality-pass fallback applied.
+Three items had already been picked earlier the same day (1.3, 6.6, 6.1 -
+all now dated 2026-12-01). Ran the standing selection method over the
+remaining pool: parsed every checked item block in AGENT_WORKLIST.md,
+extracted every YYYY-MM-DD date mentioned and took the latest one not after
+today as that item's "last verified" date, excluded the standing
+out-of-rotation set (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8 - each has its own
+standing reason recorded elsewhere, not re-litigated here), and broke ties
+among the remaining items by lowest case-insensitive "quality pass" mention
+count (a proxy for how many times an item has actually been re-verified),
+per the convention several prior passes have used and Q152 (open, not yet
+answered) has flagged as worth revisiting but not yet changed. 37 items tied
+at 2026-11-30; lowest mention count in that tied pool was 5.4 (5 mentions),
+ahead of 5.5 (6) and 5.3 (12). Picked 5.4.
+
+BASELINE
+git HEAD 1b12e044f7d90c1e2df43e4fe4c1c8b15677d5cb (agents/audit-backlog, up to
+date with origin, confirmed via git fetch + git pull --ff-only at the start
+of this run). branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 - matches
+the standing anchor, unchanged. Target file
+modules/service/weebly-paste/cherry-lane-old-pharmacy-first-replacement.html
+sha256 dd5fdcf06489f99f3a9190b5d1d4bfc064a16fbd83306d607096f4cece1ee88d -
+matches every prior pass's recorded value, unchanged. Full 35-checker
+non-network suite (excl. check-cdn-pins.js and check-live-hours.js) run
+individually against the tracked tree beforehand: 35/35 exit 0.
+
+FRESH ANGLE
+Twenty-one prior passes on this item have, between them: verified the live
+bridge and destination pages by eye (most recently 2026-11-25, live browser
+unavailable on 2026-11-29 and again this run - Claude in Chrome not
+connected); and injection-proven all three check-service-links.js rules
+(RULE 1 unstamped tokens since 2026-09-12 under item 6.2's rotation, RULE 3
+POM medicine names on 2026-11-29, RULE 2 efficacy/results claims on
+2026-11-30) against this item's own named artefact. No prior pass on this
+item, and no search of AGENT_WORKLIST.md or AGENT_LOG.md for this filename
+alongside any other checker's name, turned up an injection proof against
+this file by any of the OTHER checkers that structurally read it:
+check-nap.js (via its own PASTE_DIRS = [modules/service/weebly-paste]),
+check-brand-spelling.js, check-uk-spelling.js, check-url-scheme.js and
+check-opening-hours.js (all four scan the whole weebly-paste directory
+rather than a named-file list), and check-em-dashes.js / check-postcodes.js
+(via the shared tools/extra-public-copy-files.js EXTRA_HTML_SEGMENTS list,
+which names this file explicitly). All had only ever been confirmed clean
+on this file by measurement (a 0-mismatch/0-fail baseline run), never by
+injection. check-nap.js was picked: it is the checker built specifically for
+the silent-wrong-contact-detail class of fault this repo treats most
+seriously (CLAUDE.md's "The phone number, and the two shapes a checker was
+willing to read" and the WhatsApp-number section both exist for exactly this
+failure mode), and this file carries a real phone number
+(0151 226 2051, Cherry Lane's own) with nothing structured behind it - no
+data-branch, no JSON-LD, nothing else in this repo would catch a wrong one
+here except check-nap.js's own paste-block sweep.
+
+METHOD
+Scratch copy via `git archive HEAD -o repo.tar` into a disposable directory
+under this session's own outputs scratch space (never inside the tracked
+working tree), extracted with `tar -xf`. branches.json and the target
+file's sha256 both reconfirmed identical to the tracked-repo values above
+before any mutation. Baseline run of check-nap.js against the untouched scratch copy: exit 0,
+0 mismatches, 1 warning (the standing KNOWN Q111 eMAR email warning only) -
+"Checked 177 pages and 4 paste block(s) against 16 branches.json entries:
+0 mismatch(es), 1 warning(s)." - matching the tracked-repo baseline exactly.
+
+INJECTION
+A realistic editor-drift fault: Cherry Lane's own phone number
+(0151 226 2051) replaced with Coleman and Leighs Pharmacy's number
+(0151 525 3522) - the other RBH branch trading in Walton, on the same
+street-village cluster, the plausible way a human editing or re-pasting
+this block could paste the wrong sister branch's contact details. CAUGHT,
+first attempt: `MISMATCH modules/service/weebly-paste/cherry-lane-old-
+pharmacy-first-replacement.html: phone "0151 525 3522" vs "0151 226 2051"
+for cherrylane_liverpool`, exit 1, "1 mismatch(es)".
+
+RESTORATION
+Scratch file restored via a direct binary copy from the real tracked
+repo's own working-tree copy (not git show piped through a text round
+trip - the PowerShell/text-pipe risk CLAUDE.md and several prior item 5.4
+passes have already flagged). sha256 reconfirmed
+dd5fdcf06489f99f3a9190b5d1d4bfc064a16fbd83306d607096f4cece1ee88d,
+byte-identical. Re-run of check-nap.js: exit 0, 0 mismatches, 1 warning
+again.
+
+NEGATIVE CONTROL
+A benign reword of the same closing sentence, touching no phone number,
+postcode or branch name: "Walk in or call 0151 226 2051." changed to
+"Walk in during opening hours or phone us on 0151 226 2051 to check
+availability." Ran clean: exit 0, 0 mismatches, 1 warning - confirming the
+catch above is not an artefact of an overly broad match on surrounding
+wording, only on the number itself.
+
+VERIFICATION
+Scratch file restored a second time via the same binary-copy method; sha256
+reconfirmed identical. Full 35-checker non-network suite re-run against the
+scratch copy afterwards: 35/35 exit 0. Tracked repo confirmed untouched
+throughout: `git status --porcelain modules core branches.json tools
+gbp-packs compliance` showed only the standing untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris file (pre-existing, not this item's scope, not touched); branches.json
+and the target file's sha256 both unchanged from the baseline above. Scratch
+directory removed cleanly afterwards (rm -rf, under this session's outputs
+scratch space, not the mounted repo - no permission issue there, unlike the
+documented `.git/*.lock` unlink restriction inside the repo mount itself,
+which this run did not need to touch since no file inside the tracked repo
+was ever opened for writing during the injection test).
+
+RESULT
+NO IN-REPO DEFECT FOUND. A proof gap closed, not a live breach:
+check-nap.js's own paste-block sweep now has a direct, first-attempt
+injection proof against this item's own named artefact, with a matching
+negative control, joining the three check-service-links.js rules already
+proven against the same file. check-nap.js itself was not changed this
+pass. LIVE HALF: not attempted - Claude in Chrome's tabs_context_mcp
+reported the extension not connected this run (not merely an empty
+connected-browsers list, as on 2026-11-29/30); logged as unavailable per
+the task's own instruction, no retry, no other route attempted. The
+2026-11-25 live state (signpost paragraph present, button linking to
+/pharmacy-first-cherry-lane-walton.html, original video/booking wording
+unchanged underneath, the standing Q36 footer typo pharmacy.FA226@mhs.net
+still live) stands with nothing new to add this run.
+
+Remaining untested-by-injection checkers against this specific file, for a
+future pass: check-brand-spelling.js, check-uk-spelling.js,
+check-url-scheme.js, check-opening-hours.js (rule 8, which PROHIBITS any
+clock time on this file - this file carries none today, so the prohibition
+rule itself has never been exercised against it), check-em-dashes.js and
+check-postcodes.js (both read it via the shared EXTRA_HTML_SEGMENTS list but
+neither has been injection-proven against it by name).
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 154 total, 5 open (Q149,
+Q151, Q152, Q153, Q154) - none answered this run; Claude in Chrome
+unavailable for the portal answer-pickup step too (same connection failure,
+checked once at the start of this run, not retried per the task's own
+instruction).

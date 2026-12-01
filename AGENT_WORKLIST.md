@@ -50497,6 +50497,65 @@ audits/item-5.1-seo-lengths-injection-2026-11-30-thirtyfourth.txt.
       total, 4 open (Q149, Q151, Q152, Q153). Full detail in audits/
       cherry-lane-walton-item-5.4-quality-pass-2026-11-30-twentyfirst.txt.
       Rotation pool for the next run: {5.5, 6.1, 6.2, 6.3}.
+      QUALITY PASS 2026-12-01 (Cowork scheduled run, twenty-second): rotation
+      pool after 1.3, 6.1 and 6.6 were taken earlier the same day was the 37
+      items tied at 2026-11-30 (out-of-rotation set excluded); lowest
+      quality-pass mention count in that tied pool, 5.4 (5 mentions), picked
+      per the standing tie-break convention, ahead of 5.5 (6) and 5.3 (12).
+      BASELINE: branches.json sha256 a547c26f...2360b9 (standing anchor,
+      unchanged), target file sha256 dd5fdcf0...1ee88d (unchanged), full
+      35-checker non-network suite 35/35 exit 0 on the tracked repo. FRESH
+      ANGLE: all three check-service-links.js rules were already
+      injection-proven against this item's own named artefact
+      (modules/service/weebly-paste/cherry-lane-old-pharmacy-first-
+      replacement.html) by prior passes; no other checker that structurally
+      reads this file (check-nap.js via PASTE_DIRS, check-brand-spelling.js,
+      check-uk-spelling.js, check-url-scheme.js and check-opening-hours.js
+      via a directory scan, check-em-dashes.js and check-postcodes.js via
+      the shared extra-public-copy-files.js list) had ever been
+      injection-proven against it, only measured clean. Picked check-nap.js,
+      the checker built for the silent-wrong-contact-detail fault class this
+      repo treats most seriously. METHOD: scratch copy via git archive HEAD
+      into a disposable directory under this session's own outputs scratch
+      space (never the tracked working tree), both sha256s reconfirmed
+      identical before mutation, baseline run against the untouched scratch
+      copy byte-identical to the tracked-repo baseline (0 mismatches, 1
+      standing KNOWN warning). INJECTION: a realistic editor-drift fault,
+      Cherry Lane's own phone number (0151 226 2051) swapped for Coleman and
+      Leighs Pharmacy's (0151 525 3522), the other RBH branch trading in
+      Walton - CAUGHT, first attempt, exactly one MISMATCH naming the file,
+      the wrong number, the correct number and the branch id
+      (cherrylane_liverpool), exit 1. RESTORATION: scratch file restored via
+      binary copy from the tracked repo's own working-tree copy, sha256
+      reconfirmed dd5fdcf0...1ee88d, re-run clean. NEGATIVE CONTROL: a
+      benign reword of the same sentence ("Walk in during opening hours or
+      phone us on 0151 226 2051 to check availability.") touching no phone,
+      postcode or branch-name fact ran clean, confirming the catch is not an
+      overly broad match. File restored a second time, sha256 reconfirmed
+      identical; full 35-checker suite re-run clean, 35/35. Tracked repo
+      untouched throughout (both sha256s unchanged, git status unchanged bar
+      the standing untracked .goldenbak debris file). NO IN-REPO DEFECT
+      FOUND - a proof gap closed, not a live breach; check-nap.js itself was
+      not changed this pass. check-nap.js's own paste-block sweep now joins
+      check-service-links.js's three rules with a direct injection proof
+      against this item's own named artefact. Remaining untested-by-
+      injection checkers against this file for a future pass:
+      check-brand-spelling.js, check-uk-spelling.js, check-url-scheme.js,
+      check-opening-hours.js (rule 8, the clock-time prohibition - this file
+      carries no clock time today, so the rule has never actually fired
+      against it), check-em-dashes.js and check-postcodes.js. LIVE HALF: not
+      attempted, Claude in Chrome reported not connected this run (not just
+      an empty browser list as on 2026-11-29/30); logged as unavailable per
+      the task's own instruction, no retry. The 2026-11-25 live state
+      (signpost paragraph, button to /pharmacy-first-cherry-lane-walton.html,
+      original video/booking wording intact, Q36 footer typo
+      pharmacy.FA226@mhs.net still present) stands with nothing new to add.
+      NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 154 total, 5 open
+      (Q149, Q151, Q152, Q153, Q154). Portal answer pickup also unavailable
+      this run for the same reason (Chrome not connected), checked once at
+      the start of the run, not retried. Full detail in audits/
+      cherry-lane-walton-item-5.4-quality-pass-2026-12-01-twentysecond.txt.
+      Rotation pool for the next run: {5.5, 6.2, 6.3}.
 - [x] 5.5 Q13 fast-forward service-module-phase1 to main so the 318
       live page references stop serving code this repo no longer says, and
       re-pin the 15 switch pages to a current commit at the next Weebly paste
