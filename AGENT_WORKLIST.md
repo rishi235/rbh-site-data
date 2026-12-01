@@ -31421,12 +31421,21 @@ Quality pass 2026-12-01 (thirty-third, unattended scheduled run): FRESH ANGLE
       ANSWER PICKUP (step 3): `mcp__claude-in-chrome__list_connected_browsers`
       returned an empty list, no connected browsers; logged as unavailable
       per the task's own instruction, no other route attempted, no login
-      attempted. QUESTIONS.json unchanged: 154 total, 5 open (Q149, Q151,
-      Q152, Q153, Q154), none specific to this item. NO NEW QUESTION
-      RAISED. No generator, page, pack, checker or branches.json content
+      attempted. No generator, page, pack, checker or branches.json content
       changed. Evidence recorded in this entry; no separate audits/ file
       written this pass (the finding was negative and the method is fully
-      reproducible from the steps above). Done 2026-12-01.
+      reproducible from the steps above). PUSH/PUBLISH: `git push origin
+      agents/audit-backlog` failed outright after this commit ("could not
+      read Username for 'https://github.com'"), not the narrower Q124
+      credential-scope gap - this checkout's origin remote carries no
+      username or token at all, and `tools/build-audit-status.js` failed
+      the same way for the same reason ("Publish skipped: no credential
+      found in the origin remote URL", exit 0, no side effect). Raised as
+      Q155 (infrastructure, new). QUESTIONS.json: 155 total, 6 open (Q149,
+      Q151, Q152, Q153, Q154, Q155); none of the first five are specific to
+      this item. This item's own commit is not lost, sitting locally on the
+      shared checkout for the next run with a working credential to push.
+      Done 2026-12-01.
 - [x] 4.7 McCanns Chemist Sandringham pack. Done 2026-08-04. Carries the
       NOTE FOR PASTING that its description replaces the faulty live
       Hirshmans-copied text naming two POMs (Q4) in full.
