@@ -30231,6 +30231,55 @@ Quality pass 2026-11-30 (thirty-second, unattended scheduled run): FRESH
       this item). Evidence: audits/scorah-hazel-grove-item-4.5-switch-page-
       live-verify-2026-11-30.txt.
       Done 2026-11-30.
+Quality pass 2026-12-01 (thirty-third, unattended scheduled run): FRESH ANGLE
+      returned to this item's own GENERATED PAGES rather than the pack or the
+      live site: tools/check-branch-identity.js, never individually proven by
+      injection against this branch's own pages across 32 prior passes, even
+      though its own file header names Scorah Chemists (Bramhall/Hazel Grove)
+      as one of exactly three branch pairs in the whole estate the checker was
+      built to guard (sharing a brandLabel AND a website host with a sister
+      shop). BASELINE: branches.json sha256 a547c26f...2360b9 unchanged; full
+      35-checker non-network suite clean on the tracked repo (35/35 exit 0);
+      confirmed on the tracked repo that data-branch and JSON-LD "name" on
+      three of Hazel Grove's own pages (branch landing, a service page, the
+      switch page) already correctly carry the branchName "Scorah Chemists
+      Hazel Grove", not the shared brandLabel (Q18's fix, holding). METHOD:
+      scratch copy via `git archive HEAD | tar -x` into a disposable directory
+      on this session's own outputs mount, tracked repo never opened for
+      writing. TEST 1 (RULE 4, AMBIGUOUS): changed data-branch and JSON-LD
+      name on the branch landing page to the bare, shared brandLabel "Scorah
+      Chemists" - CAUGHT, exactly 1 failure, naming the exact risk the rule
+      exists for. TEST 2 (RULES 2/3 OWNER+SCHEMANAME, cascading into RULES 5/6
+      SITEUNIQUE+SPLIT): changed the same two fields to the SISTER branch's
+      own real name, "Scorah Chemists Bramhall" - CAUGHT, exactly 5 failures
+      from one injection (OWNER, SCHEMANAME, SPLIT x2 for data-branch and
+      JSON-LD name disagreeing across the branch's own 13 pages, and
+      SITEUNIQUE for both branches now publishing the same JSON-LD name on
+      www.scorah-chemists.co.uk at two postcodes) - the fullest exercise of
+      this checker's rule set this item has had, all from a single wrong
+      field. NEGATIVE CONTROL: an inert trailing HTML comment (file hash
+      genuinely changed) left the checker clean, confirming the catches were
+      genuine. Both injections restored by byte copy and sha256-reconfirmed
+      identical to the tracked repo each time. Full 35-checker suite re-run
+      on the scratch copy afterwards: 34/35 exit 0, check-cdn-pins.js FAILs on
+      the documented, unrelated .git-less-scratch-copy artefact every prior
+      pass using this method has recorded - not a regression. Tracked repo
+      confirmed untouched throughout (git status clean bar the pre-existing,
+      unrelated pharmacy-first-mccanns-sandringham.html.goldenbak debris).
+      NO IN-REPO DEFECT FOUND. Guard coverage for item 4.5 now extends to
+      check-branch-identity.js by direct injection - the checker literally
+      named for this exact scenario, proven against this specific pair for
+      the first time. LIVE HALF: not attempted this pass. Claude in Chrome
+      (step 3 answer pickup) returned no connected browsers; built-in browser
+      request_access for scorah-chemists.co.uk (scope "site") was declined
+      this run - per the task's own instruction, not retried, no other route
+      attempted, no login attempted. Live state stands as last recorded
+      2026-11-30/2026-11-24, none re-raised. No generator, page, pack,
+      checker or branches.json content changed. No new defect, no new
+      question; QUESTIONS.json unchanged, 154 total, 5 open (Q149, Q151,
+      Q152, Q153, Q154), none concerning this item. Evidence:
+      audits/scorah-hazel-grove-item-4.5-branch-identity-injection-2026-12-01.txt.
+      Done 2026-12-01.
 
 - [x] 4.6 McCanns Chemist Aigburth pack. Done 2026-08-04.
       Quality pass 2026-08-10: the pack verified fact by fact against
