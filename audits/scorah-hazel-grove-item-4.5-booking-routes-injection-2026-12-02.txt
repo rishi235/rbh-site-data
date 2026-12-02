@@ -1,0 +1,141 @@
+Item 4.5 (Scorah Chemists Hazel Grove pack) - quality pass, 2026-12-02 (thirty-fourth, unattended scheduled run)
+Checker under test: tools/check-booking-routes.js
+Status before this pass: never individually named against item 4.5 across 33 prior
+passes, confirmed by grepping the item's own history for every tools/check-*.js
+filename.
+
+BASELINE (tracked repo)
+-----------------------
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+modules/service/pages/sinusitis-treatment-scorah-hazel-grove.html sha256:
+  c813073044250dece9f5472adc344ecb14afdc67eabdd8e761257e9102df41c6
+node tools/check-booking-routes.js: clean, exit 0
+  156 page(s) with a booking mount, 156 routed to a branch
+  11 service slugs routed; 3 may not fall back to the Pharmacy First diary
+  7 Pharmacy First conditions read from the overview pages
+  6 widget ids shared between sister branches (expected)
+Full non-network 36-checker suite (all tools/check-*.js except check-live-hours.js):
+  36/36 exit 0 on the tracked repo.
+git status --porcelain -- modules core branches.json gbp-packs tools compliance:
+  only the standing, pre-existing, unrelated untracked debris file
+  modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak.
+
+METHOD
+------
+Isolated scratch copy via `git archive HEAD | tar -x` into /tmp/scratch45 (not
+under the Cowork sandbox mount, to avoid the "no space left on device" issue
+logged by earlier passes). Tracked repo never opened for writing. Scratch copy
+confirmed byte-identical to the tracked repo (branches.json and the sinusitis
+page sha256 matched) and confirmed clean (check-booking-routes.js and, after
+all tests, the full 36-checker suite) before and after every injection.
+
+Scorah Chemists Hazel Grove = branches.json id scorah_hazel, routing key
+"scorah-hazel-grove". 11 of its pages carry a booking mount: contraception,
+earache-treatment, impetigo-treatment, insect-bite-treatment, pharmacy-first
+(overview), shingles-treatment, sinusitis-treatment, sore-throat-treatment,
+travel-clinic, uti-treatment, weight-loss-clinic.
+
+TEST 1 - RULE 4 (BRANCHATTR)
+----------------------------
+File: modules/service/pages/sinusitis-treatment-scorah-hazel-grove.html
+Change: data-branch="Scorah Chemists Hazel Grove" -> data-branch="Scorah
+Chemists Bramhall" (the sister branch's own real brandLabel-qualified value,
+not a nonsense string).
+Result: CAUGHT, exactly 1 failure -
+  "sinusitis-treatment-scorah-hazel-grove.html: data-branch=\"Scorah Chemists
+  Bramhall\" but the URL resolves to scorah_hazel (\"Scorah Chemists Hazel
+  Grove\"), so an enquiry from this page is filed against the wrong pharmacy"
+Restored by byte copy from a saved pristine backup; sha256 reconfirmed
+identical (c81307...41c6); check-booking-routes.js re-run clean.
+
+TEST 2 - RULE 3 (WIDGET)
+------------------------
+File: branches.json (scratch copy only)
+Change: deleted scorah_hazel.widgets.weightLoss. weightLoss is in
+NO_FALLBACK_SERVICE_KEYS in modules/service/service.js, so no fallback to the
+Pharmacy First diary is permitted for this service.
+Result: CAUGHT, exactly 1 failure -
+  "weight-loss-clinic-scorah-hazel-grove.html needs widgets.weightLoss on
+  scorah_hazel and there is none (this service must not fall back), so the
+  booking box renders empty"
+Restored by byte copy; sha256 reconfirmed identical
+(a547c26f...2360b9); check-booking-routes.js re-run clean.
+
+TEST 3 - RULE 7 (DIARY)
+-----------------------
+File: branches.json (scratch copy only)
+Change: scorah_hazel.widgets.contraception set equal to
+scorah_hazel.widgets.pharmacyFirst (two different services, one branch,
+sharing one Appointedd id).
+Result: CAUGHT, exactly 1 failure -
+  "scorah_hazel: services contraception and pharmacyFirst share one
+  Appointedd id (6a4798e8f7e44e6923bcb237), so a booking for one lands in the
+  other's diary"
+Restored by byte copy; sha256 reconfirmed identical; check-booking-routes.js
+re-run clean.
+
+NEGATIVE CONTROL
+----------------
+File: modules/service/pages/sinusitis-treatment-scorah-hazel-grove.html
+Change: appended an inert HTML comment (file hash genuinely changed, no
+routing-relevant field touched).
+Result: stayed clean (0 failures), confirming the three catches above were
+genuine and not a blanket false-positive on any touch to these files.
+Restored by byte copy; sha256 reconfirmed identical.
+
+POST-TEST VERIFICATION
+-----------------------
+Full non-network suite re-run on the scratch copy: 35/36 exit 0.
+check-cdn-pins.js FAILed, for the same documented, unrelated reason every
+prior pass using a git-archive scratch copy has recorded (it shells out to
+git for ref resolution and a scratch copy carries no .git directory) - not a
+regression. Full output captured; failure messages are exactly "ref ... does
+not resolve in git" and "fetches branches.json from ref 'main' at run time,
+and that ref does not resolve in git", matching the known cause.
+Tracked repo reconfirmed unchanged throughout: branches.json and the
+sinusitis page sha256 both unchanged, git status --porcelain on the tracked
+paths empty bar the one pre-existing debris file, full 36-checker suite
+re-run clean (36/36 exit 0) directly on the tracked repo as a final check.
+Scratch directory deleted after use.
+
+CONCLUSION
+----------
+NO IN-REPO DEFECT FOUND. check-booking-routes.js already protects item 4.5
+correctly on the three rules exercised (BRANCHATTR, WIDGET, DIARY), now
+proven by direct injection with a negative control for the first time. Guard
+coverage for item 4.5 extends to check-booking-routes.js; 26 of 37 checkers
+now proven by injection against this specific pack/branch (up from 25 after
+the 2026-12-01 pass's check-branch-identity.js result).
+
+LIVE HALF (Claude in Chrome, read-only, single tab, nothing clicked, typed or
+submitted, closed after use)
+-----------------------------------------------------------------------------
+Read travel-clinic-scorah-hazel-grove.html and earache-treatment-scorah-
+hazel-grove.html live (neither previously sampled for travel-clinic; earache
+was sampled 2026-11-21/22). Address (87 Macclesfield Road, Hazel Grove, SK7
+6BG), phone (01625 872267), Hazel Grove team wording, WhatsApp button and the
+NHS Pharmacy First / private-paid-service framing on travel clinic (no
+medicine names, no superlative or results claim, availability-hedged vaccine
+list, 6-to-8-week booking window, four safety-assessment cohorts all present)
+all match branches.json and the generator's static copy.
+
+CORRECTION TO A STANDING FINDING: the 2026-11-22/24/30 passes logged the
+shared Bramhall contact block on this domain as reading "Cheshire SK7 3LQ"
+against branches.json's Greater Manchester (tracked under Q43). On BOTH pages
+read this pass, that block now reads "Greater Manchester SK7 3LQ" correctly.
+This is a change from what was previously observed and recorded here as new
+information, not a re-raised question: either the Weebly footer furniture was
+corrected since 2026-11-30 (most likely - this site is live-edited by Weebly
+sessions outside this repo's control) or the earlier reads were mistaken; no
+way to distinguish the two from here, but the current live state is correct
+against branches.json either way. Q43 itself is a separate, broader marketing
+question (whether to use "Cheshire" for travel clinic positioning given
+Bramhall's historic county) and is unaffected by this - it remains open and
+unanswered. The other standing near-miss, the shared footer's singular
+"Scorah Chemist which is owned by RB Healthcare Ltd" (dropped "s"), was
+reconfirmed present unchanged on both pages - not new, not re-raised.
+
+No generator, page, pack, checker or branches.json content changed by this
+pass. No new defect found live. No new question raised.
+QUESTIONS.json: 157 total, 8 open (Q149, Q151, Q152, Q153, Q154, Q155, Q156,
+Q157) - unchanged by this pass; none concern item 4.5.

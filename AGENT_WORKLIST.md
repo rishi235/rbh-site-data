@@ -30947,6 +30947,72 @@ Quality pass 2026-12-01 (thirty-third, unattended scheduled run): FRESH ANGLE
       Q152, Q153, Q154), none concerning this item. Evidence:
       audits/scorah-hazel-grove-item-4.5-branch-identity-injection-2026-12-01.txt.
       Done 2026-12-01.
+Quality pass 2026-12-02 (thirty-fourth, unattended scheduled run): FRESH
+      ANGLE, tools/check-booking-routes.js, confirmed never individually named
+      against item 4.5 across 33 prior passes by grepping the item's own
+      history for every tools/check-*.js filename. BASELINE: branches.json
+      sha256 a547c26f...2360b9, the sinusitis-treatment-scorah-hazel-grove.html
+      sha256 c813073044250dece9f5472adc344ecb14afdc67eabdd8e761257e9102df41c6,
+      both unchanged; node tools/check-booking-routes.js clean on the tracked
+      repo (156 booking mounts, all 156 routed); full 36-checker non-network
+      suite clean (36/36 exit 0); git status --porcelain clean bar the one
+      pre-existing, unrelated .goldenbak debris file. METHOD: isolated scratch
+      copy via `git archive HEAD | tar -x` into /tmp (outside the Cowork
+      sandbox mount, to avoid the "no space left on device" issue earlier
+      passes have logged), confirmed byte-identical to the tracked repo before
+      starting; tracked repo never opened for writing. TEST 1 (RULE 4,
+      BRANCHATTR): changed data-branch on sinusitis-treatment-scorah-hazel-
+      grove.html from "Scorah Chemists Hazel Grove" to the sister branch's own
+      real value, "Scorah Chemists Bramhall" - CAUGHT, exactly 1 failure,
+      naming the file and both branches. TEST 2 (RULE 3, WIDGET): deleted
+      scorah_hazel.widgets.weightLoss in branches.json (weightLoss sits in
+      NO_FALLBACK_SERVICE_KEYS, so no Pharmacy First fallback is permitted) -
+      CAUGHT, exactly 1 failure, naming the page and the missing widget.
+      TEST 3 (RULE 7, DIARY): set scorah_hazel.widgets.contraception equal to
+      its own widgets.pharmacyFirst (two services, one branch, one Appointedd
+      id) - CAUGHT, exactly 1 failure naming both services and the shared id.
+      NEGATIVE CONTROL: an inert HTML comment appended to the sinusitis page
+      (hash genuinely changed, no routing field touched) stayed clean,
+      confirming no cross-fire. All three injections restored by byte copy
+      and sha256-reconfirmed identical to the tracked repo each time; full
+      36-checker suite re-run on the scratch copy afterwards: 35/36 exit 0,
+      check-cdn-pins.js FAILs for the same documented, unrelated git-archive-
+      has-no-.git reason every prior pass using this method has recorded, not
+      a regression. Tracked repo reconfirmed unchanged throughout (git status
+      clean bar the one pre-existing debris file; full 36-checker suite
+      re-run clean, 36/36, directly on the tracked repo as a final check).
+      Scratch directory deleted after use. NO IN-REPO DEFECT FOUND. Guard
+      coverage for item 4.5 now extends to check-booking-routes.js by direct
+      injection (BRANCHATTR, WIDGET and DIARY all proven), 26 of 37 checkers
+      proven by injection against this specific pack/branch (up from 25).
+      LIVE HALF (Claude in Chrome, read-only, single tab, nothing clicked,
+      typed or submitted, closed after use): read travel-clinic-scorah-hazel-
+      grove.html (never previously sampled live on this item) and earache-
+      treatment-scorah-hazel-grove.html (re-read). Address, phone, Hazel Grove
+      team wording, WhatsApp button and the travel clinic's private-paid-
+      service framing (no medicine names, no superlative or results claim,
+      availability-hedged vaccine list, 6-to-8-week booking window, all four
+      safety-assessment cohorts present) all match branches.json and the
+      generator's static copy. CORRECTION TO A STANDING FINDING: the
+      2026-11-22/24/30 passes logged the shared Bramhall contact block on this
+      domain as reading "Cheshire SK7 3LQ" against branches.json's Greater
+      Manchester (tracked under Q43). On both pages read this pass, that block
+      now reads "Greater Manchester SK7 3LQ" correctly - a change from what
+      was previously observed, recorded here as new information rather than a
+      re-raised question: either the Weebly footer furniture was corrected
+      since 2026-11-30 (most likely, since this site is live-edited by Weebly
+      sessions outside this repo) or the earlier reads were mistaken; either
+      way the current live state is correct against branches.json. Q43 itself
+      is a separate, broader marketing question (whether to use "Cheshire" for
+      travel clinic positioning) and is unaffected - it remains open. The
+      other standing near-miss, the shared footer's singular "Scorah Chemist
+      which is owned by RB Healthcare Ltd" (dropped "s"), was reconfirmed
+      present unchanged on both pages - not new, not re-raised. No generator,
+      page, pack, checker or branches.json content changed. No new defect, no
+      new question; QUESTIONS.json unchanged, 157 total, 8 open (Q149, Q151,
+      Q152, Q153, Q154, Q155, Q156, Q157), none concerning this item. Evidence:
+      audits/scorah-hazel-grove-item-4.5-booking-routes-injection-2026-12-02.txt.
+      Done 2026-12-02.
 
 - [x] 4.6 McCanns Chemist Aigburth pack. Done 2026-08-04.
       Quality pass 2026-08-10: the pack verified fact by fact against
