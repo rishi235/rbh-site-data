@@ -1,0 +1,160 @@
+Item 2.1 (Fishlocks Chemist, Ainsdale) - thirty-ninth quality pass - 2026-12-02
+
+SELECTION
+---------
+All 50 worklist lines are either [x] or [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60),
+confirmed by direct grep, so step 5's quality-pass fallback applied. Standing
+out-of-rotation set excluded (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8), plus the 3
+blocked lines, plus every item already touched by today's 45 earlier commits
+(verified via `git log --since="2026-12-02 00:00" --oneline`): that left
+{1.2, 2.1, 2.3, 3.1}. Mention-count tie-break over AGENT_LOG.md (grep -a, full
+scan): 1.2=80, 2.1=75, 2.3=105, 3.1=82. Lowest was 2.1, so picked item 2.1
+(Fishlocks Chemist, Ainsdale), its thirty-ninth pass.
+
+ANSWER PICKUP (step 3)
+-----------------------
+Claude in Chrome, read-only, one tab, closed after use: fetched
+https://data.rbhealth.co.uk/api/feedback directly. Newest entry is still
+AUDIT ANSWER Q52 (2026-09-01T22:44:51Z). Read the full fetched JSON end to
+end: none of the 8 open question ids (Q149, Q151-Q157) appear anywhere in the
+feed. No answers to pick up.
+
+AUTONOMOUS WINDOW (step 4)
+----------------------------
+Grepped the top of AGENT_LOG.md for "Standing authorisation" - no such
+heading present anywhere in the file (only mentions inside other runs' own
+log text, always reporting its absence). Normal rules applied.
+
+BASELINE
+--------
+branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac
+12360b9, matching the standing anchor, unchanged. Full 35-checker non-network
+suite run individually against the tracked repo: 35/35 exit 0. check-cdn-
+pins.js run separately: clean, 2 warnings / 6 known issues, same as every
+prior pass (switch/emar paste-template @main pins under Q45; the two
+branches.json-at-runtime WARNs under Q45's second hop). git status --porcelain
+showed only the pre-existing untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris; no other local drift.
+
+Pre-existing `.git/index.lock` (0 bytes, created by this run's own `git
+status`) hit the chronic sandbox "Operation not permitted" unlink restriction
+documented in INCIDENT-2026-11-16-sandbox-unlink-blocked.md. No git process
+running (`ps aux` showed nothing git-related); HEAD matched
+origin/agents/audit-backlog before the lock appeared. Moved (never rm'd) into
+.git-lock-debris-quarantine-local-only/index.lock.<timestamp> per the
+incident file's own recorded fix; `git status` then proceeded cleanly.
+
+FRESH ANGLE
+-----------
+The 2026-12-01 (38th) pass closed check-pharmacy-first-symptoms.js by
+injection, leaving 2 checkers never-named against item 2.1 specifically:
+check-pharmacy-first-safety-net.js and check-uk-spelling.js. Picked
+check-uk-spelling.js: it reads modules/service/pages/ and gbp-packs/ directly
+(both in its SCAN_DIRS), so Fishlocks Ainsdale's own 11 generated pages and
+its own pack (gbp-packs/fishlocks-ainsdale.md) are squarely in scope, and the
+checker had never been proven by direct injection against this branch's own
+copy before.
+
+METHOD
+------
+Disposable scratch copy only: `git archive HEAD | tar -x` into
+/tmp/item2.1-uk-spelling/ (2.4G free on /tmp at the time, confirmed before
+starting - a prior pass recorded "No space left on device" on this same
+path, so free space was checked first this time). Tracked repo never opened
+for writing. Scratch branches.json sha256 reconfirmed identical to the
+standing anchor before any edit; check-uk-spelling.js confirmed clean on the
+untouched scratch copy first (167 US-spelling entries held, floor 120; 198
+html-class files, 28 md-class, 4 js, 3 css, 1 json read; 0 failures).
+
+INJECTION: modules/service/pages/shingles-treatment-fishlocks-ainsdale.html
+line 46 reads "Real people, not a call centre" (correct UK spelling) in its
+own trust-item block. Backed the file up to /tmp first (sha256
+d412de3a1a3d3be77957c71210ab2207c43487fd5785d631faa95350b1d21ef8, matching
+the tracked repo's own copy), then changed "centre" to "center" on that line
+only.
+
+CAUGHT: exit 1, 1 failure, naming the exact file, the exact line (46), the
+planted word ("center") and the correct UK form ("centre"). First attempt.
+
+RESTORE: file overwritten from the /tmp backup; sha256 reconfirmed identical
+to both the pre-injection scratch copy and the tracked repo's own file
+(d412de3a1a3d3be77957c71210ab2207c43487fd5785d631faa95350b1d21ef8 on all
+three). Re-ran check-uk-spelling.js on the scratch copy: clean again, 0
+failures.
+
+NEGATIVE CONTROL: the identical string ("Real people, not a call centre")
+sits on line 46 of
+modules/service/pages/shingles-treatment-hirshmans-ainsdale.html (Hirshmans
+Chemist, the other Ainsdale branch, a different brand on a different page),
+untouched by the injection above. Changed "centre" to "center" there only,
+Fishlocks Ainsdale's own file left alone. FAILed correctly, exit 1, 1
+failure, naming only
+modules/service/pages/shingles-treatment-hirshmans-ainsdale.html:46; a grep
+for "fishlocks" across the full failure output returned no match, confirming
+no misattribution between the two branches sharing the same boilerplate
+string. Restored from git (cat-file -p HEAD:<path>), sha256 reconfirmed
+identical to the tracked repo's own copy
+(37e057d37f4228ba2449a99c1575a557fdb851716f63721e74d120a219c68811). Re-ran:
+clean, 0 failures.
+
+Full 35-checker non-network suite re-run on the scratch copy after both
+restores: 35/35 exit 0.
+
+Tracked repo confirmed untouched throughout: branches.json sha256 unchanged;
+`git status --porcelain -- branches.json tools modules core gbp-packs
+compliance` showed only the pre-existing untracked .goldenbak debris, no
+other change, before, during or after the exercise. Scratch directory
+(`/tmp/item2.1-uk-spelling/`) and its backup file deleted cleanly after use
+(no "Operation not permitted" this time - the chronic cleanup failure
+recorded on many prior passes did not recur here). Full 35-checker suite
+re-run a final time directly on the tracked repo: 35/35 exit 0.
+
+RESULT: NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach;
+check-uk-spelling.js itself was not changed this pass (read only). Guard
+coverage for item 2.1 now extends to check-uk-spelling.js; 1 checker remains
+never-named against this item specifically: check-pharmacy-first-safety-
+net.js.
+
+LIVE HALF
+---------
+Claude in Chrome, read-only, one tab, closed after use. www.fishlockpharmacy.
+co.uk homepage re-read in full (the dedicated contact-us.html path 404s; the
+live contact and footer blocks sit on the homepage and every other page
+instead, as recorded on prior passes).
+
+- Ainsdale phone 01704 575478, address "17 Station Rd / Ainsdale / Southport /
+  PR8 3HN" - phone matches branches.json exactly; street still abbreviated to
+  "Rd" against branches.json's "17 Station Road", unchanged, part of Q37.
+- Eccleston phone 01257 451251, address "Unit 3 The Carrington Centre / New
+  Mill Street / Eccleston / Chorley / PR7 5SZ" - matches branches.json
+  exactly.
+- The wrong-name Weebly contact block ("Fishlock Pharmacy, Ainsdale,
+  Southport" / "Fishlock Pharmacy, Eccleston, Chorley" / "Fishlock Chemist
+  (GPHC no. 1121085 and 1034673)") is still live, unchanged, against
+  branches.json's "Fishlocks Chemist" for both branches. Q37 stands exactly
+  as answered by Rishi on 23/11/2026 (fix in the next supervised Weebly
+  session alongside Q36's Cherry Lane mailbox typo) - not actioned here, this
+  worker cannot write to a live Weebly page.
+- The second footer block ("Fishlocks Chemist - two local NHS pharmacies in
+  Ainsdale & Eccleston") still carries the correct brand and the correct
+  "17 Station Road" in full, unchanged since the seventh pass's addendum.
+
+NEW MINOR FINDING (not raised as a new question): the live page prints both
+contact emails in lowercase - "ainsdale@rbhealth.co.uk" and
+"eccleston@rbhealth.co.uk" - while branches.json capitalises the local part
+for both branches ("Ainsdale@rbhealth.co.uk", "Eccleston@rbhealth.co.uk").
+This is the same class of finding already recorded and treated as cosmetic
+elsewhere in the estate (the Gordon Short Chemist "Shorts@rbhealth.co.uk"
+case variance, reconfirmed on the 2026-12-02 item 4.14 pass): email local
+parts are case-sensitive only in the formal RFC sense and are treated
+case-insensitively by essentially every real mail provider, so this is not
+being escalated as a new question. Logged here for visibility; no checker in
+this repo currently tests email case, and none is being added for a
+cosmetic-only variance of this kind, consistent with how the Gordon Short
+instance was handled.
+
+No generator, page, pack, checker or branches.json content changed. Item 2.1
+stays [x] (quality pass, not a state change). QUESTIONS.json unchanged: 157
+total, 8 open (Q149, Q151-Q157), none specific to this item. No new question
+raised.

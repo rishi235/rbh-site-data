@@ -2328,6 +2328,59 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       stays [x] (quality pass, not a state change). Evidence:
       audits/fishlocks-ainsdale-item-2.1-quality-pass-2026-12-01-thirtyeighth.txt.
       Done 2026-12-01.
+      QUALITY PASS 2026-12-02 (thirty-ninth, fallback rotation pick - all
+      worklist items either checked or [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60,
+      confirmed by direct grep), so step 5's quality-pass fallback applied.
+      Rotation pool after excluding the standing out-of-rotation set (1.1,
+      1.4, 2.2, 5.6, 5.7, 6.7, 6.8), the 3 blocked lines, and every item
+      already touched by today's 45 earlier commits: {1.2, 2.1, 2.3, 3.1};
+      mention-count tie-break over AGENT_LOG.md (1.2=80, 2.1=75, 2.3=105,
+      3.1=82) picked 2.1, this item's own thirty-ninth pass. Baseline:
+      branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged; full 35-checker non-network suite clean, 35/35; check-cdn-
+      pins.js clean, 2 warnings/6 known, unchanged. Closed the last-but-one
+      of the two previously never-named checkers against this item:
+      check-uk-spelling.js. Injection on a disposable scratch copy only
+      (git archive HEAD into /tmp, tracked repo never opened for writing):
+      changed "centre" to "center" in
+      shingles-treatment-fishlocks-ainsdale.html's own "not a call centre"
+      trust-item line - CAUGHT cleanly, first attempt, exit 1, naming the
+      exact file, line 46, the planted word and the correct UK form.
+      Restored, sha256 reconfirmed identical
+      (d412de3a1a3d3be77957c71210ab2207c43487fd5785d631faa95350b1d21ef8).
+      NEGATIVE CONTROL: the identical boilerplate string on Hirshmans
+      Ainsdale's equivalent page, Fishlocks untouched - FAILed correctly
+      naming only the Hirshmans file, no misattribution. Restored, sha256
+      reconfirmed identical. Full 35-checker suite re-run clean on the
+      scratch copy afterwards; tracked repo confirmed untouched throughout
+      (branches.json sha256 unchanged, git status --porcelain showed only
+      the pre-existing untracked .goldenbak debris); scratch directory
+      deleted cleanly after use (no sandbox cleanup failure this time). Full
+      35-checker suite re-run a final time on the tracked repo: 35/35 clean.
+      NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach;
+      check-uk-spelling.js itself was not changed (read only). Guard
+      coverage for item 2.1 now extends to check-uk-spelling.js; 1 checker
+      remains never-named against this item: check-pharmacy-first-safety-
+      net.js. LIVE: Claude in Chrome connected this run; www.fishlockpharmacy
+      .co.uk homepage re-read in full (contact-us.html still 404s) - both
+      branches' phones and the Eccleston address match branches.json
+      exactly; Ainsdale's street is still abbreviated "17 Station Rd" against
+      the data's "17 Station Road"; the wrong-name Weebly contact block
+      ("Fishlock Pharmacy" / "Fishlock Chemist") is still live, unchanged,
+      Q37 stands exactly as Rishi answered it on 23/11/2026 (fix in the next
+      supervised Weebly session alongside Q36); the second, correctly-named
+      footer block is also unchanged. New minor finding, not raised as a
+      question: both contact emails print lowercase live
+      ("ainsdale@rbhealth.co.uk", "eccleston@rbhealth.co.uk") against
+      branches.json's capitalised local part for both - the same cosmetic,
+      case-insensitive-in-practice pattern already recorded for Gordon Short
+      Chemist, so not escalated. No generator, page, pack, checker or
+      branches.json content changed. QUESTIONS.json unchanged, 157 total, 8
+      open (Q149, Q151-Q157). No new question raised. Item 2.1 stays [x]
+      (quality pass, not a state change). Evidence:
+      audits/fishlocks-ainsdale-item-2.1-quality-pass-2026-12-02-thirtyninth.txt.
+      Done 2026-12-02.
 - [x] 2.2 Fishlocks shared-domain split: branch-specific landing pages so
       Ainsdale and Eccleston each have their own local target page. Done 2026-08-04.
       New tools/build-branch-landing-pages.js generates modules/branch/pages/
