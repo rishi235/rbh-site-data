@@ -36764,6 +36764,56 @@ directly rather than re-deriving the same facts by hand.
       before a Friday visit and it is the one telling them not to come).
       QUESTIONS.json: 156 total, 7 open, unchanged by this run. NO IN-REPO
       DEFECT FOUND; item 4.9 stays [x]. Done 2026-12-01
+      QUALITY PASS (2026-12-02, 35th): selected by the standing tie-break
+      (lowest AGENT_LOG.md "item 4.9" mention count among today's remaining
+      unselected pool - 1.2, 2.1, 2.3, 3.1, 4.9, 4.14, 4.15 - at 59 against
+      the next-lowest 4.15 at 63). Before picking a fresh angle, swept this
+      item's full history (sed-extracted, 1,391 lines) against the 17
+      tools/check-*.js files that actually read gbp-packs/ (grepped for the
+      literal string, not inferred): every one of them - check-gbp-packs.js,
+      check-postcodes.js, check-app-membership.js, check-gbp-pharmacy-
+      first.js, check-pharmacy-first-cost.js, check-brand-spelling.js,
+      check-uk-spelling.js, check-url-scheme.js, check-address-region.js,
+      check-em-dashes.js, check-opening-hours.js (rule 9, 28th pass),
+      check-pharmacy-first-eligibility.js, check-weight-loss-copy.js (32nd
+      pass), check-whatsapp-route.js, check-branch-links.js, check-branch-
+      identity.js, check-booking-routes.js - has already been proven by
+      injection against this pack specifically, several more than once.
+      check-nap.js's and check-service-links.js's/check-travel-clinic-
+      copy.js's "gbp-packs" hits turned out to be comments or shared-pattern
+      references, not code that reads this directory, so they were never
+      real candidates. No untested checker-angle remains; forcing one would
+      be contrived. Chose live re-verification instead, because Claude in
+      Chrome was connected this run (several of the last several passes
+      record "not connected" or "not attempted") and the live half had not
+      been performed since 2026-11-29/-30. REPO HALF: full 35-checker
+      non-network suite run individually, 35/35 exit 0; branches.json
+      unchanged (sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c0
+      3684fac12360b9, lastUpdated 2026-11-27, no commit touched it today
+      per git log); gbp-packs/clear-aintree.md unchanged (sha256
+      3350d54caa54185adf677e97f4b6f7ce7b891941223191da5155ddae52dd2a7d).
+      LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked or
+      typed beyond navigation, closed after use): clearchemist.co.uk/
+      contact-us re-read in full - phone 0151 203 6535 (Q28, unchanged),
+      WhatsApp 07512 330 076 still distinct from the estate-wide hardcoded
+      447521775631 (Q21's concrete case, unchanged), and both opening-hours
+      windows unchanged (Non-NHS Mon-Fri 8am-4.30pm, NHS Mon-Thu 8am-6pm,
+      matching the pack's own Q112 note word for word). All three
+      post-target URLs (switch-prescriptions-clear-aintree.html,
+      weight-loss-clinic-clear-aintree.html, travel-clinic-clear-
+      aintree.html) re-fetched individually - still 404, same branded
+      template, same phone number in the template copy (Q29 unchanged,
+      homepage-button workaround in the pack still correct). NHS.uk's own
+      listing for odsCode FD553 re-read - still "Last confirmed: 24 June
+      2026", still Monday-Thursday 8am-6pm and Friday/Saturday/Sunday all
+      Closed, unchanged since the 33rd pass raised it as a Q112 addendum
+      one day ago; the discrepancy with the website's own Non-NHS Friday
+      8am-4.30pm window stands exactly as recorded, not resolved, not
+      worsened. NO IN-REPO DEFECT FOUND, NO NEW QUESTION RAISED.
+      QUESTIONS.json: 157 total, 8 open (Q149, Q151-Q157), none newly
+      raised or touched by this item. Evidence: this paragraph; no new
+      audits/ file written since no injection was run this pass. Done
+      2026-12-02
 - [x] 4.10 Smartts Chemist Bootle pack. Done 2026-08-04. Medical cannabis
       framed as free eligibility consultation only, no claims.
       Quality pass 2026-08-10: every fact verified against branches.json and
