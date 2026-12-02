@@ -24585,6 +24585,35 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       total, 2 open (Q149, Q151). Evidence:
       audits/clear-aintree-item-3.13-quality-pass-2026-11-30-thirtysixth.txt.
       Done 2026-11-30 (thirty-sixth pass).
+      Quality pass 2026-12-02 (Cowork scheduled run, audit-backlog-worker,
+      thirty-seventh), picked as lowest-numbered item in the 2026-11-30
+      tied-oldest set (3.2, 3.4, 3.5, 3.13). ENVIRONMENT NOTE: this session's
+      only connected folder is rbh-site-data, so unlike PowerShell-channel
+      runs it cannot read the Build Pack v2 / Master Plan / Context Pack
+      documents on the host filesystem (confirmed by a direct Read attempt,
+      refused as outside connected folders); logged honestly rather than
+      skipped silently or faked. REPO HALF: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged; all 36 non-network checkers 36/36 clean; check-cdn-pins.js
+      separately clean (2 WARN/6 KNOWN, standing baseline). Regenerated the
+      whole modules/ tree via build-switch-pages.js, build-travel-clinic-
+      pages.js and build-weight-loss-pages.js and diff -rq'd before/after -
+      0 differences tree-wide. LIVE HALF: Claude in Chrome not connected
+      this run (same as step 3's portal pickup, both logged unavailable, no
+      other route attempted). FRESH ANGLE: a direct read-only Node https GET
+      (redirects followed manually, precedent set by the thirty-sixth pass)
+      against all three of this branch's own generated-page filenames on
+      www.clearchemist.co.uk - switch, weight-loss-clinic and travel-clinic
+      all still 404 (Q29 standing for switch, and the weight-loss/travel-
+      clinic filenames checked by name for the first time in this item's
+      log, also 404, no regression). The 404 template's phone number is
+      still "0151 203 6535", matching branches.json exactly (Q28 fix still
+      holding). NO IN-REPO DEFECT FOUND, NO NEW LIVE DEFECT FOUND, NO NEW
+      QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149,
+      Q151, Q152, Q153, Q154, Q155, Q156, Q157), none concerning this item.
+      Evidence:
+      audits/clear-aintree-item-3.13-quality-pass-2026-12-02-thirtyseventh.txt.
+      Done 2026-12-02 (thirty-seventh pass).
 ## Phase 4 - GBP content packs (drafts only; agents cannot edit GBP)
 One pack per branch, saved to gbp-packs/<branch-slug>.md on this branch.
 Each pack: business description, extra categories to add, services section

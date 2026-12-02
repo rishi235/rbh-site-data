@@ -1,0 +1,58 @@
+Item 3.13 quality pass, 2026-12-02 (Cowork scheduled run, audit-backlog-worker,
+thirty-seventh pass). Picked as the oldest last-touched eligible item: of the
+checked, non-out-of-rotation, non-permanently-blocked worklist items, the
+oldest valid maxdate was 2026-11-30, shared by 3.2 (78 quality-pass mentions),
+3.4 (48), 3.5 (46) and 3.13 (45); 3.13 had the fewest mentions in that tied
+group and was picked.
+
+ENVIRONMENT NOTE (new this pass): this run executed inside a Cowork session
+whose only connected folder is C:\dev\rbh-site-data. Unlike several prior
+passes (which ran via mcp__Windows-MCP__PowerShell against the real ProDeskAi
+host with full filesystem access), this session's Read tool cannot reach
+C:\Users\rishi\RB Healthcare Ltd\...\handover files\RBH_DIGITAL_BUILD_PACK_v2.md,
+the Master Plan, the Digital Audit Context Pack, or the weight loss advertising
+standards document - a direct test confirmed "outside this session's connected
+folders". So this pass's "verify against the Build Pack v2 spec" step could
+not be performed against the actual document; it is limited to the repo's own
+checkers (which already encode the spec's testable rules) and to live reads.
+Flagging this honestly rather than silently skipping it or fabricating a
+cross-check. No question raised for it since it is a session capability
+difference, not a decision for Rishi.
+
+REPO HALF: branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, unchanged
+from the standing anchor. All 36 non-network checkers (tools/check-*.js
+excluding check-live-hours.js) run individually: 36/36 exit 0, no new warnings
+or KNOWN entries. check-cdn-pins.js separately clean (2 WARN/6 KNOWN, matching
+the standing baseline).
+
+Regeneration proof: snapshotted the whole modules/ tree, then re-ran all three
+generators that touch this branch (build-switch-pages.js,
+build-travel-clinic-pages.js, build-weight-loss-pages.js) and diff -rq'd the
+tree before and after - 0 differences across all 216+ generated files,
+confirming switch-prescriptions-clear-aintree.html,
+weight-loss-clinic-clear-aintree.html and travel-clinic-clear-aintree.html are
+still byte-identical to what their generators would produce today.
+
+LIVE HALF: Claude in Chrome was not connected this run (tabs_context_mcp
+returned "not connected"), so the browser could not be used, same as step 3's
+portal pickup. FRESH ANGLE this pass: a direct read-only Node https GET
+(redirects followed manually, no form interaction, no login, consistent with
+the precedent set by the thirty-sixth pass) against all three of this
+branch's own generated-page filenames on www.clearchemist.co.uk:
+  - switch-prescriptions-clear-aintree.html -> 404 (Q29 standing, unchanged)
+  - weight-loss-clinic-clear-aintree.html -> 404 (not previously re-checked by
+    filename in this item's log; also 404, consistent, no regression)
+  - travel-clinic-clear-aintree.html -> 404 (same)
+The 404 template's visible phone number is still "0151 203 6535", matching
+branches.json's clearchemist_aintree.phone exactly (Q28 fix still holding).
+No other RBH-shaped phone number found on the 404 page; one unrelated
+page-builder support number (01792088814) is boilerplate, not RBH's.
+
+Portal feed (step 3, shared across today's run): Claude in Chrome unavailable,
+so the feedback API could not be read. Logged as unavailable per the task's
+own instruction; no other route attempted, no login attempted.
+
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND. NO NEW QUESTION RAISED.
+QUESTIONS.json unchanged: 157 total, 8 open (Q149, Q151, Q152, Q153, Q154,
+Q155, Q156, Q157) - none of them concern this item.
