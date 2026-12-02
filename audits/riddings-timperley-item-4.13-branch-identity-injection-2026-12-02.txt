@@ -1,0 +1,89 @@
+Item 4.13 quality pass (2026-12-02) - tools/check-branch-identity.js rules 1/2/3
+proven by direct injection against Riddings Pharmacy Timperley (riddings_timperley)
+
+Context
+-------
+Selection: 25 eligible items remained after excluding the 7 standing
+out-of-rotation items, the 3 permanently [BLOCKED] items, and the 16 items
+already touched by today's 16 earlier pickups. Item 4.13 had the fewest
+"quality pass" mentions (37) among items tied at last-touch 2026-12-01.
+
+Fresh angle: grepped item 4.13's own history in AGENT_WORKLIST.md for every
+tools/check-*.js filename. check-branch-identity.js had never been named
+against this item (0 occurrences), against 7 mentions of check-gbp-packs.js,
+3 each of check-live-hours.js and check-booking-routes.js, and single
+mentions of several others. riddings_timperley has brandLabel == branchName
+("Riddings Pharmacy" both), so it carries no sister brand - the same scoping
+already used for Cherry Lane (item 4.2) and Smartts Bootle (item 4.10): rules
+4 (AMBIGUOUS), 5 (SITEUNIQUE cross-branch), 9 and 11 do not apply to it on
+their own; only rules 1 (IDENTITY), 2 (OWNER), 3 (SCHEMANAME) and 6 (SPLIT)
+can fire against this branch specifically.
+
+Method
+------
+Isolated scratch copy via `git archive HEAD -o /tmp/scratch_4_13.tar` then
+`tar -x`, into /tmp (outside the Cowork sandbox mount). Tracked repo never
+opened for writing during the test phase.
+
+Baseline: branches.json sha256
+  a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+confirmed identical, tracked repo vs scratch copy, before and after.
+Target file modules/service/pages/pharmacy-first-riddings-timperley.html
+sha256 a7874bf65abce13bac8c5d036de7deb5b1470b8dea1e28617c58865379606724
+confirmed identical, scratch vs tracked, before starting.
+check-branch-identity.js clean on the scratch copy baseline.
+
+TEST 1 (rule 2, OWNER): data-branch changed from "Riddings Pharmacy" to
+"Hirshmans Chemist" (a real, unrelated trading branch's own branchName) on
+the Pharmacy First page - CAUGHT, 2 failures: the owner mismatch naming the
+file and both branches ("that is hirshmans_ainsdale's name"), plus rule 6
+(SPLIT) correctly reporting the branch's own pages now disagreeing with each
+other (11 pages "Riddings Pharmacy", 1 page "Hirshmans Chemist").
+
+TEST 2 (rule 1, IDENTITY): data-branch blanked to "" on the same file,
+restored to the real value first - CAUGHT, exactly 1 failure, "carries a
+module root but no data-branch".
+
+TEST 3 (rule 3, SCHEMANAME): JSON-LD "name" changed from "Riddings Pharmacy"
+to "Hirshmans Chemist", restored first - CAUGHT, 2 failures: the schema-name
+mismatch ("Google is told this address belongs to another pharmacy") plus
+rule 6 (SPLIT) again.
+
+NEGATIVE CONTROL: an inert trailing HTML comment appended to the same page
+ran clean, confirming no cross-fire from the test harness itself.
+
+All three injections restored by byte copy from the saved .orig and
+sha256-reconfirmed identical to the original (a7874bf6...9606724) after each
+restore and again at the end.
+
+Full 36-checker non-network suite (all tools/check-*.js except
+check-live-hours.js) re-run on the scratch copy afterwards: 35/36 exit 0.
+check-cdn-pins.js FAILed for the already-documented, unrelated reason every
+prior pass using this method has recorded (it shells out to git against its
+own repo; a git-archive scratch copy carries no .git directory to resolve
+refs against) - not a regression.
+
+Tracked repo reconfirmed untouched throughout:
+- branches.json sha256 unchanged (a547c26f...2360b9)
+- target page sha256 unchanged (a7874bf6...9606724)
+- git status --porcelain -- modules core branches.json tools gbp-packs
+  compliance showed only the one standing pre-existing untracked
+  .goldenbak debris file (modules/service/pages/pharmacy-first-mccanns-
+  sandringham.html.goldenbak), before and after
+- full 36-checker suite re-run directly on the tracked repo as a final
+  check: 36/36 exit 0, including check-cdn-pins.js
+
+Scratch directory and tarball deleted after use.
+
+Result
+------
+NO IN-REPO DEFECT FOUND. check-branch-identity.js already protects Riddings
+Pharmacy Timperley correctly on every rule that can fire against it (1, 2, 3,
+6), now proven by direct injection with negative control for the first time.
+Rules 4, 5, 9, 11 do not apply, having no sister brand. Guard coverage for
+item 4.13 now includes check-branch-identity.js, in addition to the checkers
+already proven against it in prior passes (check-gbp-packs.js, check-live-
+hours.js, check-booking-routes.js, and the single-mention checkers listed
+above).
+
+No generator, page, pack or branches.json content changed by this pass.

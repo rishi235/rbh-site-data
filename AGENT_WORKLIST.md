@@ -42066,6 +42066,46 @@ directly rather than re-deriving the same facts by hand.
       Q156), none specific to this item. NO NEW QUESTION RAISED. Evidence:
       audits/riddings-item-4.13-travel-clinic-copy-injection-2026-12-01.txt.
       Done 2026-12-01.
+      Quality pass 2026-12-02 (thirty-eighth, seventeenth pickup today):
+      fresh angle, tools/check-branch-identity.js, never individually
+      named against this item across the prior 37 passes (confirmed by
+      grepping this item's own history for every tools/check-*.js
+      filename). riddings_timperley has brandLabel == branchName
+      ("Riddings Pharmacy" both, no sister brand), the same scoping
+      already used for Cherry Lane (4.2) and Smartts Bootle (4.10): only
+      rules 1 (IDENTITY), 2 (OWNER), 3 (SCHEMANAME) and 6 (SPLIT) can fire
+      against it; rules 4, 5, 9, 11 do not apply. Isolated /tmp scratch
+      copy via `git archive HEAD`, tracked repo never opened for writing.
+      branches.json sha256 a547c26f...2360b9 and the Pharmacy First page's
+      sha256 a7874bf6...9606724 confirmed identical, scratch vs tracked,
+      before starting. TEST 1 (rule 2/OWNER): data-branch changed from
+      "Riddings Pharmacy" to "Hirshmans Chemist" (a real, unrelated
+      branch's own branchName) - CAUGHT, 2 failures: the owner mismatch
+      plus rule 6 (SPLIT) correctly reporting the branch's own pages now
+      disagreeing. TEST 2 (rule 1/IDENTITY): data-branch blanked to "" -
+      CAUGHT, exactly 1 failure. TEST 3 (rule 3/SCHEMANAME): JSON-LD
+      "name" changed to "Hirshmans Chemist" - CAUGHT, 2 failures, schema
+      mismatch plus SPLIT again. NEGATIVE CONTROL: an inert trailing HTML
+      comment ran clean. All three tests restored byte-for-byte, sha256
+      reconfirmed identical after each restore and at the end. Full
+      36-checker non-network suite re-run on the scratch copy afterwards:
+      35/36 exit 0, check-cdn-pins.js FAILed for the same documented,
+      unrelated git-archive-has-no-.git reason every prior pass using
+      this method has recorded, not a regression. Tracked repo
+      reconfirmed untouched throughout (both sha256 unchanged; git status
+      --porcelain showed only the one pre-existing unrelated .goldenbak
+      debris file; full 36-checker suite re-run directly on the tracked
+      repo as a final check, 36/36 exit 0). Scratch directory deleted
+      after use. NO IN-REPO DEFECT FOUND - check-branch-identity.js
+      already protected Riddings Pharmacy Timperley correctly on every
+      rule that can fire against it (1, 2, 3, 6), now proven by direct
+      injection with negative control for the first time. Guard coverage
+      for item 4.13 now includes check-branch-identity.js alongside the
+      checkers already proven against it in prior passes. No generator,
+      page, pack or branches.json content changed. NO NEW QUESTION
+      RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149,
+      Q151-Q157). Full detail in
+      audits/riddings-timperley-item-4.13-branch-identity-injection-2026-12-02.txt.
 - [x] 4.14 Gordon Short Chemist Crosby pack. Done 2026-08-04. Split
       lunch-closure hours flagged for correct GBP entry.
       Quality pass 2026-08-10: the pack verified fact by fact against
