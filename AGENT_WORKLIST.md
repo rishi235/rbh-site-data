@@ -53870,6 +53870,27 @@ clause. Outstanding Weebly repaste work only, not a repo defect and not a
 new question. Full detail in
 audits/smartts-bootle-item-4.10-quality-pass-2026-11-30-thirtieth.txt and
 under item 4.10's own entry above.
+Quality pass 2026-12-02 (twelfth pass, unattended, Cowork scheduled run,
+audit-backlog-worker; picked as least recently verified completed item, last
+touched 2026-11-27, clear of every other candidate not already touched by
+one of today's earlier pickups). REPO HALF: clean for the twelfth pass
+running. All six generators rebuilt; sha256 of all 200 tracked files under
+modules/ and core/ unchanged before and after (byte-identical). The four
+checkers this item exercises (check-seo-lengths, check-seo-pattern,
+check-seo-sheets, check-brand-spelling) all exit 0, KNOWN empty throughout.
+LIVE HALF: read via Claude in Chrome (read-only, one tab, closed after use).
+Title still "Infected insect bite treatment in Walton - Coleman & Leigh
+Pharmacy", 67 characters, ampersand, singular "Leigh" - unchanged since
+2026-08-10/11, across twelve live reads now. Meta description still
+"Coleman & Leigh Pharmacy" against the repo's "Coleman and Leighs Pharmacy".
+H1 still "Infected insect bite treatment in Walton" with no brand at all,
+confirmed still diverging from the freshly regenerated repo page (grep
+against the file this run, not memory), which reads "...- Coleman and
+Leighs Pharmacy" post-Q44. No narrowing of the gap: the single outstanding
+Weebly repaste (title, description and H1 together) remains exactly as wide
+as the eleventh pass left it. No repo defect found, no field changed, no
+new question - Q14 already describes this and already recommends the
+repaste.
 - [x] 5.7 Q15 move the McCanns Sandringham local word from "Sandringham" to
       "St Michael's". Sandringham is the only seoTown in the estate that is
       not a place in its own branch's serviceAreaList, so 12 pages aim at a
