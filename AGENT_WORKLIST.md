@@ -40813,6 +40813,52 @@ directly rather than re-deriving the same facts by hand.
       unchanged, 6 of 155 open (Q149, Q151, Q152, Q153, Q154, Q155).
       Evidence: audits/coleman-leigh-walton-item-4.12-quality-pass-2026-12-01-
       thirtyfirst.txt. Done 2026-12-01 (thirty-first pass).
+      Thirty-second quality pass 2026-12-02 (Cowork scheduled run,
+      audit-backlog-worker, claude-sonnet-5, twenty-fifth pickup today). All
+      47 top-level items checked, 3 permanently [BLOCKED] (5.8/Q16, 6.4/Q60,
+      6.5/Q60); quality-pass fallback. Rotation pool: excluded the 3 blocked
+      items, the 7 standing out-of-rotation items, and the 23 items touched
+      by today's 24 earlier pickups; 18 eligible, 4.12 lowest on "quality
+      pass" mention count (34). BASELINE unchanged: branches.json sha256
+      a547c26f...2360b9; full 37-checker suite 37/37 exit 0 on the tracked
+      repo before any work; check-cdn-pins.js separately clean, 2 WARN/6
+      KNOWN, same standing set. FRESH ANGLE: tools/check-switch-copy.js,
+      never named against this item across 31 prior passes, and genuinely
+      applicable since Coleman and Leighs is not one of the three
+      shared-domain branches, so its switch page is a clean single-domain
+      case. Proved by direct injection on a `git archive HEAD` scratch copy
+      under /tmp (tracked repo never opened for writing): (1) step 2 heading
+      changed - CAUGHT on [verbatim]; (2) the form-sub seconds figure changed
+      from 30 to 45 while the H1 kept 30 - CAUGHT on [time-claim] both
+      per-page and estate-wide; (3) "Mounjaro" spliced into step 3 - CAUGHT
+      on [no-medicines]; (4) "Bramhall" (Scorah Bramhall's town) spliced into
+      the trust bar - CAUGHT on [town]. All four also tripped rule 3 as an
+      expected side effect of the line itself changing. NEGATIVE CONTROL: a
+      harmless HTML comment after the closing </script> tag stayed clean.
+      All four injections restored and sha256-reconfirmed identical to
+      baseline (1aa1b997...2610aa) after every one. Full 36-checker suite
+      (non-cdn-pins) re-run on the scratch copy afterwards: 36/36 clean;
+      check-cdn-pins.js fails there on any content, the known `git archive`
+      scratch-method artifact this item's own 31st pass already recorded,
+      not a finding - separately confirmed clean on the tracked repo
+      throughout. LIVE HALF: read the live switch page via Claude in Chrome
+      (one tab, read-only, closed after) - hero, hero bullets and FAQ all
+      carry the HEDGED, Q49-applied wording ("We contact your GP where it is
+      needed...", "We handle what we can of the switch for you", "No
+      interruption to your medication wherever possible"), matching the
+      generated page exactly; this is the first time this item's log has
+      checked the switch page's live GP-story wording specifically, and it
+      confirms the Q49 repaste has reached this branch. Phone, address,
+      hours and the seconds figure (30) all match branches.json. No medicine
+      named; town "Walton" used throughout, no other branch's town. STANDING
+      FINDING, RECONFIRMED NOT NEW: the page title and sitewide footer still
+      read "Coleman & Leigh Pharmacy" (ampersand), the existing Q1-repaste-
+      queue spelling drift. NO IN-REPO DEFECT FOUND; NO NEW LIVE DEFECT
+      FOUND; NO NEW QUESTION RAISED. check-switch-copy.js now proven by
+      injection against item 4.12 on rules 3, 6, 7 and 8, a gap 31 prior
+      passes left open. QUESTIONS.json unchanged, 8 of 157 open (Q149,
+      Q151-Q157). Evidence: audits/coleman-leigh-walton-item-4.12-quality-
+      pass-2026-12-02-thirtysecond.txt. Done 2026-12-02 (thirty-second pass).
 - [x] 4.13 Riddings Pharmacy Timperley pack. Done 2026-08-04.
       Quality pass 2026-08-10: the pack verified fact by fact against
       branches.json and rule by rule against TEMPLATE.md, and nothing in it
