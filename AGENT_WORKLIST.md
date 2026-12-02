@@ -56260,6 +56260,38 @@ under item 4.10's own entry above.
       pass's only genuinely new ground is another live recheck once the
       Asana task shows progress, or picking up Q151 (6.1's live Clear
       sitemap thread) instead if browser/HTTP access allows it then.
+      Quality pass 2026-12-02 (twenty-ninth, Cowork scheduled run, sandbox
+      bash for the repo half, Claude in Chrome connected this run for the
+      live half, Asana MCP read-only get_task for the Q53 task recheck).
+      Followed the 28th pass's own forward note. REPO HALF: branches.json
+      sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac
+      12360b9 unchanged; full 35-checker non-network suite 35/35 exit 0;
+      check-cdn-pins.js run separately, clean, 2 WARN/6 KNOWN, byte-
+      identical to every recent pass's own record; git status clean bar
+      the standing untracked debris. No tracked file changed. LIVE HALF,
+      the three Q53/Q54 dead links re-fetched directly (Claude in Chrome,
+      read-only navigate + get_page_text, no login): all three still 404 -
+      riddingspharmacy.co.uk/switch-prescriptions-riddings-timperley.html
+      (canonical permalink), tiffenbergschemist.co.uk/book-now.html,
+      riddingspharmacy.co.uk/clinic-prices. The old Riddings permalink
+      switch-prescriptions.html still serves 200 and still carries the
+      "Weight Loss Clinic - Support that delivers results" efficacy claim
+      first flagged 2026-08-30; service-price-list.html still serves 200.
+      All unchanged. ASANA RECHECK: task gid 1219146122533537 (Q53) read
+      directly - completed: false, no comments, created_at and
+      modified_at both still 2026-10-04 - unchanged since creation, nearly
+      two months with no action. NO IN-REPO DEFECT FOUND. NO NEW LIVE
+      DEFECT FOUND - both live findings reconfirm already-tracked,
+      already-answered state (Q53/Q54) rather than raising anything new.
+      NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open
+      (Q149, Q151, Q152, Q153, Q154, Q155, Q156, Q157), none touched by
+      this pass. Item 6.2 stays `[x]` (quality pass, not a state change).
+      FOR RISHI: same observation as the 28th pass, two days on with zero
+      movement - the Q53 Asana task has sat untouched for nearly two
+      months; none of the three fixes need a developer, only a few
+      minutes in the Weebly editor on Riddings and Tiffenbergs. Evidence:
+      audits/item-6.2-quality-pass-2026-12-02-twentyninth.txt. Done
+      2026-12-02 (twenty-ninth pass).
 - [x] 6.3 Opening hours vs branches.json, shared-domain and multi-branch
       sites: Smartts' live site (homepage sidebar and footer) reads Mon-Fri
       9am-6pm against branches.json's NHS-sourced 09:00-13:00 and
