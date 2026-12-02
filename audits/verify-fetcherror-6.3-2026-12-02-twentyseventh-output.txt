@@ -1,0 +1,21 @@
+PASS - test1: exactly one page entry recorded
+PASS - test1: error field is the literal 'HTTP 503' shape
+PASS - test1: errored entry carries NO snippets key at all
+PASS - test1: summary counts 1 fetch error, 0 snippet groups
+PASS - test2: exactly one page entry recorded
+PASS - test2: rejected fetch captured as error: message text
+PASS - test2: errored entry carries NO snippets key
+PASS - test4: sitemap 404 does not throw and does not add a page entry for the sitemap itself
+PASS - test4: the single entry is the home page, succeeded (no error)
+PASS - test5: sitemap rejection does not propagate/throw and no error is recorded against it
+PASS - test5: falls back to the home page alone, succeeded
+PASS - test6 (self-test): broken sibling fails to record an error field for the HTTP 503 case (proves test1 discriminates)
+PASS - test6 (self-test): broken sibling's summary line shows 0 fetch errors where the real logic shows 1 (proves the counting assertion in test1/test3 is not vacuously true)
+PASS - test3: all 4 urls recorded despite 2 failures among them
+PASS - test3: home page succeeded with a snippet
+PASS - test3: contact-us HTTP 500 captured correctly
+PASS - test3: opening-hours rejection captured correctly
+PASS - test3: find-us (the URL AFTER both failures in fetch order) still succeeded with its own snippet, proving the chain does not abort or cross-contaminate after an earlier failure
+PASS - test3: summary line counts exactly 2 fetch errors and 2 snippet groups (1 each from the 2 successes)
+
+19 checks, 0 failed.

@@ -57032,6 +57032,85 @@ under item 4.10's own entry above.
       `error` field shape (read by the branches.forEach summary line further
       down, "N fetch error(s)") has never been proven against a real or
       synthetic failure. Done 2026-12-01.
+      Quality pass 2026-12-02 (twenty-seventh): closed the twenty-sixth
+      pass's own forward note on tools/check-live-hours.js - the fetch/
+      retry and error-capture path in collectHost() (the per-URL `if
+      (!r.ok) { ... error: "HTTP " + r.status ... }` branch and the
+      `.catch(function (e) { ... error: String(e && e.message || e) ...
+      })` branch) had never been exercised against a non-200 response or a
+      rejected fetch; every pass to date, including every live half, only
+      ever exercised the success path against sites that currently
+      respond. METHOD: collectHost(), hostPages, extractLocs(),
+      daySnippets(), htmlToText() and PAGE_HINT_RE copied VERBATIM from
+      tools/check-live-hours.js (confirmed by whitespace-stripped diff,
+      zero lines of difference) into a standalone harness
+      (audits/verify-fetcherror-6.3-2026-12-02-twentyseventh.js), with only
+      fetchWithTimeout replaced by a scripted mock - no real network
+      access, a pure unit test of the error-capture logic, no live site
+      touched. SIX TESTS: (1) a single page fetch resolving with a non-200
+      status (HTTP 503) is recorded as {url, error: "HTTP 503"} with NO
+      snippets key at all; (2) a rejected fetch (the AbortController/
+      timeout shape) is recorded as {url, error: <message>}, same no-
+      snippets shape; (3) THE FRESH ANGLE - a single host with four URLs
+      (home page plus three sitemap-hinted pages) where one page 500s, the
+      next page's fetch rejects and the page after THAT succeeds: all four
+      URLs are still recorded, the failure of one does not abort the
+      Promise chain or bleed into a sibling URL's own result, and the
+      summary line's own counting logic (`pages.filter(p => p.error).
+      length`, `pages.reduce` over `p.snippets`) correctly reports exactly
+      2 fetch errors and 2 snippet groups out of the 4; (4) sitemap.xml
+      itself returning a non-200 status falls through the `r.ok ? r.text()
+      : ""` ternary to an empty string with no throw and no error entry
+      recorded against the sitemap fetch itself, leaving only the home
+      page to walk; (5) sitemap.xml's fetch REJECTING outright is caught
+      by the `.catch(function () { return ""; })` guard the real code
+      carries for exactly this case, same empty-string fallback, same no-
+      throw; (6) HARNESS SELF-TEST - a deliberately broken sibling
+      collectHost with the `if (!r.ok) {...}` branch removed (every
+      response is read with r.text() regardless of status) was run against
+      test 1's own HTTP 503 case and correctly failed to reproduce the
+      error field, and its own summary line showed 0 fetch errors where
+      the real logic shows 1, proving tests 1 and 3's assertions
+      discriminate correct from broken behaviour rather than passing
+      unconditionally. All 19 checks passed, exit 0. RESULT: NO DEFECT
+      FOUND - the real error-capture path in collectHost() already
+      produces the correct shape on both failure kinds, does not abort the
+      chain, and is correctly counted downstream; this pass closed the
+      twenty-sixth pass's proof gap, not a live breach. tools/check-live-
+      hours.js unchanged this pass. Full 35-checker non-network suite re-
+      run individually against the tracked repo afterward: 35/35 exit 0.
+      check-cdn-pins.js re-run separately: clean, 2 warnings (both the
+      standing Q45 second-hop finding), 6 known - byte-identical to the
+      standing baseline. branches.json sha256
+      (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9,
+      the standing anchor) reconfirmed unchanged throughout. LIVE HALF: not
+      attempted this pass - this fresh angle is entirely about the
+      checker's own mocked-fetch logic and has no live-page component
+      (consistent with the twenty-fourth, twenty-fifth and twenty-sixth
+      passes' own precedent for their own non-network angles); Claude in
+      Chrome was connected this run and was used only for the standing
+      step-3 answer-pickup fetch (see AGENT_LOG.md), not against any live
+      branch site. ANSWER PICKUP (step 3, this run): QUESTIONS.json read
+      directly: 157 total, 8 open (Q149, Q151-Q157); Claude in Chrome
+      fetched https://data.rbhealth.co.uk/api/feedback read-only (one tab,
+      nothing clicked/typed/submitted, closed after use) - newest entries
+      still top out at Q52 (2026-09-01), none answer any of the 8 open
+      questions, consistent with every run today. No answers applied. NO
+      NEW QUESTION RAISED. Evidence:
+      audits/verify-fetcherror-6.3-2026-12-02-twentyseventh.js,
+      audits/verify-fetcherror-6.3-2026-12-02-twentyseventh-output.txt.
+      FORWARD NOTE for the next pass: collectHost()'s error-capture path,
+      the sitemap success/failure fallback, the hostPages cache, the
+      nearDates cross-year collection and the bankHolidays assembly block
+      are now all proven. The remaining unexercised seam in this file, by
+      elimination, is expectedRows()/human() - the branches.json-to-
+      expected-hours composition that feeds report.branches[].expected -
+      which has been read and relied upon by every pass's live-half
+      comparisons but never itself proven by injection (e.g. a session
+      with opens >= closes, or a day present in both closedDays and
+      specification, the exact shape check-opening-hours.js's own rule 4
+      already guards on the GENERATED side - this file has no equivalent
+      guard and has never been shown to need one). Done 2026-12-02.
 
 - [ ] [BLOCKED] Q60 6.4 (low priority, cosmetic) McCanns nav button styling: on
       mccannspharmacy.co.uk (shared Aigburth/Sandringham site, Weebly), the
