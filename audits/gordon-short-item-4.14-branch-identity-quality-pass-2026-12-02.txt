@@ -1,0 +1,98 @@
+Item 4.14 (Gordon Short Chemist Crosby pack) - quality pass, 2026-12-02 (unattended scheduled run, thirty-fourth pass)
+
+BASELINE
+--------
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 (unchanged)
+Full 35-checker non-network suite run individually against the tracked repo: 35/35 exit 0.
+check-cdn-pins.js run separately: clean, 2 WARN / 6 KNOWN, all already logged (Q45 family), unchanged.
+
+FRESH ANGLE
+-----------
+tools/check-branch-identity.js had never been proven by injection specifically against item 4.14
+(20 of 37 checkers were proven against this item after the 2026-12-01 pass; check-branch-identity.js
+was one of the 17 remaining). Gordon Short Chemist is a single-brand branch (brandLabel ==
+branchName == "Gordon Short Chemist", not one of the three shared-brand pairs), so rules 1-3
+(IDENTITY / OWNER / SCHEMANAME) are the applicable rules, not rule 4 (AMBIGUOUS), matching the
+convention used earlier today for the other single-brand branches (Riddings, Smartts Bootle,
+Cherry Lane).
+
+METHOD
+------
+Disposable scratch copy via `git archive HEAD | tar -x` into the repo's own gitignored
+.scratch_tmp/item-4.14-branch-identity-2026-12-02/ (confirmed via `git check-ignore -v`). Tracked
+repo never opened for writing. Scratch branches.json sha256-confirmed identical to the tracked
+repo first. Checker confirmed clean on the untouched scratch copy before any injection (177 pages,
+0 failures).
+
+INJECTION 1 (rule 1, IDENTITY - data-branch):
+modules/service/pages/earache-treatment-gordon-short-crosby.html's own data-branch attribute
+changed from "Gordon Short Chemist" to "Riddings Pharmacy" (riddings_timperley's name) in the
+scratch copy only. CAUGHT cleanly, first attempt, exit 1, 2 failures: named the exact file, quoted
+both values, and named riddings_timperley as the branch whose name had been borrowed, plus a
+second failure naming gordonshorts_crosby as now presenting 2 different data-branch values across
+its own 12 pages.
+
+RESTORE 1: file overwritten from a pre-edit backup, sha256-reconfirmed identical to the tracked
+repo's own copy (f498cd305315a9283eca91e4bcfb67a6cea97b5b6be38bf9f03dfdc1cfb91d33), checker
+re-run clean.
+
+INJECTION 2 (rule 3, SCHEMANAME - JSON-LD name):
+Same file's JSON-LD "name" field changed from "Gordon Short Chemist" to "Hirshmans Pharmacy"
+(hirshmans_ainsdale's name) in the scratch copy only. CAUGHT cleanly, first attempt, exit 1,
+2 failures: named the exact file and both values, and again flagged gordonshorts_crosby as
+declaring 2 different JSON-LD name values across its pages.
+
+RESTORE 2: file overwritten from the same pre-edit backup, sha256-reconfirmed identical, checker
+re-run clean.
+
+NEGATIVE CONTROL:
+modules/service/pages/earache-treatment-smartts-bootle.html's own data-branch attribute changed
+from "Smartts Chemist" to "Coleman and Leighs Pharmacy" (a different branch pair entirely, Gordon
+Short untouched). FAILed correctly, naming only smartts_bootle and colemanleigh_liverpool; a grep
+for "gordon" across the full failure output returned no match, confirming no misattribution to
+Gordon Short.
+
+RESTORE 3: smartts file overwritten from its own pre-edit backup, sha256-reconfirmed identical
+(1ef812c2f470228530794a47a9b080c0e6bfe1d28bab24415b1217b57b2ff89f) to the tracked repo's own copy,
+checker re-run clean.
+
+Tracked repo confirmed untouched throughout this whole exercise: both files' sha256 unchanged,
+branches.json sha256 unchanged, `git status --porcelain` on modules/, branches.json and tools/
+showed only the standing untracked pharmacy-first-mccanns-sandringham.html.goldenbak debris (same
+as every prior pass today).
+
+Full 35-checker non-network suite re-run on the TRACKED repo afterwards: 35/35 exit 0.
+check-cdn-pins.js re-confirmed clean (2 WARN / 6 KNOWN, same standing set).
+
+SCRATCH CLEANUP: `rm -rf` on the scratch directory failed per-file with "Operation not permitted",
+the same chronic sandbox unlink restriction recorded under INCIDENT-2026-11-16-sandbox-unlink-
+blocked.md and many prior passes today. Left in place as debris under the gitignored
+.scratch_tmp/ (confirmed via `git check-ignore -v`, no effect on `git status`).
+
+LIVE HALF (Claude in Chrome, one tab at a time, read-only, closed after use):
+- gordonshortchemist.co.uk/contact-us.html re-read in full: address, phone (0151 924 3449), and
+  both opening-hours sessions (Mon-Fri 9am-6pm closed 1-2pm lunch; Sat 9am-5pm closed 1-2pm lunch;
+  Sun closed) match branches.json exactly. No locked-door fault. Trading name correct throughout,
+  no stale "Gordon Shorts" variant. The Contact Info widget box shows the NHS email
+  (pharmacy.FPD45@nhs.net) and the footer/address card shows "shorts@rbhealth.co.uk" in lowercase
+  against branches.json's "Shorts@rbhealth.co.uk" - the same estate-wide case-variance pattern
+  already logged elsewhere (not new).
+- switch-prescriptions-gordon-short-crosby.html re-read: hero paragraph and bullet both carry
+  Q49's answered-and-implemented qualified wording ("We contact your GP where it is needed. We
+  handle what we can. We will tell you if anything else is needed." / "No interruption to your
+  medication wherever possible") - reconfirms the 2026-09-15 source fix is still live on this
+  branch (unchanged since the 2026-11-29 pass). hasApp false and no app content present, correct.
+
+RESULT
+------
+NO IN-REPO DEFECT FOUND. check-branch-identity.js is now proven by direct injection against item
+4.14's own branch record on all three sides (IDENTITY catch, SCHEMANAME catch, negative control).
+Guard coverage for item 4.14 extends to 21 of 37 checkers proven by injection specifically against
+this item (up from 20).
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149, Q151-Q157), none
+specific to this item.
+
+Forward note: of the remaining 16 checkers never injection-proven against item 4.14, the highest-
+value untested angles are check-booking-routes.js (Gordon Short has five distinct widget ids, a
+genuine routing-key/fallback test) and check-seo-pattern.js/check-seo-lengths.js (title/H1/
+permalink pattern and uniqueness, not yet proven against this branch's own 11 service pages).

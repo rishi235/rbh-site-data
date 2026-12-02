@@ -44163,6 +44163,74 @@ directly rather than re-deriving the same facts by hand.
       unchanged, 8 open, none specific to this item. Evidence:
       audits/gordon-short-crosby-item-4.14-safety-net-quality-pass-2026-12-01.txt.
       Done 2026-12-01.
+      Quality pass 2026-12-02 (thirty-fourth, unattended scheduled run): all
+      three remaining unchecked worklist items (5.8/Q16, 6.4/Q60, 6.5/Q60)
+      confirmed still [BLOCKED] via direct grep; quality-pass fallback
+      applied. SELECTION: pool after excluding the 3 blocked items, the 7
+      standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and
+      the 37 items already touched by today's 44 earlier commits (verified
+      via `git log --since="2026-12-02 00:00"`) was {1.2, 2.1, 2.3, 3.1,
+      4.14}; AGENT_LOG.md "item X" mention counts were 1.2=77, 2.1=74,
+      2.3=103, 3.1=77, 4.14=68 - lowest was 4.14, so picked item 4.14 again.
+      Baseline unchanged: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9. Full
+      35-checker non-network suite run individually against the tracked
+      repo first: 35/35 exit 0. check-cdn-pins.js run separately: clean, 2
+      WARN/6 KNOWN, unchanged.
+      FRESH ANGLE: tools/check-branch-identity.js, never previously proven
+      by injection against this item specifically (20 of 37 checkers were
+      proven after the 2026-12-01 pass). Gordon Short Chemist is a
+      single-brand branch (brandLabel == branchName, not one of the three
+      shared-brand pairs), so rules 1-3 (IDENTITY/OWNER/SCHEMANAME) are the
+      applicable rules, matching the convention used on the other
+      single-brand branches tested earlier today (Riddings, Smartts Bootle,
+      Cherry Lane). Disposable git-archive scratch copy only
+      (.scratch_tmp/item-4.14-branch-identity-2026-12-02/, confirmed
+      gitignored; tracked repo never opened for writing): (1) changed
+      earache-treatment-gordon-short-crosby.html's data-branch from "Gordon
+      Short Chemist" to "Riddings Pharmacy" - CAUGHT cleanly, first
+      attempt, exit 1, 2 failures naming the file, both values and both
+      branches; (2) restored, sha256-reconfirmed identical, re-ran clean;
+      (3) changed the same file's JSON-LD name to "Hirshmans Pharmacy" -
+      CAUGHT cleanly, first attempt, exit 1, 2 failures, same shape.
+      Restored again, sha256-reconfirmed identical, re-ran clean. NEGATIVE
+      CONTROL: earache-treatment-smartts-bootle.html's data-branch changed
+      to "Coleman and Leighs Pharmacy", Gordon Short untouched - FAILed
+      correctly naming only Smartts Chemist and Coleman and Leighs
+      Pharmacy; a grep for "gordon" across the full failure output returned
+      no match, confirming no misattribution. Restored, sha256-reconfirmed
+      identical, re-ran clean. Tracked repo confirmed untouched throughout
+      (both files' sha256 unchanged, branches.json sha256 unchanged, `git
+      status --porcelain` showed only the standing untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris). Full
+      35-checker suite re-run on the tracked repo afterwards: 35/35 exit 0;
+      check-cdn-pins.js re-confirmed clean (2 WARN/6 KNOWN, unchanged).
+      SCRATCH CLEANUP: `rm -rf` failed per-file with the same chronic
+      "Operation not permitted" sandbox restriction as every prior pass
+      today; left in place as debris under the gitignored .scratch_tmp/
+      (confirmed via `git check-ignore -v`, no effect on `git status`).
+      LIVE HALF (Claude in Chrome, one tab at a time, read-only, closed
+      after use): gordonshortchemist.co.uk/contact-us.html re-read in full
+      - address, phone and both opening-hours sessions match
+      branches.json exactly, no locked-door fault, trading name correct
+      throughout. Two standing, already-logged live findings reconfirmed,
+      not new: the lowercase "shorts@rbhealth.co.uk" vs branches.json's
+      "Shorts@rbhealth.co.uk" case variance, and (on the switch page) Q49's
+      answered-and-implemented qualified wording still live and unchanged
+      since the 2026-11-29 pass. hasApp false and no app content present,
+      correct. NO IN-REPO DEFECT FOUND. check-branch-identity.js is now
+      proven by direct injection against item 4.14's own branch record on
+      all three sides. Guard coverage for item 4.14 now extends to 21 of 37
+      checkers proven by injection specifically against this item (up from
+      20). NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8
+      open (Q149, Q151-Q157), none specific to this item. Forward note: 16
+      checkers remain never injection-proven against this item; highest-
+      value untested angles are check-booking-routes.js (five distinct
+      widget ids) and check-seo-pattern.js/check-seo-lengths.js (title/H1/
+      permalink pattern, not yet proven against this branch's own 11
+      service pages). Evidence:
+      audits/gordon-short-item-4.14-branch-identity-quality-pass-2026-12-02.txt.
+      Done 2026-12-02.
 - [x] 4.15 Tiffenbergs Chemist Aintree pack. Done 2026-08-04. Leads with
       Aintree per seoTown; lunch-closure hours flagged for GBP entry.
       Quality pass 2026-08-10: the pack verified fact by fact against
