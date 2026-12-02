@@ -18198,6 +18198,59 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       [BLOCKED], no new evidence to append. Evidence in
       audits/coleman-leighs-item-3.9-quality-pass-2026-12-01-thirtythird.txt.
       Done 2026-12-01.
+      Quality pass 2026-12-02 (thirty-fourth, Cowork scheduled run, twentieth
+      pickup today). Picked per the standing tie-break convention: worklist's
+      3 remaining unchecked lines (5.8/Q16, 6.4/Q60, 6.5/Q60) all still
+      [BLOCKED]; among completed items not already touched by today's 19
+      earlier pickups, tied stalest at 34 "quality pass" mentions with 3.12,
+      4.6 and 4.12, lowest item number wins. FRESH ANGLE: the 2026-12-01 pass
+      left a forward note that check-pharmacy-first-eligibility.js was the
+      one checker never proven by direct injection against this branch
+      (read around, not through); this pass closes it. BASELINE: branches.json
+      sha256 a547c26f...2360b9 unchanged; full 36-checker non-network suite
+      36/36 exit 0 directly beforehand. METHOD: scratch copy via `git archive
+      -o <abs path>/scratch.tar HEAD` then `tar -x` into
+      .scratch_tmp/item3.9-pf-eligibility-2026-12-02/ (absolute -o path
+      required - the relative form resolves against git's -C target, not the
+      shell's cwd, the same quirk this file's history already records for
+      other items); branches.json sha256 reconfirmed identical, scratch vs
+      tracked, before testing; tracked working tree never opened for writing
+      during the test phase. TEST 1 (rules 6+7, age drift): shingles page's
+      hero pill "Age 18 and over" changed to "Age 16 and over" - CAUGHT, 2
+      failures, naming the missing ageNote and the disallowed age 16 against
+      the pinned shingles cohort (18). TEST 2 (rule 8, safety redirect): UTI
+      page's "Men with UTI symptoms should speak to a GP" line removed
+      entirely - CAUGHT, 1 failure, naming the missing safety redirect
+      verbatim. NEGATIVE CONTROL: an inert trailing HTML comment appended to
+      the earache page ran clean, confirming no cross-fire. All three edits
+      restored by byte copy and sha256-reconfirmed identical to the tracked
+      repo's own copies afterwards. Full 36-checker suite re-run on the
+      scratch copy afterwards: 36/36 exit 0, including check-cdn-pins.js (2
+      warnings, 6 known issues, the standing documented baseline). Tracked
+      repo reconfirmed untouched throughout (branches.json sha256 unchanged;
+      `git status --porcelain -- modules core branches.json tools gbp-packs
+      compliance` showed only the one pre-existing untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris file, before
+      and after); full 36-checker suite re-run directly against the tracked
+      repo as a final check, 36/36 exit 0. Scratch directory and tarball
+      could not be unlinked after use ("Operation not permitted" on every
+      file inside, the same sandbox-mount restriction this file's history
+      already documents) - left in place inside the gitignored .scratch_tmp/,
+      harmless, not tracked, not this run's scope to resolve further. NO IN-
+      REPO DEFECT FOUND - check-pharmacy-first-eligibility.js already
+      protects Coleman and Leighs Pharmacy's own condition pages correctly on
+      rules 6, 7 and 8, now proven by direct injection with a negative
+      control for the first time against this specific branch. GUARD
+      COVERAGE: 35 of 36 checkers now injection-proven against this item's
+      own pages (up from 34); check-switch-copy.js was the subject of the
+      2026-12-01 pass's own fresh angle, so no named checker remains
+      untested against this item by this convention. No generator, page,
+      pack, checker logic or branches.json content changed. NO NEW QUESTION
+      RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149, Q151-Q157),
+      none specific to this item. Item 5.8 stays [BLOCKED], no new evidence
+      to append. Evidence in
+      audits/coleman-leighs-item-3.9-pharmacy-first-eligibility-injection-2026-12-02.txt.
+      Done 2026-12-02.
 
 - [x] 3.10 Riddings Pharmacy (Timperley): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.

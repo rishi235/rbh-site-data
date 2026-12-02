@@ -1,0 +1,116 @@
+Item 3.9 (Coleman and Leighs Pharmacy, Walton) - quality pass, 2026-12-02
+(thirty-fourth pass, Cowork scheduled run, twentieth pickup today)
+
+PURPOSE
+-------
+Close the forward note left by the 2026-12-01 (thirty-third) pass: 34 of 36
+checkers were injection-proven against this branch's own pages, but
+tools/check-pharmacy-first-eligibility.js had only ever been read around
+(confirmed clean by reading, not proven by direct fault injection) against
+Coleman and Leighs specifically. This pass closes that gap.
+
+SELECTION
+---------
+Worklist's 3 remaining unchecked lines (5.8/Q16, 6.4/Q60, 6.5/Q60) all still
+[BLOCKED]. Among completed, non-out-of-rotation items not already touched by
+today's 19 earlier pickups, items tied at 34 "quality pass" mentions each:
+3.9, 3.12, 4.6, 4.12. Lowest item number wins per the standing tie-break
+convention - picked 3.9, its thirty-fourth pass.
+
+BASELINE
+--------
+branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(unchanged throughout this run, matching every prior pass's recorded value).
+Full 36-checker non-network suite (all tools/check-*.js except
+check-live-hours.js) run directly against the tracked repo before starting:
+36/36 exit 0. check-pharmacy-first-eligibility.js run alone: clean, 98
+condition pages, 14 overview pages, 15 GBP packs, 6 branch landing pages, 0
+failures.
+
+METHOD
+------
+Scratch copy via `git archive -o <abs path>/scratch.tar HEAD` (note: the -o
+path must be absolute or it resolves against git's -C target directory, not
+the invoking shell's cwd - a repeat of this repo's own documented quirk) then
+`tar -x -f scratch.tar -C extracted`, into
+.scratch_tmp/item3.9-pf-eligibility-2026-12-02/ (this session's gitignored
+scratch location; plenty of disk headroom this run, 227G free, unlike some
+earlier sandbox mounts this repo's history records as full). branches.json
+sha256 reconfirmed identical, scratch vs tracked, before testing. The tracked
+working tree was never opened for writing during the test phase - all edits
+below were made only inside the scratch copy's extracted/ directory.
+
+TEST 1 (rule 6 + rule 7, age drift on the hero pill):
+modules/service/pages/shingles-treatment-coleman-leigh-walton.html, line 20,
+"Age 18 and over" changed to "Age 16 and over" (16 is not a pinned NHS cohort
+for shingles; the pinned value is 18).
+RESULT: CAUGHT, exit 1, 2 failures:
+  - rule 6: "ageNote missing from the page" - expected "Age 18 and over"
+  - rule 7: "states age 16 which is not in the NHS criteria for shingles (18)"
+Restored by byte copy from a pre-edit backup; sha256 reconfirmed identical to
+the tracked repo's own copy of the file afterwards
+(770a981dd31eeb0bdf22cbb380ecb04da1be7541df52d30860ead1cf201ebb57).
+
+TEST 2 (rule 8, missing safety redirect for the excluded cohort):
+modules/service/pages/uti-treatment-coleman-leigh-walton.html, the line
+"<li>Men with UTI symptoms should speak to a GP</li>" removed entirely from
+the "When to get different help" box (verified exactly one occurrence before
+removing).
+RESULT: CAUGHT, exit 1, 1 failure:
+  - rule 8: "the safety redirect for the excluded cohort is missing" -
+    expected to match /Men with UTI symptoms should speak to a GP/i
+Restored by byte copy; sha256 reconfirmed identical to the tracked repo's own
+copy afterwards
+(b7992df8250897976a1ab0b4376c15a55a3100442d8256025e2110cde121ca86).
+
+NEGATIVE CONTROL:
+modules/service/pages/earache-treatment-coleman-leigh-walton.html, one inert
+trailing HTML comment appended ("<!-- inert negative-control comment, touches
+no fact, 2026-12-02 -->"), touching no clinical fact.
+RESULT: checker stayed clean (exit 0), confirming the two catches above are
+genuine and the checker does not over-fire on an unrelated change to the same
+branch's own page set.
+Restored by byte copy; sha256 reconfirmed identical to the tracked repo's own
+copy afterwards (68c9d456ec622540c4cad37981f1f553703d016c6389e11df7deea7b5dc32775).
+
+POST-TEST VERIFICATION
+-----------------------
+check-pharmacy-first-eligibility.js re-run on the scratch copy after all
+three restores: clean, 0 failures, identical summary to the pre-test
+baseline. Full 36-checker non-network suite re-run on the scratch copy: 36/36
+exit 0 (check-cdn-pins.js included and clean this run - 2 warnings, 6 known
+issues, matching the standing documented baseline; no .git-less-archive
+artefact this time). Tracked repo re-confirmed untouched throughout:
+branches.json sha256 unchanged; `git status --porcelain -- modules core
+branches.json tools gbp-packs compliance` showed only the one pre-existing
+untracked modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris file, before and after; full 36-checker suite re-run directly against
+the tracked repo as a final check: 36/36 exit 0.
+
+FINDING
+-------
+NO IN-REPO DEFECT FOUND. check-pharmacy-first-eligibility.js already protects
+Coleman and Leighs Pharmacy's own condition pages correctly on rules 6, 7 and
+8 (age-number drift on the hero pill, and a missing safety redirect naming
+the excluded cohort), now proven by direct injection with a negative control
+for the first time against this specific branch. Guard coverage for item 3.9:
+35 of 36 checkers now injection-proven against this item's own pages (up from
+34 per the 2026-12-01 pass's own count); check-switch-copy.js was the subject
+of that prior pass's own fresh angle and is therefore already covered, so
+check-pharmacy-first-eligibility.js closing today leaves no named checker
+still untested against this item by this convention. No generator, page,
+pack, checker logic or branches.json content changed.
+
+CLEANUP
+-------
+Scratch directory and tarball could not be unlinked after use ("Operation not
+permitted" on every file tested inside it, the same wider instance of this
+sandbox mount's unlink restriction this repo's history already documents for
+.scratch_tmp/ and for git lock files) - left in place inside the gitignored
+.scratch_tmp/item3.9-pf-eligibility-2026-12-02/ directory (roughly 94MB),
+harmless, not tracked, not committed, not this run's scope to resolve
+further beyond noting it here.
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149,
+Q151-Q157), none specific to this item. Item 5.8 stays [BLOCKED], no new
+evidence to append.
