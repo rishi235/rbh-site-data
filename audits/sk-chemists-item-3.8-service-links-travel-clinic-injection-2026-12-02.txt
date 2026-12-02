@@ -1,0 +1,93 @@
+Item 3.8 (SK Chemists Bootle) quality pass, 2026-12-02 (Cowork scheduled run,
+audit-backlog-worker). Fresh angle closing the 2026-12-01 pass's own forward
+note: check-service-links.js and check-travel-clinic-copy.js, both flagged as
+"never been injection-tested here", proven by direct injection against this
+specific branch, with negative controls.
+
+BASELINE
+  branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  (standing anchor), unchanged throughout. Full 36-checker non-network suite
+  run directly against the tracked repo beforehand: 36/36 exit 0.
+  check-cdn-pins.js separately clean: 2 WARN / 6 KNOWN, identical to every
+  prior pass, none new.
+
+METHOD
+  Scratch copy via `git archive -o head.tar HEAD` then `tar -xf` into
+  .scratch_tmp/item38-2026-12-02/extracted (gitignored, inside the mounted
+  working tree - this session's /tmp and /sessions root were both full, so
+  the usual native-machine temp directory was not available; .scratch_tmp/
+  is this repo's own established scratch location for exactly this purpose).
+  Tracked repo never opened for writing during either injection or
+  restoration. branches.json sha256 reconfirmed identical in the scratch
+  copy before any work (a547c26f...12360b9) and in the tracked repo both
+  before and after.
+
+TEST 1 - check-service-links.js RULE 1 (cross-host target)
+  On this branch's own pharmacy-first-sk-chemists-bootle.html, the condition
+  tile href "earache-treatment-sk-chemists-bootle.html" was changed to
+  "earache-treatment-smartts-bootle.html" - a page this repo DOES generate,
+  but for a different branch's host.
+  CAUGHT, exactly 1 failure:
+    FAIL [cross-host target] modules/service/pages/pharmacy-first-sk-chemists-bootle.html:
+    links to www.skchemist.co.uk/earache-treatment-smartts-bootle.html, but
+    that page is generated for www.smarttschemist.co.uk, so it 404s on
+    www.skchemist.co.uk
+  Full suite on the scratch copy with the injection in place showed this
+  checker as the only failure.
+  Restored by byte copy; sha256 reconfirmed identical
+  (4befe14144fcbfee22b8838999a98a7ecf4c350db6ca741620980786cf0ea5bc).
+  NEGATIVE CONTROL: an inert data-note="ctrl" attribute added to the same
+  href (file hash genuinely changed, link target untouched) left the checker
+  clean, exit 0, confirming the catch was genuine and selective. Restored
+  again, sha256 reconfirmed identical.
+
+TEST 2 - check-travel-clinic-copy.js RULE 10 (trust bar town) and RULE 3 (verbatim)
+  On this branch's own travel-clinic-sk-chemists-bootle.html, the trust bar's
+  "Local Bootle team" line was changed to "Local Crosby team" (another
+  branch's town, not this branch's own serviceAreaList/seoTown).
+  CAUGHT, exactly 2 failures, both naming this exact page:
+    FAIL [verbatim] modules/service/pages/travel-clinic-sk-chemists-bootle.html
+    does not carry the generator line "Local Bootle team". Either the page
+    is a stale build or it has been hand-edited.
+    FAIL [town] modules/service/pages/travel-clinic-sk-chemists-bootle.html
+    says "Local Crosby team" but this branch's seoTown is Bootle. On a
+    shared domain that is the sister branch's town on this branch's page.
+  Restored by byte copy; sha256 reconfirmed identical
+  (63536e201ddea67bd74e2f10367a74aa7c2f6caf5d5a74dbc26755419a474c0e).
+  NEGATIVE CONTROL: an inert HTML comment added immediately before the
+  trust-bar div (file hash genuinely changed, trust-bar text untouched) left
+  the checker clean, exit 0 ("OK - no failures"), confirming the catch was
+  genuine and selective. Restored again, sha256 reconfirmed identical.
+
+POST-TEST VERIFICATION
+  Scratch copy's two touched files compared byte-for-byte against the
+  tracked repo's own copies after restoration: no differences (shas match
+  the tracked repo's own files for both pages). Tracked repo
+  `git status --porcelain` on modules/, core/, tools/, branches.json,
+  gbp-packs/, compliance/ showed no modified tracked files. branches.json
+  sha256 reconfirmed unchanged throughout. Full 36-checker non-network
+  suite re-run directly against the tracked repo afterwards: 36/36 exit 0,
+  no regression. Full 36-checker suite also re-run on the scratch copy
+  after both restorations: 36/36 exit 0 (no residual check-cdn-pins.js
+  scratch-copy artefact this run, unlike some prior passes' documented
+  experience - not investigated further, not a defect in either direction).
+  Scratch directory and tar file deleted after use (two .orig backup files
+  inside .scratch_tmp could not be unlinked - "Operation not permitted",
+  the same recurring sandbox-mount restriction this repo's history already
+  documents for .git/index.lock and similar files - left in place inside
+  the gitignored .scratch_tmp/ directory, harmless debris, not tracked).
+
+CONCLUSION
+  NO IN-REPO DEFECT FOUND. tools/check-service-links.js already protects
+  this branch's Pharmacy First overview page (RULE 1, cross-host target)
+  and tools/check-travel-clinic-copy.js already protects this branch's
+  travel clinic page (RULE 3 verbatim, RULE 10 town), both now proven by
+  direct injection with negative controls for the first time against this
+  specific branch. No generator, page, pack, checker logic or branches.json
+  content changed. NO NEW QUESTION RAISED.
+
+  Guard coverage for item 3.8: both checkers named in the 2026-12-01 pass's
+  forward note are now injection-proven against this branch specifically,
+  closing that forward note. No new forward note raised - a scan of this
+  item's full history did not surface another checker with as clear a
+  SK-specific injection point left untried.

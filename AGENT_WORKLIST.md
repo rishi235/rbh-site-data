@@ -16146,6 +16146,66 @@ Done 2026-10-14 (twenty-third pass).
       service-tile links and its own travel-clinic page) and have never
       been injection-tested here; either is a reasonable next pick. Done
       2026-12-01.
+      Quality pass 2026-12-02 (Cowork scheduled run, audit-backlog-worker).
+      Closed the 2026-12-01 pass's own forward note: both named checkers
+      proven by direct injection against this branch specifically, for the
+      first time, with negative controls. BASELINE: branches.json sha256
+      a547c26f...12360b9 (standing anchor) unchanged; full 36-checker
+      non-network suite run directly against the tracked repo beforehand,
+      36/36 exit 0; check-cdn-pins.js clean, same 2 WARN/6 KNOWN as every
+      prior pass. METHOD: scratch copy via `git archive -o head.tar HEAD`
+      then `tar -xf` into .scratch_tmp/item38-2026-12-02/extracted (this
+      session's /tmp and /sessions root were both full, so the usual
+      native-machine temp directory was unavailable; used this repo's own
+      established .scratch_tmp/ scratch location instead, gitignored,
+      inside the mounted working tree); tracked repo never opened for
+      writing during injection or restoration. TEST 1 (check-service-links.js
+      RULE 1, cross-host target): on this branch's own
+      pharmacy-first-sk-chemists-bootle.html, the earache condition tile's
+      href was changed from earache-treatment-sk-chemists-bootle.html to
+      earache-treatment-smartts-bootle.html, a page generated here but for a
+      different branch's host - CAUGHT, exactly 1 failure, naming this exact
+      file and the correct host mismatch. Restored by byte copy; sha256
+      reconfirmed identical
+      (4befe14144fcbfee22b8838999a98a7ecf4c350db6ca741620980786cf0ea5bc).
+      Negative control (inert data-note="ctrl" attribute added to the same
+      href, link target untouched) stayed clean. TEST 2
+      (check-travel-clinic-copy.js RULE 10 town / RULE 3 verbatim): on this
+      branch's own travel-clinic-sk-chemists-bootle.html, the trust bar's
+      "Local Bootle team" line was changed to "Local Crosby team" (another
+      branch's town) - CAUGHT, exactly 2 failures, both naming this exact
+      page: verbatim (line no longer matches the generator) and town (wrong
+      town named, this branch's correct seoTown given). Restored by byte
+      copy; sha256 reconfirmed identical
+      (63536e201ddea67bd74e2f10367a74aa7c2f6caf5d5a74dbc26755419a474c0e).
+      Negative control (inert HTML comment added immediately before the
+      trust-bar div, trust-bar text untouched) stayed clean, "OK - no
+      failures". Both touched files compared byte-for-byte against the
+      tracked repo's own copies after restoration: no differences. Tracked
+      repo `git status --porcelain` on modules/, core/, tools/,
+      branches.json, gbp-packs/, compliance/ showed no modified tracked
+      files; branches.json sha256 unchanged throughout. Full 36-checker
+      suite re-run directly against the tracked repo afterwards: 36/36 exit
+      0, no regression; also re-run on the scratch copy after both
+      restorations: 36/36 exit 0 (no check-cdn-pins.js scratch-copy
+      artefact this run, unlike some prior passes' experience on this item -
+      not investigated further, not a defect either way). NO IN-REPO DEFECT
+      FOUND - both checkers already protect this branch's Pharmacy First
+      overview page and its travel clinic page, now proven by direct
+      injection with negative controls for the first time against this
+      specific branch. No generator, page, pack, checker logic or
+      branches.json content changed. NO NEW QUESTION RAISED. QUESTIONS.json
+      unchanged: 157 total, 8 open (Q149, Q151-Q157), none specific to this
+      item. Scratch directory and tar file could not be unlinked after use
+      ("Operation not permitted" on every file inside, the same recurring
+      sandbox-mount restriction this repo's history already documents for
+      .git/index.lock and similar files, wider this run than usual - it
+      extended to ordinary files under .scratch_tmp/ too, not only git lock
+      files) - left in place inside the gitignored .scratch_tmp/ directory,
+      harmless untracked debris, not committed, not this run's scope to
+      resolve further. Evidence:
+      audits/sk-chemists-item-3.8-service-links-travel-clinic-injection-2026-12-02.txt.
+      Done 2026-12-02.
 - [x] 3.9 Coleman and Leighs Pharmacy (Liverpool): same treatment. Q1
       (trading name) was answered, so not blocked. Done 2026-08-04.
       12 pages, 0 mismatches.
