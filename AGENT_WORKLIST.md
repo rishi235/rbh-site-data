@@ -52105,7 +52105,67 @@ audits/item-5.1-seo-lengths-rule2-injection-2026-12-01-thirtyfifth.txt.
       this run for the same reason (Chrome not connected), checked once at
       the start of the run, not retried. Full detail in audits/
       cherry-lane-walton-item-5.4-quality-pass-2026-12-01-twentysecond.txt.
-      Rotation pool for the next run: {5.5, 6.2, 6.3}.
+      QUALITY PASS 2026-12-02 (Cowork scheduled run, twenty-third): rotation
+      pool after 3.2/3.4/3.5/3.13/6.1 were taken earlier the same day was the
+      items tied at 2026-12-01 (out-of-rotation set excluded); lowest
+      quality-pass mention count in that tied pool, 5.4 (6 mentions), picked
+      per the standing tie-break convention, ahead of 6.6 (7) and 5.5 (8).
+      BASELINE: branches.json sha256 a547c26f...2360b9 (standing anchor,
+      unchanged), target file sha256 dd5fdcf0...1ee88d (unchanged), full
+      36-checker non-network suite (excl. check-live-hours.js) 36/36 exit 0
+      on the tracked repo, including check-cdn-pins.js. FRESH ANGLE: the
+      2026-12-01 note left a named list of checkers that structurally read
+      this item's own artefact (modules/service/weebly-paste/cherry-lane-old-
+      pharmacy-first-replacement.html) but were only ever measured clean
+      against it, never injection-proven: check-brand-spelling.js,
+      check-uk-spelling.js, check-url-scheme.js, check-opening-hours.js
+      (rule 8), check-em-dashes.js, check-postcodes.js. Picked
+      check-url-scheme.js, item 6.6's own checker, built for the exact fault
+      class (an insecure http:// URL publishing a crawlable duplicate of the
+      https page) CLAUDE.md records as a live, measured problem on three of
+      this item's sibling pages. METHOD: scratch copy via `git archive HEAD`
+      into a disposable /tmp directory (Cowork sandbox scratch space, never
+      the tracked tree), both sha256s reconfirmed identical before mutation,
+      baseline run against the untouched scratch copy byte-identical in
+      shape to the tracked-repo baseline (0 failures, 0 warnings). INJECTION:
+      a realistic editor-drift fault - the page's one outbound link, a
+      correct relative path (/pharmacy-first-cherry-lane-walton.html), was
+      changed to a pasted absolute insecure URL
+      (http://www.cherrylanepharmacy.co.uk/pharmacy-first-cherry-lane-
+      walton.html) - CAUGHT, first attempt, exactly one FAIL naming the
+      file, the injected URL and the item 6.6 connection, exit 1.
+      RESTORATION: scratch file restored from its own pre-injection copy,
+      sha256 reconfirmed dd5fdcf0...1ee88d, re-run clean. NEGATIVE CONTROL: a
+      benign reword of the closing sentence ("Walk in or call 0151 226
+      2051." to "Walk in during opening hours or call 0151 226 2051 to check
+      availability."), touching no URL, scheme, postcode or branch name, ran
+      clean, confirming the catch is not an overly broad match. File
+      restored a second time, sha256 reconfirmed identical; scratch
+      directory deleted, confirmed gone. VERIFICATION: tracked repo untouched
+      throughout (both sha256s unchanged, git status unchanged bar the
+      standing untracked .goldenbak debris file); full 36-checker suite
+      re-run clean, 36/36. NO IN-REPO DEFECT FOUND - a proof gap closed, not
+      a live breach; check-url-scheme.js itself was not changed this pass.
+      This item's own named artefact now has check-service-links.js (all
+      three rules), check-nap.js and check-url-scheme.js injection-proven
+      against it. Remaining untested-by-injection checkers against this file
+      for a future pass: check-brand-spelling.js, check-uk-spelling.js,
+      check-opening-hours.js (rule 8), check-em-dashes.js,
+      check-postcodes.js. LIVE HALF: not separately re-fetched this pass
+      (Claude in Chrome was used this run only for the step 3 answer-pickup
+      fetch); the 2026-11-25 live state stands unchanged with nothing new to
+      add. INFRASTRUCTURE NOTE (not this item's scope): the Cowork Linux
+      sandbox bash tool's git calls left a dangling .git/index.lock after
+      each call this run ("unable to unlink ... Operation not permitted"),
+      blocking the next bash-channel git command; cleared via
+      mcp__Windows-MCP__PowerShell against the real ProDeskAi checkout
+      instead, which worked cleanly with no further debris. All git writes
+      this run done via that channel for this reason; see the audit file's
+      own closing section for the full account. NO NEW QUESTION RAISED.
+      QUESTIONS.json unchanged: 157 total, 8 open (Q149, Q151, Q152, Q153,
+      Q154, Q155, Q156, Q157). Full detail in audits/cherry-lane-walton-
+      item-5.4-quality-pass-2026-12-02-twentythird.txt. Rotation pool for the
+      next run: {5.5, 6.2, 6.3, 6.6}.
 - [x] 5.5 Q13 fast-forward service-module-phase1 to main so the 318
       live page references stop serving code this repo no longer says, and
       re-pin the 15 switch pages to a current commit at the next Weebly paste

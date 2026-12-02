@@ -1,0 +1,155 @@
+Item 5.4 quality pass (twenty-third), 2026-12-02 (Cowork scheduled run, audit-backlog-worker)
+================================================================================
+
+ROTATION PICK
+-------------
+AGENT_WORKLIST.md had no unchecked, unblocked item (only 5.8/Q16, 6.4/Q60 and
+6.5/Q60 remain, all [BLOCKED]). Quality-pass fallback applied. Parsed every
+top-level checkbox block (item id, latest inline date, "quality pass" mention
+count), excluding the standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7,
+6.7, 6.8) and every item already touched earlier today (3.2, 3.4, 3.5, 3.13,
+6.1 - all show a 2026-12-02 date from four earlier pickups today). Eligible
+pool all last-touched 2026-12-01; lowest "quality pass" mention count in that
+pool was 5.4 (6 mentions), ahead of 6.6 (7) and 5.5 (8), so 5.4 was picked per
+the standing tie-break convention.
+
+FRESH ANGLE
+-----------
+Item 5.4's own 2026-12-01 note (the twenty-second pass) left a named list of
+checkers that structurally read this item's own artefact -
+modules/service/weebly-paste/cherry-lane-old-pharmacy-first-replacement.html -
+but had only ever been measured clean against it, never injection-proven:
+check-brand-spelling.js, check-uk-spelling.js, check-url-scheme.js,
+check-opening-hours.js (rule 8), check-em-dashes.js and check-postcodes.js.
+Confirmed by grep that check-brand-spelling.js, check-uk-spelling.js,
+check-url-scheme.js and check-opening-hours.js all scan
+modules/service/weebly-paste directly (not only via the shared
+extra-public-copy-files.js list that check-em-dashes.js and
+check-postcodes.js use). Picked check-url-scheme.js: item 6.6's own checker,
+built for exactly the class of fault (an insecure http:// URL publishing a
+crawlable duplicate of the https page) that this repo's CLAUDE.md records as
+the live, measured problem on three of this item's own sibling pages
+(Cherry Lane, Riddings, McCanns all show the http/https split in GSC).
+
+BASELINE
+--------
+branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(matches the standing anchor, unchanged).
+Target file sha256
+dd5fdcf06489f99f3a9190b5d1d4bfc064a16fbd83306d607096f4cece1ee88d
+(matches the standing anchor from every prior pass on this item, unchanged).
+Full 36-checker non-network suite (tools/check-*.js, excl.
+check-live-hours.js) run individually against the tracked repo before any
+mutation: 36/36 exit 0, including check-cdn-pins.js.
+
+METHOD
+------
+Scratch copy via `git archive HEAD -o repo.tar` into a disposable directory
+under /tmp (the Cowork Linux sandbox's own scratch space, never the tracked
+working tree), extracted with `tar -xf`. Both sha256s reconfirmed identical
+in the scratch copy before any mutation. Baseline run of
+`node tools/check-url-scheme.js` from inside the scratch root (so its own
+__dirname-relative ROOT resolved there, not the tracked repo) was clean:
+"222 published file(s) scanned, ... 0 insecure URL(s) outside narrative
+surfaces ... 0 failure(s), 0 warning(s)", exit 0 - byte-identical in shape to
+the tracked-repo baseline above.
+
+INJECTION
+---------
+A realistic editor-drift fault: the page's one outbound link,
+  <a href="/pharmacy-first-cherry-lane-walton.html" ...>
+(a relative path, correct and secure by construction) was changed to a pasted
+absolute insecure URL, the kind of thing a human copying a link from an old
+browser tab or an old sitemap entry would paste without noticing the scheme:
+  <a href="http://www.cherrylanepharmacy.co.uk/pharmacy-first-cherry-lane-walton.html" ...>
+CAUGHT, first attempt, exactly one FAIL:
+  FAIL  INSECURE modules/service/weebly-paste/cherry-lane-old-pharmacy-first-
+  replacement.html: published surface carries
+  http://www.cherrylanepharmacy.co.uk/pharmacy-first-cherry-lane-walton.html.
+  An insecure estate URL on a live page is a crawlable duplicate of the https
+  page, which is item 6.6.
+1 failure(s), exit 1. The GBP website table (16 rows) and the
+branches.json-URL sweep were unaffected, as expected - the fault was placed
+only in the paste file.
+
+RESTORATION
+-----------
+Scratch file restored via binary copy from its own pre-injection copy (saved
+before mutation), sha256 reconfirmed
+dd5fdcf06489f99f3a9190b5d1d4bfc064a16fbd83306d607096f4cece1ee88d, re-run
+clean (0 failures, 0 warnings, exit 0).
+
+NEGATIVE CONTROL
+-----------------
+A benign reword of the closing sentence, touching no URL, no scheme, no
+postcode and no branch name:
+  "Walk in or call 0151 226 2051."
+  -> "Walk in during opening hours or call 0151 226 2051 to check availability."
+Ran clean (0 failures, 0 warnings, exit 0), confirming the catch above is not
+an artefact of an overly broad match. Scratch file restored a second time via
+the same binary-copy method, sha256 reconfirmed identical.
+
+VERIFICATION
+------------
+Scratch directory deleted (`rm -rf`), confirmed gone. Tracked repo
+reconfirmed untouched throughout: branches.json sha256 and the target file's
+sha256 both unchanged (matching the values quoted above); `git status
+--porcelain modules core branches.json tools gbp-packs compliance` showed
+only the standing untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris file, unrelated to this item. Full 36-checker non-network suite
+re-run individually against the tracked repo after the scratch work: 36/36
+exit 0, including check-cdn-pins.js.
+
+RESULT
+------
+NO IN-REPO DEFECT FOUND. A proof gap closed, not a live breach:
+check-url-scheme.js itself was not changed this pass. This item's own named
+artefact now has check-service-links.js (all three rules, since
+2026-09-12/2026-11-29/2026-11-30), check-nap.js (since 2026-12-01) and
+check-url-scheme.js (this pass) injection-proven against it. Remaining
+untested-by-injection checkers against this file for a future pass:
+check-brand-spelling.js, check-uk-spelling.js, check-opening-hours.js
+(rule 8, the clock-time prohibition - this file carries no clock time today,
+so the rule has never actually fired against it), check-em-dashes.js and
+check-postcodes.js.
+
+LIVE HALF
+---------
+Attempted via Claude in Chrome (read-only, one tab, nothing clicked or typed,
+tab closed after use). Used for the step 3 answer-pickup fetch of
+https://data.rbhealth.co.uk/api/feedback only this run (see AGENT_LOG.md's
+own entry for the answer-pickup result: 8 open questions, Q149/Q151-Q157, no
+new answers found). Not separately re-fetched for this item's own live pages
+this pass; the 2026-11-25 live state (signpost paragraph, button to
+/pharmacy-first-cherry-lane-walton.html, original video/booking wording
+intact, Q36 footer typo pharmacy.FA226@mhs.net still present) stands with
+nothing new to add - unchanged by this pass, which was a repo-side injection
+proof and did not touch or require a fresh live read.
+
+QUESTIONS.json: unchanged, 8 of 157 open (Q149, Q151, Q152, Q153, Q154,
+Q155, Q156, Q157). No new question raised.
+
+INFRASTRUCTURE NOTE (not part of this item's own scope, logged per Q155's
+standing symptom family)
+--------------------------------------------------------------------------
+During this run's own git housekeeping (unrelated to the item 5.4 work
+above), the Cowork Linux sandbox's bash tool's `git status`/`git add` calls
+against C:\Dev\rbh-site-data left a dangling .git/index.lock after each call
+("warning: unable to unlink ... Operation not permitted"), which then blocked
+the next bash-channel git command outright ("fatal: Unable to create
+'.../.git/index.lock': File exists"). Neither `rm -f` from the bash channel
+nor a wait-and-retry cleared it. Switched to mcp__Windows-MCP__PowerShell
+against the real ProDeskAi checkout, which deleted the stale lock file
+immediately (Test-Path false afterwards) and ran git status/add/commit/push
+cleanly with no further lock debris. This matches the existing
+.git-lock-debris-quarantine-local-only/ folder's history of the same fault
+and Q155's existing "push credential missing from this checkout" symptom
+family (a different root cause - missing credential vs. a lock the Linux
+mount cannot unlink - but the same practical workaround: do git writes via
+the PowerShell channel against the real checkout, not the bash sandbox, on
+this account). All git writes for this run (add/commit/push, and the
+build-audit-status.js publish) were done via PowerShell for this reason. No
+change made to the lock-handling guidance in CLAUDE.md or the task file
+itself; this is a run-note, not a new standing instruction.
