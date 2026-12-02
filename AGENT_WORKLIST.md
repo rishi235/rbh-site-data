@@ -9964,6 +9964,64 @@ Q151, Q152), none related to this item, no new question raised. Item 3.4
 stays [x] (quality pass, not a state change). Evidence:
 audits/cherry-lane-walton-item-3.4-pharmacy-first-cost-quality-pass-
 2026-11-30-thirtythird.txt.
+Quality pass 2026-12-02 (thirty-fourth, Cowork scheduled run): REPO HALF
+CLEAN, NO IN-REPO DEFECT, NO NEW QUESTION. branches.json sha256 confirmed
+unchanged (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9).
+Full 35-checker non-network suite run directly against the tracked repo:
+35/35 exit 0; check-cdn-pins.js separately clean (2 WARN/6 KNOWN, matching
+the standing baseline). FRESH ANGLE: tools/check-url-scheme.js, one of six
+checkers the thirty-third pass's own closing note recorded as genuinely
+untried against this item. Cherry Lane has its own GBP_MANUAL.md row
+(Cherry Lane -> cherrylane_liverpool), so this checker's rules 1-3 all
+apply directly. METHOD: scratch copy via git archive, tracked repo never
+opened for writing (sha256 of branches.json and GBP_MANUAL.md confirmed
+unchanged before/after). INJECTION 1: cherrylane_liverpool.website flipped
+to http:// on the scratch copy only - CAUGHT, first attempt, exit 1, a
+double-fault (rule 1 INSECURE on the field itself, rule 2 GBPSITE on the
+scheme disagreement with the GBP table), proving the two rules are
+independently sensitive rather than one subsuming the other. NEGATIVE
+CONTROL 1: same field given a trailing slash instead - ran clean, exit 0,
+confirming the checker's unslash() normalisation does not over-fire.
+INJECTION 2: Cherry Lane's GBP_MANUAL.md row changed to a same-scheme,
+different-path URL (.../home) - CAUGHT, first attempt, exit 1, correctly
+named "Differs on PATH" rather than SCHEME. INJECTION 3: Cherry Lane's row
+deleted from the table entirely, orphaning the PROFILE_TO_BRANCH mapping -
+CAUGHT, first attempt, exit 1, MAPPED failure naming Cherry Lane. All three
+restored by byte copy, GBP_MANUAL.md sha256 reconfirmed identical after
+each round. Full 35-checker suite re-run on the restored scratch copy:
+35/35 exit 0 (check-cdn-pins.js excluded from the scratch re-run only,
+since a bare git-archive copy has no .git history to resolve refs against -
+an artefact of the scratch method, not a defect; it was run directly
+against the tracked repo instead, see above). Scratch directory deleted
+after use; tracked repo confirmed untouched throughout (git status
+--porcelain showed only the standing pre-existing untracked debris). NO IN-
+REPO DEFECT FOUND - a proof gap closed. Guard coverage for item 3.4 now
+extends to check-url-scheme.js by direct injection; five checkers remain
+genuinely untried (check-editor-snapshot.js, check-fragment-targets.js,
+check-gbp-pharmacy-first.js, check-page-coverage.js,
+check-weebly-furniture-freshness.js, the last network-dependent). LIVE
+HALF (Claude in Chrome, read-only, two tabs, nothing clicked/typed/
+submitted, both closed after use): answer pickup read
+https://data.rbhealth.co.uk/api/feedback - all entries answer Q2 through
+Q52, already applied in earlier runs, none answering the 8 currently open
+questions (Q149, Q151-Q157); no answers applied. Two of Cherry Lane's own
+generated pages read live (pharmacy-first-cherry-lane-walton.html and
+uti-treatment-cherry-lane-walton.html): both served https with no scheme
+downgrade, titles/H1s/phone/postcode/cohorts all matching. NOTEWORTHY,
+LOGGED NOT CLAIMED AS A FIX: the footer NHS mailbox on both pages read
+today as "pharmacy.FA226@nhs.net" - correctly spelled, matching
+branches.json's own nhsEmail - not the "pharmacy.FA226@mhs.net" one-letter
+typo (Q36) at least nine prior passes have recorded as present, including
+the immediately preceding 2026-11-30 pass. This item's own history already
+records the typo toggling (previously "fixed only once" before
+reappearing), so this is reported as today's observation on two pages, not
+a confirmed permanent fix; worth a human check at Cherry Lane's next Weebly
+session and worth re-reading before treating Q36 as closed either way.
+QUESTIONS.json unchanged: 8 open (Q149, Q151, Q152, Q153, Q154, Q155, Q156,
+Q157), none touched by this pass. NO NEW QUESTION RAISED. Item 3.4 stays
+[x] (quality pass, not a state change). Evidence:
+audits/cherry-lane-walton-item-3.4-url-scheme-quality-pass-2026-12-02-
+thirtyfourth.txt.
 - [x] 3.5 Hirshmans Chemist (Ainsdale): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches. Quality pass 2026-08-14 (fifth), Done 2026-08-14.
 Quality pass 2026-08-11: all 12 Hirshmans pages re-read from source and clean.

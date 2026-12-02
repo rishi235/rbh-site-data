@@ -1,0 +1,114 @@
+Item 3.4 (Cherry Lane Pharmacy, Walton) - quality pass, 2026-12-02 (thirty-fourth)
+Run type: Cowork scheduled run, audit-backlog-worker
+
+BASELINE
+--------
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(unchanged from the standing anchor throughout this run)
+Full 35-checker non-network suite run directly against the tracked repo before
+any change: 35/35 exit 0.
+tools/check-cdn-pins.js run separately against the tracked repo: clean,
+2 warning(s), 6 known issue(s) - matches the standing baseline exactly.
+
+FRESH ANGLE
+-----------
+tools/check-url-scheme.js, confirmed by the thirty-third pass's own closing
+note as one of six checkers genuinely untried against item 3.4
+(check-editor-snapshot.js, check-fragment-targets.js,
+check-gbp-pharmacy-first.js, check-page-coverage.js, check-url-scheme.js,
+check-weebly-furniture-freshness.js - the last network-dependent). This item
+is a single-site, single-brand branch with its own GBP_MANUAL.md row (Cherry
+Lane -> cherrylane_liverpool), so this checker's rules 1-3 all apply to it
+directly rather than only as part of an estate-wide scan.
+
+METHOD: scratch copy via `git archive HEAD | tar -x -C /tmp/scratch_urlscheme_34`.
+Tracked repo never opened for writing; confirmed by sha256 comparison of
+branches.json and GBP_MANUAL.md before and after, and by `git status --porcelain`
+showing only the standing pre-existing untracked debris (unchanged by this run).
+
+INJECTION 1 (rule 1 + rule 2, branches.json field): flipped
+cherrylane_liverpool.website from https://www.cherrylanepharmacy.co.uk to
+http://www.cherrylanepharmacy.co.uk on the scratch copy only.
+CAUGHT, first attempt, exit 1, two failures:
+  - INSECURE branches.json cherrylane_liverpool.website = http://...
+  - GBPSITE GBP_MANUAL.md:90: Cherry Lane publishes https://...
+    but branches.json cherrylane_liverpool.website is http://...
+    Differs on SCHEME.
+Double-fault: the same injected value trips both rule 1 (the field itself is
+insecure) and rule 2 (it now disagrees with the GBP table), confirming the
+two rules are independently sensitive to the same fault rather than one
+silently subsuming the other.
+
+NEGATIVE CONTROL 1: added a trailing slash to the same field instead
+(https://www.cherrylanepharmacy.co.uk/) - ran clean, exit 0, confirming the
+checker's unslash() normalisation works as documented and does not
+over-fire on a cosmetic difference.
+
+INJECTION 2 (rule 2, PATH divergence, GBP_MANUAL.md row only): changed the
+Cherry Lane row's website value to https://www.cherrylanepharmacy.co.uk/home
+(same scheme, different path), branches.json untouched.
+CAUGHT, first attempt, exit 1: GBPSITE failure naming "Differs on PATH"
+specifically (not SCHEME), confirming the checker distinguishes the two
+divergence types in its own message rather than reporting one generic
+mismatch.
+
+INJECTION 3 (rule 3, MAPPED): deleted the Cherry Lane row from
+GBP_MANUAL.md's section 5 table entirely, leaving PROFILE_TO_BRANCH's
+"Cherry Lane" -> "cherrylane_liverpool" mapping orphaned.
+CAUGHT, first attempt, exit 1: MAPPED failure naming "Cherry Lane" and
+stating no row of the table carries that profile.
+
+All three injections restored by byte copy; GBP_MANUAL.md sha256 confirmed
+identical before and after each round
+(8c8639dec3109c9d271bf41d392d7d54ece48aed7f88a6eaa555df88eb465398).
+Full 35-checker suite re-run on the restored scratch copy: 35/35 exit 0
+(check-cdn-pins.js was excluded from this re-run, as a bare `git archive`
+scratch copy has no .git history for it to resolve refs against - an
+artefact of the scratch method itself, not a defect; check-cdn-pins.js was
+run directly against the tracked repo instead, see BASELINE above).
+Scratch directory deleted after use.
+
+NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach. Guard
+coverage for item 3.4 now extends to check-url-scheme.js by direct
+injection; five checkers remain genuinely untried against this item
+(check-editor-snapshot.js, check-fragment-targets.js,
+check-gbp-pharmacy-first.js, check-page-coverage.js,
+check-weebly-furniture-freshness.js, the last network-dependent).
+
+LIVE HALF
+---------
+Claude in Chrome WAS connected this run. Read-only, two tabs, nothing
+clicked/typed/submitted, both closed after use.
+
+ANSWER PICKUP (procedure step 3): navigated to
+https://data.rbhealth.co.uk/api/feedback and read the page text. All entries
+present answer Q2 through Q52, already applied in earlier runs; none answer
+any of the 8 currently open questions (Q149, Q151-Q157). No answers applied.
+
+Two of Cherry Lane's own generated pages read live:
+pharmacy-first-cherry-lane-walton.html and
+uti-treatment-cherry-lane-walton.html. Both served over https with no
+scheme downgrade observed; both carry "Website: www.cherrylanepharmacy.co.uk"
+(bare host, matching branches.json after unslash) and no insecure URL
+visible in the rendered text. Titles, H1s, phone (0151 226 2051), postcode
+(L4 8SG) and NHS cohort wording all match the generator and branches.json.
+
+NOTEWORTHY, LOGGED HONESTLY RATHER THAN CLAIMED AS A FIX: the footer NHS
+mailbox on both pages read today as "pharmacy.FA226@nhs.net" - correctly
+spelled, matching branches.json's own nhsEmail value - NOT the
+"pharmacy.FA226@mhs.net" one-letter typo (Q36) that at least nine prior
+quality-pass entries in this section have recorded as present, including
+the immediately preceding pass on 2026-11-30 ("present again, unchanged").
+This item's own history already records the typo toggling (one prior pass
+noted it "fixed only once" before reappearing), so this is reported as
+today's observation on two pages, not as a confirmed permanent fix. Whether
+this reflects a genuine Weebly-side correction or a caching/versioning
+artefact on Weebly's side is outside what this repo or this run can
+determine; worth a human check next time Cherry Lane is in a Weebly
+session, and worth re-reading on a future pass before treating Q36 as
+closed either way.
+
+QUESTIONS.json: unchanged, 8 open (Q149, Q151, Q152, Q153, Q154, Q155, Q156,
+Q157), none touched by this pass. NO NEW QUESTION RAISED.
+
+Item 3.4 stays [x] (quality pass, not a state change).
