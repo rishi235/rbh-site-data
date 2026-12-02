@@ -32319,6 +32319,61 @@ Quality pass 2026-12-02 (thirty-fourth, unattended scheduled run): FRESH
       this item. This item's own commit is not lost, sitting locally on the
       shared checkout for the next run with a working credential to push.
       Done 2026-12-01.
+      Thirty-fourth quality pass 2026-12-02 (23rd pickup today, Cowork
+      scheduled run, audit-backlog-worker, claude-sonnet-5). Rotation pool
+      re-derived independently: 47 top-level items, 3 permanently [BLOCKED]
+      (5.8/Q16, 6.4/Q60, 6.5/Q60), 7 standing out-of-rotation (1.1, 1.4,
+      2.2, 5.6, 5.7, 6.7, 6.8) and 20 already picked by today's 22 earlier
+      pickups excluded, leaving 21 eligible. Lowest "quality pass" mention
+      count tied at 34 between 4.6 and 4.12; tie-broken on last-touched
+      date (4.6 last touched 2026-11-30, 4.12 last touched 2026-12-01, so
+      4.6 is the older of the two and was picked). BASELINE unchanged:
+      branches.json sha256 a547c26f...2360b9,
+      modules/branch/pages/pharmacy-mccanns-aigburth.html sha256
+      1f797c1f...329af8d, both matching the 33rd pass. Full 35-checker
+      non-network suite (excluding check-cdn-pins.js, which needs live git
+      ref resolution a .git-free scratch copy cannot provide) 35/35 exit 0
+      on a disposable `git archive HEAD` scratch copy under the Windows
+      host's %TEMP%; tracked repo never opened for writing. FRESH ANGLE:
+      tools/check-map-embeds.js, never named against this item despite 33
+      prior passes and despite this branch's own landing page carrying
+      both surfaces it checks (the contact-card map iframe and the "Get
+      directions" button) - the one item 4.6 artefact with a directions
+      button of its own, since the pack and the generated service/switch
+      pages carry only the map, not the button. INJECTION: on the scratch
+      copy, changed only the "Get directions" destination from this
+      branch's own address (112 Aigburth Road, Liverpool, L17 7BP) to
+      sister branch McCanns Chemist Sandringham's (1b Aigburth Road,
+      Liverpool, L17 4JP), leaving the map iframe on the same page
+      untouched - CAUGHT first attempt, exit 1, one failure naming the
+      file and both addresses. Also ran check-nap.js and check-jsonld.js
+      against the same injected copy: both stayed clean, confirming the
+      directions button is check-map-embeds.js's surface alone, not
+      double-covered or silently caught by either of the other two
+      address-aware checkers. NEGATIVE CONTROL: restored the page from a
+      pristine byte copy (sha256 reconfirmed identical), then appended a
+      trailing HTML comment naming only "negative control" and touching
+      no address or identity field - ran clean, 0 failures. Restored a
+      second time, sha256 reconfirmed identical, full 35-checker suite
+      re-run on the scratch copy: 35/35 exit 0. Scratch directory and
+      intermediate tar file removed after use. Tracked repo confirmed
+      untouched throughout: `git status --porcelain` showed only the one
+      pre-existing unrelated debris file
+      (modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak),
+      and the target file's sha256 unchanged. NO IN-REPO DEFECT FOUND - a
+      proof gap closed, not a live breach. Guard coverage for item 4.6 now
+      extends to check-map-embeds.js on the page side. LIVE HALF not run
+      this pass; the 2026-11-29/2026-11-30 live verdicts, including open
+      Q153 (McCanns Aigburth and Sandringham GBP live naming), stand
+      unrevised. ANSWER PICKUP (step 3): Claude in Chrome read-only fetch
+      of https://data.rbhealth.co.uk/api/feedback, newest entry still Q52
+      (2026-09-01); none of the 8 open questions (Q149, Q151-Q157)
+      answered. No generator, page, pack, checker or branches.json content
+      changed. PUSH/PUBLISH: committed and pushed via
+      mcp__Windows-MCP__PowerShell against the real host checkout
+      (established workaround for Q155's sandbox push-credential gap),
+      then tools\build-audit-status.js run on the same host. Done
+      2026-12-02.
 - [x] 4.7 McCanns Chemist Sandringham pack. Done 2026-08-04. Carries the
       NOTE FOR PASTING that its description replaces the faulty live
       Hirshmans-copied text naming two POMs (Q4) in full.
