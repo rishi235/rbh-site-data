@@ -50385,6 +50385,45 @@ than a forced injection, since none obviously apply to the switch-page
 family. Evidence:
 audits/item-5.1-seo-lengths-rule2-injection-2026-12-01-thirtyfifth.txt.
 
+Quality pass 2026-12-02 (thirty-sixth, Cowork scheduled run). Took the
+thirty-fifth pass's own forward note: tools/check-seo-lengths.js rule 4 (H1
+uniqueness), the one rule in that checker never previously exercised against
+this item by direct injection. Scratch copy only (`git archive HEAD` into
+/tmp/item51-scratch in the Cowork Linux sandbox, tracked repo never opened
+for writing). Baseline clean, 177 page H1s read, 0 shared. Target: the
+Fishlocks Ainsdale/Eccleston pair, one of the three shared-domain branch
+pairs CLAUDE.md names, both switch pages on www.fishlockpharmacy.co.uk.
+Replaced Eccleston's switch-page H1 with Ainsdale's own H1 (same-host
+duplication) - caught on the first attempt, exit 1, rule 4b, naming both
+files, the shared host and the exact duplicated string. Restored by
+re-extracting the one file from `git archive HEAD`; sha256 reconfirmed
+identical to the pre-injection value (42a631bf0b6c1496eecb8a4eb1b549613a1b4eb
+ddc973888f6f316e318fc269c); re-ran clean. Negative control (one harmless
+trailing HTML comment, no title/description/permalink/H1 touched) stayed
+clean, confirming the rule reacts to H1 content drift only. Full 34-checker
+non-network suite (excluding check-live-hours.js,
+check-weebly-furniture-freshness.js and check-cdn-pins.js, which needs real
+git history a `git archive` export cannot provide) re-run on the scratch
+copy after final restore: 34/34 exit 0. VERIFICATION: tracked repo's
+branches.json sha256 unchanged (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4
+c27c03684fac12360b9); both switch-page files' sha256 unchanged; full
+35-checker non-network suite 35/35 exit 0 directly against the tracked repo;
+check-cdn-pins.js run separately against the tracked repo, clean (2 WARN/6
+KNOWN, same standing set every recent pass records). RESULT: no in-repo
+defect, the real switch pages' H1s are correct and unique; all four of
+check-seo-lengths.js's rules (title length, description length,
+title/description/permalink duplicates, H1 uniqueness) are now proven against
+item 5.1. No new QUESTIONS.json entry. LIVE HALF: not attempted this pass
+(one browser tab reserved for the mandatory step-3 answer-pickup fetch);
+standing live findings (item 5.5/Q13/Q45 CDN-pin block, Q36 mailbox typo, Q39
+Weebly furniture sweep) stand unclaimed and unchanged. FORWARD NOTE: all four
+check-seo-lengths rules are now proven for this item; the never-exercised
+list from the thirty-third pass (check-postcodes, check-branch-links,
+check-branch-identity, check-uk-spelling, check-url-scheme) still stands and
+would need a reasoned no-op note rather than a forced injection, since none
+obviously apply to the switch-page family. Evidence:
+audits/item-5.1-seo-lengths-rule4-injection-2026-12-02.txt.
+
 - [x] 5.2 Q11 build branch landing pages for McCanns Aigburth, McCanns
       Sandringham, Scorah Bramhall and Scorah Hazel Grove by adding them to
       the BUILD list in tools/build-branch-landing-pages.js, same pattern as

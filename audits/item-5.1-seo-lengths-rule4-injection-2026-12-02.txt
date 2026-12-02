@@ -1,0 +1,94 @@
+Item 5.1 quality pass (thirty-sixth), 2026-12-02 - Cowork scheduled run
+Checker: tools/check-seo-lengths.js, rule 4 (H1 uniqueness, leg 4b: two branches
+on one website host sharing an H1)
+
+Context
+-------
+The thirty-fifth pass (2026-12-01) proved rule 2 (description length window)
+against item 5.1 by injection and left a forward note: rule 4 (H1 uniqueness)
+was the one rule in check-seo-lengths.js still untested against this item.
+This pass closes that note.
+
+Method
+------
+All work done on a disposable scratch copy under /tmp/item51-scratch, built
+with `git archive HEAD | tar -x`, so the tracked FUSE-mounted checkout was
+never opened for writing. Target pair chosen deliberately: Fishlocks Chemist
+Ainsdale and Fishlocks Chemist Eccleston, one of the three shared-domain
+branch pairs CLAUDE.md names (both resolve to website
+https://www.fishlockpharmacy.co.uk per branches.json), which is exactly the
+same-host collision rule 4b exists to catch - and both have a switch page
+under modules/switch/pages/, so the test stays inside item 5.1's own family.
+
+Baseline (scratch copy, before any change): sha256 of branches.json
+(a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9) and of
+switch-prescriptions-fishlocks-eccleston.html
+(42a631bf0b6c1496eecb8a4eb1b549613a1b4ebddc973888f6f316e318fc269c) both
+matched the tracked repo exactly. node tools/check-seo-lengths.js: exit 0,
+"177 page H1s read, 0 sharing an H1 with a page at another pharmacy".
+
+Injection: replaced the Eccleston switch page's H1,
+"Switch your prescriptions to Fishlocks Chemist in Eccleston in under 30
+seconds", with the Ainsdale page's own H1,
+"Switch your prescriptions to Fishlocks Chemist in Ainsdale in under 30
+seconds" - a straight same-host H1 duplication, nothing else on the page
+touched.
+
+Result: CAUGHT on the first attempt. node tools/check-seo-lengths.js exited 1:
+
+  FAIL two branches on one website host share an H1, so they compete on one
+       domain - www.fishlockpharmacy.co.uk: switch-prescriptions-fishlocks-
+       ainsdale.html and switch-prescriptions-fishlocks-eccleston.html
+         Switch your prescriptions to Fishlocks Chemist in Ainsdale in under
+         30 seconds
+
+Restore: re-extracted the one file from `git archive HEAD` into the scratch
+copy; sha256 reconfirmed identical to the pre-injection value
+(42a631bf0b6c1496eecb8a4eb1b549613a1b4ebddc973888f6f316e318fc269c). Checker
+re-run: exit 0, clean.
+
+Negative control: appended a single harmless trailing HTML comment to the
+same file (no title, description, permalink or H1 touched). Checker re-run:
+exit 0, clean - confirms the rule reacts to H1 content drift only, not to the
+file changing at all.
+
+Restored again; full 34-checker non-network suite (excluding
+check-live-hours.js, check-weebly-furniture-freshness.js and
+check-cdn-pins.js, which needs real git history a `git archive` export
+cannot provide) re-run on the scratch copy: 34/34 exit 0, no regression.
+
+Verification against the tracked repo (never touched throughout): sha256 of
+branches.json and both switch-page files unchanged; full 35-checker
+non-network suite 35/35 exit 0; check-cdn-pins.js run separately against the
+real tracked repo, clean (2 WARN / 6 KNOWN, same standing set every recent
+pass records, nothing new); git status --porcelain showed only the
+pre-existing unrelated modules/service/pages/pharmacy-first-mccanns-
+sandringham.html.goldenbak debris file and the recurring unlinkable
+.git/index.lock (INCIDENT-2026-11-16 sandbox restriction, not a new finding).
+
+Result
+------
+No in-repo defect. The real switch pages' H1s are correct and unique across
+every host. check-seo-lengths.js's rule 4 (both the same-host FAIL leg and,
+implicitly, that the WARN leg for cross-host sharing did not misfire on this
+pair) is now proven by direct injection against item 5.1. All four of
+check-seo-lengths.js's rules (1 title length, 2 description length, 3
+title/description/permalink duplicates, 4 H1 uniqueness) are now proven
+against this item specifically. No new QUESTIONS.json entry.
+
+Live half: not attempted this pass (reserved this run's one browser tab for
+the mandatory step-3 answer-pickup fetch). Standing live findings (item
+5.5/Q13/Q45 CDN-pin block, Q36 mailbox typo, Q39 Weebly furniture sweep)
+stand unclaimed and unchanged.
+
+Forward note
+------------
+Within check-seo-lengths.js, item 5.1 now has all four rules proven. The
+never-exercised list the thirty-third pass compiled still stands beyond this
+checker: check-postcodes.js, check-branch-links.js, check-branch-identity.js,
+check-uk-spelling.js, check-url-scheme.js have never been run by direct
+injection against this item specifically. None obviously apply to the
+switch-page family in the same direct way the SEO checkers do, so a future
+pass should either find a genuine injection angle for one of them or write a
+reasoned no-op note explaining why it does not apply, rather than forcing an
+artificial fault.
