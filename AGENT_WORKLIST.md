@@ -27185,6 +27185,64 @@ future pass could inject a wrong data-branch value or a wrong JSON-LD
 "name" on a Cherry Lane page to close that gap. Evidence:
 audits/cherry-lane-item-4.2-branch-identity-injection-2026-12-01-
 thirtyfirst.txt. Done 2026-12-01.
+Quality pass 2026-12-02 (thirty-second, Cowork scheduled run, twelfth pickup
+today): rotation-pool pick via the same item-selection method pending Q152 -
+parsed every top-level item block fresh (49 found), excluded the seven
+standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8), the three
+permanently-blocked unchecked items (5.8, 6.4, 6.5) and the eleven items
+already touched by today's ten earlier pickups (3.2, 3.4, 3.5, 3.13, 5.4,
+6.1, 6.6, 5.5, 5.3, 4.4, 6.3) - the eleventh pickup touched no item, only a
+Q152 addendum. Every remaining eligible item was tied at last-touch
+2026-12-01; 4.2 had the fewest "quality pass" mentions (32) among them.
+ANSWER PICKUP (recorded here as it bears on this pass's own scope): QUESTIONS.json
+read fresh this run - 157 total, 8 open (Q149, Q151-Q157), unchanged from the
+eleventh pickup. Claude in Chrome navigated read-only (one tab, nothing
+clicked/typed/submitted, closed after use) to
+https://data.rbhealth.co.uk/api/feedback; newest entries still top out at
+Q52 (2026-09-01); none answer any of the 8 open questions. No answers
+applied. AUTONOMOUS WINDOW: no "Standing authorisation" heading at the top
+of AGENT_LOG.md; normal rules applied, no autonomous decisions.
+FRESH ANGLE: closed the forward note the thirty-first pass left open - the
+last three rules of tools/check-branch-identity.js that can fire against
+Cherry Lane (it has no sister branch, so rules 4/5/6/9/11 cannot apply to it
+specifically) were rules 1 (IDENTITY), 2 (OWNER) and 3 (SCHEMANAME), none
+previously proven by direct injection against this branch. Isolated /tmp
+scratch copy via `git archive HEAD`, tracked repo never opened for writing.
+Target: modules/service/pages/pharmacy-first-cherry-lane-walton.html, sha256
+15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20 confirmed
+identical between the scratch copy and the tracked repo before starting.
+TEST 1 (rule 2/OWNER): data-branch changed from "Cherry Lane Pharmacy" to
+"Coleman and Leighs Pharmacy" (a real sister Walton branch's own branchName)
+- CAUGHT, 2 failures: the owner mismatch naming the exact file and both
+branches, plus rule 6 (SPLIT) correctly reporting the branch's pages now
+disagreeing with each other. TEST 2 (rule 1/IDENTITY): data-branch blanked
+to "" on the same file - CAUGHT, exactly 1 failure, "carries a module root
+but no data-branch". TEST 3 (rule 3/SCHEMANAME): JSON-LD "name" changed to
+"Coleman and Leighs Pharmacy" - CAUGHT, 2 failures: the schema-name mismatch
+plus rule 6 (SPLIT) again. NEGATIVE CONTROL: an inert HTML comment touching
+neither field ran clean, confirming the three catches were genuine rule hits
+and not an edit-detection artefact. All three tests restored byte-for-byte
+between each (diff against a saved .orig showed zero lines of difference
+every time; sha256 reconfirmed identical after each restore and at the end).
+Full 36-checker non-network suite re-run on the scratch copy afterwards:
+35/36 clean - check-cdn-pins.js fails on any git-archive scratch copy for an
+unrelated, already-documented reason (no .git directory to resolve refs
+against), not a regression. The same 36-checker suite re-run directly on the
+tracked repo: 36/36 clean, including check-cdn-pins.js. branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 unchanged
+throughout. `git status --porcelain -- modules core branches.json gbp-packs
+tools compliance` showed only the one standing pre-existing untracked
+.goldenbak debris file, before and after. Scratch directory deleted after
+use. NO IN-REPO DEFECT FOUND - check-branch-identity.js already protected
+Cherry Lane correctly on all applicable rules, now proven by direct injection
+with negative control. Guard coverage for item 4.2 now 25 of 37 checkers
+proven by injection against this specific pack/branch (up from 24). Live
+half not performed this pass (repo-side only, consistent with the thirty-
+first pass's own scoping). No checker logic, generator, page, pack or
+branches.json content changed; no new question raised. QUESTIONS.json
+unchanged: 157 total, 8 open (Q149, Q151-Q157), none specific to item 4.2.
+Evidence: audits/cherry-lane-item-4.2-branch-identity-injection-2026-12-02-
+thirtysecond.txt. Done 2026-12-02.
 - [x] 4.3 Hirshmans pack. Done 2026-08-04 (Cowork session). gbp-packs/
       hirshmans-ainsdale.md. Includes note to check the live Hirshmans GBP
       description for POM medicine names when pasting (see Q4).

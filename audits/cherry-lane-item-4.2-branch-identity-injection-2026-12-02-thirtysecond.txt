@@ -1,0 +1,90 @@
+Item 4.2 (Cherry Lane pack) - quality pass 2026-12-02 (thirty-second)
+Fresh angle: close the forward note left by the 2026-12-01 (thirty-first) pass -
+prove tools/check-branch-identity.js rules 1 (IDENTITY), 2 (OWNER) and 3
+(SCHEMANAME) by direct injection against a Cherry Lane page specifically. Rules
+4/5/6/9/11 cannot fire for Cherry Lane (no sister branch); rules 8/10 were
+already proven against this branch on the 2026-08-12 and 2026-12-01 passes.
+
+Method
+------
+Isolated scratch copy via `git archive HEAD | tar -x` into /tmp/cl-scratch
+(no .git directory, tracked repo never opened for writing). Baseline run of
+check-branch-identity.js against the scratch copy: clean, 177 pages matched,
+0 failures.
+
+Target file: modules/service/pages/pharmacy-first-cherry-lane-walton.html
+Baseline sha256: 15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20
+(identical in the scratch copy and the tracked repo, confirmed before starting)
+
+TEST 1 - Rule 2 (OWNER): data-branch="Cherry Lane Pharmacy" changed to
+data-branch="Coleman and Leighs Pharmacy" (a real sister Walton branch's own
+branchName, read from branches.json, not invented).
+Result: CAUGHT. 2 failures -
+  - "owner": names the exact file, the correct owning branch
+    (cherrylane_liverpool) and the wrong branch whose name was used
+    (colemanleigh_liverpool), with the enquiry-misfiling consequence spelled
+    out.
+  - "split" (rule 6, bonus coverage): correctly reports cherrylane_liverpool's
+    pages now declaring two different data-branch values (11 pages at "Cherry
+    Lane Pharmacy", 1 at "Coleman and Leighs Pharmacy").
+Restored; diff against .orig showed zero lines of difference; sha256
+reconfirmed 15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20;
+checker re-run clean (0 failures) before starting test 2.
+
+TEST 2 - Rule 1 (IDENTITY): data-branch="Cherry Lane Pharmacy" changed to
+data-branch="" (empty) on the same file.
+Result: CAUGHT. Exactly 1 failure, naming the exact file: "carries a module
+root but no data-branch, so an enquiry from it is labelled 'our pharmacy'".
+Restored from the same .orig backup; diff showed zero lines of difference
+before moving to test 3.
+
+TEST 3 - Rule 3 (SCHEMANAME): JSON-LD "name": "Cherry Lane Pharmacy" changed
+to "name": "Coleman and Leighs Pharmacy" on the same file.
+Result: CAUGHT. 2 failures -
+  - "schemaname": names the exact file, the correct owning branch and the
+    wrong branch whose name was used, with the Google entity-resolution
+    consequence spelled out.
+  - "split" (rule 6, bonus coverage): correctly reports two different JSON-LD
+    name values across cherrylane_liverpool's own pages.
+Restored; diff against .orig showed zero lines of difference; sha256
+reconfirmed identical.
+
+NEGATIVE CONTROL: an inert HTML comment inserted immediately before the
+module-root div (no data-branch value, no JSON-LD field touched).
+Result: clean, 0 failures - confirms the three catches above are genuine rule
+hits and not an artefact of any edit to this file's bytes.
+Restored; final sha256 reconfirmed 15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20.
+
+Suite re-run
+------------
+Full 36-checker non-network suite (all tools/check-*.js except
+check-live-hours.js) re-run on the scratch copy after all four edits were
+reverted: 35/36 clean. check-cdn-pins.js fails on any git-archive scratch
+copy for an unrelated reason (it shells out to git against its own repo and a
+scratch copy carries no .git directory to resolve refs against) - the same
+documented limitation the 2026-11-07 and 2026-11-29 passes of other items
+already recorded, not a regression here.
+
+The same 36-checker suite re-run directly on the TRACKED repo (which does
+have a working .git): 36/36 clean, including check-cdn-pins.js.
+
+Integrity confirmed throughout
+-------------------------------
+branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+unchanged before and after (matches every pass back to 2026-11-?? noted
+elsewhere in this item's history).
+Tracked repo's own copy of the target file: sha256 unchanged
+(15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20) throughout -
+every edit in this pass was made only inside /tmp/cl-scratch, never in the
+working tree.
+`git status --porcelain -- modules core branches.json gbp-packs tools
+compliance` showed only the one standing pre-existing untracked debris file
+(modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak)
+before and after this pass - no change attributable to this run.
+Scratch directory deleted after use.
+
+Result: guard coverage for item 4.2 is now 25 of 37 checkers proven by direct
+injection against this specific pack/branch (up from 24 on the 2026-12-01
+pass) - check-branch-identity.js's rules 1, 2 and 3, the last ones this
+branch could exercise, are now all proven. No in-repo defect found; no
+checker logic, generator, page, pack or branches.json content changed.
