@@ -57282,6 +57282,66 @@ under item 4.10's own entry above.
       2026-11-30 or 2026-12-01 entry, so the next run should re-derive the
       pool from scratch by each item's own last dated line rather than
       assuming any one is still oldest.
+
+      Quality pass 2026-12-02 (sixth Cowork scheduled pickup today).
+      SELECTION re-derived from scratch per the handoff above: the three
+      unchecked worklist lines (5.8/Q16, 6.4/Q60, 6.5/Q60) are all
+      [BLOCKED], no pickable item; of the completed pool, excluding the
+      seven standing out-of-rotation items and the six items already
+      touched by today's five earlier pickups (5.4, 6.1, 3.2, 3.4, 3.5,
+      3.13), every remaining item ties on last-touched date 2026-12-01 -
+      6.6 has the fewest prior "quality pass" mentions (7, ahead of 5.5's
+      8), picked. REPO HALF: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged; full 36-checker non-network suite 36/36 exit 0;
+      check-cdn-pins.js clean, same 2 warnings/6 known entries as every
+      prior pass; check-url-scheme.js: 222 published files, 59
+      branches.json URL fields, 16 GBP table rows, 0 insecure, 0 held
+      under KNOWN (Q66's nine rows still carry no exemption). git
+      status --porcelain showed no tracked-file changes before this pass
+      began. TWO GENUINELY FRESH ANGLES, neither tried on this item
+      before: (1) HTTP response HEADERS, not just the HTML body - every
+      prior pass regex-read the HTML for a <link rel="canonical"> tag,
+      none had checked for a `Link: rel="canonical"` HTTP header, a
+      second place the same signal can live, entirely outside a body-only
+      regex. Fetched all 13 distinct live hosts behind the 16 trading
+      branches' website field (browser-UA Node https GET, avoiding the
+      403 a default curl UA draws from at least Clear's WAF): zero Link
+      headers on any of the 13, Clear Chemist included, confirming its
+      one HTML canonical tag has no header-level counterpart to conflict
+      with. (2) Sitemap SCHEME, not sitemap duplication - item 6.1 already
+      covers duplicate entries within a sitemap, a different fault class;
+      nothing had checked whether any sitemap serves http:// URLs, which
+      would actively work against the index consolidating onto https.
+      Fetched sitemap.xml for all 13 hosts (12 flat, Clear's own a
+      sitemap index followed into its two sub-sitemaps, 8,123 and 9,014
+      <loc> entries - lower than item 6.1's own count taken slightly
+      earlier the same morning, 18,517 and 9,119, consistent with that
+      platform regenerating its sitemap within the hour per its own
+      <lastmod>, not a discrepancy): zero http:// entries across all 13
+      root/sub sitemaps. NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT
+      FOUND - both fresh checks reinforce the existing diagnosis (a
+      historic Google-index artefact, not a live misconfiguration) via
+      methods genuinely never used before on this item. NOT RE-TESTED:
+      the HTML canonical-tag absence itself and the http-to-https
+      redirect (both already covered estate-wide on 2026-12-01, nothing
+      suggests regression); the nine Q66 GBP website fields (needs
+      Rishi's own signed-in Google session in the business.google.com
+      edit dialog, which this run cannot open without clicking into an
+      edit surface - barred by the task's own read-only browser rule,
+      so not attempted even though Claude in Chrome was connected this
+      run for the separate answer-pickup step). No generator, page, pack,
+      GBP_MANUAL.md row or branches.json field changed, so no
+      regeneration was needed and none was done. Evidence in
+      audits/item-6.6-http-header-and-sitemap-scheme-quality-pass-2026-12-02.txt.
+      QUESTIONS.json unchanged, 157 total, 8 open (Q149, Q151, Q152,
+      Q153, Q154, Q155, Q156, Q157) - checked live via the portal
+      feedback feed this same pickup (answer pickup step), newest entry
+      still Q52 from 2026-09-01, none answer any of the 8. NO NEW
+      QUESTION RAISED. Rotation pool for the next run: re-derive from
+      scratch by each item's own last dated line rather than assuming 6.6
+      or any other item is still oldest - 6.6 now carries a 2026-12-02
+      entry.
 - [x] 6.7 Bank holiday awareness in the hours checkers: branches.json now
       carries a bankHolidays block (added 2026-08-27, Q79 answered) with
       gov.uk's 2026 England and Wales dates and tradingPolicy: "closed",

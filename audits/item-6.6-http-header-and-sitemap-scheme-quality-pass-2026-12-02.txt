@@ -1,0 +1,101 @@
+Item 6.6 quality pass, 2026-12-02 (sixth Cowork scheduled pickup today).
+
+PICK: worklist has 3 unchecked lines (5.8/Q16, 6.4/Q60, 6.5/Q60), all [BLOCKED],
+no pickable item. Quality-pass fallback. Re-derived the eligible pool from
+scratch (every top-level checkbox block, excluding the seven standing
+out-of-rotation items 1.1/1.4/2.2/5.6/5.7/6.7/6.8, the three permanently-
+blocked unchecked items, and every item already touched earlier today:
+5.4, 6.1, 3.2, 3.4, 3.5, 3.13). Known-bad date substrings that are test
+fixture data, not genuine last-touched dates (2026-12-28, 2026-12-25,
+2026-13-03, 2027-01-01, 2027-13-40 - documented repeatedly inside items 6.3
+and others as malformed/fixture dates), and any date later than today, were
+excluded from the "max date" read. Every remaining eligible item ties on
+last-touched date 2026-12-01. Tie-break: fewest prior "quality pass"
+mentions. Item 6.6 has 7 (lowest; 5.5 has 8, 5.3 has 14, next). Picked 6.6.
+
+REPO HALF (baseline, matches the standing anchor used throughout 2026-12):
+branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684
+fac12360b9, unchanged. Full 36-checker non-network suite (all of
+tools/check-*.js except check-live-hours.js) run individually: 36/36 exit 0.
+check-cdn-pins.js: clean, 2 warnings / 6 known entries, identical text to
+every prior pass (none new, none stale). check-url-scheme.js (this item's
+own fault-born checker): 222 published files, 59 branches.json URL fields,
+16 GBP table rows, 0 insecure URLs outside narrative surfaces, 0 held under
+KNOWN (Q66's nine rows still carry no exemption, consistent with the
+2026-11-17 supervised fix). git status --porcelain showed no tracked-file
+changes before this pass began (only the long-standing untracked debris:
+.agent-lock.RELEASED-* files, old audits/*.json survey files, a .goldenbak
+file, and git's own self-recreating .git/index.lock, the documented
+FUSE-unlink fault - renamed aside, not deleted, before use, per
+INCIDENT-2026-11-16-sandbox-unlink-blocked.md).
+
+LIVE HALF - GENUINELY FRESH ANGLE, not tried on any prior pass for this item.
+Every pass since 2026-08-13 checked the HTML <head> for a self-referencing
+<link rel="canonical"> tag (first via browser load, later via regex on the
+raw HTML body fetched with curl/Node https). None had checked the HTTP
+RESPONSE HEADERS themselves: a canonical hint can also be sent as a
+`Link: <url>; rel="canonical"` header, entirely outside the HTML body a
+body-only regex reads - the same "which file, which unit did the checker
+actually read" blind spot this repo's own CLAUDE.md names repeatedly
+(check-postcodes.js's declare-vs-use distinction, check-nap.js's two-shapes
+history, the GBP-hours-in-days-not-times fault). Fetched all 13 distinct
+live hosts behind the 16 trading branches' `website` field in branches.json
+(cherrylanepharmacy, clearchemist, colemanandleighspharmacy, fishlockpharmacy,
+gordonshortchemist, hirshmanspharmacy, mccannspharmacy, rbhealth,
+riddingspharmacy, scorah-chemists, skchemist, smarttschemist,
+tiffenbergschemist, all .co.uk) via direct Node https GET with a standard
+browser User-Agent (curl's own default UA still draws a 403 from at least
+Clear's WAF, the same finding the 2026-12-01 pass recorded; a browser UA
+avoids it). RESULT: all 13 hosts returned HTTP 200 with NO `Link` response
+header at all - not just no canonical rel, no Link header whatsoever,
+including Clear Chemist, which is the one host that DOES carry an HTML
+<link rel="canonical"> tag (confirming it relies solely on the HTML
+mechanism, not an additional header one, so there is nothing for Google to
+reconcile between the two signals there). This closes the HTTP-header blind
+spot: the missing-canonical finding for the 12 Weebly-hosted domains is now
+confirmed by two independent surfaces (HTML body and HTTP headers), not one.
+
+SECOND FRESH ANGLE, same pass: sitemap scheme. Item 6.6's own diagnosis is
+that Google is still serving stale http:// URLs from its index (a historic
+artefact, not a live misconfiguration) and that a canonical tag would help
+consolidate it. A sitemap listing http:// URLs would actively work against
+that consolidation, re-telling Google the insecure URL is a real canonical
+candidate every time it is re-crawled - and no prior pass for this item had
+checked sitemap scheme (item 6.1 covers sitemap DUPLICATION across sub-
+sitemaps, a different fault class, not URL scheme). Fetched sitemap.xml for
+all 13 hosts: 12 are flat sitemaps (28 to 44 <loc> entries each), one
+(clearchemist.co.uk) is a sitemap INDEX pointing at two sub-sitemaps
+(sitemap-1-1.xml, sitemap-1-2.xml, followed and read in turn, 8,123 and
+9,014 <loc> entries respectively - lower than today's item 6.1 pass's own
+count taken a little earlier the same morning, 18,517 and 9,119, consistent
+with that platform's sitemap regenerating within the hour, per its own
+<lastmod> of 2026-12-02T03:00:26Z; not this item's concern, logged only so
+the two counts are not mistaken for a discrepancy). RESULT: zero http://
+entries across all 13 root/sub sitemaps, every single <loc> already https.
+Sitemaps are not a contributor to the GSC http/https split; the split
+remains, as previously concluded, a historic Google-index artefact that a
+canonical tag (still blocked on Weebly head access) would help decay.
+
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND. Both fresh checks
+reinforce, rather than overturn, the existing diagnosis, but via two methods
+genuinely never used before on this item, closing two specific blind spots
+(HTTP headers vs HTML body; sitemap scheme vs sitemap duplication).
+
+NOT RE-TESTED THIS PASS, with reasons: the HTML canonical-tag absence
+itself (checked by HTML regex seven times since 2026-08-13 including the
+full 16-branch/13-host sweep on 2026-12-01; nothing suggests a Weebly-side
+change since then); the HTTP-to-HTTPS redirect (confirmed working with a
+clean 301 and Location header on 2026-11-30, re-extended to all 13 hosts on
+2026-12-01); the nine Q66 GBP website fields (needs Rishi's own signed-in
+Google session in the business.google.com dashboard - the website field is
+only readable there via the pencil-icon edit dialog per GBP_MANUAL.md
+section 3, which this unattended run cannot open: that counts as clicking
+into an edit surface, barred by the task's own "never click, type, submit
+or log in on any site" rule, so it was not attempted even though Claude in
+Chrome was connected this run).
+
+No generator, page, pack, GBP_MANUAL.md row or branches.json field was
+changed this pass, so no regeneration was needed and none was done.
+
+Scratch files: /tmp/item66/*.js (outside the tracked repo and outside any
+connected folder; not committed, not referenced by any tracked file).
