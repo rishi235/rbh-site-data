@@ -1,0 +1,90 @@
+Item 4.3 quality pass - 2026-12-02 (Cowork scheduled run, audit-backlog-worker)
+Branch: hirshmans_ainsdale (Hirshmans Chemist, Ainsdale)
+Fresh angle: tools/check-branch-links.js (0 prior mentions against this item)
+
+BASELINE
+--------
+Full non-network checker suite (35 of 37; check-live-hours.js and
+check-weebly-furniture-freshness.js skipped, no browser session available)
+run against the tracked repo before any work: 35/35 exit 0.
+
+node tools/check-branch-links.js, standalone, before injection:
+  16 branch record(s) read from branches.json
+  WARN  clearchemist_aintree.nhsReviewUrl: trading branch with an ODS code
+        but no NHS review link (pre-existing, unrelated to this branch)
+  check-branch-links: clean, every link field in branches.json resolves to
+  the branch that owns it (1 warning(s), 0 known issue(s) awaiting a
+  decision).
+
+branches.json sha256 before any work: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+
+METHOD
+------
+All three injections made on a disposable copy
+(.scratch_tmp/item43/branches.json, gitignored), then copied over the
+tracked branches.json just long enough to run the checker, then restored
+from .scratch_tmp/item43/branches.json.orig. sha256 reconfirmed identical
+to the baseline above after every restore and at the end of the run. The
+tracked file was never left in a modified state between checker runs.
+
+INJECTION 1 - googleReviewUrl collision
+hirshmans_ainsdale.googleReviewUrl overwritten with scorah_bramhall's value.
+RESULT: CAUGHT.
+  FAIL  hirshmans_ainsdale.googleReviewUrl: is the same link as
+        scorah_bramhall, so a review meant for one branch would land on
+        the other's listing.
+  check-branch-links: 1 failure(s).
+
+INJECTION 2 - nhsReviewUrl ODS code mismatch
+hirshmans_ainsdale.nhsReviewUrl's ODS segment changed from FW378 to XXXXX.
+RESULT: CAUGHT.
+  FAIL  hirshmans_ainsdale.nhsReviewUrl: is
+        "https://www.nhs.uk/services/pharmacy/hirshman-s-chemist/XXXXXX/leave-a-review".
+        Expected https://www.nhs.uk/services/pharmacy/<slug>/XFW378/leave-a-review.
+        Anything short of /leave-a-review lands the patient on the profile
+        page instead of the review form.
+  check-branch-links: 1 failure(s).
+
+INJECTION 3 - pfLink pointed at a sister branch's host
+hirshmans_ainsdale.pfLink's host swapped from hirshmanspharmacy.co.uk to
+fishlockpharmacy.co.uk (fishlocks_ainsdale's host).
+RESULT: CAUGHT.
+  FAIL  hirshmans_ainsdale.pfLink: is
+        "https://www.fishlockpharmacy.co.uk/pharmacy-first-hirshmans-ainsdale.html",
+        which is not on this branch's own site
+        (https://www.hirshmanspharmacy.co.uk).
+  check-branch-links: 1 failure(s).
+
+All three fired exactly one FAIL, naming hirshmans_ainsdale, with the
+pre-existing clearchemist_aintree WARN unchanged throughout. No false
+positive, no false negative.
+
+RESTORE CONFIRMATION
+---------------------
+sha256 of branches.json after the final restore:
+  a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+Matches the baseline above exactly.
+
+Full non-network checker suite re-run on the tracked repo after restoring:
+35/35 exit 0, no regression.
+
+CROSS-CHECK: PACK TEXT AGAINST BRANCHES.JSON (manual - no existing checker
+ties gbp-packs/*.md prose to branches.json link fields together for this
+branch beyond what check-gbp-packs.js already covers elsewhere)
+- Pack "Review link:" line (https://g.page/r/CUagKTNTXwMYEAE/review) equals
+  branches.json googleReviewUrl exactly.
+- Pack Post A button (https://www.hirshmanspharmacy.co.uk/pharmacy-first-hirshmans-ainsdale.html)
+  equals branches.json pfLink exactly.
+- Pack "Website:" line (https://www.hirshmanspharmacy.co.uk) equals
+  branches.json website exactly.
+
+CONCLUSION
+----------
+NO IN-REPO DEFECT FOUND. check-branch-links.js already protects this
+branch's link fields correctly; this is the first time that protection has
+been proven by direct injection against this specific item. No generator,
+page, pack, checker logic or branches.json content was changed.
+
+LIVE HALF: not attempted. This run's one Chrome tab was used for the
+step 3 answer-pickup fetch only (https://data.rbhealth.co.uk/api/feedback),
+per the task's read-only, single-purpose browser use for unattended runs.

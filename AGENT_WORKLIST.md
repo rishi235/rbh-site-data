@@ -28720,6 +28720,54 @@ thirtysecond.txt. Done 2026-12-02.
       RAISED. Evidence: audits/hirshmans-ainsdale-item-4.3-url-scheme-
       injection-2026-12-01.txt. Item 4.3 stays [x] (quality pass, not a
       worklist state change). Done 2026-12-01.
+      Quality pass 2026-12-02 (Cowork scheduled run, audit-backlog-worker,
+      sandbox mount, 37/37 non-network checkers clean on the tracked repo
+      before any work): no non-blocked worklist item was pickable (3
+      unchecked, all [BLOCKED]: 5.8/Q16, 6.4/Q60, 6.5/Q60); of the 17
+      items in rotation and not yet touched today, this item had the
+      fewest AGENT_LOG.md mentions (31, next-lowest 36), so it was picked.
+      FRESH ANGLE: tools/check-branch-links.js, never run against this
+      item before (0 prior mentions) - every prior pass checked this
+      branch's links via check-gbp-packs.js, check-url-scheme.js or
+      check-cdn-pins.js, none of which validate odsCode/nhsReviewUrl/
+      googleReviewUrl/website/pfLink shape and ownership the way
+      check-branch-links.js does. METHOD: three injections on a disposable
+      copy of branches.json (tracked file never opened for writing;
+      restored from .scratch_tmp/item43/branches.json.orig after each,
+      sha256 a547c26f...2360b9 confirmed identical before, after each
+      restore and at the end). (1) hirshmans_ainsdale.googleReviewUrl
+      overwritten with scorah_bramhall's - CAUGHT: "is the same link as
+      scorah_bramhall, so a review meant for one branch would land on the
+      other's listing". (2) nhsReviewUrl's ODS segment FW378 replaced with
+      XXXXX - CAUGHT: expected pattern stated, named this branch. (3)
+      pfLink's host swapped to fishlockpharmacy.co.uk - CAUGHT: "not on
+      this branch's own site". All three fired exactly one FAIL each,
+      naming hirshmans_ainsdale, with the pre-existing clearchemist_aintree
+      WARN unchanged throughout - no false positive, no false negative.
+      Baseline run before injection was also clean: 0 failures, the same
+      1 pre-existing WARN (clearchemist_aintree, unrelated). Cross-checked
+      by hand (no checker ties a pack's text to branches.json's link
+      fields together): the pack's "Review link:" line
+      (https://g.page/r/CUagKTNTXwMYEAE/review) equals googleReviewUrl
+      exactly; Post A's button equals pfLink exactly; the "Website:" line
+      equals website exactly. Full 35-checker suite (37 minus the two
+      network-dependent checkers, check-live-hours.js and
+      check-weebly-furniture-freshness.js, not attempted - no browser
+      session available this run) re-run on the tracked repo after
+      restoring branches.json: 35/35 exit 0, no regression. NO IN-REPO
+      DEFECT FOUND - check-branch-links.js already protects this branch's
+      link fields correctly, now proven by direct injection for the first
+      time against this specific item. No generator, page, pack, checker
+      logic or branches.json content changed. LIVE HALF: not attempted,
+      consistent with this run's read-only Chrome use being reserved for
+      the step 3 answer-pickup fetch. ANSWER PICKUP (step 3): Chrome fetch
+      of https://data.rbhealth.co.uk/api/feedback - newest entry still
+      Q52 (2026-09-01); none of the 8 open questions (Q149, Q151-Q157)
+      answered. QUESTIONS.json unchanged: 157 total, 8 open. NO NEW
+      QUESTION RAISED. Evidence:
+      audits/hirshmans-ainsdale-item-4.3-branch-links-injection-2026-12-02.txt.
+      Item 4.3 stays [x] (quality pass, not a worklist state change). Done
+      2026-12-02.
 - [x] 4.4 Scorah Chemists Bramhall pack. Done 2026-08-04. gbp-packs/
       scorah-bramhall.md. Facts from branches.json; services drawn from the
       branch widget set (BP checks, contraception, PF, weight loss, travel).
