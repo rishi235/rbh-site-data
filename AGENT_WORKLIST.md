@@ -52454,6 +52454,88 @@ audits/item-5.1-seo-lengths-rule2-injection-2026-12-01-thirtyfifth.txt.
       audits/cdn-pins-item-5.5-quality-pass-2026-12-01-twentythird.txt.
       QUESTIONS.json unchanged: 154 total, 5 open (Q149, Q151, Q152, Q153,
       Q154), none specific to this item. NO NEW QUESTION RAISED. Done 2026-12-01.
+      QUALITY PASS 2026-12-02 (Cowork scheduled run, twenty-fourth pass on
+      this item). SELECTION: worklist down to the same 3 permanently-blocked
+      items; independently scanned every item block's dated tokens and
+      "quality pass" mention count, excluding the standing out-of-rotation
+      set and the items already touched today (3.2, 3.4, 3.5, 3.13, 5.4, 6.1,
+      6.6). Every remaining eligible item tied oldest at 2026-12-01; 5.5 had
+      the fewest "quality pass" mentions (8), picked. BASELINE: branches.json
+      sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged from the standing anchor; full 36-checker non-network suite
+      run individually beforehand: 36/36 exit 0; check-cdn-pins.js clean, 2
+      warnings, 6 known, matching the standing baseline.
+      FRESH ANGLE: the twenty-third pass's own closing claim - "every
+      distinct FAIL/WARN/KNOWN branch in check-cdn-pins.js has now been
+      injection-proven ... no untested branch remains" - turned out not
+      quite true on a line-by-line re-read of the source. The checker reads
+      a pinned ref's CONTENT (git show ref:file) as a separate step from
+      resolving the ref (git rev-parse ref^{commit}), with its own dedicated
+      failure message at both the page-pin level ("could not read " + file +
+      " at " + ref + " or at " + MAIN, lines 358-361) and the runtime-data
+      level ("could not read " + file + " at " + ref + " or at HEAD", lines
+      484-487). Every prior injection had only ever made a ref fail to
+      RESOLVE (a typo'd suffix); nothing had made a ref resolve as a genuine
+      commit while the specific file path simply did not exist there - a
+      different failure shape with its own untested code path.
+      METHOD: this checker shells out to git against its own repo, so the
+      usual git-archive scratch copy (no .git) cannot exercise any git-backed
+      rule, the same limitation the 2026-11-29 pass recorded. Used the same
+      fix, `git worktree add --detach /tmp/cdnpins-wt HEAD`. Found the
+      repo's own first commit (ec42d02328b189f1d091d22b7f3cecefa3932bd2,
+      2026-03-23, "Initial commit") as a ref that resolves cleanly but
+      predates both target files - confirmed via `git show
+      ec42d023...:modules/service/service.js` and `...:branches.json`, both
+      "fatal: path does not exist", against a clean `git rev-parse --verify`
+      on the same hash. BASELINE INSIDE WORKTREE: unchanged, 2 warnings, 6
+      known, matching the tracked-repo baseline exactly.
+      TEST 1 (page-pin content-read, lines 358-361): changed only the
+      service.js pin on modules/service/pages/shingles-treatment-cherry-
+      lane-walton.html from @service-module-phase1 to @ec42d023... (css pin
+      left untouched). CAUGHT, first attempt: two FAILs, the already-proven
+      generator-mismatch rule plus the target branch, "could not read
+      modules/service/service.js at ec42d023... or at origin/main", exactly
+      as the source implies. Restored from backup; sha256 reconfirmed
+      byte-identical (61dadd9d...1db308); re-run clean.
+      TEST 2 (runtime-data content-read, lines 484-487): changed only
+      core/site-data.js's branches.json fetch ref from @main to @ec42d023...
+      (one line). CAUGHT, first attempt: "could not read branches.json at
+      ec42d023... or at HEAD" - the standing WARN for this exact row
+      correctly disappeared (the resolve-then-read path short-circuits
+      before the agree/differ comparison, the runtime counterpart of the
+      2026-12-01 pass's own resolve-failure short-circuit finding), while
+      the untouched sibling WARN for modules/service/service.js's own @main
+      fetch stayed exactly as it was. Restored; sha256 reconfirmed
+      byte-identical (8ba4a00c...574ec); re-run clean.
+      NEGATIVE CONTROL: a harmless comment line added to core/site-data.js
+      (no ref touched) ran clean, identical to baseline. Restored; sha256
+      reconfirmed a second time.
+      VERIFICATION: full 36-checker suite re-run inside the worktree
+      afterwards, 36/36 exit 0; `git status --porcelain` in the worktree
+      showed no changes; both target files' sha256 reconfirmed identical to
+      the tracked-repo copies once the worktree was torn down. NO IN-REPO
+      DEFECT FOUND - a genuine proof gap closed, not a live breach. Every
+      distinct FAIL/WARN/KNOWN branch in check-cdn-pins.js, including this
+      previously-missed content-read path, is now injection-proven.
+      INFRASTRUCTURE NOTE: `git worktree remove --force` could not delete
+      the `.git/worktrees/cdnpins-wt` admin directory ("Operation not
+      permitted") - the same chronic FUSE-unlink fault
+      INCIDENT-2026-11-16-sandbox-unlink-blocked.md documents for lock
+      files, apparently not limited to them. The /tmp working directory
+      itself was removed cleanly; only the git-internal admin entry is left
+      dangling, alongside two other pre-existing stale worktree entries
+      already present at session start and unrelated to this run. `git
+      worktree prune` correctly identified all three as pointing nowhere but
+      could not delete them either, for the same reason; `git status` and
+      `git log` continued working normally throughout, so this is cosmetic
+      debris, not a blocker, and is left for a supervised session with real
+      filesystem access to clear if it becomes bothersome. LIVE HALF: not
+      attempted - this fresh angle is entirely about the checker's own
+      git-backed logic and has no live-page component. Full detail:
+      audits/cdn-pins-item-5.5-quality-pass-2026-12-02-twentyfourth.txt.
+      QUESTIONS.json unchanged: 157 total, 8 open (Q149, Q151, Q152, Q153,
+      Q154, Q155, Q156, Q157), none specific to this item. NO NEW QUESTION
+      RAISED. Done 2026-12-02.
 - [x] 5.6 Q14 shorten the one over-length page title in the estate: the
       Coleman and Leighs infected insect bite title ran to 70 characters
       against Google's 65, so the brand was the part being truncated away.

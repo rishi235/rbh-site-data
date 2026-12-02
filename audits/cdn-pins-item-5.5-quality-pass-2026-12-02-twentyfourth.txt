@@ -1,0 +1,187 @@
+Item 5.5 (Q13/Q129, check-cdn-pins.js) - quality pass, 2026-12-02, twenty-fourth
+pass on this item (seventh or so unattended run today; exact count approximate
+per this file's own history).
+
+SELECTION
+---------
+Worklist scan: 47 of 50 top-level items checked, 3 unchecked and all three
+[BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) - no pickable item, quality-pass
+fallback applied.
+
+Independently parsed every top-level item block (Python: item number, state,
+max valid ISO date in the block capped at today and excluding the known
+malformed/fixture-date substrings, "quality pass" mention count) and
+excluded: the seven standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7,
+6.7, 6.8); the three permanently-blocked items; and the items already
+touched today (3.2, 3.4, 3.5, 3.13, 5.4, 6.1, 6.6, confirmed by a
+2026-12-02 date-token hit in each of those blocks).
+
+Every remaining eligible item tied at last-touched date 2026-12-01. Lowest
+"quality pass" mention count wins the tiebreak: 5.5 (8) ahead of 5.3 (14),
+6.3 (29), 4.4 (30), and every other eligible item. Picked item 5.5.
+
+BASELINE
+--------
+branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, matching
+the standing anchor, unchanged throughout. Full 36-checker non-network suite
+(every tools/check-*.js except check-live-hours.js) run individually against
+the tracked repo before any change: 36/36 exit 0. check-cdn-pins.js run on
+its own: clean, 2 warnings, 6 known entries - the same standing baseline
+every recent pass on this item has recorded.
+
+FRESH ANGLE
+-----------
+The 2026-12-01 (twenty-third) pass closed out the "ref does not resolve"
+failure for the runtime-data rule (rule 6) and left this note: "GUARD
+COVERAGE: every distinct FAIL/WARN/KNOWN branch in check-cdn-pins.js has now
+been injection-proven across the 21st, 22nd and this pass - no untested
+branch remains identified on this checker."
+
+Re-reading the checker source line by line against that claim found it was
+not quite true. Two branches read the FILE CONTENT path (git show ref:file)
+separately from the REF RESOLUTION path (git rev-parse ref^{commit}), and
+every prior pass's injections had only ever made the ref fail to RESOLVE
+(a typo'd branch name, a nonexistent ref suffix). Nothing had made a ref
+resolve correctly as a real commit while the specific file path simply did
+not exist at that commit - a different failure shape, and the checker has
+dedicated code for it:
+
+  - lines 358-361 (page-pin loop, rule 2/3): "could not read " + file + "
+    at " + ref + " or at " + MAIN
+  - lines 484-487 (rule 6, runtime data): "could not read " + file + " at "
+    + ref + " or at HEAD"
+
+Both are reachable only when rev-parse succeeds but `git show ref:path`
+fails - e.g. a ref that is a genuine commit from before the file was added.
+Neither had been exercised.
+
+METHOD NOTE
+-----------
+This checker shells out to git against its own repo (git(), gitQuiet()),
+so the usual git-archive scratch copy (no .git) cannot exercise any of its
+git-backed rules at all - the same limitation the 2026-11-29 (twenty-first)
+pass recorded and worked around. Used the same fix: `git worktree add
+--detach /tmp/cdnpins-wt HEAD`, a linked worktree sharing this repository's
+objects and refs while giving a disposable working tree to mutate.
+
+Found the oldest commit in the repo's own history first, to use as a ref
+that definitely resolves but definitely predates both target files:
+
+  git log --reverse --format="%H %ad %s" --date=short | head -1
+    -> ec42d02328b189f1d091d22b7f3cecefa3932bd2 2026-03-23 "Initial commit"
+
+Confirmed neither target file existed at that commit:
+  git show ec42d023...:modules/service/service.js  -> fatal: path does not exist
+  git show ec42d023...:branches.json                -> fatal: path does not exist
+  git rev-parse --verify --quiet ec42d023...^{commit} -> resolves fine
+
+BASELINE INSIDE WORKTREE
+-------------------------
+branches.json sha256 unchanged (a547c26f...2360b9); check-cdn-pins.js clean,
+2 warnings, 6 known, matching the tracked-repo baseline exactly.
+
+TEST 1 (rule 2/3 page-pin content-read failure, lines 358-361)
+----------------------------------------------------------------
+Target: modules/service/pages/shingles-treatment-cherry-lane-walton.html
+Pre-injection sha256: 61dadd9d7f41337850147f72fd689cc1ee83c4ea044b95c54d44a253bf1db308
+
+Changed only the service.js <script> pin (line 11) from
+@service-module-phase1 to @ec42d02328b189f1d091d22b7f3cecefa3932bd2. Left
+the service.css <link> pin (line 10) untouched, so the injection is
+isolated to one file reference.
+
+RESULT: caught first attempt, exit 1, two FAILs:
+  1. "pins 'ec42d02...' for modules/service/service.js, but the
+     modules/service generator(s) declare 'service-module-phase1' -
+     regenerate, or the page was hand-edited" (rule 1, generator-mismatch -
+     fires incidentally because the injected ref is also not the declared
+     one; already proven by prior passes, expected here too)
+  2. "could not read modules/service/service.js at
+     ec42d02328b189f1d091d22b7f3cecefa3932bd2 or at origin/main" - THE
+     TARGET BRANCH. Confirms rev-parse succeeded (no "does not resolve in
+     git" message) and the failure is specifically the git-show content
+     read, naming both the pinned ref and the baseline ref exactly as the
+     source implies.
+
+Restored from pre-injection backup; sha256 reconfirmed byte-identical
+(61dadd9d...1db308); re-run clean (2 warnings, 6 known, matching baseline).
+
+TEST 2 (rule 6 runtime-data content-read failure, lines 484-487)
+--------------------------------------------------------------------
+Target: core/site-data.js
+Pre-injection sha256: 8ba4a00c528c6b212ba79ec6e2bc9d3003a679fd845f4cca8690e9e4343574ec
+
+Changed only the branches.json fetch URL's ref (one line: "@main/
+branches.json?v=" -> "@ec42d02328b189f1d091d22b7f3cecefa3932bd2/
+branches.json?v="). No other line touched.
+
+RESULT: caught first attempt, exit 1, one FAIL: "could not read
+branches.json at ec42d02328b189f1d091d22b7f3cecefa3932bd2 or at HEAD" - the
+target branch. The baseline's standing WARN for this exact row ("core/
+site-data.js fetches branches.json from @main at RUN TIME...") correctly
+disappeared, since the resolve-then-read path now short-circuits to FAIL
+before the agree/differ comparison runs - the runtime-level counterpart of
+the same short-circuit behaviour the 2026-12-01 pass found for the
+ref-does-not-resolve case. The sibling WARN for modules/service/service.js's
+own @main fetch (untouched by this injection) stayed exactly as it was,
+confirming the two runtime rows are evaluated independently.
+
+Restored from pre-injection backup; sha256 reconfirmed byte-identical
+(8ba4a00c...574ec); re-run clean (2 warnings, 6 known, matching baseline).
+
+NEGATIVE CONTROL
+-----------------
+Added a single harmless comment line to the top of core/site-data.js (no
+ref touched, no URL touched). Checker ran clean (2 warnings, 6 known,
+identical to baseline), confirming the two catches above are specific to
+the ref substitution and not an artefact of editing either file at all.
+Restored; sha256 reconfirmed byte-identical a second time.
+
+VERIFICATION
+------------
+Full 36-checker non-network suite re-run inside the worktree after both
+restores: 36/36 exit 0. `git status --porcelain` inside the worktree showed
+no changes. Both target files' sha256 reconfirmed identical to the
+tracked-repo copies after the worktree was torn down.
+
+CLEANUP / INFRASTRUCTURE NOTE
+------------------------------
+`git worktree remove --force` on /tmp/cdnpins-wt failed to delete its
+`.git/worktrees/cdnpins-wt` admin directory ("Operation not permitted"),
+the same chronic FUSE-unlink fault this repo's own
+INCIDENT-2026-11-16-sandbox-unlink-blocked.md documents for lock files -
+evidently not limited to lock files, since this is worktree metadata. The
+actual /tmp working directory was removed successfully (`rm -rf`); only the
+git-internal admin entry under .git/worktrees/ is left dangling, the same
+as two other pre-existing stale entries found already present at session
+start (confident-villani-e4ef54, cool-pasteur-0878ab, both unrelated to
+this run and already "prunable"/pointing nowhere before this pass began).
+`git worktree prune` was run and correctly identified all three as
+pointing at non-existent locations, but could not delete any of them for
+the same unlink-permission reason; `git worktree list`, `git status` and
+`git log` all continued to work normally afterwards, so this is cosmetic
+debris, not a blocker. Not fixed further this pass (not this item's scope,
+and matches the repo's own standing precedent of recording rather than
+fighting this specific environmental fault). A supervised session with
+real filesystem access could clean `.git/worktrees/` of dead entries in one
+pass if it becomes bothersome.
+
+RESULT
+------
+NO IN-REPO DEFECT FOUND. A genuine proof gap closed, not a live breach: the
+checker's own content-read failure path (as opposed to its ref-resolution
+failure path) is now injection-proven at both the page-pin level (rule
+2/3) and the runtime-data level (rule 6). Every distinct FAIL/WARN/KNOWN
+branch identified in check-cdn-pins.js's source, including this
+previously-missed one, has now been exercised by direct fault injection
+across the twenty-first, twenty-second, twenty-third and this
+twenty-fourth pass.
+
+LIVE HALF: not attempted. This test is entirely about the checker's own
+git-backed logic; it has no live-page component beyond what the
+twenty-third pass's live CDN re-fetch (2026-11-23) already covers, and that
+re-fetch is outside this pass's own time budget to repeat again so soon.
+
+QUESTIONS.json: unchanged, 157 total, 8 open (Q149, Q151, Q152, Q153, Q154,
+Q155, Q156, Q157), none specific to this item. NO NEW QUESTION RAISED.
