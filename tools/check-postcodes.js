@@ -539,8 +539,23 @@ Object.keys(NARRATIVE_POSTCODES).forEach(function (pc) { INTEREST[norm(pc)] = 1;
 // same stripped set, in the same place, for the same reason - it already
 // renders as nothing to a reader, so stripping it cannot make a genuine
 // postcode occurrence disappear or misread.
+// Quality pass 2026-12-02 (thirty-fifth pass): LRM/RLM (U+200E/U+200F), the
+// bidi directional-mark pair from the same invisible-character-from-a-
+// copy-paste family as the six code points already stripped below, were
+// not in the stripped set. Threading U+200E through McCanns Aigburth's
+// postcode (L17 7BP) in place of McCanns Sandringham's correct L17 4JP in
+// the live contact-line caught nothing before this fix (exit 0, same
+// counts as baseline) - identical blind spot to the ZWSP/ZWNJ/ZWJ/word-
+// joiner/BOM gap (33rd pass) and the soft-hyphen gap (34th pass), one
+// code point pair further in the same family. Negative control (the same
+// character threaded through Liverpool) stayed clean, confirming the gap
+// is specific to falling outside this set, not general fragility. Added
+// both U+200E and U+200F together since they are the same directional-
+// mark pair and fixing one without the other would leave an identical
+// gap one character over, as the soft-hyphen pass found for the earlier
+// five.
 function stripInvisible(s) {
-  return String(s).replace(/[​‌‍⁠­﻿]/g, "");
+  return String(s).replace(/[​‌‍⁠­﻿‎‏]/g, "");
 }
 
 function extract(text) {

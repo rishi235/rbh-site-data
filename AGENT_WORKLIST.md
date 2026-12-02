@@ -45758,6 +45758,45 @@ appended to the line. Do not move them; the status page reads them in place.
       points. Thirty-four passes on this item since 2026-08-04 - standing
       forward note repeated: worth a human decision on retiring or
       re-scoping this item's place in the rotation. Done 2026-12-01.
+      Quality pass 2026-12-02 (thirty-fifth pass, fifteenth scheduled pickup
+      today - log entry kept short deliberately, see AGENT_LOG.md and Q152):
+      REAL FINDING, third since 2026-08-13, continuing the same invisible-
+      Unicode-character family as the 33rd (ZWSP/ZWNJ/ZWJ/word-joiner/BOM)
+      and 34th (soft hyphen) passes. LRM and RLM (U+200E/U+200F), the bidi
+      directional-mark pair, were not in stripInvisible()'s stripped set.
+      Scratch-copy injection (McCanns Aigburth's L17 7BP, U+200E-threaded,
+      in place of McCanns Sandringham's correct L17 4JP in the live contact-
+      line) caught nothing before the fix: exit 0, same counts as baseline.
+      Negative control (the same character threaded through "Liverpool")
+      stayed clean both before and after. FIX: added both U+200E and U+200F
+      together, same reasoning as the soft-hyphen pass - fixing one without
+      the other leaves an identical gap one character over. RE-TESTED on the
+      fixed checker: injection now fails correctly (FOREIGN, naming
+      mccanns_sandringham and L17 7BP/mccanns_aigburth), exit 1; negative
+      control still clean. Tracked-repo diff confined to
+      tools/check-postcodes.js; branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged throughout, confirmed before and after. Full 34-checker
+      non-network suite re-run individually on the tracked, fixed repo:
+      34/34 exit 0. check-cdn-pins.js run separately: clean, 2 warnings, 6
+      known, matching the standing baseline exactly.
+      INFRASTRUCTURE NOTE: on this real-host PowerShell route, `git archive
+      HEAD | tar -x` silently produced an empty directory (PowerShell's
+      native-command pipe mangles git archive's binary tar stream) - use
+      `git archive -o file.tar HEAD` then `tar -x -f file.tar -C <dir>`
+      instead. Also hit: String.Replace with a StringComparison argument is
+      a .NET-Core-only overload, unavailable under Windows PowerShell 5.1's
+      .NET Framework runtime; calling it failed and the resulting null
+      overwrote a scratch file to zero bytes. Both caught and worked around
+      within this run before any tracked file was touched; noted here so a
+      future PowerShell-route pass does not rediscover either one.
+      LIVE HALF NOT ATTEMPTED (in-repo checker blind spot, not material).
+      NO NEW QUESTION raised against this item - fixed, not flagged.
+      QUESTIONS.json unchanged, 8 open (Q149, Q151-Q157). Guard coverage for
+      check-postcodes.js's invisible-character handling now proven against
+      eight distinct code points. Standing forward note repeated again:
+      thirty-five passes since 2026-08-04, still worth a human decision on
+      this item's place in the rotation (Q152). Done 2026-12-02.
 - [x] 1.2 Verify Hirshmans address reads "56-62 Sherwood House, Station Road,
       Ainsdale" everywhere on the site. Done 2026-08-04. Repo and live site
       both verified correct; no changes needed. One cosmetic note logged
