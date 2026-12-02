@@ -45232,6 +45232,61 @@ appended to the line. Do not move them; the status page reads them in place.
       01.txt (new evidence file). No generator, page, pack, checker or
       branches.json content changed. Item 4.15 stays [x] (quality pass, not
       a state change). Done 2026-12-01.
+      Quality pass 2026-12-02 (31st re-verification, Cowork scheduled run,
+      audit-backlog-worker): baseline confirmed (branches.json sha256
+      a547c26f...2360b9 matching the standing anchor, lastUpdated 2026-11-27
+      unchanged; full 35-checker non-network suite 35/35 clean beforehand;
+      check-cdn-pins.js separately clean, 2 WARN/6 KNOWN, unchanged). FRESH
+      ANGLE: tools/check-seo-pattern.js, one of the 17 checkers the 30th
+      pass recorded as never proven by injection against this item
+      specifically. METHOD: scratch copy via `git archive HEAD | tar -x`
+      into the repo's own gitignored .scratch_tmp/item4.15-seo-pattern-
+      2026-12-02/ (branches.json sha256-confirmed identical to the tracked
+      anchor first; checker confirmed clean on the untouched scratch copy,
+      177 pages, 0 failures). INJECTION: earache-treatment-tiffenbergs-
+      aintree.html's own h1 edited to drop seoTown "Aintree" ("Earache
+      treatment for children in Aintree - Tiffenbergs Chemist" to "Earache
+      treatment for children - Tiffenbergs Chemist") - CAUGHT cleanly,
+      first attempt, exit 1, 2 failures, naming the exact file, the h1
+      mismatch against the composed pattern, and "h1 missing seoTown
+      'Aintree'" by name. RESTORE: file overwritten from a pre-edit backup,
+      sha256-reconfirmed identical, scratch re-run clean. NEGATIVE CONTROL:
+      contraception-cherry-lane-walton.html's own title and h1 (identical
+      string) edited the same way, dropping seoTown "Walton", Tiffenbergs
+      untouched - FAILed correctly naming only Cherry Lane Pharmacy (4
+      mismatches), with Tiffenbergs Chemist reported "OK" throughout; a
+      grep for "tiffen" across the full failure output returned only that
+      "OK" line, confirming no misattribution. Restored again,
+      sha256-reconfirmed identical, re-ran clean. Tracked repo confirmed
+      untouched throughout (git status --porcelain on modules/,
+      branches.json and tools/ showed only the standing untracked
+      .goldenbak debris); full 35-checker suite re-run afterwards: 35/35
+      exit 0; check-cdn-pins.js re-confirmed clean (2 WARN/6 KNOWN,
+      unchanged); branches.json sha256 unchanged. SCRATCH CLEANUP: `rm -rf`
+      failed per-file with the same chronic "Operation not permitted"
+      sandbox restriction as prior passes; left in place as debris under
+      the gitignored .scratch_tmp/ (confirmed via `git check-ignore -q`, no
+      effect on `git status`). LIVE HALF: not attempted this pass - the
+      fresh angle taken was a repo-side injection proof, and the live half
+      was already performed on 2026-11-30 (homepage hours only, matching
+      branches.json exactly; contact-us and the switch page still not
+      re-confirmed live). NO IN-REPO DEFECT FOUND. check-seo-pattern.js is
+      now proven by direct injection against item 4.15's own branch record
+      on both the catch and negative-control side. NO NEW QUESTION RAISED.
+      QUESTIONS.json unchanged: 157 total, 8 open (Q149, Q151-Q157), none
+      specific to this item. Files changed this run: AGENT_WORKLIST.md
+      (this paragraph), AGENT_LOG.md. No generator, page, pack, checker or
+      branches.json content changed. Item 4.15 stays [x] (quality pass, not
+      a state change). Forward note: of the 35 non-network checkers, 16
+      now remain never-named against this item (down from 17):
+      check-address-region.js, check-booking-routes.js,
+      check-branch-links.js, check-editor-snapshot.js,
+      check-fragment-targets.js, check-page-coverage.js,
+      check-pharmacy-first-symptoms.js, check-seo-keywords.js,
+      check-seo-lengths.js, check-seo-sheets.js, check-service-links.js,
+      check-switch-copy.js, check-weebly-furniture-freshness.js,
+      check-weight-loss-copy.js, check-whatsapp-route.js,
+      check-widget-diaries.js. Done 2026-12-02.
 - [x] 1.3 Sweep all pages for the McCanns Sandringham postcode error
       (CH49 1SX appearing anywhere; correct is L17 4JP). Done 2026-08-04.
       Repo, repo history and live site all clean; correct L17 4JP throughout.
