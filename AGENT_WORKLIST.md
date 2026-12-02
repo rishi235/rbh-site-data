@@ -427,6 +427,63 @@ and 0151 727 3076 for Sandringham, both matching branches.json exactly,
 address and GPhC/company detail also consistent with prior reads. No new
 defect found, no new question raised. Done 2026-11-27.
 
+Quality pass 2026-12-02 (Cowork scheduled run, ~22:42Z pickup, fallback
+rotation pick - item 1.4 was the sole oldest item in the rotation pool handed
+down by the prior (22:12Z) run: {1.4 (2026-11-27~14:42Z), 6.7
+(2026-11-27~16:42Z), 2.2 (2026-11-29)} the remaining one-off-pool order, with
+the 36-item main pool and 1.1/5.6/5.7/6.8 already exhausted for today). Full
+35-checker suite (excl. check-cdn-pins.js/check-live-hours.js, network-
+dependent) re-run directly against the tracked repo: 35/35 clean.
+branches.json sha256 `a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9`
+confirmed unchanged against the standing anchor (lastUpdated 2026-11-27). All
+six generators re-run byte-identical (`git diff --stat` empty on modules/core
+after regeneration).
+Ran a fresh injection test: the last one (2026-11-27, McCanns Aigburth phone)
+tested a different surface, and the specific shape this pass targeted - the
+lower-case, SPACELESS foreign-postcode sweep fixed on 2026-08-29 - had not
+been re-proven since that fix, over three months stale. Target:
+modules/service/pages/contraception-tiffenbergs-aintree.html, not used for
+injection by any of this item's recorded passes. Backed up (sha256
+`5008cd5938a9feb7dd5f8d0e1961953c90b17343b5e9511c7cc24e5f55d81bb6`), then
+appended one sentence to the hero-sub copy naming Smartts Chemist's own
+postcode (L20 9HH) written lower-case and spaceless ("l209hh"), plus a second
+clause carrying a postcode-shaped string that is not any branch's own
+postcode ("ab1 2cd") as a false-positive guard check. CAUGHT: check-nap.js
+exited 1 with 2 mismatches - the spaceless lower-case postcode correctly
+attributed to Smartts Chemist, and a second hit from the separate
+foreign-brand-name sweep on the same injected sentence ("names another
+pharmacy 'Smartts Chemist' ... but this page belongs to Tiffenbergs
+Chemist"). The "ab1 2cd" string correctly did not fire, confirming the
+deliberate false-positive guard (an unrecognised postcode-shaped string that
+is not any live branch's own postcode is left alone, by design, stated in
+the checker's own comments since 2026-08-14) still holds. Restored from
+backup; sha256 confirmed byte-identical to the pre-injection file; `git diff
+--stat` empty. Full 35-checker suite re-run clean afterwards, 35/35.
+Also checked the item's other standing residual - "abbreviations for
+close/crescent/etc. are not covered, only the five road-type words that
+actually appear in branches.json today" - against the full current street
+list (15 trading branches post-Wilmslow-disposal): every streetAddress uses
+Road, Street, Lane, Drive, Avenue or a bare non-road-type word ("Walton
+Village"); none uses Close, Crescent, Walk, Way, Court, Place or Grove. The
+residual remains theoretical, not a live gap, exactly as the 2026-08-31 note
+anticipated ("widen the list the day a sixth one is added") - that day has
+not arrived.
+LIVE HALF: one live spot-check, Claude in Chrome, read-only, one tab opened
+and closed. tiffenbergschemist.co.uk's contraception page (the same page
+just injection-tested in the repo) carries no injected text (confirming the
+local-only test never reached Weebly) and is NAP-exact against branches.json
+on address ("388 Longmoor Lane, Liverpool, L9 9DB") and phone ("0151 525
+3462") in both the generated contact card and the page's own Weebly
+furniture. Also re-read, unchanged: the branch's own Weebly "Address"
+furniture block and the site-wide footer both still publish the email as
+"tiffenbergs@rbhealth.co.uk" against branches.json's
+"Tiffenberg@rbhealth.co.uk" (lower-case first letter and an added trailing
+"s" not in the data) - already logged under WEEBLY_FURNITURE_CHECKLIST.md's
+Tiffenbergs entry and confirmed live earlier today by item 5.3's own Q8
+pass; not a new finding, and outside this generated-page checker's reach by
+design (Weebly site furniture, not generator output). No in-repo defect
+found, no new question raised. Done 2026-12-02.
+
 ## Phase 2 - Pilot pair (agreed sequence: one strong, one weak)
 - [x] 2.1 Fishlocks Ainsdale: audit its pages against the Build Pack v2 spec;
       list gaps in AGENT_LOG.md, then fix what can be fixed in-repo. Done 2026-08-04.
