@@ -169,10 +169,12 @@ Notes for the paster:
 - No app mention anywhere in this pack: branches.json has hasApp false for
   this branch.
 - Bank holiday special hours: while in the profile, open Google's special
-  hours and mark every remaining 2026 date in branches.json
-  bankHolidays.dates2026 as Closed. All RB Healthcare stores close on bank
-  holidays (Q79, confirmed by Rishi 2026-08-27; tradingPolicy "closed",
-  estate-wide, no branch exception). Google shows a bank holiday as Open
-  unless special hours say otherwise. The dates are deliberately not retyped
-  here so they cannot drift; read them from branches.json at paste time.
-  Added on the item 4.5 quality pass, 2026-08-30.
+  hours and mark every remaining date in branches.json's bankHolidays block
+  as Closed - every dates<YYYY> key present (dates2026, dates2027 and any
+  later year added since), not only dates2026. All RB Healthcare stores
+  close on bank holidays (Q79, confirmed by Rishi 2026-08-27; tradingPolicy
+  "closed", estate-wide, no branch exception). Google shows a bank holiday
+  as Open unless special hours say otherwise. The dates are deliberately
+  not retyped here so they cannot drift; read them from branches.json at
+  paste time. Added on the item 4.5 quality pass, 2026-08-30; generalised
+  beyond dates2026 on the item 6.7 quality pass, 2026-12-02.

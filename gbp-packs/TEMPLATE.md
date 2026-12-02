@@ -180,10 +180,12 @@ branch-specific version of each note that applies.)
   date any live state claimed above was last observed, so the next reader can
   tell how old it is.
 - Bank holiday special hours: tell the paster to mark every remaining date
-  in branches.json bankHolidays.dates2026 as Closed in Google's special
-  hours while in the profile. All RB Healthcare stores close on bank
-  holidays (Q79, 2026-08-27, tradingPolicy "closed", estate-wide). Do not
-  retype the dates into the pack; name the branches.json field instead so
-  they cannot drift. tools/check-gbp-packs.js fails any pack, and this
-  template, whose notes block carries no such instruction (item 4.5 quality
-  pass, 2026-08-30).
+  in branches.json's bankHolidays block as Closed in Google's special
+  hours while in the profile - every dates<YYYY> key present (dates2026,
+  dates2027 and any later year added since), not only dates2026. All RB
+  Healthcare stores close on bank holidays (Q79, 2026-08-27, tradingPolicy
+  "closed", estate-wide). Do not retype the dates into the pack; name the
+  branches.json field instead so they cannot drift. tools/check-gbp-packs.js
+  fails any pack, and this template, whose notes block carries no such
+  instruction (item 4.5 quality pass, 2026-08-30; generalised beyond
+  dates2026 on the item 6.7 quality pass, 2026-12-02).

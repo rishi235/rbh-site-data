@@ -59411,6 +59411,112 @@ repaste.
       now the sole oldest item (last touched 2026-11-25/26); 6.7 just had a
       genuine fresh-angle pass with a real fix, not merely a re-verification.
 
+      Quality pass 2026-12-02 (Cowork scheduled run, audit-backlog-worker,
+      23:13Z pickup; main 36-item pool and six of the seven standing one-off
+      items already dated today, 6.7 the sole oldest at 2026-11-27T~16:42Z,
+      picked by the established fallback). SCOPE CHECK FIRST: grepped every
+      tools/check-*.js for "bankHolidays" rather than re-running the same two
+      checkers this item has used on every prior pass, because the 2026-11-27
+      fix generalised check-live-hours.js and check-opening-hours.js from a
+      literal `dates2026` read to a year-agnostic `/^dates\d{4}$/` scan but
+      never checked whether a third checker also read the field by its old
+      name.
+
+      GENUINE DEFECT FOUND: tools/check-gbp-packs.js reads bankHolidays too
+      (added by the unrelated item 4.5 pass, 2026-08-30, to make sure every
+      GBP pack's "Notes for the paster:" block tells the paster that a GBP
+      profile shows a bank holiday as Open unless special hours are set) and
+      had never been touched by 6.7's 2026-11-27 generalisation. Both of its
+      bank-holiday rules (the per-pack one and the one guarding TEMPLATE.md)
+      still required the note contain the literal substring
+      "bankHolidays.dates2026", and every one of the 15 packs plus
+      TEMPLATE.md still read "mark every remaining 2026 date in
+      branches.json bankHolidays.dates2026 as Closed" - the exact same
+      single-year pin the other two checkers were fixed to drop, five days
+      ago, in this same item. Live relevance is not theoretical: dates2027
+      landed in branches.json on that same 2026-11-27 pass, and its first
+      date, New Year's Day 2027, is 30 days from this pickup - a paster
+      following these packs to the letter today would not be told dates2027
+      exists at all.
+
+      FIX: generalised both check-gbp-packs.js rules (the per-pack check
+      around the "bank holiday special hours" block and the matching
+      TEMPLATE.md guard later in the file) from requiring the literal
+      substring "bankHolidays.dates2026" to requiring the field be named
+      generically (`/bankHolidays\b/`), the same relaxation the other two
+      checkers' logic already uses, with the failure messages rewritten to
+      say the note must name the bankHolidays block and must not pin the
+      instruction to one year. Updated the wording in all 15 packs and
+      TEMPLATE.md to match: "mark every remaining date in branches.json's
+      bankHolidays block as Closed - every dates<YYYY> key present
+      (dates2026, dates2027 and any later year added since), not only
+      dates2026", so the instruction itself, not only the checker that
+      guards it, now scales to dates2027 and beyond without a further edit.
+      All 15 packs shared byte-identical wording for this paragraph,
+      confirmed by exact-string match before replacing, so one substitution
+      applied cleanly across all of them; TEMPLATE.md's slightly different
+      phrasing was edited separately to the same effect. No change to
+      branches.json - dates2027 already existed; only the checker and the
+      paster-facing wording were out of step with it.
+
+      VERIFIED, not just asserted: ran the full 37-checker non-network suite
+      on the tracked repo before touching anything (37/37 exit 0) and again
+      after both files' edits (37/37 exit 0, same standing check-gbp-packs.js
+      warnings - 9 KNOWN/pending-decision entries, Q64 and Q71, unchanged).
+      branches.json sha256 confirmed unchanged throughout
+      (a547c26f...2360b9, lastUpdated 2026-11-27 - this pass touched no
+      data). Negative-tested on a disposable scratch copy (`git archive
+      HEAD | tar -x` into .scratch_tmp/, with the two edited files and the
+      updated packs copied in on top so the test ran against this pass's own
+      fix, not last Tuesday's): stripped the entire bank-holiday paragraph
+      from gbp-packs/cherry-lane-walton.md - FAILed correctly, naming the
+      file and quoting the new generalised instruction; restored, re-ran
+      clean. Repeated the same strip on TEMPLATE.md's copy of the paragraph -
+      FAILed correctly, naming TEMPLATE.md; restored, re-ran clean (0
+      failures, same 9 warnings). Scratch copy left in place as debris
+      (`rm`/`cp -r` over existing files both hit the standing sandbox
+      unlink-blocked restriction, INCIDENT-2026-11-16-sandbox-unlink-
+      blocked.md); tracked repo confirmed untouched by the scratch work
+      throughout (git status --porcelain on gbp-packs/, tools/ and
+      branches.json showed only the intended 16-file wording/logic change
+      plus the standing untracked debris).
+
+      METHOD NOTE for any future pass editing these particular files: an
+      early attempt to apply this same wording change with Python's default
+      text-mode file I/O (`open(f, 'w', encoding='utf-8')`) was abandoned
+      after `git diff --stat` showed every line of the touched paragraph as
+      changed, which looked like a line-ending regression given this repo's
+      CLAUDE.md note that some paste-sheet-adjacent files are CRLF; a direct
+      byte-level check (`data.count(b'\r\n')`) showed the real gbp-packs/*.md
+      files are plain LF throughout, with zero CRLF anywhere in any of the
+      16 files, so the diff was just the ordinary content change and nothing
+      was actually wrong - but the files were reverted and re-applied with
+      binary-safe `rb`/`wb` replacement anyway, specifically to make the
+      verification trivial (byte-for-byte match against an exact substring)
+      rather than relying on a second manual re-inspection. Reverting itself
+      needed `git show HEAD:<path>` piped to a direct `wb` overwrite rather
+      than `git checkout --`, because `git checkout` also unlinks the old
+      file before writing the new one and hit the same sandbox restriction
+      (`error: unable to unlink old '<path>': Operation not permitted`) that
+      blocks plain `rm` on this mount; overwriting an existing file in place
+      works, deleting one does not.
+
+      NO NEW QUESTION RAISED: this was the same class of mechanical,
+      already-authorised fix as the 2026-11-27 pass on this item (Q79's
+      "closed" policy and the dates2027 data were both already settled by
+      Rishi; only the checker and the pack wording needed to catch up), not
+      a fresh judgement call. QUESTIONS.json unchanged: 157 total, 8 open
+      (Q149, Q151-Q157), none specific to this item.
+
+      Files changed this pass: tools/check-gbp-packs.js, gbp-packs/*.md (all
+      15 packs), gbp-packs/TEMPLATE.md, AGENT_WORKLIST.md (this paragraph),
+      AGENT_LOG.md. No generator, page, checker other than check-gbp-packs.js,
+      or branches.json content changed. Item 6.7 stays [x] (quality pass with
+      a genuine fix, not a state change). Rotation pool for the next run: 2.2
+      (2026-11-29) is now the sole untouched-today member of the standing
+      one-off pool; the 36-item main pool and 1.1/1.4/5.6/5.7/6.8 remain
+      exhausted for today (2026-12-02).
+
 - [x] 6.8 Plain-English decision line on the rest of the open backlog: Done 2026-08-29
       QUESTIONS.json holds 55 open items (Q17 to Q78, excluding answered
       ones). Rishi flagged that the "question" field buries the actual

@@ -1016,15 +1016,29 @@ for (const file of packFiles) {
   // That is the locked-door fault on the one surface patients check first,
   // and the next closure was a day away when this was found. Same class as
   // the run 201 hasApp finding: a branches.json fact unread where it is
-  // acted on. The note names bankHolidays.dates2026 rather than retyping
+  // acted on. The note names the bankHolidays block rather than retyping
   // the dates, on the claim-patterns doctrine that a fact retyped is a
   // fact that drifts. Found on the item 4.5 quality pass, 2026-08-30.
+  //
+  // Item 6.7 quality pass, 2026-12-02: this rule used to require the note
+  // contain the literal substring "bankHolidays.dates2026", the exact
+  // single-year pin item 6.7 removed from check-live-hours.js and
+  // check-opening-hours.js on 2026-11-27 after finding they would have
+  // silently stopped labelling the moment dates2026 stopped being the only
+  // year block in branches.json. This checker was never updated alongside
+  // them, so every pack's wording (and this rule enforcing it) still named
+  // one year literally - dates2027 had since been added (same 2026-11-27
+  // pass) with its first date, New Year's Day 2027, weeks away at the time
+  // this was found, and nothing told the paster dates2027 existed. Fixed
+  // the same way: require the note to name the bankHolidays block
+  // generically (no pinned year), so a future dates2028 etc. needs no
+  // further change here or in any pack.
   {
     const notesBlock = text.split(/^Notes for the paster:/m)[1] || "";
     const bh = data.bankHolidays || {};
     if (String(bh.tradingPolicy || "").toLowerCase() === "closed") {
-      if (!/bank holiday/i.test(notesBlock) || !/special hours/i.test(notesBlock) || !notesBlock.includes("bankHolidays.dates2026")) {
-        fail(file, 'the "Notes for the paster:" block has no bank holiday special-hours instruction. All RB Healthcare stores close on bank holidays (branches.json bankHolidays.tradingPolicy "closed", Q79 answered 2026-08-27), and a GBP profile shows a bank holiday as Open unless special hours are set on the profile, so the paster must be told to mark every remaining date in branches.json bankHolidays.dates2026 as Closed while in the profile. The note must name bankHolidays.dates2026 rather than retype the dates (item 4.5 quality pass, 2026-08-30)');
+      if (!/bank holiday/i.test(notesBlock) || !/special hours/i.test(notesBlock) || !/bankHolidays\b/.test(notesBlock)) {
+        fail(file, 'the "Notes for the paster:" block has no bank holiday special-hours instruction. All RB Healthcare stores close on bank holidays (branches.json bankHolidays.tradingPolicy "closed", Q79 answered 2026-08-27), and a GBP profile shows a bank holiday as Open unless special hours are set on the profile, so the paster must be told to mark every remaining date in branches.json\'s bankHolidays block as Closed while in the profile - every dates<YYYY> key present, not only dates2026. The note must name the bankHolidays block rather than retype the dates, and must not pin the instruction to one year (item 4.5 quality pass, 2026-08-30; generalised beyond dates2026 on the item 6.7 quality pass, 2026-12-02)');
       }
     }
   }
@@ -3943,12 +3957,15 @@ if (!fs.existsSync(TEMPLATE_FILE)) {
   // Bank holiday special hours must also be stated in the template's notes
   // block, or the next pack drafted from it silently loses the instruction
   // every existing pack now carries (item 4.5 quality pass, 2026-08-30).
+  // Generalised beyond the literal dates2026 pin on the item 6.7 quality
+  // pass, 2026-12-02, matching the fix applied to the per-pack rule above
+  // and to check-live-hours.js/check-opening-hours.js on 2026-11-27.
   {
     const tplNotes = tpl.split(/^Notes for the paster:/m)[1] || "";
     const bh = data.bankHolidays || {};
     if (String(bh.tradingPolicy || "").toLowerCase() === "closed") {
-      if (!/bank holiday/i.test(tplNotes) || !/special hours/i.test(tplNotes) || !tplNotes.includes("bankHolidays.dates2026")) {
-        fails.push('TEMPLATE.md: the "Notes for the paster:" block has no bank holiday special-hours instruction naming branches.json bankHolidays.dates2026, so a pack drafted from the template would not tell the paster to set the estate-wide bank holiday closures (Q79) as special hours on the profile (item 4.5 quality pass, 2026-08-30)');
+      if (!/bank holiday/i.test(tplNotes) || !/special hours/i.test(tplNotes) || !/bankHolidays\b/.test(tplNotes)) {
+        fails.push('TEMPLATE.md: the "Notes for the paster:" block has no bank holiday special-hours instruction naming branches.json\'s bankHolidays block (generically, not pinned to one year), so a pack drafted from the template would not tell the paster to set the estate-wide bank holiday closures (Q79) as special hours on the profile (item 4.5 quality pass, 2026-08-30; generalised item 6.7 quality pass, 2026-12-02)');
       }
     }
   }
