@@ -26245,6 +26245,24 @@ Pharmacy First wording to the NHS service description.
       items; Q152 (open, recommending the rotation's cadence be thinned)
       remains the standing observation most worth a decision, and is not
       repeated as a new finding here.
+      Quality pass 2026-12-02 (Cowork scheduled run, deliberately short -
+      see Q152): repo half only. branches.json sha256 unchanged
+      (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9);
+      full 35-checker non-network suite 35/35 exit 0, including
+      check-gbp-packs.js run directly (0 failures; the pack's only two
+      warnings are the standing Q64 address/post-town split, already
+      tracked, nothing new). No live half and no fresh injection exercise
+      this pass: this item already carries 50+ prior log mentions and
+      more than one direct injection proof on record, so a confirmatory
+      checker run is proportionate rather than another hand-injection
+      pass. NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. QUESTIONS.json
+      unchanged: 157 total, 8 open (Q149, Q151-Q157). FOR RISHI: this was
+      the least-mentioned item in today's rotation pool and it is still
+      fifty-plus entries deep - Q152 (rotation cadence, two addenda
+      already) and the portal's own silence since 2026-09-01 (checked
+      again this run via Claude in Chrome; newest entry still Q52) are
+      the two things most worth two minutes of a decision rather than a
+      fourth log mention.
 - [x] 4.2 Cherry Lane pack. Done 2026-08-04 (Cowork session). gbp-packs/
       cherry-lane-walton.md. Posts B, C and D flagged: check those pages are
       live before posting - Cherry Lane build (2.3) is still pending.
