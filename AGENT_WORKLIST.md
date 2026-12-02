@@ -14604,6 +14604,24 @@ Done 2026-10-14 (twenty-third pass).
       NO IN-REPO DEFECT FOUND, NO NEW LIVE DEFECT FOUND, NO NEW QUESTION RAISED.
       Evidence: audits/smartts-item-3.7-quality-pass-2026-12-01-safety-net.txt.
       Done 2026-12-01.
+      Quality pass 2026-12-02 (Cowork scheduled run): closed the 2026-12-01
+      pass's own forward note by injection-proving check-app-membership.js
+      against this branch for the first time, chosen because Smartts Bootle
+      is one of only four hasApp branches and sits directly beside SK
+      Chemists Bootle (hasApp false, same town, same five services) - the
+      exact adjacent-record copy-paste risk CLAUDE.md names for this checker.
+      Baseline unchanged (branches.json sha256 a547c26f...2360b9, 34/34
+      non-network checkers clean, check-cdn-pins.js clean at the standing 2
+      WARN/6 KNOWN, all six generators byte-identical on regeneration).
+      Disposable git-archive scratch copy only, tracked repo never opened for
+      writing: swapped hasApp between smartts_bootle and skchemists_bootle -
+      caught first attempt, exit 1, 9 failures naming both branches across
+      their switch pages, the INDEX.md/SEO.md paste markers and both GBP
+      packs. Negative control (lastUpdated timestamp only, no hasApp touched)
+      ran clean. Tracked repo confirmed untouched throughout (sha256
+      reconfirmed, git status clean of tracked changes). NO IN-REPO DEFECT
+      FOUND, NO NEW QUESTION RAISED. Evidence:
+      audits/item-3.7-app-membership-injection-2026-12-02.txt. Done 2026-12-02.
 - [x] 3.8 SK Chemists (Bootle): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
       Quality pass 2026-08-12 (hundred-and-eighth run, second machine-era
