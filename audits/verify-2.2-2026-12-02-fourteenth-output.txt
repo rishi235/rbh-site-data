@@ -1,0 +1,108 @@
+Scratch dir: /tmp/rbh-scratch-2.2-SYTCBl
+Tracked branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+Scratch branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+Match: true
+
+=== BASELINE (scratch, unmutated) ===
+exit=0
+check-page-coverage
+  branches.json: 16 branches, 16 trading, 0 disposed
+  conditions:    7 built
+  Pharmacy First   earns 14 branches, list holds 14
+  Contraception    earns 14 branches, list holds 14
+  Travel clinic    earns 15 branches, list holds 15
+  Weight loss      earns 15 branches, list holds 15
+  Switch           earns 15 branches, list holds 15
+  Branch landing   earns  6 branches, list holds  6
+  expected page set: 177 pages across 3 folders
+
+check-page-coverage: clean, 177 pages accounted for
+
+=== CASE 1: delete pharmacy-fishlocks-ainsdale.html (expect PAGE_MISSING) ===
+exit=1
+check-page-coverage
+  branches.json: 16 branches, 16 trading, 0 disposed
+  conditions:    7 built
+  Pharmacy First   earns 14 branches, list holds 14
+  Contraception    earns 14 branches, list holds 14
+  Travel clinic    earns 15 branches, list holds 15
+  Weight loss      earns 15 branches, list holds 15
+  Switch           earns 15 branches, list holds 15
+  Branch landing   earns  6 branches, list holds  6
+  expected page set: 177 pages across 3 folders
+
+FAILURES (1):
+  PAGE_MISSING: Branch landing: modules/branch/pages/pharmacy-fishlocks-ainsdale.html is listed for fishlocks_ainsdale but is not on disk. Re-run tools/build-branch-landing-pages.js.
+
+check-page-coverage: FAILED
+CAUGHT: true
+Restored, byte-identical: true
+
+=== CASE 2: remove fishlocks_eccleston from BUILD list, leave page on disk (expect ORPHAN_PAGE + LANDING_NOT_BUILT) ===
+exit=1
+check-page-coverage
+  branches.json: 16 branches, 16 trading, 0 disposed
+  conditions:    7 built
+  Pharmacy First   earns 14 branches, list holds 14
+  Contraception    earns 14 branches, list holds 14
+  Travel clinic    earns 15 branches, list holds 15
+  Weight loss      earns 15 branches, list holds 15
+  Switch           earns 15 branches, list holds 15
+  Branch landing   earns  6 branches, list holds  5
+  expected page set: 176 pages across 3 folders
+
+WARNINGS (1) - do not fail the run:
+  LANDING_NOT_BUILT: fishlocks_eccleston shares www.fishlockpharmacy.co.uk with another trading branch but has no branch landing page, and is not in the BUILD list of tools/build-branch-landing-pages.js. Item 2.2 built these for Fishlocks for exactly this reason.
+
+FAILURES (1):
+  ORPHAN_PAGE: modules/branch/pages/pharmacy-fishlocks-eccleston.html is on disk but branches.json earns no such page. It is generated output nothing maintains: check whether its branch was disposed or its slug renamed, then delete it.
+
+check-page-coverage: FAILED
+CAUGHT: true
+Restored, byte-identical: true
+
+=== CASE 3 (control): reorder BUILD list, no membership change (expect clean) ===
+exit=0
+check-page-coverage
+  branches.json: 16 branches, 16 trading, 0 disposed
+  conditions:    7 built
+  Pharmacy First   earns 14 branches, list holds 14
+  Contraception    earns 14 branches, list holds 14
+  Travel clinic    earns 15 branches, list holds 15
+  Weight loss      earns 15 branches, list holds 15
+  Switch           earns 15 branches, list holds 15
+  Branch landing   earns  6 branches, list holds  6
+  expected page set: 177 pages across 3 folders
+
+check-page-coverage: clean, 177 pages accounted for
+STAYED CLEAN (correct - order is not a fact the checker cares about): true
+Restored, byte-identical: true
+
+=== FINAL scratch re-run (expect clean, same as baseline) ===
+exit=0
+check-page-coverage
+  branches.json: 16 branches, 16 trading, 0 disposed
+  conditions:    7 built
+  Pharmacy First   earns 14 branches, list holds 14
+  Contraception    earns 14 branches, list holds 14
+  Travel clinic    earns 15 branches, list holds 15
+  Weight loss      earns 15 branches, list holds 15
+  Switch           earns 15 branches, list holds 15
+  Branch landing   earns  6 branches, list holds  6
+  expected page set: 177 pages across 3 folders
+
+check-page-coverage: clean, 177 pages accounted for
+
+=== Tracked repo check (must be untouched throughout) ===
+Tracked branches.json sha256 unchanged: true
+git status --porcelain (expect only pre-existing untracked debris, if anything):
+?? modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+
+Scratch dir removed.
+
+=== SUMMARY ===
+  PASS  Case 1 PAGE_MISSING
+  PASS  Case 2 ORPHAN_PAGE+LANDING_NOT_BUILT
+  PASS  Case 3 control (reorder, stays clean)
+
+All three cases behaved as expected.

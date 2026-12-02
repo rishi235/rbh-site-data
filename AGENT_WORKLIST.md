@@ -2977,6 +2977,80 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       checker as a child process against its own scratch copy; re-runnable
       standalone, builds its own scratch mirror via `git archive HEAD`),
       audits/verify-2.2-2026-11-29-thirteenth-output.txt.
+      Quality pass 2026-12-02 (fourteenth, Cowork scheduled run,
+      audit-backlog-worker): main worklist pool and the rest of the standing
+      one-off pool (1.1, 1.4, 5.6, 5.7, 6.7, 6.8) all already carried today's
+      date; this item's own thirteenth pass (2026-11-29) was the sole
+      untouched-today member, confirmed independently by grepping every
+      pool item's own block for its last dated entry rather than trusted
+      from the prior run's handoff note. REPO BASELINE: branches.json
+      sha256 a547c26f...2360b9 (standing anchor) unchanged; both branch
+      landing pages rebuilt via tools/build-branch-landing-pages.js to a
+      byte-identical zero diff; all 36 non-network checkers (check-live-
+      hours.js excluded) run individually against the tracked tree: 36/36
+      exit 0, including check-cdn-pins.js (2 WARN/6 KNOWN, unchanged
+      standing baseline). git status --porcelain modules core branches.json
+      tools gbp-packs compliance empty bar the standing untracked
+      modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+      debris file, not this item's concern.
+      FRESH ANGLE: thirteen prior passes had proved NAP, the SISTERLINK/
+      OUTBOUND link targets, the SISTERLABEL text, the Pharmacy First cost
+      claim, the WhatsApp-by-design absence, hasApp gating, check-jsonld's
+      five fields, opening hours, check-pharmacy-first-eligibility's
+      age-cohort rule and check-brand-spelling.js against these two pages
+      by direct injection, but tools/check-page-coverage.js's branch-
+      landing rule (LANDING_DIR = "modules/branch/pages", the RULES-style
+      block added alongside Pharmacy First/Contraception/Travel clinic/
+      Weight loss/Switch) had never been proven against this item
+      specifically, although it is the one checker that would catch the
+      branch-landing equivalent of a NOT_BUILT or ORPHAN_PAGE fault - the
+      same shape of gap this item's own history has found in other
+      checkers' territory before (CLAUDE.md's "Where a page sends people"
+      section and this item's own 2026-08-12 pass).
+      Proved against an ISOLATED SCRATCH COPY built via `git archive HEAD`,
+      never against the tracked working tree (sha256-confirmed byte-
+      identical before, during and after; git status --porcelain modules
+      core branches.json tools empty throughout bar the same standing
+      debris file). Three cases, each mutated then restored immediately
+      after capturing the checker's own output: (1) deleted
+      modules/branch/pages/pharmacy-fishlocks-ainsdale.html from the
+      scratch copy while the BUILD list in tools/build-branch-landing-
+      pages.js still named it - CAUGHT by rule PAGE_MISSING, naming the
+      exact file and branch; (2) removed "fishlocks_eccleston" from that
+      same BUILD list while leaving its page on disk - CAUGHT twice, by
+      rule ORPHAN_PAGE (failure, naming the exact file) and by rule
+      LANDING_NOT_BUILT (warning, naming the branch and the shared host);
+      (3) CONTROL, reordering the two Fishlocks entries in the BUILD list
+      with no membership change - stayed clean, confirming the rule reads
+      list membership and not list order. All three behaved as expected on
+      the first attempt; both touched files (the deleted page, the edited
+      generator) sha256-confirmed byte-identical to their originals after
+      each individual restoration, and the scratch copy's own check-page-
+      coverage.js re-run clean after the round (177 pages, same as
+      baseline). Full 36-checker non-network suite and a full generator
+      rebuild re-run clean against the real tracked tree afterwards (36/36,
+      branches.json sha256 unchanged, git status empty bar the same
+      standing debris file). No in-repo defect found; no page, generator,
+      checker or branches.json byte changed anywhere in the tracked repo -
+      a proof gap closed, not a live breach. No new question raised.
+      LIVE HALF (Claude in Chrome, read-only, one tab, closed after use):
+      re-read www.fishlockpharmacy.co.uk/sitemap.xml only, since the
+      twelfth pass (2026-11-24) already read both target URLs directly and
+      nothing about this item's own live finding needs a repeat full read
+      every pass. Sitemap unchanged: same 40 URLs, same sitewide lastmod
+      2026-11-17T13:16:30+00:00 as the last reading, neither
+      pharmacy-fishlocks-ainsdale.html nor pharmacy-fishlocks-eccleston.html
+      present. Q35's core finding (both generated branch landing pages
+      still unpublished) stands, unchanged since 2026-08-14; Q149's live-
+      only Pharmacy First cost-claim gap is outside this pass's scope and
+      also unchanged. NO IN-REPO OR LIVE DEFECT FOUND, NO NEW QUESTION
+      RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149, Q151-
+      Q157), none specific to this item beyond the standing Q149. Evidence:
+      audits/verify-2.2-2026-12-02-fourteenth.js (self-contained, no import
+      from tools/ beyond invoking the real checker as a child process
+      against its own scratch copy; re-runnable standalone, builds its own
+      scratch mirror via `git archive HEAD`),
+      audits/verify-2.2-2026-12-02-fourteenth-output.txt.
 - [x] 2.3 Cherry Lane Pharmacy (Walton): page-set build item. Header text
       recovered 2026-10-20 (run 342) - see recovery note below.
       [Recovery note, run 342, 2026-10-20, found during the item 2.2 quality
