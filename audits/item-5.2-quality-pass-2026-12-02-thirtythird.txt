@@ -1,0 +1,40 @@
+Item 5.2 quality pass (thirty-third), 2026-12-02 17:16 UTC
+Unattended scheduled run (Cowork), worked directly against C:\Dev\rbh-site-data via
+Windows-MCP PowerShell on the real ProDeskAi host for git/node, Claude in Chrome for
+the live read.
+
+SELECTION: worklist 47/50 checked, 3 permanently [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60).
+Quality-pass fallback. Of today's 40+ earlier pickups, every rotation item except five
+standing-out-of-rotation ones (1.1, 1.4, 2.2, 5.7, 6.7) had already been touched today.
+Counted "[Ii]tem N.N" mentions across AGENT_LOG.md for the remaining untouched-today
+pool (1.2=80, 2.1=75, 2.3=105, 3.1=82, 3.7=85, 4.9=59, 4.14=68, 4.15=63, 5.2=58).
+5.2 lowest, and also the longest-standing last-touch (2026-12-01, thirty-second pass).
+
+BASELINE confirmed first: branches.json sha256 a547c26f...2360b9 (standing anchor,
+unchanged). Full 35-checker suite (excl. check-cdn-pins.js/check-live-hours.js, which
+need network) run fresh: 35/35 exit 0. check-cdn-pins.js run separately: clean, 2 WARN
+(the Q45 branches.json@main booking-data hop)/6 KNOWN, all previously logged, none new.
+git status --porcelain on modules/core/tools/compliance/gbp-packs/branches.json: only
+the standing untracked modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris, unrelated to this item.
+
+FRESH ANGLE this pass: the thirty-second pass (2026-12-01) left no genuinely-in-scope
+checker against this item untested (15 of 37 proven by direct injection across the full
+history, check-booking-routes.js confirmed out of scope by design). So this pass's own
+fresh angle is the LIVE half, which had gone unclaimed for several consecutive passes
+because Claude in Chrome was reported unreachable each time. It was reachable this run.
+
+LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked/typed/submitted,
+closed after use): re-read all six of this item's branch landing URLs directly -
+  https://www.mccannspharmacy.co.uk/pharmacy-mccanns-aigburth.html
+  https://www.mccannspharmacy.co.uk/pharmacy-mccanns-sandringham.html
+  https://www.scorah-chemists.co.uk/pharmacy-scorah-bramhall.html
+  https://www.scorah-chemists.co.uk/pharmacy-scorah-hazel-grove.html
+  https://www.fishlockpharmacy.co.uk/pharmacy-fishlocks-ainsdale.html
+  https://www.fishlockpharmacy.co.uk/pharmacy-fishlocks-eccleston.html
+All six: Weebly "404 - Page Not Found", unchanged since first observed 2026-08-10/11.
+Q35 (how/when these go live via Weebly paste) stands exactly as before, not re-claimed
+as new.
+
+NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Repo half and live half both confirmed
+by direct re-read rather than assumed from a prior pass's note.
