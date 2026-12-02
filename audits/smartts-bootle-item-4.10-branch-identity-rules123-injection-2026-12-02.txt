@@ -1,0 +1,129 @@
+Item 4.10 (Smartts Chemist Bootle GBP pack) - quality pass, 2026-12-02
+Scheduled unattended run (audit-backlog-worker), Cowork Linux sandbox bash tool
+throughout, Claude in Chrome for the read-only answer-pickup fetch and this
+pass's own brief live read.
+
+FRESH ANGLE
+-----------
+The 2026-12-01 pass against this item proved tools/check-branch-identity.js
+rules 8 (OUTBOUND) and 10 (SERVICELINK) against Smartts Bootle by direct fault
+injection, and left an explicit forward note: "Rules 1/2/3
+(IDENTITY/OWNER/SCHEMANAME) remain the one forward note still untested by
+injection against this branch." This pass closes that note.
+
+Smartts Bootle carries no sister brand (brandLabel == branchName == "Smartts
+Chemist"), so rules 4 (AMBIGUOUS), 5 (SITEUNIQUE), 9 (SISTERLINK) and 11
+(SISTERLABEL) do not apply to it, matching the same scoping already used for
+Cherry Lane (item 4.2, 2026-11-24/12-02) and recorded in the checker's own
+file header.
+
+BASELINE
+--------
+branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(standing anchor, unchanged throughout this pass).
+Full 36-checker non-network suite (every tools/check-*.js except
+check-live-hours.js) run individually against the tracked repo before any
+work: 36/36 exit 0.
+
+Target file: modules/service/pages/pharmacy-first-smartts-bootle.html
+sha256: ab76c6185f4a8d0021d10a637108d1b26dc828acebda336366df3d508096ea76
+(confirmed identical between the tracked repo and the isolated scratch copy
+before any injection, and reconfirmed identical after every restore).
+
+METHOD
+------
+Isolated scratch copy via `git archive HEAD | tar -x` into a disposable /tmp
+directory, outside the Cowork sandbox mount. Tracked repo never opened for
+writing during injection or restoration. check-branch-identity.js run on the
+scratch copy before any injection: clean (exit 0), confirming the baseline
+carried over correctly.
+
+TEST 1 (RULE 2, OWNER)
+-----------------------
+Changed data-branch on pharmacy-first-smartts-bootle.html from
+"Smartts Chemist" to "SK Chemists" (the real branchName of skchemists_bootle,
+the other trading branch in Bootle, read from branches.json).
+CAUGHT - exit 1, 2 failures:
+  1. OWNER mismatch, naming the file and both branches, and the consequence
+     ("an enquiry from this page is filed against the wrong pharmacy").
+  2. SPLIT (rule 6) collateral hit: smartts_bootle's own pages now declare two
+     different data-branch values.
+Restored by byte copy; sha256 reconfirmed identical to the saved original.
+NEGATIVE CONTROL: appended an inert trailing HTML comment (genuinely changes
+the file's hash) - ran clean, exit 0, confirming the catch was a genuine rule
+hit and not a false positive from file-level noise. Restored again, sha256
+reconfirmed identical.
+
+TEST 2 (RULE 1, IDENTITY)
+--------------------------
+Blanked data-branch to "" on the same file.
+CAUGHT - exit 1, exactly 1 failure: "carries a module root but no
+data-branch, so an enquiry from it is labelled 'our pharmacy'."
+Restored by byte copy; sha256 reconfirmed identical.
+
+TEST 3 (RULE 3, SCHEMANAME)
+-----------------------------
+Changed the JSON-LD "name" from "Smartts Chemist" to "SK Chemists" on the same
+file.
+CAUGHT - exit 1, 2 failures:
+  1. SCHEMANAME mismatch, naming the file and both branches, and the
+     consequence ("Google is told this address belongs to another
+     pharmacy").
+  2. SPLIT (rule 6) collateral hit again, this time on JSON-LD name.
+Restored by byte copy; sha256 reconfirmed identical.
+NEGATIVE CONTROL: appended an inert trailing HTML comment - ran clean, exit 0.
+Restored again, sha256 reconfirmed identical.
+
+POST-TEST SWEEP
+----------------
+Full 36-checker non-network suite re-run on the scratch copy after all three
+tests and restores: 35/36 exit 0. check-cdn-pins.js FAILs on this scratch
+copy for the same documented, unrelated reason every prior pass using this
+method has recorded (the git-archive copy carries no .git directory, so ref
+resolution against 'main' and the switch-module pin both fail to resolve) -
+not a regression.
+
+Tracked repo reconfirmed untouched throughout:
+  git status --porcelain -- modules core branches.json tools gbp-packs compliance
+  showed only the same single pre-existing, unrelated untracked debris file
+  already on record (modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak).
+branches.json sha256 and the target file's sha256 both reconfirmed unchanged.
+Full 36-checker non-network suite re-run directly against the tracked repo as
+a final check: 36/36 exit 0, no regression.
+
+Scratch directory deleted after use.
+
+RESULT
+------
+NO IN-REPO DEFECT FOUND. check-branch-identity.js already protected Smartts
+Bootle correctly on every rule that can fire against it (it has no sister
+brand). Rules 1 (IDENTITY), 2 (OWNER) and 3 (SCHEMANAME) are now proven by
+direct injection with negative control for the first time against this
+specific branch, closing the 2026-12-01 pass's own forward note. Rule 6
+(SPLIT) was proven again as collateral in tests 1 and 3. Combined with the
+2026-12-01 pass's proof of rules 8 (OUTBOUND) and 10 (SERVICELINK), every rule
+in tools/check-branch-identity.js that can fire against Smartts Bootle (1, 2,
+3, 6, 8, 10) is now proven by direct fault injection against this specific
+branch. Rules 4, 5, 9 and 11 do not apply to a branch with no sister brand.
+No generator, page, pack, checker logic or branches.json content changed.
+
+LIVE HALF (brief, Claude in Chrome, read-only, single tab, nothing clicked,
+typed or submitted, closed after use)
+--------------------------------------------------------------------------
+Read https://www.smarttschemist.co.uk/pharmacy-first-smartts-bootle.html live.
+Branding reads "Smartts Chemist" consistently throughout (title, hero, contact
+card, footer); address 42 Fernhill Road, Bootle, L20 9HH; phone 0151 922 4984;
+both match branches.json. No medicine name or results claim on the page.
+
+The standing, previously-recorded contradiction stands unrevised: the live
+page's visible hours block still prints "Monday 9:00am - 6:00pm" through
+Friday with no 1pm-2pm lunch closure shown, while branches.json's
+NHS-confirmed specification carries the split day. This was first found on
+the item 3.7 pass and re-confirmed on this item's own 2026-08-10/08-11
+passes; it is a website-furniture fix needing a Weebly session, not a repo
+defect, and is unchanged by this pass. The "family-A brand-suffix drift"
+noted on 2026-11-30 was not re-examined this pass (Chrome time this pass went
+to the fresh angle above); no claim is made about it either way.
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149,
+Q151-Q157), none concerning this item.

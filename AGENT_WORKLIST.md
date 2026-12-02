@@ -37523,6 +37523,68 @@ directly rather than re-deriving the same facts by hand.
       detail in
       audits/smartts-bootle-item-4.10-branch-identity-injection-2026-12-01.txt. NO
       NEW QUESTION RAISED. Done 2026-12-01.
+      Quality pass 2026-12-02 (scheduled unattended run, Cowork Linux sandbox
+      bash tool throughout, Claude in Chrome for the read-only answer-pickup
+      fetch and this pass's own brief live read): closed the 2026-12-01
+      pass's own forward note. check-branch-identity.js rules 1 (IDENTITY), 2
+      (OWNER) and 3 (SCHEMANAME) were the one gap still untested by injection
+      against this branch (Smartts Bootle carries no sister brand, so rules
+      4/5/9/11 do not apply, the same scoping already used for Cherry Lane on
+      item 4.2). BASELINE: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged; full 36-checker non-network suite clean on the tracked repo
+      beforehand, 36/36 exit 0. METHOD: isolated scratch copy via `git archive
+      HEAD | tar -x` into a disposable /tmp directory outside the Cowork
+      sandbox mount; tracked repo never opened for writing during injection or
+      restoration; target file
+      modules/service/pages/pharmacy-first-smartts-bootle.html sha256
+      ab76c6185f4a8d0021d10a637108d1b26dc828acebda336366df3d508096ea76
+      confirmed identical in the scratch copy and the tracked repo throughout.
+      TEST 1 (RULE 2, OWNER): data-branch changed from "Smartts Chemist" to
+      "SK Chemists" (skchemists_bootle's real branchName, the other trading
+      branch in Bootle) - CAUGHT, 2 failures: the owner mismatch naming both
+      branches, plus rule 6 (SPLIT) correctly reporting the branch's own pages
+      now disagreeing with each other. TEST 2 (RULE 1, IDENTITY): data-branch
+      blanked to "" on the same file - CAUGHT, exactly 1 failure, "carries a
+      module root but no data-branch". TEST 3 (RULE 3, SCHEMANAME): JSON-LD
+      "name" changed to "SK Chemists" - CAUGHT, 2 failures: the schema-name
+      mismatch plus rule 6 (SPLIT) again. NEGATIVE CONTROLS: an inert trailing
+      HTML comment ran clean after tests 1 and 3, confirming each catch was
+      genuine and not file-level noise. All three tests restored byte-for-byte
+      (sha256 reconfirmed identical to the saved original after every
+      restore). Full 36-checker suite re-run on the scratch copy afterwards:
+      35/36 exit 0, check-cdn-pins.js FAILs for the same documented, unrelated
+      git-archive-has-no-.git reason every prior pass using this method has
+      recorded, not a regression. Tracked repo reconfirmed untouched
+      throughout: git status --porcelain -- modules core branches.json tools
+      gbp-packs compliance showed only the same single pre-existing,
+      unrelated untracked .goldenbak debris file already on record; branches.json
+      and the target file's sha256 both reconfirmed unchanged; full
+      36-checker suite re-run directly on the tracked repo as a final check,
+      36/36 exit 0. Scratch directory deleted after use. NO IN-REPO DEFECT
+      FOUND - check-branch-identity.js already protected Smartts Bootle
+      correctly on every rule that can fire against it. Combined with the
+      2026-12-01 pass's proof of rules 8 (OUTBOUND) and 10 (SERVICELINK),
+      every rule in this checker that can fire against Smartts Bootle (1, 2,
+      3, 6, 8, 10) is now proven by direct injection against this specific
+      branch; rules 4, 5, 9 and 11 do not apply, having no sister brand. No
+      generator, page, pack, checker logic or branches.json content changed.
+      LIVE HALF (brief, Claude in Chrome, read-only, single tab, nothing
+      clicked, typed or submitted, closed after use): read
+      pharmacy-first-smartts-bootle.html live - branding reads "Smartts
+      Chemist" consistently throughout (title, hero, contact card, footer),
+      address and phone match branches.json, no medicine name or results
+      claim. The standing hours contradiction already recorded on the item
+      3.7 pass and on this item's own 2026-08-10/08-11 passes stands
+      unrevised (the live page still prints 9:00am to 6:00pm Monday to Friday
+      with no lunch closure shown, against branches.json's NHS-confirmed
+      split day) - a website-furniture fix needing a Weebly session, not a
+      repo defect, unchanged by this pass. The 2026-11-30 "family-A
+      brand-suffix drift" note was not re-examined this pass (time went to the
+      fresh angle above); no claim made about it either way. Full detail in
+      audits/smartts-bootle-item-4.10-branch-identity-rules123-injection-2026-12-02.txt.
+      NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open
+      (Q149, Q151-Q157), none concerning this item. Done 2026-12-02.
 - [x] 4.11 SK Chemists Bootle pack. Done 2026-08-04. Wording deliberately
       distinct from Smartts so the two Bootle profiles do not duplicate.
       Quality pass 2026-08-10: the pack verified fact by fact against
