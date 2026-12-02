@@ -129,6 +129,14 @@ var KNOWN_FINDINGS = {
         "covered the switch pages and the generated-page footer, not this " +
         "Weebly-native contact block), so not yet corrected. Confirmed " +
         "live 2026-10-20 (item 5.1, full-estate sweep).",
+      "The same contact block's own \"Address\" line prints this " +
+        "branch's email in lowercase, \"aigburth@rbhealth.co.uk\" - " +
+        "branches.json holds \"Aigburth@rbhealth.co.uk\" (capital A). " +
+        "This shared page's site-wide footer carries no email at all for " +
+        "either branch (phone only), so there is no second block to " +
+        "disagree with here, unlike Smartts or Coleman and Leighs - the " +
+        "one email shown is simply wrong against the data. Confirmed " +
+        "live 2026-12-02 (item 5.3, Q8 quality pass).",
     ],
   },
   mccanns_sandringham: {
@@ -145,6 +153,11 @@ var KNOWN_FINDINGS = {
         "- 6:00pm\") - same fault, same fix, separate block on the " +
         "same shared page. Confirmed live 2026-10-20 (item 5.1, " +
         "full-estate sweep).",
+      "Same \"Address\" line email-case fault as Aigburth, same shared " +
+        "page: \"sandringham@rbhealth.co.uk\" lowercase against " +
+        "branches.json's \"Sandringham@rbhealth.co.uk\". Fix once on this " +
+        "shared page, fixes both branches' lines. Confirmed live " +
+        "2026-12-02 (item 5.3, Q8 quality pass).",
     ],
   },
   skchemists_bootle: {
@@ -163,6 +176,13 @@ var KNOWN_FINDINGS = {
         "dash - should be a full stop and plain hyphens respectively, " +
         "matching the Q7 fix. Confirmed live 2026-10-20 (item 5.1, " +
         "full-estate sweep), same pattern as Riddings and Tiffenbergs.",
+      "The page's own \"Contact Us\" address block prints the branch " +
+        "email in lowercase, \"sk@rbhealth.co.uk\" - branches.json holds " +
+        "\"SK@rbhealth.co.uk\". The site-wide footer on the SAME page " +
+        "correctly reads \"SK@rbhealth.co.uk\", so the two blocks " +
+        "disagree with each other, the same address-block-only shape as " +
+        "Smartts and Riddings. Confirmed live 2026-12-02 (item 5.3, Q8 " +
+        "quality pass).",
     ],
   },
   hirshmans_ainsdale: {
@@ -321,6 +341,13 @@ var KNOWN_FINDINGS = {
         "the last time you had yours checked?\") - the specific line, not " +
         "named in this entry before. Confirmed live 2026-10-20 (item 5.1, " +
         "full-estate sweep).",
+      "The Post A Pharmacy First page's own \"Contact Us\" address block " +
+        "prints the branch email in lowercase, \"riddings@rbhealth.co.uk\" " +
+        "- branches.json holds \"Riddings@rbhealth.co.uk\". The site-wide " +
+        "footer on the SAME page correctly reads \"Riddings@rbhealth.co.uk\", " +
+        "so the two blocks disagree with each other, the same address-" +
+        "block-only shape as Smartts and SK Chemists. Confirmed live " +
+        "2026-12-02 (item 5.3, Q8 quality pass).",
     ],
   },
   smartts_bootle: {
@@ -343,6 +370,20 @@ var KNOWN_FINDINGS = {
         "pass found on McCanns. Not read by any earlier pass, which had " +
         "never opened this branch's Contact Us page specifically. " +
         "Confirmed live 2026-11-19 (item 5.1, twenty-eighth pass).",
+      "A FIFTH, previously unread location: the page's own \"Address\" " +
+        "furniture block (separate from both the contact card above the " +
+        "fold and the site-wide footer) prints the branch email in " +
+        "lowercase, \"smartts@rbhealth.co.uk\", while the site-wide footer " +
+        "on the SAME page correctly reads \"Smartts@rbhealth.co.uk\" " +
+        "(matching branches.json) - the two blocks disagree with each " +
+        "other on one page, not only against the data. This resolves the " +
+        "2026-12-01 pass's own FINDING 5, which could not reproduce the " +
+        "2026-11-22 pass's lowercase sighting on a single curl read and " +
+        "left it \"noted, not asserted resolved\" - both blocks were read " +
+        "together in one live browser render this time (Claude in Chrome, " +
+        "not curl), which is what shows the disagreement; a read that " +
+        "only captures one block will miss it. Confirmed live 2026-12-02 " +
+        "(item 5.3, Q8 quality pass).",
     ],
   },
   colemanleigh_liverpool: {
@@ -383,6 +424,19 @@ var KNOWN_FINDINGS = {
         "banner is next repasted. Not previously logged on this checklist " +
         "or anywhere else in the audit. Confirmed live 2026-12-01 (item " +
         "5.3, Q8 quality pass).",
+      "A FIFTH location, found the next day: the page's own \"Address\" " +
+        "furniture block prints the branch email in lowercase, " +
+        "\"colemans@rbhealth.co.uk\", and the site-wide footer on the " +
+        "SAME page repeats the same lowercase form - branches.json holds " +
+        "\"Colemans@rbhealth.co.uk\" (capital C), so both blocks disagree " +
+        "with the data here, not just one of them (contrast Smartts, " +
+        "where only the address block is wrong and the footer is " +
+        "correct). The same furniture block also prints the phone " +
+        "unspaced, \"T: 0151 5253522\", while the \"Phone:\" line in the " +
+        "contact card higher on the same page correctly reads " +
+        "\"0151 525 3522\" (spaced, matching branches.json) - a second " +
+        "same-page disagreement next to the first. Confirmed live " +
+        "2026-12-02 (item 5.3, Q8 quality pass).",
     ],
   },
   gordonshorts_crosby: {
@@ -406,6 +460,16 @@ var KNOWN_FINDINGS = {
         "Smartts Chemist, confirming it is a shared template element " +
         "rather than a one-off. Not read by any earlier pass. Confirmed " +
         "live 2026-11-19 (item 5.1, twenty-eighth pass).",
+      "A FOURTH location: the page's own \"Address\" furniture block " +
+        "prints the branch email in lowercase, \"shorts@rbhealth.co.uk\", " +
+        "and the site-wide footer on the SAME page repeats the same " +
+        "lowercase form - branches.json holds \"Shorts@rbhealth.co.uk\" " +
+        "(capital S), so both blocks disagree with the data here, the " +
+        "same both-wrong shape as Coleman and Leighs rather than the " +
+        "address-only shape seen at Smartts, Riddings and SK. The phone " +
+        "in the same block is correctly spaced (\"T: 0151 924 3449\"), so " +
+        "this branch's furniture fault is the email only. Confirmed live " +
+        "2026-12-02 (item 5.3, Q8 quality pass).",
     ],
   },
   tiffenbergs_longmoor: {
@@ -429,6 +493,18 @@ var KNOWN_FINDINGS = {
         "Short, and the twenty-ninth pass also found on Coleman and " +
         "Leighs. Not read by any earlier pass. Confirmed live 2026-11-19 " +
         "(item 5.1, twenty-ninth pass).",
+      "A FOURTH location, and the worst of this item's eleven branches " +
+        "on this fault: the page's own \"Address\" furniture block " +
+        "prints the branch email as \"tiffenbergs@rbhealth.co.uk\", and " +
+        "the site-wide footer on the SAME page repeats it - wrong in TWO " +
+        "ways against branches.json's \"Tiffenberg@rbhealth.co.uk\", not " +
+        "only the lowercase first letter seen elsewhere but an added " +
+        "trailing \"s\" that is not in the data at all (the trading name " +
+        "is plural, \"Tiffenbergs Chemist\", but the mailbox local part " +
+        "is singular, \"Tiffenberg\"). The phone in the same block is " +
+        "correctly spaced (\"T: 0151 525 3462\"), so the fault here is " +
+        "the email only, confirmed in both of the branch's own furniture " +
+        "blocks. Confirmed live 2026-12-02 (item 5.3, Q8 quality pass).",
     ],
   },
 };
@@ -541,19 +617,41 @@ md.push(
     " trading branches"
 );
 md.push("");
+var unread = trading.filter(function (b) {
+  return !KNOWN_FINDINGS[b.id];
+});
+if (unread.length === 0) {
+  md.push(
+    "Every trading branch has now had at least one live furniture fault " +
+      "confirmed and logged above - there is no branch left in the " +
+      "\"not yet read\" state this file otherwise warns about."
+  );
+} else {
+  md.push(
+    "Not yet read for this fault family (separate, already-tracked " +
+      "findings may exist for some of these on other subjects, such as " +
+      "stale trading-name pastes on generated pages, which is a different " +
+      "class of fault to the hand-typed furniture this checklist covers): " +
+      unread
+        .map(function (b) {
+          return b.branchName + " (`" + b.id + "`)";
+        })
+        .join(", ") +
+      "."
+  );
+}
+md.push("");
 md.push(
-  "Grouped by shared website, that is 7 distinct sites with a confirmed " +
-    "fault (cherrylanepharmacy.co.uk, fishlockpharmacy.co.uk, " +
-    "mccannspharmacy.co.uk, skchemist.co.uk, hirshmanspharmacy.co.uk, " +
-    "scorah-chemists.co.uk, and the Riddings Timperley site) against an " +
-    "estate of around 14 distinct sites (several branches share a domain). " +
-    "The remaining sites - Clear Chemist Aintree, Smartts Chemist Bootle, " +
-    "Coleman and Leighs Pharmacy Walton, Gordon Short Chemist Crosby and " +
-    "Tiffenbergs Chemist Longmoor - have not yet had their contact block " +
-    "and footer read specifically for this fault family (separate, already-" +
-    "tracked findings exist for some of them on other subjects, such as " +
-    "stale trading-name pastes on generated pages, which is a different " +
-    "class of fault to the hand-typed furniture this checklist covers)."
+  "This list and the count above are both derived from KNOWN_FINDINGS at " +
+    "generation time, not hand-maintained - a branch moves out of \"not " +
+    "yet read\" the moment a finding is added for it and this generator " +
+    "is re-run, with nothing else to update. An earlier version of this " +
+    "paragraph named specific sites by hand and went stale within days as " +
+    "findings were added for them without the sentence being revisited " +
+    "(found and fixed on the item 5.3 quality pass, 2026-12-02 - the " +
+    "same \"a list of names is not a rule\" shape this repo's other " +
+    "checkers have hit repeatedly, this time in a generator's own prose " +
+    "rather than in a checker's logic)."
 );
 md.push("");
 md.push(

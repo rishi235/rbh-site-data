@@ -51837,6 +51837,98 @@ audits/item-5.1-seo-lengths-rule2-injection-2026-12-01-thirtyfifth.txt.
       and Block B together in one pass; the Smartts Bootle hours/email
       mismatch and Q99's own fix decision remain open and need a Weebly
       session. Done 2026-12-01.
+      QUALITY PASS 2026-12-02 (Cowork scheduled run, audit-backlog-worker,
+      Sonnet 5; stalest completed item in the rotation pool, tied at
+      last-touch 2026-12-01 with every other eligible item - independently
+      re-derived with a full date/mention scan over every "[x]" item's own
+      block rather than trusted from the prior pass's own forward note -
+      tie-broken by lowest "quality pass" mention count in this item's own
+      block, 14, against 29 for 6.3 and 30 for 4.4 (the next two lowest).
+      BASELINE: branches.json
+      sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      (matching the standing anchor); full 36-checker non-network suite
+      35/35 exit 0 before any edit (one fewer than 36 because
+      check-live-hours.js is excluded alongside check-cdn-pins.js, both
+      network-dependent); check-cdn-pins.js separately clean, 2 WARN/6
+      KNOWN, unchanged. FRESH ANGLE: the 2026-12-01 pass had just re-read
+      all eleven Post A target pages' Block A and Block B together for the
+      first time, using curl because Chrome was not connected that run.
+      Chrome WAS connected this run (used first for the scheduled answer
+      pickup against the portal), so this pass re-read all eleven with a
+      real browser render instead, specifically to see whether a page's
+      two live furniture blocks could disagree with EACH OTHER in a way a
+      single curl read would miss - the exact gap the 2026-12-01 pass's own
+      FINDING 5 left open ("not reproduced on today's single read...not
+      asserted resolved").
+      FINDING, confirmed on EIGHT of the eleven branches: each branch's
+      "Contact Us"/"Address" furniture card (a different block from both
+      the page's top contact card and the site-wide footer) prints the
+      branch's rbhealth.co.uk email in all-lowercase, regardless of how
+      branches.json capitalises it. On five of the eight (Smartts, Riddings,
+      SK Chemists, McCanns Aigburth, McCanns Sandringham) only this one
+      block is wrong and the site-wide footer on the same page correctly
+      matches branches.json's capitalisation - the exact disagreement
+      FINDING 5 was looking for, now reproduced because both blocks were
+      read in one pass. On two of the eight (Coleman and Leighs, Gordon
+      Short) BOTH the address card and the footer are wrong, agreeing with
+      each other but not with the data. Tiffenbergs is wrong in a second,
+      separate way on top of the case fault: both its blocks read
+      "tiffenbergs@rbhealth.co.uk", an extra trailing "s" that is not in
+      branches.json's "Tiffenberg@rbhealth.co.uk" at all, not only a case
+      difference. Coleman and Leighs also carries an unspaced phone, "T:
+      0151 5253522", in the same furniture card, while the "Phone:" line in
+      the contact card above it on the same page is correctly spaced - a
+      second same-page disagreement next to the first. The other three of
+      the eleven (both Scorah branches, Hirshmans) use their NHS mailbox
+      (pharmacy.<odsCode>@nhs.net) in this furniture position instead of
+      the general rbhealth.co.uk address, and the NHS mailbox is lowercase
+      by its own spec, so no fault exists there - checked, not skipped.
+      ACTION TAKEN: added one new dated bullet to each of the eight
+      affected branches' entries in tools/build-weebly-furniture-
+      checklist.js's KNOWN_FINDINGS (smartts_bootle, riddings_timperley,
+      skchemists_bootle, mccanns_aigburth, mccanns_sandringham,
+      colemanleigh_liverpool, gordonshorts_crosby, tiffenbergs_longmoor),
+      and regenerated WEEBLY_FURNITURE_CHECKLIST.md.
+      SECOND, SEPARATE IN-REPO DEFECT FOUND AND FIXED while editing the
+      same file: buildMarkdown()'s closing summary carried a hand-written
+      paragraph naming "7 distinct sites with a confirmed fault" and
+      listing five specific branches (including Smartts, Coleman and
+      Leighs, Gordon Short and Tiffenbergs) as "have not yet had their
+      contact block and footer read" - false for all four, since each
+      already carried KNOWN_FINDINGS entries added across the 2026-11-19,
+      2026-11-22 and 2026-12-01 passes, and the sentence was never revisited
+      when those entries landed. Actual state checked by reading
+      KNOWN_FINDINGS and branches.json directly: 14 of 15 trading branches
+      now carry a finding, only Clear Chemist Aintree does not. Replaced the
+      hand-written sentence with one computed from KNOWN_FINDINGS and the
+      trading branch list at generation time (lists unread branches by
+      filtering, not by name), so the next finding added anywhere in this
+      file keeps the summary honest without a second edit - the same
+      "a list of names is not a rule" shape this repo's CLAUDE.md has
+      logged repeatedly in checkers, found here for the first time in a
+      generator's own prose.
+      VERIFICATION: node -c on the edited generator before running it;
+      tools/check-weebly-furniture-freshness.js run clean (336 of 336 lines
+      match a fresh regeneration); full 35-checker non-network suite
+      re-run after the edit, 35/35 exit 0; check-cdn-pins.js re-run,
+      unchanged (2 WARN/6 KNOWN); branches.json untouched throughout,
+      sha256 unchanged end to end; git status shows only
+      tools/build-weebly-furniture-checklist.js and
+      WEEBLY_FURNITURE_CHECKLIST.md as intended changes, plus the standing
+      untracked debris already logged by prior passes (audits/*.json
+      live-hours snapshots, the .goldenbak file, etc.) - none of it
+      touched this run. The repo's own documented .git/index.lock
+      unlink/EPERM quirk (Q142/Q146) recurred on a `git status` call mid-
+      verification; git continued to function normally despite the stale
+      lock file, consistent with every prior pass that has hit this, so it
+      was left in place rather than fought.
+      Remaining open sub-states for this item, all live-only and already
+      tracked elsewhere, unchanged by this pass: Smartts Bootle's hours/
+      email mismatch (standing), Q99's own fix decision, and the Coleman
+      and Leighs flu-banner live-paste-lag (2026-12-01). NO NEW QUESTION
+      RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149, Q151-Q157),
+      none specific to this item. Full detail in
+      audits/item-5.3-quality-pass-2026-12-02.txt.
 - [x] 5.4 Q9 add a signpost paragraph and a button to the new
       Pharmacy First page at the top of the old Cherry Lane Pharmacy First
       page, keeping the existing video and booking widget underneath.

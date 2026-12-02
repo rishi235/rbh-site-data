@@ -1,0 +1,208 @@
+Item 5.3 quality pass - 2026-12-02 (Cowork scheduled run, audit-backlog-worker, Sonnet 5)
+==========================================================================================
+
+SELECTION
+---------
+AGENT_WORKLIST.md has only 3 unchecked lines (5.8/Q16, 6.4/Q60, 6.5/Q60), all
+[BLOCKED]. Quality-pass fallback applied per the SKILL.md's own rule 5.
+
+Independently parsed every top-level "- [x] N.N" item's own block (a Python
+script over the whole 4MB file: item number, state, max plausible ISO date
+mentioned in the block, count of "quality pass" mentions). Excluded the
+standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8), the three
+permanently-blocked unchecked items, and the eight items already touched by
+today's seven earlier pickups (3.2, 3.4, 3.5, 3.13, 5.4, 6.1, 6.6, 5.5).
+
+Every remaining eligible item tied on last-touch date 2026-12-01. Tie-broken
+by lowest "quality pass" mention count in the item's own block: 5.3 at 14,
+against 29 for item 6.3 (the next lowest), 30 for 4.4, 32 for 4.2, and higher
+still for the rest. Picked 5.3.
+
+BASELINE
+--------
+branches.json sha256:
+  a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(matches the standing anchor, confirmed before any edit)
+
+Full 37 tools/check-*.js scripts, excluding check-cdn-pins.js and
+check-live-hours.js (both network-dependent, run separately): 35/35 exit 0.
+
+check-cdn-pins.js run separately: clean, 2 WARN (the branches.json @main
+runtime-fetch hop, Q45), 6 KNOWN (modules/switch/weebly.html and
+modules/emar/weebly's @main pins, Q45), all pre-existing and unchanged.
+
+ANSWER PICKUP (this run's step 3, logged here for completeness - not part of
+item 5.3's own substance)
+-------------------------
+QUESTIONS.json: 157 total, 8 open (Q149, Q151, Q152, Q153, Q154, Q155, Q156,
+Q157) before this pass. Claude in Chrome connected this run; navigated
+read-only to https://data.rbhealth.co.uk/api/feedback and read the page text
+(one tab, nothing clicked or typed, closed after use). Newest entries top out
+at Q52 (2026-09-01); none answer any of the 8 currently open questions. No
+answers applied. QUESTIONS.json unchanged by this pass: still 157 total, 8
+open.
+
+FRESH ANGLE FOR THIS PASS
+--------------------------
+The 2026-12-01 pass (the previous quality pass on this item) re-read all
+eleven of this item's Post A Pharmacy First target pages for the first time
+in one single pass, checking each page's generated JSON-LD ("Block A") and
+its second, Weebly-injected site-wide JSON-LD ("Block B"). Chrome was not
+connected that run, so it used curl (the repo's established read-only GET
+convention, same User-Agent as tools/check-live-hours.js). Its own FINDING 5
+recorded that the 2026-11-22 pass's lowercase "smartts@rbhealth.co.uk"
+contact-card sighting "was not reproduced on today's single read (only the
+correct capitalised form found once); noted, not asserted resolved."
+
+Chrome WAS connected this run (used first for the scheduled task's own
+answer-pickup step), so this pass re-read all eleven pages with a real
+browser render (Claude in Chrome, get_page_text) instead of curl, precisely
+to test whether two separate live furniture blocks on the SAME page could be
+disagreeing with each other - something a single curl fetch returning the
+same static HTML should in principle also show, but which the 2026-12-01
+pass's own account suggests it did not catch on a single read. This pass
+read the full page text in one call per branch, so both blocks were visible
+together.
+
+FINDING
+-------
+Every one of this item's eleven Post A target pages carries THREE separate
+furniture elements that can each independently state the branch's email
+and/or phone: (1) the page's own contact card near the top ("Phone: ..."),
+(2) a second "Contact Us"/"Address" card lower on the page (sometimes headed
+"Contact Us" again, sometimes just "Address"), and (3) the site-wide footer
+strip. This pass checked (2) and (3) against branches.json on all eleven;
+(1) was already covered by earlier passes and read clean again in this pass
+without incident.
+
+Eight of the eleven branches use an rbhealth.co.uk address in block (2), and
+on all eight that address is printed in ALL-LOWERCASE regardless of how
+branches.json capitalises it:
+
+  smartts_bootle          live "smartts@rbhealth.co.uk"   data "Smartts@..."
+  riddings_timperley      live "riddings@rbhealth.co.uk"  data "Riddings@..."
+  skchemists_bootle       live "sk@rbhealth.co.uk"        data "SK@..."
+  mccanns_aigburth        live "aigburth@rbhealth.co.uk"  data "Aigburth@..."
+  mccanns_sandringham     live "sandringham@rbhealth.co.uk" data "Sandringham@..."
+  colemanleigh_liverpool  live "colemans@rbhealth.co.uk"   data "Colemans@..."
+  gordonshorts_crosby     live "shorts@rbhealth.co.uk"     data "Shorts@..."
+  tiffenbergs_longmoor    live "tiffenbergs@rbhealth.co.uk" data "Tiffenberg@..."
+                          (also an extra trailing "s" not in the data at all)
+
+Block (3), the site-wide footer, was also read on all eight. On five of them
+(Smartts, Riddings, SK Chemists, both McCanns branches, where the footer
+carries an email at all - McCanns's footer carries none) the footer's own
+capitalisation is CORRECT and matches branches.json exactly. On two of them
+(Coleman and Leighs, Gordon Short) the footer repeats the SAME lowercase form
+as block (2), so both blocks agree with each other but not with the data.
+Tiffenbergs' footer repeats the same wrong local part ("tiffenbergs") as its
+block (2).
+
+So on five of the eight (Smartts, Riddings, SK, both McCanns), block (2) and
+the footer DISAGREE with each other on the same page - the exact shape the
+2026-12-01 pass's FINDING 5 was looking for and could not reproduce on a
+single read. Reading both blocks together in one pass, as this pass did, is
+what surfaces it; a read that only captures one block (or is truncated
+before reaching the second) will not.
+
+Coleman and Leighs additionally carries an unspaced phone in block (2), "T:
+0151 5253522", while the "Phone:" line in the top contact card on the SAME
+page correctly reads "0151 525 3522" (spaced, matching branches.json) - a
+second, independent same-page disagreement, this time on the phone rather
+than the email.
+
+The remaining three of the eleven (Scorah Bramhall, Scorah Hazel Grove,
+Hirshmans Ainsdale) use their NHS mailbox (pharmacy.<odsCode>@nhs.net) in
+block (2) instead of a general rbhealth.co.uk address. The NHS mailbox is
+lowercase by its own format (CLAUDE.md: "pharmacy.<odsCode>@nhs.net"), so no
+case fault exists there. All three were checked and read correctly against
+branches.json's nhsEmail field, not skipped.
+
+ACTION TAKEN
+------------
+This furniture is hand-pasted Weebly chrome that no generator in this repo
+owns or can correct directly - the same standing limitation that is the
+entire premise of tools/build-weebly-furniture-checklist.js (Q39). Added one
+new, dated bullet to each of the eight affected branches' existing
+KNOWN_FINDINGS entries in that generator:
+
+  smartts_bootle, riddings_timperley, skchemists_bootle, mccanns_aigburth,
+  mccanns_sandringham, colemanleigh_liverpool, gordonshorts_crosby,
+  tiffenbergs_longmoor
+
+Regenerated WEEBLY_FURNITURE_CHECKLIST.md (node
+tools/build-weebly-furniture-checklist.js) so the per-site correction
+checklist for the next supervised Weebly session carries these eight new
+findings.
+
+SECOND, SEPARATE IN-REPO DEFECT FOUND AND FIXED
+------------------------------------------------
+While editing KNOWN_FINDINGS, read the rest of the same generator's
+buildMarkdown() function and found its closing summary paragraph was a
+hand-written sentence: "Grouped by shared website, that is 7 distinct sites
+with a confirmed fault (...) against an estate of around 14 distinct sites
+... The remaining sites - Clear Chemist Aintree, Smartts Chemist Bootle,
+Coleman and Leighs Pharmacy Walton, Gordon Short Chemist Crosby and
+Tiffenbergs Chemist Longmoor - have not yet had their contact block and
+footer read specifically for this fault family."
+
+This was false for four of the five named branches even before this pass's
+own edits: Smartts, Coleman and Leighs, Gordon Short and Tiffenbergs had each
+already gained a KNOWN_FINDINGS entry across the 2026-11-19, 2026-11-22 and
+2026-12-01 passes, but the sentence was never revisited when those entries
+were added. Checked the actual state directly (node -e against branches.json
+and the generator's own KNOWN_FINDINGS export): 14 of 15 trading branches now
+carry at least one finding; only Clear Chemist Aintree does not.
+
+Replaced the hand-written sentence with one computed from KNOWN_FINDINGS and
+the trading branch list at generation time: it filters for branches with no
+KNOWN_FINDINGS entry and names only those, or states plainly that every
+branch now has a finding if the filtered list is empty. This is the same
+"a list of names is not a rule, it is a snapshot of what somebody could
+remember on the day they wrote it" shape CLAUDE.md's "The fourth SEO field"
+and "The copy that reaches the public without being generated" sections have
+already named repeatedly for checkers in this repo - found here for the
+first time in a generator's own prose rather than in a checker's pass/fail
+logic. The fix means the next finding added anywhere in this file keeps the
+summary honest automatically, with no second edit required.
+
+VERIFICATION
+------------
+- node -c tools/build-weebly-furniture-checklist.js: syntax OK, run before
+  regenerating.
+- node tools/build-weebly-furniture-checklist.js: "15 branches, 14 with
+  confirmed findings" (was 15 branches, 14 with confirmed findings before
+  too - the count did not change, only the per-branch content and the
+  summary prose).
+- tools/check-weebly-furniture-freshness.js: clean, 336 of 336 lines in the
+  checked-in WEEBLY_FURNITURE_CHECKLIST.md match a fresh regeneration.
+- Full 35-checker non-network suite re-run after the edit: 35/35 exit 0.
+- check-cdn-pins.js re-run: unchanged, clean, 2 WARN/6 KNOWN.
+- branches.json sha256 unchanged end to end (not touched this pass).
+- git status --short shows only tools/build-weebly-furniture-checklist.js
+  and WEEBLY_FURNITURE_CHECKLIST.md as this pass's changes, alongside the
+  standing untracked debris already logged by prior passes (audits/*.json
+  live-hours snapshots from past runs, the pharmacy-first-mccanns-
+  sandringham.html.goldenbak file, a stray "Weight Loss Sales Plan One
+  Page.md", etc.) - none of it touched or committed by this pass.
+- The repo's documented .git/index.lock unlink/EPERM quirk (Q142/Q146)
+  recurred on a `git status` call during verification (a new index.lock was
+  created and could not be unlinked afterward by this bash mount). git
+  continued to operate normally despite the stale file, consistent with
+  every prior pass that has hit this; left in place rather than fought.
+
+NOT ATTEMPTED / STILL OPEN
+---------------------------
+- Smartts Bootle's standing hours/email mismatch (no lunch closure shown
+  live; address-card email lowercase, now folded into this pass's own
+  finding above rather than a separate unresolved question) - live-only,
+  needs the Weebly session, unchanged.
+- Q99's own fix decision for Coleman and Leighs' Block B stale trading name
+  - unchanged, not this item's question to resolve.
+- The Coleman and Leighs flu-banner live-paste-lag found 2026-12-01 -
+  reconfirmed still live on today's read, unchanged, no new action.
+- PF_TARGET_HOLD's own exception branch (proven by injection 2026-11-30) -
+  no further gap named for it from this pass.
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149,
+Q151, Q152, Q153, Q154, Q155, Q156, Q157), none specific to this item.
