@@ -1,0 +1,88 @@
+Item 4.11 (SK Chemists Bootle pack) - thirty-fourth quality pass, 2026-12-02
+Cowork scheduled run, sandbox bash tool throughout, Claude in Chrome for the
+read-only answer-pickup fetch only.
+
+SELECTION
+Worklist 47/50 checked; the 3 unchecked are all [BLOCKED] (5.8/Q16, 6.4/Q60,
+6.5/Q60) - quality-pass fallback per the brief's step 5. Excluded the 3
+blocked items, the 7 standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7,
+6.7, 6.8), and the 29 items already touched by today's earlier pickups
+(verified against today's git log, 2026-12-02 00:00 to time of this run).
+Remaining pool of 11: 1.2, 2.1, 2.3, 3.1, 3.7, 4.9, 4.11, 4.14, 4.15, 5.1, 5.2.
+Ranked by AGENT_LOG.md mention count (grep -aoiE "item 4\.11([^0-9]|$)" style,
+per item): 4.11 lowest at 56 mentions, clear of the next-lowest (5.2 at 58).
+
+FRESH ANGLE
+The 2026-12-01 (thirty-third) pass against this item named the checkers never
+tested against SK Chemists Bootle specifically: check-address-region.js,
+check-contraception-copy.js, check-editor-snapshot.js,
+check-fragment-targets.js, check-opening-hours.js,
+check-pharmacy-first-safety-net.js, check-pharmacy-first-symptoms.js,
+check-seo-keywords.js, check-seo-lengths.js, check-seo-sheets.js,
+check-service-links.js, check-switch-copy.js, check-travel-clinic-copy.js,
+check-weight-loss-copy.js, check-widget-diaries.js. Picked
+check-opening-hours.js: it reads real operational data (branches.json's
+openingHours block) rather than static copy, and this branch's single
+Monday-Friday 9am-6pm session (no lunch split) made it a clean rule-10
+(JSON-LD opening hours) candidate.
+
+BASELINE
+sha256(branches.json) = a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684
+fac12360b9, matching every prior pass's anchor.
+sha256(gbp-packs/sk-chemists-bootle.md) = 637aed98bee4c1826ded6263ae60ad209627
+42a35dc1b735ac2144e8a6f222da, matching every prior pass's anchor.
+Full 34-checker non-network suite (37 minus check-live-hours.js,
+check-weebly-furniture-freshness.js and check-cdn-pins.js) run individually
+against the tracked repo first: 34/34 exit 0.
+check-opening-hours.js run directly: clean. 6 landing pages checked against
+16 trading branches; rule 7 swept 88 clock times; rule 8 swept 177
+no-hours-card files; rule 10 checked 171 pages' JSON-LD opening hours against
+branches.json. SK Chemists Bootle carries no landing page (not one of the 6
+branches build-branch-landing-pages.js covers), so only rules 8 and 10 touch
+it; both were clean.
+
+INJECTION (disposable scratch copy, `git archive HEAD` into /tmp, tracked
+checkout never opened for writing)
+Confirmed scratch branches.json sha256-identical to the tracked copy before
+editing. Changed skchemists_bootle.openingHours.specification[0].closes from
+"18:00" to "19:00" (the one weekday session this branch has). Ran the
+scratch copy's own tools/check-opening-hours.js (so __dirname/ROOT resolved
+inside the scratch tree, not the tracked repo).
+
+RESULT: CAUGHT, first attempt, exit 1, 36 failures. Every one of the 12
+generated pages carrying this branch's booking widget
+(contraception, earache, impetigo, insect bite, pharmacy-first, shingles,
+sinusitis, sore throat, travel clinic, UTI, weight loss, switch) was flagged
+individually: "JSON-LD opening hours do not match branches.json for
+skchemists_bootle", quoting the page's five weekday closing times (18:00,
+unchanged - pages are static HTML) against the tampered data (19:00). No
+other branch's pages were flagged (they were untouched in the scratch copy -
+an implicit negative control).
+
+RESTORE: closes reverted to "18:00" in the scratch copy; check-opening-hours.js
+re-run clean against it. Scratch tree discarded (`rm -rf`, plain /tmp, no
+unlink restriction there). Tracked repo's branches.json and
+gbp-packs/sk-chemists-bootle.md reconfirmed sha256-unchanged (identical to the
+BASELINE values above). Full 34-checker suite re-run on the tracked repo
+after restore: 34/34 exit 0, no regression. git status --porcelain on
+branches.json/modules/tools/core/compliance/gbp-packs showed no change -
+only the standing pre-existing untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris, not touched by this run.
+
+LIVE HALF: not attempted. This run's one Chrome tab was reserved for the
+step 3 answer-pickup fetch only (closed immediately after); no live refetch
+of skchemist.co.uk was done this pass.
+
+NO IN-REPO DEFECT FOUND. check-opening-hours.js is now proven by direct
+injection against this specific branch (rule 10, JSON-LD path). Remaining
+untested against item 4.11: check-address-region.js,
+check-contraception-copy.js, check-editor-snapshot.js,
+check-fragment-targets.js, check-pharmacy-first-safety-net.js,
+check-pharmacy-first-symptoms.js, check-seo-keywords.js, check-seo-lengths.js,
+check-seo-sheets.js, check-service-links.js, check-switch-copy.js,
+check-travel-clinic-copy.js, check-weight-loss-copy.js,
+check-widget-diaries.js.
+
+No new question raised. No generator, page, pack, checker or branches.json
+content changed.

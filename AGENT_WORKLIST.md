@@ -39527,6 +39527,38 @@ directly rather than re-deriving the same facts by hand.
       checker or branches.json content changed. Evidence:
       audits/sk-chemists-bootle-item-4.11-quality-pass-2026-12-01-
       thirtythird.txt. Done 2026-12-01
+      Thirty-fourth quality pass, 2026-12-02 (Cowork scheduled run,
+      sandbox bash throughout, Chrome for the read-only answer-pickup
+      fetch only). BASELINE unchanged: sha256(branches.json) =
+      a547c26f...2360b9, sha256(gbp-packs/sk-chemists-bootle.md) =
+      637aed98...22da, both matching every prior pass's anchor; full
+      34-checker non-network suite 34/34 exit 0 before any work. FRESH
+      ANGLE: tools/check-opening-hours.js, named in the 33rd pass's own
+      list of checkers never tested against this branch. Proved by
+      direct injection on a disposable `git archive HEAD` scratch copy
+      under /tmp (tracked repo never opened for writing). INJECTION:
+      skchemists_bootle's one weekday closing time changed from 18:00
+      to 19:00 - CAUGHT cleanly, first attempt, exit 1, 36 failures,
+      naming all 12 of this branch's generated pages individually and
+      quoting the mismatch on each. RESTORE: value written back in the
+      scratch copy, checker re-run clean; scratch tree discarded;
+      tracked repo's branches.json and the pack reconfirmed
+      sha256-unchanged throughout; full 34-checker suite re-run clean
+      after restore, no regression; git status clean bar the standing
+      McCanns Sandringham .goldenbak debris. LIVE HALF: not attempted -
+      this run's one Chrome tab was reserved for the step 3 answer-pickup
+      fetch only. NO IN-REPO DEFECT FOUND; check-opening-hours.js is now
+      proven by direct injection against this branch specifically.
+      Remaining untested against this branch: check-address-region.js,
+      check-contraception-copy.js, check-editor-snapshot.js,
+      check-fragment-targets.js, check-pharmacy-first-safety-net.js,
+      check-pharmacy-first-symptoms.js, check-seo-keywords.js, check-seo-
+      lengths.js, check-seo-sheets.js, check-service-links.js, check-
+      switch-copy.js, check-travel-clinic-copy.js, check-weight-loss-
+      copy.js, check-widget-diaries.js. No new question raised; no
+      generator, page, pack, checker or branches.json content changed.
+      Evidence: audits/item-4.11-sk-chemists-bootle-opening-hours-
+      injection-2026-12-02.txt. Done 2026-12-02
 - [x] 4.12 Coleman and Leighs Pharmacy Walton pack. Done 2026-08-04.
       Confirmed trading name used throughout; paste note to correct the
       live GBP name and any old spellings. Quality pass 2026-08-10: the
