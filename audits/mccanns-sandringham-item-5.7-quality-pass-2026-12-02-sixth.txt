@@ -1,0 +1,82 @@
+Item 5.7 (Q15, McCanns Chemist Sandringham seoTown move) - quality pass 2026-12-02 (sixth pass, out-of-rotation pick)
+
+CONTEXT
+The 36-item main rotation pool was fully exhausted for today: a direct
+date-scan of all 50 top-level AGENT_WORKLIST.md item blocks (Python regex
+over each block's own text, taking the max YYYY-MM-DD not exceeding today)
+showed every item outside the standing one-off set (1.1, 1.4, 2.2, 5.6, 5.7,
+6.7, 6.8) and outside the three permanently [BLOCKED] lines (5.8, 6.4, 6.5)
+already carried today's date. Per the established two-tier method recorded
+inside item 1.4's own 2026-09-17 correction note, when the main pool is
+empty for the day the pick falls to the one-off pool itself, using the same
+oldest-last-verified rule. One-off last-verified dates:
+  1.1  2026-11-26
+  1.4  2026-11-27
+  2.2  2026-11-29
+  5.6  2026-12-02
+  5.7  2026-08-30   <- oldest by a wide margin
+  6.7  2026-11-27
+  6.8  2026-12-02
+5.7 picked.
+
+REPO HALF
+- branches.json sha256: A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9
+  (matches the standing anchor used across today's other passes), lastUpdated 2026-11-27.
+- mccanns_sandringham record: seoTown "St Michael's", townSlug "sandringham"
+  (held on purpose per Q15), serviceAreaList ["St Michael's","Lark Lane","Dingle"].
+- 35 non-network tools/check-*.js checkers run individually via PowerShell on
+  the Windows host (C:\Dev\rbh-site-data): 35/35 exit 0.
+- check-cdn-pins.js run separately: clean, 2 WARN + 6 KNOWN, same standing
+  set as every other pass today (Q45 switch-paste-template ref, core asset
+  visibility notes, the two @main runtime-fetch warnings).
+- All six tools/build-*.js generators re-run: `git status --porcelain` on
+  modules/, branches.json, tools/, gbp-packs/, compliance/, core/ showed only
+  the pre-existing untracked modules/service/pages/pharmacy-first-mccanns-
+  sandringham.html.goldenbak debris both before and after regeneration -
+  byte-identical output confirmed.
+
+LIVE HALF (Claude in Chrome, read-only, one tab at a time, closed after use)
+Read in full:
+1. https://www.mccannspharmacy.co.uk/pharmacy-mccanns-sandringham.html
+   -> 404, unchanged (item 5.2/Q35's six-landing-page backlog, not this item).
+2. https://www.mccannspharmacy.co.uk/switch-prescriptions-mccanns-sandringham.html
+   -> 200. Title: "Switch Your Prescriptions - McCanns Chemist Sandringham -
+      MCCANNS PHARMACY". Hero: "Your local independent pharmacy in St
+      Michael's" / "Switch your prescriptions to McCanns Chemist in St
+      Michael's in under 30 seconds". Body: "McCanns Chemist is a local NHS
+      pharmacy in St Michael's." Trust bar: "Local St Michael's pharmacy
+      support, not a call centre". Step 2: "Our St Michael's team checks
+      your details". Qualified switch wording (Q49, answered 2026-09-01):
+      "We contact your GP where it is needed. We handle what we can. We
+      will tell you if anything else is needed." - present verbatim.
+3. https://www.mccannspharmacy.co.uk/pharmacy-first-mccanns-sandringham.html
+   -> 200. Title: "Pharmacy First at McCanns Chemist, Sandringham - MCCANNS
+      PHARMACY". Eyebrow: "Free NHS service at your local St Michael's
+      pharmacy". H1-equivalent: "Pharmacy First at McCanns Chemist in St
+      Michael's". "Seen privately by your local St Michael's team". "Local
+      St Michael's team / Real people, not a call centre".
+4. https://www.mccannspharmacy.co.uk/sitemap.xml
+   -> sitewide <lastmod>2026-11-17T13:18:32+00:00</lastmod> on every URL
+      checked, confirming the whole site was republished on that date.
+
+FINDING
+The repaste flagged OUTSTANDING in this item's own notes since 2026-08-10,
+and reconfirmed still outstanding on every quality pass since (2026-08-11,
+-12, -13, -14, -30), has happened. The live site has carried "St Michael's"
+throughout its owned pages since 2026-11-17, over two weeks before this
+pass - no run in that window closed the loop on 5.7's own note. The Weebly
+default " - MCCANNS PHARMACY" title suffix (recorded 2026-08-11 under Q45/
+cdn-pins territory) is still present on both pages read; unrelated to this
+item and unchanged.
+
+RESULT
+NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Item 5.7 is now resolved
+end to end - repo and live both - for the first time since it opened.
+QUESTIONS.json unchanged: 157 total, 8 open (Q149, Q151-Q157), none specific
+to this item.
+
+FILES CHANGED THIS PASS
+- AGENT_WORKLIST.md (item 5.7, new paragraph)
+- AGENT_LOG.md (run entry)
+- audits/mccanns-sandringham-item-5.7-quality-pass-2026-12-02-sixth.txt (new, this file)
+No generator, page, pack, checker or branches.json content changed.

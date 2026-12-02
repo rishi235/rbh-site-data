@@ -54495,6 +54495,41 @@ repaste.
       other candidates use. Per the same method, 4.2 (Cherry Lane GBP pack)
       is the one rotation candidate not touched on 2026-08-30 (last pass
       2026-08-29 22:35 BST) and should be the next run's quality-pass item.
+      Quality pass 2026-12-02 (sixth, out-of-rotation pick): the 36-item main
+      pool was fully exhausted for the day (every item 1.2-6.8 outside the
+      standing one-off set had already been quality-passed today per a direct
+      date-scan of all 50 AGENT_WORKLIST.md item blocks), so per the
+      established two-tier method the pick fell to the one-off pool itself;
+      5.7 was its oldest member by a wide margin (2026-08-30, next-oldest
+      6.7 at 2026-11-27). REPO HALF: branches.json unchanged (sha256
+      a547c26f...2360b9, lastUpdated 2026-11-27); mccanns_sandringham still
+      carries seoTown "St Michael's", townSlug held at "sandringham",
+      serviceAreaList leading St Michael's. All 35 non-network checkers run
+      individually, 35/35 exit 0; check-cdn-pins.js run separately, clean (2
+      WARN/6 KNOWN, same standing set); all six page generators re-run,
+      output byte-identical (git status showed only the pre-existing
+      untracked .goldenbak debris). LIVE HALF (Claude in Chrome, read-only,
+      one tab, closed after use) - THE OUTSTANDING REPASTE RECORDED SINCE
+      2026-08-10 AND RECONFIRMED STALE ON 2026-08-30 HAS NOW HAPPENED. Read
+      switch-prescriptions-mccanns-sandringham.html and
+      pharmacy-first-mccanns-sandringham.html in full: both now lead with
+      "St Michael's" throughout (title, hero, body copy, trust bar, step
+      copy), matching branches.json exactly; the switch page also carries
+      Q49's answered qualified wording verbatim ("We contact your GP where
+      it is needed. We handle what we can. We will tell you if anything else
+      is needed."). sitemap.xml shows a sitewide lastmod of
+      2026-11-17T13:18:32+00:00, which is when this evidently went live -
+      over two weeks before this pass, during which no run closed the loop
+      on 5.7's own OUTSTANDING note. The Weebly default " - MCCANNS PHARMACY"
+      title suffix (recorded 2026-08-11, Q45/cdn-pins territory, not this
+      item's subject) is still present, unrelated and unchanged. The branch
+      landing page (pharmacy-mccanns-sandringham.html) still 404s - that is
+      item 5.2/Q35's separate six-landing-page backlog, not part of 5.7's own
+      12 generated content/switch pages, so left unclaimed here. NO IN-REPO
+      DEFECT FOUND, NO NEW QUESTION RAISED. Item 5.7 is now fully resolved
+      end to end, repo and live both, for the first time since it was
+      opened. Evidence: audits/mccanns-sandringham-item-5.7-quality-pass-
+      2026-12-02-sixth.txt.
 - [ ] [BLOCKED] 5.8 Q16 weight loss advertising exposure: fix the five live
       weight loss pages and the estate-wide homepage claim. Rishi's answer to
       Q16 was an instruction to verify the finding against
