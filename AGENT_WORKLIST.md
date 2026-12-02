@@ -33671,6 +33671,61 @@ directly rather than re-deriving the same facts by hand.
       added, Q154 given a further addendum). No generator, page, pack,
       checker or branches.json content changed. Item 4.7 stays [x] (quality
       pass, not a state change). Done 2026-12-01.
+            Quality pass 2026-12-02 (eighteenth pickup today, Cowork Linux
+      sandbox bash tool throughout, Claude in Chrome for the read-only
+      answer-pickup fetch and this run's own brief live re-check): FRESH
+      ANGLE: tools/check-widget-diaries.js, never before run as an
+      individually-named injection target against this item's own
+      paragraphs, though it sits in the standing 36-checker suite prior
+      passes have cited only in aggregate. BASELINE: isolated /tmp scratch
+      copy via `git archive HEAD -o scratch.tar` then `tar -x`, tracked
+      repo never opened for writing during the test phase; branches.json
+      sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      confirmed identical, scratch vs tracked, before and after; check-
+      widget-diaries.js clean on the scratch baseline (79 ids, 73 distinct,
+      6 shared between sister sites, 0 cross-brand). McCanns is one of
+      three multi-site brands (with Scorahs and Fishlocks), so this
+      checker's cross-branch sharing rule can fire against it: weightLoss
+      and travelClinic must be the SAME Appointedd id between Aigburth and
+      Sandringham (shared brand diary), while bloodPressure, contraception
+      and pharmacyFirst must each be a DIFFERENT id between the two sites
+      (per-site diary). TEST 1 (per-site service wrongly shared): set
+      Sandringham's bloodPressure id equal to Aigburth's - CAUGHT, exit 1,
+      correctly named "shared brand diary at mccanns and per-site diary at
+      scorahs, fishlocks". TEST 2 (shared-brand service wrongly split): set
+      Sandringham's weightLoss id to a fabricated value distinct from
+      Aigburth's - CAUGHT, exit 1, correctly named the reverse way.
+      NEGATIVE CONTROL: an unrelated field change (Sandringham's email)
+      left the checker clean, confirming no cross-fire. All three
+      injections restored by byte copy and sha256-reconfirmed identical to
+      the original after each restore and again at the end. Full 36-checker
+      non-network suite (all tools/check-*.js except check-live-hours.js)
+      re-run on the scratch copy afterwards: 35/36 exit 0, check-cdn-
+      pins.js FAILed for the same documented, unrelated git-archive-has-
+      no-.git reason every prior pass using this method has recorded, not a
+      regression. Tracked repo reconfirmed untouched throughout (sha256
+      unchanged; git status --porcelain -- modules core branches.json tools
+      gbp-packs compliance showed only the one standing pre-existing
+      untracked .goldenbak debris file, before and after; full 36-checker
+      suite re-run directly on the tracked repo as a final check, 36/36
+      exit 0 including check-cdn-pins.js). Scratch directory and tarball
+      deleted after use. NO IN-REPO DEFECT FOUND - check-widget-diaries.js
+      already protects McCanns Sandringham's diary-sharing policy correctly
+      in both directions the rule can fire (per-site wrongly shared,
+      shared-brand wrongly split), now proven by direct injection for the
+      first time against this specific item. LIVE RE-CHECK (Claude in
+      Chrome, read-only, single tab, nothing clicked/typed/submitted,
+      closed after use): pharmacy-mccanns-sandringham.html still returns
+      404 on www.mccannspharmacy.co.uk - the same standing, already-logged,
+      already-answered (Q35, 2026-09-01) defect this item's own text
+      already records; re-confirmed, not new, and still outside this
+      worker's reach (needs a live Weebly paste session). No generator,
+      page, pack, checker or branches.json content changed. NO NEW QUESTION
+      RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149,
+      Q151-Q157); answer pickup checked the portal fresh this run and found
+      no new answers (still tops out at Q52, 2026-09-01). Item 4.7 stays
+      [x] (quality pass, not a state change). Done 2026-12-02.
 - [x] 4.8 Fishlocks Chemist Eccleston pack. Done 2026-08-04. Strictly
       Eccleston facts; profile website set to the new branch landing page.
       Quality pass 2026-08-10: no defect found in the pack. Verified fact by
