@@ -53522,6 +53522,33 @@ under item 4.10's own entry above.
       Q152, Q153, Q154). Rotation pool for the next run: the remaining 37
       2026-11-30-dated items minus 6.1 - the next run should independently
       re-derive rather than trust this note alone, per standing practice.
+      QUALITY PASS 2026-12-02 (Cowork scheduled run, seventh pass; item independently
+      re-derived via a Python date scan over every completed item's own block, excluding
+      the standing out-of-rotation set and item 3.2, already picked earlier today; 6.1 had
+      the fewest prior quality-pass mentions among the tied-oldest items, per the standing
+      Q152 tie-break convention). BASELINE: branches.json sha256
+      A547C26F66FC2E8E766C0A161F5382D71366E47BB27B4C27C03684FAC12360B9 unchanged; full
+      36-checker non-network suite 36/36 exit 0 (excl. check-live-hours.js), check-cdn-pins.js
+      included and clean. LIVE HALF: re-checked Clear's sitemap (Q151's subject) via Claude
+      in Chrome (sitemap.xml) plus direct HTTPS GET via PowerShell for both sub-sitemaps and
+      robots.txt, then an exact Set-based count in Node. sitemap-1-1.xml: 18,517/18,517, zero
+      duplicates. sitemap-1-2.xml: 9,119 total, 6,005 unique, 3,114 duplicates - the same
+      3,114 duplicate count as the sixth pass (2026-12-01), same 14 distinct duplicated URLs,
+      same 373x maximum repeat count, same 13-of-14 fixed-length-131-character truncation
+      signature - confirming this is the same live, unfixed Clear platform bug continuing to
+      accumulate volume (total entries up by 24) without changing in kind. Cross-file
+      duplication still clean (zero overlap between the two sub-sitemaps). robots.txt still
+      carries no Sitemap: directive, unchanged incidental note, outside this item's scope and
+      this repo's ownership. Full detail in
+      audits/sitemap-duplication-item-6.1-quality-pass-2026-12-02-seventh.txt. NO IN-REPO
+      DEFECT FOUND. NO NEW QUESTION RAISED; Q151 re-read in full, found to need no update -
+      only the exact counts moved (recorded in the audit file). QUESTIONS.json unchanged: 157
+      total, 8 open (Q149, Q151, Q152, Q153, Q154, Q155, Q156, Q157). GIT HOUSEKEEPING: this
+      run also found and pushed one commit (6362756, item 3.2's pass from the first run today)
+      left unpushed on the Cowork Linux sandbox mount - pushed via
+      mcp__Windows-MCP__PowerShell against the real ProDeskAi checkout, the established
+      Q155 workaround. Rotation pool for the next run: independently re-derive rather than
+      trust this note alone, per standing practice.
 - [x] 6.2 Broken internal links: "Page has links to broken page" is the Done 2026-08-11
       single most common top issue across nearly every branch site in Site
       Audit. Run a full estate-wide broken-internal-link sweep (Site Audit
