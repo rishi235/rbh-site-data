@@ -48177,6 +48177,42 @@ appended to the line. Do not move them; the status page reads them in place.
       audits/hirshmans-ainsdale-item-1.2-quality-pass-2026-12-01-thirtyfifth.txt.
       Item 1.2 stays `[x]` (quality pass, not a state change). Done
       2026-12-01 (thirty-fifth pass).
+      Thirty-sixth quality pass, 2026-12-02 (Cowork scheduled run). SELECTION
+      NOTE: worklist fully [x]/[BLOCKED] again (47 unblocked items, 3
+      blocked); of the candidates left after excluding the 7 standing
+      out-of-rotation items and the 38 items already touched by today's 48
+      earlier commits, only {1.2, 2.3} remained - mention-count tie-break
+      (1.2=55, 2.3=62) picked item 1.2. FRESH ANGLE: the repo half closed
+      its last named gap at the 35th pass (both pharmacy-first checkers
+      proven), so this pass is LIVE HALF ONLY - the last four passes on this
+      item all reported Claude in Chrome not connected. It is connected this
+      run. REPO BASELINE (confirmed unchanged, not re-proven by injection
+      since nothing untested remains): branches.json sha256
+      a547c26f...2360b9 matches the standing anchor; all 36 non-network
+      checkers run individually, 36/36 exit 0. LIVE HALF (Claude in Chrome,
+      read-only, one tab, closed after use): hirshmanspharmacy.co.uk
+      contact-us.html and the homepage both re-read in full. Address, hours
+      (both Mon-Fri sessions and the Saturday split) and email match
+      branches.json exactly on every surface; the homepage footer's phone
+      ("01704 577376") and full address (with postcode) are both correct.
+      The contact-us page's TOP contact card still carries the two standing
+      cosmetic faults already logged (Station Road wrapped onto its own
+      line, postcode omitted) - unchanged. NEW MINOR FINDING, not previously
+      logged for this item: that same top card's phone reads "01704577376"
+      with no space, while the bottom contact block on the identical page
+      correctly reads "01704 577376" - i.e. the page is internally
+      inconsistent on its own phone formatting, not just missing a postcode.
+      This is distinct from the already-documented tel: href spacing note
+      (that one is about generated pages' hrefs, not this live Weebly
+      page's visible text). Cosmetic only, no checker can reach a hand-pasted
+      Weebly contact card, not raised as a new question - folded into the
+      same "next Weebly session" bucket as the address wrap and the footer's
+      en-dash hours line. NO IN-REPO DEFECT FOUND. QUESTIONS.json unchanged:
+      157 total, 8 open (Q149, Q151-Q157), none specific to this item. Files
+      changed this run: AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md,
+      QUESTIONS.json (Q152 addendum only, infrastructure note, not
+      item-specific). Item 1.2 stays `[x]` (quality pass, not a state
+      change). Done 2026-12-02 (thirty-sixth pass).
 - [x] 1.1 Standardise brand-name spelling across all site data and pages
       (Fishlock vs Fishlocks, Coleman & Leigh vs Leighs, Gordon Short vs
       Shorts). Done 2026-08-04, commit 1ec8f7b. Canonical form fixed to
