@@ -5643,6 +5643,46 @@ Quality pass 2026-11-30 (thirty-fifth, unattended scheduled run,
       and check-pharmacy-first-cost.js across its 36 passes. Evidence in
       audits/item-3.1-quality-pass-check-pharmacy-first-cost-2026-12-01-thirtysixth.txt.
       Done 2026-12-01.
+      2026-12-02 (37th pass, Cowork scheduled run, audit-backlog-worker):
+      worklist fully checked/blocked bar the three permanent [BLOCKED]
+      items; today's 46 earlier commits had already touched every pool item
+      except {1.2, 2.3, 3.1}, mention-count tie-break (1.2=55, 2.3=62,
+      3.1=51) picked 3.1. Baseline: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged; full 34-checker non-network suite 34/34 exit 0. FRESH
+      ANGLE: check-jsonld.js and check-nap.js, neither previously named
+      against this item, proved on a page not previously used for this item
+      either (impetigo-treatment-fishlocks-ainsdale.html). Disposable
+      `git archive HEAD | tar -x` scratch copy only, tracked repo never
+      opened for writing. INJECTION: JSON-LD telephone swapped to a number
+      no live branch holds - CAUGHT by both check-jsonld.js (exit 1, exact
+      field and file named) and check-nap.js (exit 1, two findings,
+      including its own phone-shape sweep), while check-seo-pattern.js
+      (already proven against this item) stayed clean on the identical
+      edit, confirming independent coverage. NEGATIVE CONTROL: a benign
+      whitespace-only edit to the same line left both new checkers clean.
+      Both injections restored by byte copy, sha256 reconfirmed identical
+      after each (7dddb305ec283e2cdb7bdbf7aaecc98d98a33101206533ce5a906620561a2512).
+      Full 34-checker suite re-run clean on the restored scratch copy and
+      again on the tracked repo afterwards; `git status --porcelain`
+      on modules/core/branches.json/gbp-packs/tools/compliance showed only
+      the pre-existing untracked .goldenbak debris throughout. Scratch
+      cleanup attempted but `rm -rf` did not actually free the space
+      (directory still present, 48M) - confirms, for this session, the
+      standing INCIDENT-2026-11-16-sandbox-unlink-blocked.md finding that
+      real unlink is blocked on this repo's FUSE mount; left as debris
+      rather than claimed deleted. NO IN-REPO DEFECT FOUND, NO NEW QUESTION
+      RAISED. Item 3.1 stays `[x]` (quality pass, not a state change).
+      QUESTIONS.json unchanged (157 total, 8 open: Q149, Q151-Q157; portal
+      answer pickup via Claude in Chrome found no answer newer than Q52,
+      2026-09-01, for any of the 8 open question ids). Guard coverage for
+      item 3.1 now spans check-seo-pattern.js, check-seo-lengths.js,
+      check-seo-keywords.js, check-address-region.js, check-brand-spelling.js,
+      check-branch-identity.js, check-uk-spelling.js, check-em-dashes.js,
+      check-pharmacy-first-cost.js, check-jsonld.js and check-nap.js across
+      its 37 passes. Evidence in
+      audits/item-3.1-quality-pass-check-jsonld-check-nap-2026-12-02-thirtyseventh.txt.
+      Done 2026-12-02.
 - [x] 3.2 Scorah Chemists (Bramhall and Hazel Grove): put the town and
       service words into every page title, description and heading,
       regenerate, check the result. Done 2026-08-04. check-seo-pattern:
