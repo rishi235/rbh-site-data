@@ -1,0 +1,74 @@
+Item 3.5 (Hirshmans Chemist, Ainsdale) - quality pass 2026-12-02 (thirty-fifth)
+Cowork scheduled run, audit-backlog-worker, Linux sandbox bridge only.
+
+BASELINE
+branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9,
+unchanged from the standing anchor throughout this run.
+All 35 non-network tools/check-*.js clean (exit 0 each, run individually).
+check-cdn-pins.js run separately: clean, 2 WARN / 6 KNOWN, matching the
+standing baseline (both warnings are the Q45 branches.json-at-@main hop; all
+6 KNOWN entries unchanged from prior passes).
+
+FRESH ANGLE
+tools/check-app-membership.js had never been named against item 3.5 in its
+accumulated worklist history (the only one of 37 checkers in that position
+for this item). Proved by direct fault injection on a disposable git-archive
+scratch copy under /tmp/scratch_appcheck_35 (outside the tracked repo
+entirely, not .scratch_tmp this time, since this run's connected folder is
+the Linux sandbox bridge, not the host checkout):
+
+  1. git archive HEAD | tar -x into the scratch directory.
+  2. Baseline run of check-app-membership.js against the untouched scratch
+     copy: exit 0, clean (matches tracked repo).
+  3. Flipped hirshmans_ainsdale's hasApp from false to true in the SCRATCH
+     copy's branches.json only (the same "adjacent branch" copy-paste shape
+     CLAUDE.md documents between SK Chemists Bootle and Smartts Bootle -
+     Hirshmans Ainsdale sits beside Fishlocks Ainsdale, an actual app
+     member, in the same town).
+  4. Re-ran check-app-membership.js: exit 1, caught first attempt. Failures
+     named exactly: the switch page carries no app card despite the branch
+     now being a declared member; both paste markers (INDEX.md, SEO.md)
+     undercount members by one against branches.json; and the GBP pack
+     carries no app mention although the data now claims the feature.
+  5. Confirmed the TRACKED repo was never touched: branches.json sha256
+     unchanged (step above), git status --porcelain showed only the
+     pre-existing untracked debris already on record, nothing new.
+  6. Scratch directory and all intermediate logs deleted in full (outside
+     the repo's FUSE mount, so no unlink() EPERM issue here).
+
+Full 35-checker suite plus check-cdn-pins.js re-run against the TRACKED repo
+after the injection/restore cycle: all clean, no regressions.
+
+ANSWER PICKUP (step 3 of the task)
+Claude in Chrome was connected this run. Read
+https://data.rbhealth.co.uk/api/feedback directly (read-only, no login, no
+form interaction). All entries present are answers to Q2 through Q52
+(already applied in earlier runs); none answer any of the 8 currently open
+questions (Q149, Q151, Q152, Q153, Q154, Q155, Q156, Q157). No answers
+applied, nothing marked answered.
+
+AUTONOMOUS WINDOW
+Checked the top of AGENT_LOG.md for a literal "Standing authorisation -
+autonomous window" heading: no match. Normal rules applied, no autonomous
+decisions.
+
+WORKLIST SELECTION
+Only 3 unchecked lines remain, all still [BLOCKED] (5.8/Q16, 6.4/Q60,
+6.5/Q60) - no pickable item. Quality-pass fallback applied, same tie-break
+method prior runs used: excluded the 7 standing out-of-rotation items (1.1,
+1.4, 2.2, 5.6, 5.7, 6.7, 6.8), the 3 permanently-blocked items, and every
+item already touched today (3.13, done by the previous run ~23 minutes
+before this one started). Of what remained, the oldest last-touched valid
+date (2026-11-30) was shared by 3.2 (78 prior quality-pass mentions), 3.4
+(48) and 3.5 (46); 3.5 had the fewest mentions of that group and was picked.
+
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND (live half not attempted
+this pass; the branch's live-read coverage is already extensive from prior
+passes and this run's time went to the new checker proof instead).
+NO NEW QUESTION RAISED.
+
+FOR RISHI: this is yet another scheduled run against a worklist that has
+been saturated (same 3 permanently-blocked items) for weeks, with the
+standing Q152 (recommending the run cadence be thinned) still open. Not
+repeated as a new finding, just reiterated per the task's own log
+convention: today alone this is at least the ninth scheduled firing.

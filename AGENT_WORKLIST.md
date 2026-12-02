@@ -11241,6 +11241,21 @@ list; the last remains network-dependent). NO NEW QUESTION RAISED. Item 3.5
 stays `[x]` (quality pass, not a state change). Full detail in
 audits/hirshmans-ainsdale-item-3.5-quality-pass-2026-11-30-thirtyfourth.txt.
 Done 2026-11-30.
+Quality pass 2026-12-02 (thirty-fifth): branches.json sha256 unchanged
+(a547c26f...360b9), all 35 non-network checkers clean, check-cdn-pins.js
+separately clean (2 WARN/6 KNOWN, standing baseline). Fresh angle:
+check-app-membership.js, the one checker never previously named against
+this item, proved by fault injection on a disposable git-archive scratch
+copy outside the tracked repo - flipped hirshmans_ainsdale's hasApp to true
+on the scratch copy only, caught first attempt (exit 1, switch page, both
+paste markers and the GBP pack all named as now disagreeing with the data),
+tracked repo confirmed untouched by sha256 and git status throughout, full
+suite re-run clean afterwards. Claude in Chrome was connected this run and
+the portal answer feed was read; no answer present for any of the 8 open
+questions. NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Item 3.5 stays
+`[x]` (quality pass, not a state change). Full detail in
+audits/hirshmans-ainsdale-item-3.5-quality-pass-2026-12-02-thirtyfifth.txt.
+Done 2026-12-02.
 
 
 - [x] 3.6 McCanns Chemist (Aigburth and Sandringham): same treatment. Done
