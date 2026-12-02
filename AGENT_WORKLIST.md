@@ -13072,6 +13072,35 @@ already-open items (the 5.7/Q15 repaste queue and Q154), not fresh
 decisions. git push to origin/agents/audit-backlog: no credential found in
 this checkout (same gap as Q155, not re-raised). Full detail in
 audits/mccanns-item-3.6-seo-title-gap-2026-12-01.txt.
+Quality pass 2026-12-02 (Cowork scheduled run). SELECTION: 3 unchecked
+worklist lines (5.8/Q16, 6.4/Q60, 6.5/Q60) still [BLOCKED], no pickable
+item; of the completed pool, excluding the seven standing out-of-rotation
+items and the items already touched by today's earlier pickups, 3.6 was
+the oldest untouched-today item (last dated entry 2026-12-01) once the
+3.2/3.3 mislabelling flagged by today's earlier 3.2 pass was corrected -
+there is no item 3.3 (3.2 covers both Scorah branches under one heading),
+so the apparent "3.3" rotation-pool entry in earlier runs' selection notes
+was really 3.2, already touched today; 3.6 remains the genuine oldest.
+REPO HALF: branches.json sha256 a547c26f...360b9 unchanged; full 35-checker
+non-network suite 35/35 exit 0; all six relevant generators (branch-landing,
+contraception, service, switch, travel-clinic, weight-loss) re-run, all 28
+tracked modules/**/*mccanns* files sha256-compared before and after -
+byte-identical, zero diff. git status --porcelain clean apart from the
+standing .goldenbak debris. LIVE HALF, direct read-only HTTPS GET (no
+browser connected): re-read the branch landing page URL (still 404, not
+yet pasted, per Q35) and all 12 generated Sandringham-family service/switch
+pages. RESULT: no change since the 2026-12-01 pass - 10 of 12 pages still
+read Sandringham throughout (title, description, H1); pharmacy-first and
+switch still carry the half-repaste split (H1 says St Michael's, title and
+meta description still say Sandringham, switch's meta description still
+carries the pre-Q49 unhedged wording). NO IN-REPO DEFECT FOUND; this stays
+tracked under the existing 5.7/Q15 repaste queue and Q35, nothing new to
+raise. QUESTIONS.json re-read: 157 total, 8 open (Q149, Q151-Q157), all
+unchanged - portal feedback fetched this run via Claude in Chrome, newest
+entry still AUDIT ANSWER Q52 (2026-09-01), none answer the 8 open
+questions. No "Standing authorisation - autonomous window" section present
+at the top of AGENT_LOG.md, normal rules applied. Full detail in
+audits/mccanns-item-3.6-sandringham-retitle-recheck-2026-12-02.txt.
 - [x] 3.7 Smartts Chemist (Bootle): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches. Quality pass 2026-08-13. Done 2026-08-14.
 Quality pass 2026-08-11: all 12 Smartts pages re-read from source and clean.

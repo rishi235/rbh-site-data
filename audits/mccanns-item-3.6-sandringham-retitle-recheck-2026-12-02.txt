@@ -1,0 +1,78 @@
+Item 3.6 (McCanns Chemist, Aigburth and Sandringham) - quality pass recheck
+Date: 2026-12-02 (Cowork scheduled run, Linux sandbox bash tool only, no
+Windows-MCP/browser channel for the live reads; Windows-MCP PowerShell used
+only for the final git push, see AGENT_LOG.md entry for this run).
+
+PURPOSE
+This item was picked as the oldest untouched-today item in the rotation
+pool (last dated entry 2026-12-01, thirty-ninth pass). The 2026-12-01 pass
+found the McCanns Sandringham branch's seoTown retitle (Sandringham ->
+St Michael's, decided under 5.7/Q15) was live on 2 of 12 pages' H1 only,
+with every page's <title> and meta description still reading Sandringham,
+and the branch landing page not yet pasted live at all. This pass re-reads
+the same facts to check whether anything has moved since.
+
+REPO HALF
+- branches.json sha256: a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+  (unchanged from the standing anchor quoted by every prior pass).
+- Full 35-checker non-network suite (all tools/check-*.js except
+  check-live-hours.js and check-weebly-furniture-freshness.js): 35/35 exit 0.
+- Six generators re-run (build-branch-landing-pages.js,
+  build-contraception-pages.js, build-service-pages.js,
+  build-switch-pages.js, build-travel-clinic-pages.js,
+  build-weight-loss-pages.js): all exit 0. All 28 tracked
+  modules/**/*mccanns* files (excluding the standing
+  pharmacy-first-mccanns-sandringham.html.goldenbak debris) sha256-compared
+  before and after regeneration: byte-identical, zero diff.
+- git status --porcelain before and after: no change to any tracked file;
+  only the standing untracked .goldenbak debris and the pre-existing
+  scratch.tar present.
+- No in-repo defect found. No generator, page, pack, checker or
+  branches.json content changed by this pass.
+
+LIVE HALF (direct read-only HTTPS GET, Node https, browser-shaped
+User-Agent; no Claude in Chrome connected this run)
+
+Branch landing page (not yet pasted, per Q35's open landing-page queue):
+  https://www.mccannspharmacy.co.uk/pharmacy-mccanns-sandringham      -> 404
+  https://www.mccannspharmacy.co.uk/pharmacy-mccanns-sandringham.html -> 404
+  Unchanged: still not live.
+
+12 generated service/switch pages at mccannspharmacy.co.uk
+(all HTTP 200, all read live this pass):
+
+  File                                          Title             Meta desc         H1
+  contraception-mccanns-sandringham             Sandringham       Sandringham       Sandringham
+  earache-treatment-mccanns-sandringham         Sandringham       Sandringham       Sandringham
+  impetigo-treatment-mccanns-sandringham        Sandringham       Sandringham       Sandringham
+  insect-bite-treatment-mccanns-sandringham     Sandringham       Sandringham       Sandringham
+  shingles-treatment-mccanns-sandringham        Sandringham       Sandringham       Sandringham
+  sinusitis-treatment-mccanns-sandringham       Sandringham       Sandringham       Sandringham
+  sore-throat-treatment-mccanns-sandringham     Sandringham       Sandringham       Sandringham
+  travel-clinic-mccanns-sandringham             Sandringham       Sandringham       Sandringham
+  uti-treatment-mccanns-sandringham             Sandringham       Sandringham       Sandringham
+  weight-loss-clinic-mccanns-sandringham        Sandringham       Sandringham       Sandringham
+  pharmacy-first-mccanns-sandringham            Sandringham       Sandringham       St Michael's
+  switch-prescriptions-mccanns-sandringham      Sandringham       Sandringham       St Michael's
+
+RESULT: identical split to the 2026-12-01 pass. 10 of 12 live pages read
+Sandringham throughout (title, description, H1). The other 2
+(pharmacy-first and switch) have had only their H1 repasted to St
+Michael's; their <title> and meta description fields are still
+Sandringham, and the switch page's meta description still carries the
+pre-Q49 unhedged "we contact your GP and handle everything" wording (the
+Q49-hedged wording the repo's own SEO.md sheet carries is not yet live in
+that field, though it is confirmed live in the page body per the
+2026-11-24 pass).
+
+The repo's own paste sheets (modules/service/pages/SEO.md and
+modules/switch/pages/SEO.md) already carry the correct St Michael's /
+Q49-hedged strings for all 12 pages. This is a live-paste lag in Weebly's
+separate SEO Settings fields, not an in-repo defect, consistent with every
+pass since 2026-11-30.
+
+CONCLUSION
+No change since the 2026-12-01 pass. No in-repo defect found. The item
+stays tracked against the existing open items: the 5.7/Q15 repaste queue
+(title/description/body retitle for 12 pages) and Q35 (the six un-pasted
+branch landing pages, Sandringham among them). No new question raised.
