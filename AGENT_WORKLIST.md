@@ -58560,3 +58560,42 @@ under item 4.10's own entry above.
       section. Logged as a process-integrity finding in AGENT_LOG.md
       rather than a new QUESTIONS.json question, since it is a mechanical
       housekeeping fix with no decision for Rishi to make.
+
+      Quality pass 2026-12-02 (Cowork scheduled run, audit-backlog-worker,
+      sandbox mount): no non-blocked worklist item was pickable (3 items
+      unchecked, all [BLOCKED]: 5.8/Q16, 6.4/Q60, 6.5/Q60), so this item
+      came up in the quality-pass fallback. Verified the standing rule
+      programmatically against QUESTIONS.json's current 157 entries: every
+      currently OPEN question (8: Q149, Q151-Q157) must open its
+      "question" field with "Decision needed:". Found one real violation:
+      Q152 opened "Decision needed, formalising..." (comma, not colon) -
+      the only open question out of eight that broke the convention; the
+      other seven were clean. The questions predating the 2026-08-28 rule
+      that still lack the phrase entirely (Q1-Q16 etc.) are all already
+      answered/closed and correctly left alone, consistent with this
+      item's own 2026-08-29 note that the retrofit covers open questions
+      and anything added going forward, not historical answered ones.
+      Fixed Q152 by changing the single comma to a colon, nothing else in
+      its text touched (one character; verified via exact-substring
+      count=1 before editing). Re-verified: JSON.parse succeeds, 157
+      entries (no count change), all 8 open questions now open with
+      "Decision needed:". check-em-dashes.js, check-postcodes.js and
+      check-url-scheme.js (the three checkers that read QUESTIONS.json)
+      all still pass with 0 failures (check-postcodes shows the same 3
+      pre-existing UNOWNED warnings on gbp-packs/TEMPLATE.md and
+      modules/branch/pages/{INDEX,SEO}.md as every recent pass - no
+      change). git diff --stat confirms a 1-line change to QUESTIONS.json
+      alone; no page, generator or branches.json touched.
+
+      ANSWER PICKUP this run: Chrome fetch of
+      https://data.rbhealth.co.uk/api/feedback (one tab, read-only,
+      closed after) - newest entries still top out at Q52 (2026-09-01);
+      none of the 8 open questions (Q149, Q151-Q157) have an answer yet.
+
+      Given the scale this rotation has reached (AGENT_LOG.md 24MB+,
+      AGENT_WORKLIST.md 4MB+, per this file's and AGENT_LOG.md's own
+      recent entries), this run kept its own addition to one verified
+      finding and fix rather than layering on a second large write-up.
+      No new question raised: Q152 already carries the open cadence
+      question, and this run only corrected its own formatting defect,
+      which does not change its substance or its open status.
