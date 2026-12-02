@@ -1,0 +1,105 @@
+Item 3.2 (Scorah Chemists, Bramhall and Hazel Grove) - quality pass, 2026-12-02
+(Cowork scheduled run, audit-backlog-worker, fourth pickup today).
+
+HOUSEKEEPING FINDING, LOGGED FIRST SINCE IT GOVERNS WHAT COUNTS AS "ITEM 3.2's
+LAST PASS": item 3.2's own block in AGENT_WORKLIST.md (line 5593 onward) has,
+since at least the 27th-32nd pass entries, carried a large amount of text
+genuinely about item 3.3 (Fishlocks Chemist, Ainsdale and Eccleston) under the
+heading "Item 3.2 stays [x]" / "Item 3.3 stays [x]" used inconsistently in the
+same stretch. The clearest instance: the entry dated "Done 2026-11-30" inside
+item 3.2's own block states "Guard coverage for item 3.2/3.3 now extends to
+both halves of the Fishlocks pair under rule 12 ... tools/check-gbp-pharmacy-
+first.js remains the one checker never injection-tested specifically against
+THIS ITEM'S OWN FILES (the two Fishlocks gbp-packs)" and closes "Item 3.2
+stays [x]". Fishlocks is item 3.3's subject, not item 3.2's (Scorah). This
+looks like a past run picking the wrong item from a tied rotation pool and
+writing its findings into item 3.2's block by mistake, or a block boundary
+slip in a 2500+ line entry - not something this run can safely diagnose
+further without risking more damage to the log's history. No correction has
+been made to that old text (editing historic log entries after the fact
+would itself be a worse integrity problem than leaving a dated mistake
+visible), but this run treats item 3.2's TRUE last genuine Scorah-specific
+pass as whichever entry actually discusses Scorah, not the misfiled Fishlocks
+one, and picks up from there. This is reported for Rishi's attention, not as
+a new QUESTIONS.json entry, since nothing here needs a decision - it is a
+log-hygiene observation, not a live or in-repo defect.
+
+FRESH ANGLE THIS PASS: tools/check-gbp-pharmacy-first.js, confirmed (by
+grepping item 3.2's own block for the checker's name) never previously
+injection-tested against Scorah's own two GBP packs
+(gbp-packs/scorah-bramhall.md, gbp-packs/scorah-hazel-grove.md), despite the
+checker existing since the item 4.4 quality pass (2026-08-14) and despite the
+misfiled 2026-11-30 entry above explicitly naming it as the next target
+"against this item's own files" while actually testing Fishlocks instead.
+
+BASELINE: branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9, matching the
+standing anchor. Full 36-checker suite (tools/check-*.js excluding
+check-live-hours.js, which is network-dependent) run individually against the
+tracked repo: 36/36 exit 0, including check-cdn-pins.js (2 WARN/6 KNOWN,
+matching the standing baseline).
+
+SCRATCH COPY: `git archive HEAD | tar -x` into /tmp/q32run/scratch (outside
+the tracked repo and outside any FUSE-mounted path). Target files confirmed
+byte-identical to the tracked repo before editing:
+  scorah-bramhall.md     916a6cee3fe8eefdc8e2db2ab96d949bee5f8c03a34da51ea396abf56b22b2e9
+  scorah-hazel-grove.md  a9f6deb42dccbde8e510e5977151d954341067b92498edfd2d24a9651e105d84
+Baseline run of check-gbp-pharmacy-first.js against the untouched scratch
+copy: clean ("7 pathways read from the generator, 28 Pharmacy First blocks
+across 14 packs, all clean").
+
+INJECTION 1 (rule 3, completeness): dropped "shingles" from the Post A
+condition list on scorah-bramhall.md, leaving the other six intact and the
+sentence grammatically unchanged. CAUGHT first attempt, exit 1: "Post A names
+6 of the 7 Pharmacy First conditions and omits shingles." Restored by
+overwriting from a saved copy of the pre-injection file; sha256 reconfirmed
+identical (916a6cee...22b2e9).
+
+NEGATIVE CONTROL: on scorah-hazel-grove.md, reordered "sinusitis" and
+"shingles" within the same Post A sentence with no condition added or
+dropped. Ran clean, exit 0 - confirms the rule matches by set membership, not
+position, so legitimate copy reshuffling would not false-positive. Restored;
+sha256 reconfirmed identical (a9f6deb4...e105d84).
+
+INJECTION 2 (rule 6, age cohort): changed the UTI age cohort on
+scorah-hazel-grove.md's Post A from "women aged 16 to 64" to "women aged 18 to
+65" - a plausible paster typo rather than an obviously wrong number. CAUGHT
+first attempt, exit 1, naming the canon's own wording ("Women aged 16 to
+64") read from tools/build-service-pages.js. Restored; sha256 reconfirmed
+identical (a9f6deb4...e105d84) a second time.
+
+Both pack files and branches.json reconfirmed byte-identical to the tracked
+repo's own copies after all restores. Full 36-checker suite (minus
+check-live-hours.js) re-run on the restored scratch copy: 35/36 clean, the
+one failure (check-cdn-pins.js) the documented git-archive-has-no-.git-history
+limitation prior passes on other items have already recorded, not a
+regression - the same checker passed clean against the tracked repo's real
+.git in the baseline above. Scratch directory deleted in full afterwards.
+
+Tracked repo confirmed untouched throughout: `git status --porcelain --
+branches.json tools modules core gbp-packs compliance status` showed only the
+one standing pre-existing untracked debris file
+(modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak);
+branches.json and both Scorah pack files' sha256 all unchanged from the
+values recorded above.
+
+NO IN-REPO DEFECT FOUND - a proof gap closed (this item's own GBP packs had
+never been injection-tested against this checker), not a live breach.
+
+Guard coverage for item 3.2 (Scorah) against check-gbp-pharmacy-first.js: two
+of its nine failure-producing rules (3 and 6) now proven by direct injection
+against this item's own files; the rest (1, 2, 4, 7, 8, 9, 10) remain
+untried against Scorah specifically and are the candidate next angle for a
+future pass.
+
+LIVE HALF: not attempted this pass - the repo-half injection work and the
+housekeeping writeup above filled the run's time budget, and this item's
+live-read coverage is already extensive from well over twenty prior passes
+(UTI, switch, landing, GBP-pack-adjacent live pages, and the cross-town rule
+all previously sampled). Should not be read as "unnecessary" - simply not
+reached this run.
+
+QUESTIONS.json: unchanged, 8 open (Q149, Q151, Q152, Q153, Q154, Q155, Q156,
+Q157), none touched by this pass. NO NEW QUESTION RAISED.
+
+Item 3.2 stays [x] (quality pass, not a state change).

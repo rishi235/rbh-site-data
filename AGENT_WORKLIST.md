@@ -8097,6 +8097,70 @@ Quality pass 2026-09-16 (nineteenth): no in-repo defect. All unchecked
       Evidence in
       audits/fishlocks-eccleston-item-3.2-pharmacy-first-eligibility-rule12-2026-11-30.txt.
       Done 2026-11-30.
+
+      HOUSEKEEPING NOTE, 2026-12-02: the entry immediately above (and several
+      before it, going back to at least the 27th pass) discusses Fishlocks
+      Chemist (Ainsdale and Eccleston), which is item 3.3's subject, not
+      Scorah Chemists (Bramhall and Hazel Grove), item 3.2's own subject.
+      This looks like a past run writing item 3.3 findings into item 3.2's
+      block, possibly from a tied rotation pool pick gone astray. Not
+      corrected retroactively (editing old log text would be worse than
+      leaving a dated mistake visible); flagged for Rishi, no new question
+      raised since nothing here needs a decision. This run's own pass below
+      is genuinely about Scorah.
+
+      QUALITY PASS (Cowork scheduled run, audit-backlog-worker, fourth
+      pickup today), 2026-12-02: fresh angle tools/check-gbp-pharmacy-first.js
+      against item 3.2's OWN files (gbp-packs/scorah-bramhall.md and
+      gbp-packs/scorah-hazel-grove.md), confirmed never previously
+      injection-tested against Scorah specifically (grepped this item's own
+      block for the checker's name; both prior mentions were under the
+      misfiled Fishlocks entries noted above). Baseline: branches.json
+      sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged from the standing anchor; full 36-checker suite (excl.
+      check-live-hours.js) run individually against the tracked repo, 36/36
+      exit 0, check-cdn-pins.js included and clean (2 WARN/6 KNOWN, matching
+      the standing baseline). Scratch copy (`git archive HEAD`, tracked repo
+      never touched), both Scorah pack files sha256-confirmed identical
+      before editing (scorah-bramhall.md 916a6cee...22b2e9,
+      scorah-hazel-grove.md a9f6deb4...e105d84). INJECTION 1 (rule 3,
+      completeness): dropped "shingles" from scorah-bramhall.md's Post A
+      condition list, the other six left intact - CAUGHT first attempt, exit
+      1, "Post A names 6 of the 7 Pharmacy First conditions and omits
+      shingles." Restored, sha256 reconfirmed. NEGATIVE CONTROL: reordered
+      "sinusitis" and "shingles" within the same sentence on
+      scorah-hazel-grove.md, no condition added or dropped - ran clean, exit
+      0, confirming set-membership matching rather than position-sensitivity.
+      Restored, sha256 reconfirmed. INJECTION 2 (rule 6, age cohort): changed
+      scorah-hazel-grove.md's UTI cohort from "women aged 16 to 64" to "women
+      aged 18 to 65" - CAUGHT first attempt, exit 1, naming the canon's own
+      wording read from tools/build-service-pages.js. Restored, sha256
+      reconfirmed a second time. Full 36-checker suite (excl.
+      check-live-hours.js) re-run on the restored scratch copy: 35/36 clean,
+      the one failure (check-cdn-pins.js) the documented git-archive-has-no-
+      .git-history limitation other items' passes have already recorded, not
+      a regression since the same checker passed clean against the tracked
+      repo's real .git in the baseline above. Scratch directory deleted
+      afterwards. Tracked repo confirmed untouched throughout (`git status
+      --porcelain -- branches.json tools modules core gbp-packs compliance
+      status` showed only the one standing pre-existing untracked debris
+      file, pharmacy-first-mccanns-sandringham.html.goldenbak; branches.json
+      and both Scorah pack files' sha256 all unchanged). NO IN-REPO DEFECT
+      FOUND - a proof gap closed (this item's own GBP packs had never been
+      injection-tested against this checker, despite a prior misfiled entry
+      claiming otherwise), not a live breach. Guard coverage for item 3.2
+      against check-gbp-pharmacy-first.js: rules 3 and 6 of its nine
+      failure-producing rules now proven against Scorah's own files; rules 1,
+      2, 4, 7, 8, 9 and 10 remain untried against Scorah specifically and are
+      the candidate next angle. LIVE HALF: not attempted this pass - time
+      went to the repo-half injection work and the housekeeping writeup
+      above; this item's live-read coverage is already extensive from well
+      over twenty prior passes. QUESTIONS.json unchanged: 8 open (Q149,
+      Q151, Q152, Q153, Q154, Q155, Q156, Q157), none touched by this pass.
+      NO NEW QUESTION RAISED. Item 3.2 stays `[x]` (quality pass, not a
+      state change). Evidence in
+      audits/scorah-item-3.2-gbp-pharmacy-first-quality-pass-2026-12-02.txt.
+      Done 2026-12-02.
 - [x] 3.4 Cherry Lane Pharmacy (Liverpool): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
 Quality pass 2026-08-12 (third): clean on both halves, no defect. All 12
