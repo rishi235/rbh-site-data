@@ -1,0 +1,95 @@
+Item 4.8 quality pass (45th), 2026-12-02
+Cowork scheduled run, audit-backlog-worker, Linux sandbox bash tool throughout.
+
+Subject: Fishlocks Chemist Eccleston (fishlocks_eccleston)
+Checker under test: tools/check-branch-identity.js (never previously named
+against item 4.8's own worklist section; 20 other checkers already were).
+
+Why this checker, not another by exclusion count:
+Fishlocks Ainsdale and Eccleston are one of only three shared-brandLabel
+pairs in the estate (the others being McCanns Aigburth/Sandringham and
+Scorah Bramhall/Hazel Grove). check-branch-identity.js's rule 4 (AMBIGUOUS)
+exists specifically for these three pairs: where a brandLabel is carried by
+more than one trading branch, the bare brandLabel cannot say which shop a
+page belongs to on the two machine-readable fields that matter (data-branch
+and the JSON-LD "name"), so both must read the branchName instead. This is
+the single most relevant untested rule for this item, chosen on relevance,
+not just on mention-count exclusion.
+
+Baseline
+--------
+branches.json sha256 (tracked repo, before and after):
+  a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+
+Full 35-checker non-network suite (every tools/check-*.js except
+check-live-hours.js and check-weebly-furniture-freshness.js) run
+individually against the tracked repo before any work: 35/35 exit 0.
+
+Method
+------
+A disposable scratch copy was built at /tmp/item48_identity_scratch inside
+the Linux sandbox (NOT under the FUSE-mounted C:\dev\rbh-site-data checkout),
+containing only: branches.json, tools/check-branch-identity.js, and the
+three page directories the checker reads (modules/service/pages,
+modules/switch/pages, modules/branch/pages).
+
+1. Baseline run on the untouched scratch copy: clean, exit 0, identical
+   summary line counts to a run against the tracked repo (177 pages, 16
+   branches, 3 shared hosts, 198 review links, 6 landing links, 238 service
+   links, 6 sister-link labels).
+
+2. Fault injected into ONE file only, on the scratch copy:
+   modules/branch/pages/pharmacy-fishlocks-eccleston.html. Both of the two
+   machine-readable identity fields were changed from the correct
+   branch-specific value to the bare shared brand:
+     data-branch="Fishlocks Chemist Eccleston"  ->  data-branch="Fishlocks Chemist"
+     "name": "Fishlocks Chemist Eccleston"        ->  "name": "Fishlocks Chemist"
+   branches.json was not touched by this step.
+
+3. Checker re-run against the injected scratch copy:
+
+   check-branch-identity
+     177 page(s) matched to a branch, 177 with a module root, 177 with a JSON-LD block
+     16 trading branch(es), 3 website(s) shared by a pair
+     198 review link(s), 6 branch landing link(s), 238 service page link(s) and 6 sister-link label(s) read on those pages
+
+     NOTE  3 brand(s) carried by more than one trading branch, where brandLabel alone cannot identify a shop: Scorah Chemists, McCanns Chemist, Fishlocks Chemist
+     FAIL  modules/branch/pages/pharmacy-fishlocks-eccleston.html: data-branch and JSON-LD name read "Fishlocks Chemist", which is also the name of this branch's sister shop on the same website. It cannot say which of the two this page is; branchName ("Fishlocks Chemist Eccleston") can
+
+   check-branch-identity: 1 failure(s).
+   Exit code: 1
+
+   Caught on the first attempt. Exactly one failure, naming both affected
+   fields, quoting the injected value, identifying the sister-shop ambiguity
+   correctly, and stating the fix (branchName "Fishlocks Chemist Eccleston").
+   No false positive elsewhere in the 177-page estate.
+
+4. Negative control: the file was restored from the pre-injection copy.
+   diff against the tracked repo's own copy of the same file: no difference
+   (byte-identical). Checker re-run: clean, exit 0, same summary line as the
+   original baseline.
+
+5. Scratch directory removed with a plain `rm -rf` (it lived under the
+   Linux sandbox's own /tmp, not under the FUSE-mounted repo checkout, so
+   the unlink() restriction INCIDENT-2026-11-16-sandbox-unlink-blocked.md
+   records for that mount did not apply here and no Windows-MCP PowerShell
+   fallback was needed). Confirmed gone.
+
+6. Tracked repo re-verified afterwards: branches.json sha256 unchanged
+   (same hash as above); git status --porcelain on
+   branches.json/modules/tools/core/compliance showed no change introduced
+   by this run. One pre-existing, unrelated untracked file was noted and
+   left alone: modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+   (not this item's debris, not created or touched by this pass).
+
+Result
+------
+NO IN-REPO DEFECT FOUND. This was a proof-of-coverage pass, not a live
+breach: check-branch-identity.js's rule 4 (AMBIGUOUS) is now demonstrated
+to catch the exact fault class it was written for, specifically on this
+item's own branch. No generator, page, pack, checker logic or
+branches.json content was changed by this run.
+
+Remaining for a future pass on this item: rules 5-11 of this same checker
+(SITEUNIQUE, SPLIT, DATA, OUTBOUND, SISTERLINK, SERVICELINK, SISTERLABEL)
+have not yet been injection-proven specifically against Fishlocks Eccleston.

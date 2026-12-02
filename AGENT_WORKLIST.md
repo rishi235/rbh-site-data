@@ -35236,6 +35236,49 @@ directly rather than re-deriving the same facts by hand.
       new live finding beyond what the 2026-11-30 pass already recorded.
       NO NEW QUESTION RAISED. Item 4.8 stays `[x]` (quality pass, not a
       state change).
+      Quality pass 2026-12-02 (45th, Cowork scheduled run, audit-backlog-
+      worker, Linux sandbox bash tool throughout): fresh checker never
+      previously named against item 4.8 in this file - check-branch-
+      identity.js. Chosen deliberately rather than by exclusion: it is the
+      one checker in the estate that reads data-branch and the JSON-LD
+      "name" against the branchName/brandLabel split, and this branch is
+      one of only three shared-brand pairs (Fishlocks Ainsdale/Eccleston,
+      McCanns Aigburth/Sandringham, Scorah Bramhall/Hazel Grove) that its
+      rule 4 (AMBIGUOUS) exists to protect, so this was the most relevant
+      untested rule left for this item, not an arbitrary 20th checker.
+      BASELINE: branches.json sha256 a547c26f...2360b9 confirmed unchanged
+      before and after. Full 35-checker non-network suite (every
+      tools/check-*.js except check-live-hours.js and
+      check-weebly-furniture-freshness.js) run individually against the
+      tracked repo: 35/35 exit 0, no regressions.
+      METHOD: a disposable scratch copy was built under the Linux sandbox's
+      own /tmp (not under the FUSE-mounted C:\dev\rbh-site-data checkout),
+      which sidestepped the unlink() restriction INCIDENT-2026-11-16-
+      sandbox-unlink-blocked.md records for that mount - the scratch
+      directory deleted cleanly afterwards with a plain rm -rf, no
+      Windows-MCP PowerShell fallback needed this time, worth remembering
+      for future passes that hit the same wall. On that scratch copy only,
+      modules/branch/pages/pharmacy-fishlocks-eccleston.html's data-branch
+      and JSON-LD name were both changed from the correct "Fishlocks
+      Chemist Eccleston" to the bare shared brandLabel "Fishlocks Chemist",
+      branches.json left untouched. check-branch-identity.js caught it
+      first attempt, exit 1, rule "ambiguous", naming both fields, quoting
+      the injected value, and correctly stating the fix ("branchName
+      (\"Fishlocks Chemist Eccleston\") can"). Negative control: the page
+      restored from the pre-injection copy, confirmed byte-identical to
+      the tracked repo's own copy by diff, checker re-run clean, exit 0.
+      Tracked repo's branches.json hash re-confirmed unchanged throughout;
+      git status --porcelain on branches.json/modules/tools/core/compliance
+      showed no change from this run (one pre-existing unrelated untracked
+      file, pharmacy-first-mccanns-sandringham.html.goldenbak, left as
+      found - not this item's debris and not touched).
+      NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Item 4.8 stays `[x]`
+      (quality pass, not a state change). Rules 1/2/3 (IDENTITY/OWNER/
+      SCHEMANAME) of this checker have already been injection-proven
+      elsewhere in this file against other branches (2.3, 4.2, 4.10, 4.13);
+      rules 5-11 (SITEUNIQUE, SPLIT, DATA, OUTBOUND, SISTERLINK,
+      SERVICELINK, SISTERLABEL) remain unproven specifically against this
+      item and are left for a future pass.
 - [x] 4.9 Clear Chemist Aintree pack. Done 2026-08-04. No opening hours in
       branches.json so the pack says do not paste hours until confirmed
       and added; no Pharmacy First at Clear (no pfLink or widget), so
