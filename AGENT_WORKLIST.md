@@ -4200,6 +4200,57 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       Q156). Full detail in
       audits/cherry-lane-walton-item-2.3-safety-net-quality-pass-2026-12-
       01-thirtyseventh.txt. Done 2026-12-01.]
+      [Fourth quality pass 2026-12-02 (thirty-eighth): FRESH ANGLE:
+      check-opening-hours.js, one of the eight checkers the 37th pass
+      recorded as never proven by injection against this item specifically
+      (six now remain: check-editor-snapshot.js, check-fragment-targets.js,
+      check-gbp-pharmacy-first.js, check-service-links.js,
+      check-widget-diaries.js, plus the two network-dependent checkers).
+      REPO BASELINE: full 34-checker non-network suite run individually
+      against the tracked repo first, 34/34 exit 0. METHOD: scratch copy
+      via `git archive HEAD` under the outputs mount, tracked repo never
+      opened for writing; both target pages' sha256 confirmed identical to
+      the tracked repo before and after. TWO INJECTIONS on Cherry Lane's
+      own pages, each restored before the next: (1) RULE 10 -
+      pharmacy-first-cherry-lane-walton.html, JSON-LD Mon-Fri closing time
+      18:30 -> 19:00 - caught, first attempt, naming the page and the exact
+      page-vs-data mismatch across all five weekdays, exit 1; (2) RULE 8 -
+      switch-prescriptions-cherry-lane-walton.html, appended "We are open
+      until 6:30pm most days." to an FAQ answer - caught, first attempt,
+      naming the file and the exact offending string, exit 1. NEGATIVE
+      CONTROL: reworded the same FAQ's opening clause with no clock time -
+      ran clean, exit 0, confirming the catches were specific to the clock
+      times, not an artefact of touching the file. Both injections restored
+      via byte copy from the tracked repo; sha256 reconfirmed identical for
+      both pages after restore. VERIFICATION: tracked repo untouched
+      throughout; full 34-checker suite re-run clean on the scratch copy
+      after all testing; branches.json sha256 unchanged. NO IN-REPO DEFECT
+      FOUND - a proof gap closed, not a live breach. Guard coverage for item
+      2.3 now extends to check-opening-hours.js. LIVE HALF: Claude in Chrome
+      connected this run; fetched both live pages by direct read-only GET
+      instead (curl, same User-Agent convention as tools/check-live-hours.js)
+      since the JSON-LD and footer text needed sit inside markup a
+      text-extraction read would skip. Both pages HTTP 200. Live JSON-LD on
+      the Pharmacy First page matches branches.json exactly (Mon-Fri
+      09:00-18:30, Sat 09:00-17:00) - rule 10 holds live as well as in the
+      repo. STANDING LIVE-ONLY FAULT RECONFIRMED, UNCHANGED: both pages
+      still carry the site-wide `.rbh-seo-footer` strip already logged
+      under this branch in WEEBLY_FURNITURE_CHECKLIST.md ("Open Mon-Fri
+      9am-6:30pm, Sat 9am-5pm, Sun closed" with en dashes, confirmed live
+      2026-10-20, item 5.1) - hours figures correct against branches.json,
+      punctuation fault only, unchanged today. Noted for this item's own
+      record: this footer is structurally the live clock-time surface rule
+      8 exists to catch, but it is pure Weebly chrome with zero
+      representation in the tracked repo (confirmed: zero occurrences of
+      "rbh-seo-footer" in the tracked pharmacy-first-cherry-lane-walton.html)
+      - rule 8 structurally cannot and will never see it; the fix is the
+      Weebly repaste already queued under Q39, not a repo change.
+      HOUSEKEEPING classification (Rishi's 2026-11-16 rule set): a
+      reconfirmation of an already-logged, already-queued live fault, not a
+      new finding. NO NEW QUESTION RAISED. QUESTIONS.json unchanged, 157
+      total, 8 open (Q149, Q151-Q157). Full detail in
+      audits/cherry-lane-walton-item-2.3-opening-hours-quality-pass-2026-12-
+      02-thirtyeighth.txt. Done 2026-12-02.]
 
 ## Phase 3 - Town and service words in titles and headings (all pages)
 The core position fix from the audit. Work brand by brand, one item per run.

@@ -1,0 +1,115 @@
+Item 2.3 (Cherry Lane Pharmacy, Walton) - quality pass, 2026-12-02 (thirty-eighth)
+Fresh angle: check-opening-hours.js, injection-proven against this item specifically.
+
+SELECTION
+Pool after excluding the 3 blocked items (5.8/Q16, 6.4/Q60, 6.5/Q60), the 7
+standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the 41
+items already touched by today's 49 earlier commits = {2.3} only. No
+tie-break needed.
+
+37th-pass carryover: check-opening-hours.js was one of the eight checkers
+named as never proven by injection against item 2.3 specifically. Picked it
+as this pass's fresh angle.
+
+REPO BASELINE (tracked repo, before any scratch work)
+Ran all 34 non-network checkers individually against the tracked repo:
+34/34 exit 0. (Skipped: check-live-hours.js, check-weebly-furniture-freshness.js,
+check-cdn-pins.js - all three network-dependent, per established convention.)
+
+METHOD
+Scratch copy made via `git archive HEAD | tar -x` into the outputs mount
+(/sessions/epic-determined-rubin468bba/mnt/outputs/scratch-2.3). Tracked repo
+never opened for writing. Target page sha256 confirmed identical to tracked
+repo before starting:
+  pharmacy-first-cherry-lane-walton.html:
+    15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20
+  switch-prescriptions-cherry-lane-walton.html:
+    40eedab5b7c043c339c81937d288b440e1d9fe6bfce8764abc84f1995b8bac27
+
+INJECTION 1 - RULE 10 (JSON-LD opening hours vs branches.json)
+File: modules/service/pages/pharmacy-first-cherry-lane-walton.html
+Change: first "closes": "18:30" -> "19:00" (Mon-Fri JSON-LD block).
+Result: check-opening-hours.js exit 1, 3 failure lines:
+  FAIL  modules/service/pages/pharmacy-first-cherry-lane-walton.html: JSON-LD
+        opening hours do not match branches.json for cherrylane_liverpool
+  FAIL      page: Friday 09:00-19:00, Monday 09:00-19:00, Saturday 09:00-17:00,
+            Thursday 09:00-19:00, Tuesday 09:00-19:00, Wednesday 09:00-19:00
+  FAIL      data: Friday 09:00-18:30, Monday 09:00-18:30, Saturday 09:00-17:00,
+            Thursday 09:00-18:30, Tuesday 09:00-18:30, Wednesday 09:00-18:30
+Caught first attempt, exact page and exact mismatch named.
+Restored from tracked repo; sha256 reconfirmed identical; re-run clean (exit 0).
+
+INJECTION 2 - RULE 8 (no clock time at all on switch/service-family pages)
+File: modules/switch/pages/switch-prescriptions-cherry-lane-walton.html
+Change: appended "We are open until 6:30pm most days." to the FAQ answer
+"What if I am not ready yet?".
+Result: check-opening-hours.js exit 1:
+  FAIL  modules/switch/pages/switch-prescriptions-cherry-lane-walton.html:
+        "6:30pm" is a clock time on a page with no hours card to compare it
+        to. Switch pages, service-family pages and their hand-pasted public
+        copy carry no opening-hours surface at all, so any clock time on one
+        is an unproved hours claim. Remove it, or add it to
+        KNOWN_TIME_OUTSIDE_ESTATE with the question id that agreed it
+Caught first attempt, exact file and exact string named.
+
+NEGATIVE CONTROL
+Same file, reworded the FAQ's opening clause with no clock time: "Most people
+delay it because they assume it will be awkward" -> "Most people put it off
+because they think it will be a hassle". check-opening-hours.js exit 0 -
+clean. Confirms the rule 8 catch above was specific to the clock time, not an
+artefact of touching the file.
+Restored from tracked repo; sha256 reconfirmed identical (40eedab5...1995b8bac27).
+
+VERIFICATION
+Tracked repo untouched throughout (git status on the tracked checkout showed
+no changes under modules/ at any point; only the pre-existing untracked
+scratch/audit files already present before this run started). Full
+34-checker non-network suite re-run on the restored scratch copy: 34/34 exit 0.
+branches.json sha256 unchanged throughout.
+
+NO IN-REPO DEFECT FOUND. Guard coverage for item 2.3 now extends to
+check-opening-hours.js. Remaining checkers never proven by injection against
+this item specifically: check-editor-snapshot.js, check-fragment-targets.js,
+check-gbp-pharmacy-first.js, check-service-links.js, check-widget-diaries.js,
+plus the two network-dependent checkers.
+
+LIVE HALF
+Claude in Chrome was connected this run (used earlier for the step 3 answer
+pickup against the feedback portal). The JSON-LD and the site-wide footer
+text needed for this check live inside <script> tags and static markup that
+a text-extraction read skips, so fetched both live pages by direct read-only
+GET instead (curl, User-Agent "RBH-internal-hours-check/1.0 (rbh-site-data
+tools; read-only audit)", the same convention tools/check-live-hours.js uses):
+
+  https://www.cherrylanepharmacy.co.uk/pharmacy-first-cherry-lane-walton.html -> HTTP 200
+  https://www.cherrylanepharmacy.co.uk/switch-prescriptions-cherry-lane-walton.html -> HTTP 200
+
+Live JSON-LD openingHoursSpecification on the Pharmacy First page:
+  Mon-Fri 09:00-18:30, Sat 09:00-17:00
+matches branches.json exactly for cherrylane_liverpool. Rule 10 holds live as
+well as in the repo.
+
+STANDING LIVE-ONLY FAULT RECONFIRMED, UNCHANGED: both pages carry a
+site-wide `.rbh-seo-footer` strip:
+  "Open Mon&ndash;Fri 9am&ndash;6:30pm, Sat 9am&ndash;5pm, Sun closed"
+This is the same footer already logged under Cherry Lane Pharmacy in
+WEEBLY_FURNITURE_CHECKLIST.md (en dashes joining the day range and each time
+range, confirmed live 2026-10-20, item 5.1 full-estate sweep) - still present
+with en dashes today, unchanged. The hours themselves are correct against
+branches.json (9am-6:30pm = 09:00-18:30; 9am-5pm = 09:00-17:00), so this is a
+punctuation fault, not a data error.
+
+Worth recording for item 2.3's own file: this footer is structurally the
+exact kind of live clock-time surface check-opening-hours.js's rule 8 exists
+to catch on repo-generated content, but it is pure Weebly chrome with zero
+representation in the tracked repo - confirmed by `grep -c "rbh-seo-footer"`
+against the tracked modules/service/pages/pharmacy-first-cherry-lane-walton.html,
+which returns 0. Rule 8 structurally cannot and will never see this surface;
+the only route to a fix is the Weebly repaste already queued under Q39 (the
+estate-wide furniture sweep), not a repo change.
+
+CLASSIFICATION (Rishi's 2026-11-16 rule set): HOUSEKEEPING / reconfirmation
+of an already-logged, already-queued live fault. Not a new finding, no
+business or clinical judgement involved, no new entry added to QUESTIONS.json.
+
+NO NEW QUESTION RAISED. Done 2026-12-02.
