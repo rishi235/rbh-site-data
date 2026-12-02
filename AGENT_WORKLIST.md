@@ -20467,6 +20467,36 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       answer-pickup in step 3 could not run either, consistent with this run's own live-half finding
       above - left open, not re-raised. Evidence in audits/riddings-item-3.10-quality-pass-2026-12-01-fortieth.txt.
       Done 2026-12-01.
+      Quality pass (forty-first), 2026-12-02 (Cowork scheduled run, audit-backlog-worker, twenty-fourth
+      pickup today): picked as the rotation-pool item with the lowest quality-pass mention count (3,
+      against 4-42 for the other 18 eligible items) among items not excluded as out-of-rotation (1.1, 1.4,
+      2.2, 5.6, 5.7, 6.7, 6.8), not blocked (5.8, 6.4, 6.5), or already touched by today's 23 earlier
+      pickups (1.3, 3.2, 3.4, 3.5, 3.8, 3.9, 3.12, 3.13, 4.2, 4.4, 4.5, 4.6, 4.7, 4.10, 4.13, 5.3, 5.4, 5.5,
+      6.1, 6.3, 6.6). REPO HALF: branches.json sha256 unchanged
+      (a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9), matching every baseline since
+      2026-11-30. All 36 non-network tools/check-*.js exit 0; check-cdn-pins.js clean, same 2 WARN/6 KNOWN
+      standing set, nothing new. All 6 generators re-run, all 13 tracked riddings_timperley files sha256-
+      compared before/after - byte-identical, zero diff. git status --porcelain -- modules core
+      branches.json gbp-packs tools compliance WEEBLY_FURNITURE_CHECKLIST.md empty bar the one pre-existing
+      untracked McCanns Sandringham .goldenbak debris file. branches.json's riddings_timperley entry
+      re-read field by field, unchanged and correct. LIVE HALF: Claude in Chrome connected this run. Read
+      uti-treatment-riddings-timperley.html live in full (get_page_text plus a direct read-only HTTPS GET
+      with a browser User-Agent header, the bare Node default having drawn HTTP 406) - the ONE page of
+      this branch's 12 still live-unread as of the 2026-12-01 pass, so live-read coverage now reaches all
+      12 of 12 pages for the first time. HTTP 200. Title, H1, eligibility cohort ("Women aged 16 to 64"),
+      phone, address and opening hours all match branches.json and the generator's static copy exactly.
+      Both JSON-LD blocks read: Block A (page-specific) matches branches.json field for field but lacks
+      openingHoursSpecification (generated page has it since Q38 - STANDING FINDING, NOT NEW, same
+      estate-wide pending repaste); Block B (Weebly sitewide) carries no addressRegion field at all -
+      consistent with every prior pass's description, NOT NEW. No medicine named, no superlative or
+      efficacy claim, no em dash. Two apparent hits traced and cleared as false positives: "best" is the
+      generator's own hedge wording ("the best next step"), "#1" is inside the Weebly email-cloaking hex
+      string, not a superlative. STANDING LIVE-ONLY FINDING RECONFIRMED, NOT NEW: Contact Us sidebar still
+      gives "Cheshire" against branches.json's "Greater Manchester" (open Q43). NO IN-REPO DEFECT FOUND; NO
+      NEW LIVE DEFECT FOUND; NO NEW QUESTION RAISED. QUESTIONS.json: 8 open questions (Q149, Q151-Q157),
+      unchanged; Chrome fetch of the portal returned nothing newer than Q52 (2026-09-01), none answering
+      the 8 open questions - no answers applied. Evidence in
+      audits/riddings-item-3.10-quality-pass-2026-12-02-fortyfirst.txt. Done 2026-12-02.
 
 - [x] 3.11 Gordon Short Chemist (Liverpool): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.

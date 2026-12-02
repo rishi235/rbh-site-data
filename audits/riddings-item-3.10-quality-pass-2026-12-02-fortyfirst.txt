@@ -1,0 +1,108 @@
+Riddings Pharmacy (Timperley) - item 3.10 quality pass, 2026-12-02 (forty-first pass)
+Cowork scheduled run, audit-backlog-worker, twenty-fourth pickup today.
+
+SELECTION
+Picked as the rotation-pool item with the lowest "quality pass" mention count (3) among
+the 19 items eligible this run: all 50 top-level items minus the 3 blocked (5.8/Q16,
+6.4/Q60, 6.5/Q60), minus the 7 standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7,
+6.7, 6.8), minus the 21 items already touched by today's 23 earlier pickups (1.3, 3.2,
+3.4, 3.5, 3.8, 3.9, 3.12, 3.13, 4.2, 4.4, 4.5, 4.6, 4.7, 4.10, 4.13, 5.3, 5.4, 5.5, 6.1,
+6.3, 6.6). Eligible set: 1.2, 2.1, 2.3, 3.1, 3.6, 3.7, 3.10, 3.11, 4.1, 4.3, 4.8, 4.9,
+4.11, 4.12, 4.14, 4.15, 5.1, 5.2, 6.2. Counted each eligible item's own "quality pass"
+mentions directly from AGENT_WORKLIST.md: 3.10 was lowest at 3 (next lowest were 3.6,
+3.7 and 5.2 at 4), so 3.10 was picked.
+
+LOCK (step 1): no .agent-lock present on arrival; wrote one via the bash tool
+(2026-12-02T11:42:39Z).
+
+GIT (step 2): fetch/pull clean, already on agents/audit-backlog, 0 ahead/0 behind origin
+at start. A 0-byte .git/index.lock appeared mid-run on an unrelated `git status` call
+(2026-12-02 11:44), could not be unlinked ("Operation not permitted", the same recurring
+sandbox-mount restriction this repo's history documents) but did not block any git
+command this run - left in place, not old enough to qualify under the skill's 1-hour
+staleness rule.
+
+ANSWER PICKUP (step 3): QUESTIONS.json read: 157 total, 8 open (Q149, Q151, Q152, Q153,
+Q154, Q155, Q156, Q157). Claude in Chrome was connected this run. Navigated one tab
+read-only to https://data.rbhealth.co.uk/api/feedback and read the page text - newest
+entry still AUDIT ANSWER Q52 (2026-09-01); none answer any of the 8 currently open
+questions. No answers applied. Tab closed after use.
+
+AUTONOMOUS WINDOW (step 4): checked the top of AGENT_LOG.md directly before writing -
+no "Standing authorisation - autonomous window" heading present. Normal rules applied,
+no autonomous decisions.
+
+WORKLIST (step 5): all 47 non-blocked top-level items already checked; no pickable item,
+quality-pass fallback applied as above.
+
+REPO HALF: branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac
+12360b9, unchanged, matching every baseline since 2026-11-30. All 36 non-network
+tools/check-*.js files run directly against the tracked checkout, 36/36 exit 0 (nothing
+printed by the sweep loop, which only prints on a non-zero exit). check-cdn-pins.js run
+separately: clean, 2 WARN / 6 KNOWN, the same standing set as every prior baseline (the
+two Q45 switch-template ref splits plus the core/emar asset refs with no generator PIN
+to compose an expected ref from, the two @main branches.json runtime-fetch warnings) -
+nothing new. All 6 generators (build-service-pages, build-branch-landing-pages,
+build-contraception-pages, build-switch-pages, build-travel-clinic-pages,
+build-weight-loss-pages) re-run; all 13 tracked riddings_timperley files (11
+modules/service/pages, 1 modules/switch/pages, 1 modules/switch/pages/banners) sha256-
+compared before and after regeneration - byte-identical, zero diff. git status
+--porcelain -- modules core branches.json gbp-packs tools compliance
+WEEBLY_FURNITURE_CHECKLIST.md empty bar the one pre-existing untracked McCanns
+Sandringham .goldenbak debris file (unchanged by this run). branches.json's
+riddings_timperley entry re-read field by field: all values unchanged and correct
+(addressRegion "Greater Manchester", phone "0161 973 2951", seoTown "Timperley",
+widgets all present).
+
+LIVE HALF: read uti-treatment-riddings-timperley.html live in full, both via Claude in
+Chrome (get_page_text, one tab, nothing clicked, typed or submitted, closed after) and
+via a direct read-only HTTPS GET (Node https with a browser User-Agent header, needed
+because the bare default Node UA drew HTTP 406 from the host - no state-changing
+request made). This was the ONE page of this branch's 12 still live-unread as of the
+2026-12-01 (fortieth) pass; live-read coverage for Riddings now reaches all 12 pages for
+the first time across every pass to date.
+
+HTTP 200. Title "UTI treatment in Timperley - Riddings Pharmacy" (matches
+modules/service/pages/SEO.md exactly). H1 "UTI treatment in Timperley" (matches the
+generator's h1Phrase). Eligibility cohort "Women aged 16 to 64" matches CONDITIONS.uti.
+ageNote in tools/build-service-pages.js exactly, both in the hero pill and in the "Who
+this NHS service is for" list. Phone "0161 973 2951" and address "38 Riddings Road,
+Timperley, Altrincham, WA15 6BP" both correct and consistent throughout the page.
+Opening hours Mon-Fri 9:00am-6:00pm, Sat/Sun Closed, matches branches.json
+openingHours.specification.
+
+Both JSON-LD blocks read via the raw HTTPS GET:
+- Block A (this repo's page-specific schema): @type Pharmacy, name "Riddings Pharmacy",
+  telephone "0161 973 2951", full PostalAddress (streetAddress "38 Riddings Road",
+  addressLocality "Timperley, Altrincham", postalCode "WA15 6BP", addressRegion "Greater
+  Manchester", addressCountry "GB") - matches branches.json field for field. Lacks
+  openingHoursSpecification, which the generated (repo) page carries since the Q38
+  rollout - STANDING FINDING RECONFIRMED, NOT NEW, same estate-wide pending repaste as
+  every other page checked to date.
+- Block B (the standing Q99 Weebly-injected sitewide block): @type Pharmacy, name
+  "Riddings Pharmacy", telephone and email correct, address correct but carries NO
+  addressRegion field at all - consistent with every prior pass's description of Block
+  B. STANDING FINDING RECONFIRMED, NOT NEW.
+
+No medicine named, no superlative or efficacy claim, no stock guarantee, no em dash
+(0 occurrences of U+2014 or &mdash; in the raw HTML). Two apparent hits traced and
+cleared as false positives before being logged as findings: "best" appears once, in
+"the pharmacist advises the best next step" (the generator's own hedge wording, not a
+claim); "#1" appears twice, both inside the Weebly email-cloaking hex-encoded string
+("[email&#160;protected]"), not a superlative.
+
+STANDING LIVE-ONLY FINDING RECONFIRMED, NOT NEW: the Contact Us sidebar still gives
+"Cheshire" against branches.json's "Greater Manchester" (open Q43), as on every
+previously read page for this branch.
+
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND. NO NEW QUESTION RAISED.
+
+Live-read coverage for this branch now stands at 12 of 12 generated pages (up from 11),
+completing full live coverage of Riddings Pharmacy for the first time. All findings
+above (Block A missing openingHoursSpecification, Block B missing addressRegion, the
+Cheshire/Greater Manchester county mismatch) were already logged from earlier pages at
+this same branch and remain open, standing, estate-wide items pending a Weebly repaste
+session - none are new to this run.
+
+QUESTIONS.json: 8 open questions (Q149, Q151, Q152, Q153, Q154, Q155, Q156, Q157),
+unchanged from the prior run today; none answered by this run's portal fetch.
