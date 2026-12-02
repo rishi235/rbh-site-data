@@ -1,0 +1,95 @@
+Item 3.11 (Gordon Short Chemist, Crosby) - thirty-seventh quality pass
+Cowork scheduled run (audit-backlog-worker), 2026-12-02
+
+FORWARD NOTE CLOSED
+The 2026-12-01 pass (thirty-sixth) named four checkers never previously run
+against this item: check-em-dashes.js (done that pass), check-gbp-packs.js,
+check-gbp-pharmacy-first.js, check-pharmacy-first-eligibility.js (left for a
+future pass). This pass closes the remaining three.
+
+METHOD
+branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9,
+matching the standing estate-wide anchor, unchanged throughout.
+
+Baseline: full 35-checker non-network suite (every tools/check-*.js except
+check-live-hours.js and check-weebly-furniture-freshness.js) run on the
+tracked repo before any work: 35/35 exit 0. The three target checkers run
+directly and read specifically for "gordon" mentions: all three clean, no
+Gordon Short-specific warning or failure on the tracked repo.
+
+A disposable scratch copy was built with `git archive HEAD | tar -x` into
+.scratch_tmp/item3.11-gbp-checks-<timestamp>/extracted (the tracked checkout
+itself never opened for writing). Scratch copy's branches.json and
+gbp-packs/gordon-short-crosby.md confirmed byte-identical to the tracked
+repo by sha256 before any injection.
+
+Six injections, each on a fresh copy of gbp-packs/gordon-short-crosby.md,
+each restored and sha256-reconfirmed byte-identical to the pre-injection
+original immediately after:
+
+1. check-gbp-pharmacy-first.js rule 3 (completeness) - dropped "infected
+   insect bites" from Post A's list of seven Pharmacy First conditions.
+   CAUGHT first attempt, exit 1: "Post A names 6 of the 7 Pharmacy First
+   conditions and omits insect-bite." Named the exact condition and the
+   public-profile consequence.
+
+2. check-gbp-pharmacy-first.js rule 6 (age ranges, read from the canon) -
+   changed the UTI age range in Post A from "16 to 64" to "16 to 60".
+   CAUGHT first attempt, exit 1: quoted the published "16 to 60" against
+   the canon's "Women aged 16 to 64" (tools/build-service-pages.js), named
+   the eligibility-mismatch risk.
+
+3. check-gbp-pharmacy-first.js rule 7 (the hedge) - rewrote "Our pharmacists
+   can assess and, where appropriate, treat seven common conditions" to
+   "Our pharmacists can treat seven common conditions", dropping the
+   qualifier. CAUGHT first attempt, exit 1: flagged the unqualified
+   treatment promise against Pharmacy First being an assessment that may or
+   may not lead to a supply.
+
+4. check-pharmacy-first-eligibility.js rule 9 (condition words/ages outside
+   the pinned cohorts) - changed the blood pressure line's "40 and over" to
+   "35 and over" (both occurrences). CAUGHT first attempt, exit 1: "FAIL
+   gbp-packs/gordon-short-crosby.md: states age 35, which is not part of any
+   NHS cohort this copy may state (rule 9)."
+
+5. check-gbp-packs.js (phone-number-in-pack rule) - changed the Profile
+   basics "- Phone:" line from 0151 924 3449 to 0151 924 3450. CAUGHT first
+   attempt, exit 1 (plus the pre-existing phone-like-number WARN): "FAIL
+   gordon-short-crosby.md: branch phone 0151 924 3449 does not appear
+   anywhere in the pack."
+
+6. check-gbp-packs.js (per-day hours rule, the rule the "A right answer in
+   the wrong unit" CLAUDE.md note was written against) - flattened the
+   Saturday line from the correct split "9:00am to 1:00pm and 2:00pm to
+   5:00pm" to a single "9:00am to 5:00pm" straight-through range. Every
+   clock time and every day name were still individually present, so the
+   simpler time-set and day-set rules would have passed it; this is the
+   rule built specifically to catch a flattened lunch-split day. CAUGHT
+   first attempt, exit 1: "the hours line publishes Saturday as 09:00 to
+   17:00, but branches.json holds Saturday as 09:00 to 13:00 and 14:00 to
+   17:00 ... A day published longer than the branch works sends patients to
+   a locked door, and a day published shorter turns them away while the
+   shop is open." First time this specific rule has been proven against
+   Gordon Short's own split Saturday hours.
+
+NEGATIVE CONTROL
+Two trailing blank lines appended to the end of gbp-packs/gordon-short-crosby.md
+(no content change). All three checkers re-run: 0/0/0 failures, no false
+positive. Restored and reconfirmed byte-identical.
+
+FINAL
+Full 35-checker non-network suite re-run on the scratch copy after every
+restore: 35/35 exit 0, no regression. gbp-packs/gordon-short-crosby.md on the
+scratch copy sha256-confirmed byte-identical to the tracked repo's own copy
+(36b001619c22641c077ae241b4947f72c48240f391b38e69995344d634b53ffa, both).
+Tracked repo git status --porcelain clean apart from the standing unrelated
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris file. No generator, page, pack, checker logic or branches.json
+content changed by this pass.
+
+RESULT
+NO IN-REPO DEFECT FOUND. All six injections caught on the first attempt with
+no false negative; the negative control found no false positive. The three
+checkers named as unproven by the 2026-12-01 pass are now proven against
+this item, closing that forward note. NO NEW QUESTION RAISED. QUESTIONS.json
+unchanged: 157 total, 8 open (Q149, Q151-Q157), none touched by this pass.

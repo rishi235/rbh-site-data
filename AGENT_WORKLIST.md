@@ -21969,6 +21969,35 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       in audits/item-3.11-em-dashes-injection-2026-12-01-thirtysixth.txt. Done
       2026-12-01.
 
+      Quality pass 2026-12-02 (thirty-seventh, Cowork scheduled run): closed the
+      2026-12-01 pass's forward note by running the three remaining
+      never-mentioned checkers (check-gbp-packs, check-gbp-pharmacy-first,
+      check-pharmacy-first-eligibility) against this item for the first time.
+      Baseline: tracked repo 35/35 non-network checkers clean, all three target
+      checkers individually clean for this branch. Six fault injections on a
+      disposable git-archive scratch copy of gbp-packs/gordon-short-crosby.md,
+      each restored and sha256-reconfirmed byte-identical immediately after: (1)
+      dropped one of the seven Pharmacy First conditions from Post A - caught,
+      named the missing condition; (2) UTI age range 16-64 changed to 16-60 -
+      caught against the canon in build-service-pages.js; (3) stripped the
+      "where appropriate" hedge from the Pharmacy First promise - caught; (4)
+      blood pressure cohort 40-and-over changed to 35-and-over - caught, rule 9;
+      (5) phone number in the pack's Profile basics changed by one digit -
+      caught; (6) Saturday's split hours (9-1, 2-5) flattened to a single 9-5
+      straight range, every individual time and day still present - caught by
+      the per-day rule built specifically for this shape of fault, the first
+      time it has been proven against Gordon Short's own lunch-split Saturday.
+      All six caught first attempt, no false negative. Negative control (two
+      trailing blank lines, no content change) raised nothing, no false
+      positive. Full 35-checker suite re-run clean after every restore; tracked
+      repo git status --porcelain clean apart from the standing unrelated
+      McCanns Sandringham .goldenbak debris; branches.json sha256 unchanged.
+      NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. QUESTIONS.json unchanged:
+      157 total, 8 open (Q149, Q151-Q157), none touched by this pass. All four
+      checkers named by the 2026-12-01 pass as unproven against this item are
+      now proven. Full detail in
+      audits/item-3.11-gbp-checks-injection-2026-12-02.txt. Done 2026-12-02.
+
 - [x] 3.12 Tiffenbergs Chemist (Liverpool): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches. Quality pass 2026-08-14.
       Quality pass 2026-08-30, both halves. Repo half: fresh independent
