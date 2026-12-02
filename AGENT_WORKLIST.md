@@ -29735,6 +29735,74 @@ question raised. Files changed: tools/build-weebly-furniture-checklist.js
 (three KNOWN_FINDINGS entries), WEEBLY_FURNITURE_CHECKLIST.md (regenerated),
 QUESTIONS.json (Q43 addendum), AGENT_WORKLIST.md (this paragraph),
 AGENT_LOG.md (this run's entry).
+Quality pass 2026-12-02 (thirtieth, unattended scheduled run, ninth pickup
+of the day): item selection independently re-derived via a Python scan of
+every `- [x]` block's own latest dated entry, excluding the seven standing
+out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8), the three
+permanently-blocked unchecked items (5.8, 6.4, 6.5), and the nine items
+already picked by earlier runs today (3.2, 3.4, 3.5, 3.13, 5.4, 6.1, 6.6,
+5.5, 5.3). 4.4 was oldest-touched (2026-12-01) among the eligible items
+with the lowest "quality pass" mention count (30), selected on that
+tiebreak, the same convention as every prior tie on this item.
+ANSWER PICKUP (this run's own step 3, recorded in full in AGENT_LOG.md):
+Claude in Chrome was connected this run; navigated read-only (one tab,
+nothing clicked, typed or submitted, closed after use) to
+https://data.rbhealth.co.uk/api/feedback and read the page text. Newest
+entries still top out at Q52 (2026-09-01); none answer any of the 8
+currently open questions (Q149, Q151-Q157). No answers applied.
+FRESH ANGLE, INJECTION TEST: guard coverage for this item had stood at 24
+of 37 checkers proven by injection since the 2026-11-30 pass.
+check-contraception-copy.js had never been injection-tested against this
+branch's own page. Target: modules/service/pages/contraception-scorah-
+bramhall.html, chosen because this branch carries a live NHS contraception
+widget (branches.json widgets.contraception) and no generated page of this
+family had been proven for Bramhall specifically. Methodology, the same as
+every prior injection test on this item: a disposable scratch copy made
+via `git archive HEAD` into the outputs mount, never the tracked checkout.
+INJECTION: appended "Please note a small fee may apply for some
+appointments." to the booking-sub paragraph's visible text, a
+plausible-looking edit that violates RULE 5 (free, priced nowhere).
+check-contraception-copy.js caught it immediately and precisely: "[free]
+modules/service/pages/contraception-scorah-bramhall.html says \"a small
+fee\" on a free NHS service page", exit 1. A full 35-checker sweep of the
+scratch copy (excl. check-cdn-pins.js, which fails on any `git archive`
+scratch copy because the archive carries no .git directory for its
+ref-resolution calls to query, not because of this injection, confirmed by
+the identical six ref-resolution failures appearing both before and after
+the fault was applied; and check-live-hours.js, both excluded for the same
+standing reason as every prior scratch pass on this item) found only this
+one checker failing, confirming no collateral false positive. CONTROL:
+restored the exact original text (diffed byte-for-byte against
+`git show HEAD:...`, identical), then applied a benign edit instead, a
+trailing double space inside the page's <div class="hero-help-row"> (a
+field RULE 3 does not collect and RULE 4's substring match tolerates), and
+reran the same 35-checker sweep: all clean, confirming the earlier catch
+was a genuine rule hit and not noise from the scratch method. Scratch
+directory deleted from the outputs mount after use; tracked repo confirmed
+untouched throughout (`git status --porcelain -- branches.json tools
+modules gbp-packs` showed only the same single pre-existing untracked
+debris file logged by every prior pass; branches.json sha256
+a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 unchanged,
+matching the standing anchor). Guard coverage for item 4.4 now 25 of 37
+checkers proven by injection (up from 24; check-contraception-copy.js now
+counted explicitly).
+LIVE HALF: brief, not the fresh angle this pass. Claude in Chrome was
+connected (unlike the 2026-12-01 pass, which fell back to a plain HTTP
+GET). Fetched only the standing open item, the profile-website target
+pharmacy-scorah-bramhall.html: still an error page, unchanged since first
+found 2026-08-11, now over sixteen weeks. Posts A to D were not refetched
+this pass, already confirmed live and resolving on 2026-12-01 with no
+reason to expect a change within 24 hours, and this pass's time budget
+went to the injection test above.
+REPO-SIDE VERIFICATION: full 36-checker non-network suite (every
+tools/check-*.js except check-live-hours.js) run on the tracked repo
+before and after this pass's work, 36/36 clean both times; the tracked
+repo was never edited this pass, all injection work happened in the
+deleted scratch copy.
+No new in-repo defect found; no new question raised. QUESTIONS.json
+unchanged: 157 total, 8 open (Q149, Q151-Q157), none specific to this
+item. Files changed: AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md
+(this run's entry).
 - [x] 4.5 Scorah Chemists Hazel Grove pack. Done 2026-08-04. gbp-packs/
       scorah-hazel-grove.md. Facts from branches.json; same service set as
       Bramhall (BP checks, contraception, PF, weight loss, travel). Paster
