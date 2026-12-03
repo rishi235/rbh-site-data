@@ -28015,6 +28015,48 @@ branches.json content changed; no new question raised. QUESTIONS.json
 unchanged: 157 total, 8 open (Q149, Q151-Q157), none specific to item 4.2.
 Evidence: audits/cherry-lane-item-4.2-branch-identity-injection-2026-12-02-
 thirtysecond.txt. Done 2026-12-02.
+Quality pass 2026-12-03 (thirty-third, Cowork scheduled run): rotation-pool
+pick via the step-5 method - all 47 unblocked items [x], 3 permanently
+blocked, quality-pass fallback applied; 27 items still dated 2026-12-02,
+5.5 excluded per standing practice; lowest quality-pass count in that pool
+was a three-way tie at 34 (4.2, 4.5, 4.10), 4.2 wins the tie as the
+lowest-numbered. BASELINE clean - branches.json sha256
+5fb451e8...4045 unchanged; 37/37 non-network checkers exit 0 individually;
+all six generators rebuilt, byte-identical, no drift (only the standing
+untracked .goldenbak debris). FRESH ANGLE: tools/check-seo-pattern.js, 0
+mentions anywhere in this item's 32 prior passes despite Cherry Lane
+carrying 11 generated pages this checker verifies. METHOD: disposable
+`git archive HEAD` scratch copy outside the repo mount, tracked repo never
+opened for writing. INJECTION: shingles-treatment-cherry-lane-walton.html's
+<h1> town changed from Walton to Liverpool (Cherry Lane's addressLocality,
+not its or any branch's seoTown, keeping the test isolated from the
+cross-town rule) - CAUGHT first attempt, exit 1, 2 failures (h1 pattern
+mismatch, h1 missing seoTown Walton), naming the exact file. INDEPENDENCE:
+full 37-checker sweep of the injected scratch copy found only
+check-seo-pattern.js failing plus check-cdn-pins.js's own unrelated,
+already-documented git-archive artifact (35/36 content checkers clean) -
+no collateral detection. NEGATIVE CONTROL: a hero-proof body reword on
+uti-treatment-cherry-lane-walton.html, touching neither title, h1 nor meta,
+ran clean. Both files restored by byte copy and sha256-reconfirmed
+identical to the tracked repo's own copies; full suite re-run clean
+afterwards; tracked repo confirmed untouched throughout (sha256 of
+branches.json and both target pages unchanged, git status showed only the
+standing debris); scratch directory deleted after use. NO IN-REPO DEFECT
+FOUND - a proof gap closed, not a live breach. Guard coverage for item 4.2
+now 26 of 37 checkers proven by injection against this specific
+pack/branch (up from 25); 9 remain never-named: check-contraception-copy.js,
+check-editor-snapshot.js, check-fragment-targets.js,
+check-pharmacy-first-safety-net.js, check-pharmacy-first-symptoms.js,
+check-seo-keywords.js, check-seo-lengths.js, check-seo-sheets.js,
+check-widget-diaries.js. LIVE HALF (Claude in Chrome, read-only, one tab,
+closed after): re-read the live shingles page on cherrylanepharmacy.co.uk -
+title and H1 both correctly read "Shingles treatment in Walton - Cherry
+Lane Pharmacy", matching the pattern this pass proved; phone, address and
+email match branches.json. NO IN-REPO OR LIVE DEFECT FOUND. NO NEW
+QUESTION RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
+Q151-Q158), none specific to item 4.2. Evidence:
+audits/cherry-lane-item-4.2-seo-pattern-injection-2026-12-03-thirtythird.txt.
+Done 2026-12-03.
 - [x] 4.3 Hirshmans pack. Done 2026-08-04 (Cowork session). gbp-packs/
       hirshmans-ainsdale.md. Includes note to check the live Hirshmans GBP
       description for POM medicine names when pasting (see Q4).

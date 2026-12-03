@@ -1,0 +1,137 @@
+Item 4.2 (Cherry Lane pack) - thirty-third quality pass
+Scheduled run, audit-backlog-worker, 2026-12-03
+
+SELECTION
+Worklist scan (step 5 method): all 47 unblocked items [x], 3 permanently
+[BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) - no pickable item, quality-pass
+fallback applied. Parsed every non-blocked item's own block for its latest
+valid date token (regex-matched YYYY-MM-DD, filtered to a real calendar
+date and capped at today) and its "quality pass" mention count. 27 items
+still dated 2026-12-02 (not yet touched by today's earlier pickups): 3.2,
+3.4, 3.5, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 4.1, 4.2, 4.3, 4.5, 4.6,
+4.7, 4.8, 4.9, 4.10, 4.11, 4.12, 4.13, 4.14, 4.15, 5.1, 5.2, 6.2 (5.5
+excluded per standing practice - CDN-pin/service-module-phase1, supervised
+session only). Lowest quality-pass mention count in that pool was a
+three-way tie at 34: 4.2, 4.5, 4.10. Lowest item number wins the tie per
+the established convention - 4.2 (Cherry Lane pack) picked.
+
+ANSWER PICKUP (step 3)
+Claude in Chrome navigated read-only to https://data.rbhealth.co.uk/api/feedback,
+redirected to the Cloudflare Access sign-in page (Chrome not signed in to
+the portal this run) - logged unavailable, not retried, nothing clicked or
+typed, tab closed. QUESTIONS.json: 158 total, 9 open (Q149, Q151-Q158), all
+unchanged.
+
+AUTONOMOUS WINDOW (step 4)
+Grepped the top of AGENT_LOG.md for "Standing authorisation" - no such
+heading present, normal rules applied.
+
+BASELINE
+branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+(unchanged from the standing anchor). All 37 non-network checkers run
+individually: 37/37 exit 0. All six page generators rebuilt
+(build-branch-landing-pages.js, build-contraception-pages.js,
+build-service-pages.js, build-switch-pages.js, build-travel-clinic-pages.js,
+build-weight-loss-pages.js): git status/diff against modules, core,
+branches.json, gbp-packs, tools, compliance both empty afterwards bar the
+standing untracked modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris file - byte-identical, no drift. The standing Q154 phantom
+Windows-path paste-pack copy
+(C:/Users/rishi/OneDrive - RB Healthcare Ltd/Downloads/cowork/PASTE_PACK)
+was written again by build-service-pages.js, outside the tracked tree -
+not a new finding.
+
+FRESH ANGLE
+tools/check-seo-pattern.js had never been named anywhere in item 4.2's 32
+prior quality-pass paragraphs (confirmed by grepping the item's own block
+in AGENT_WORKLIST.md for the filename: 0 hits, against 10 other checkers
+also at 0 hits and the remaining 27 checkers already named at least once).
+Chosen because Cherry Lane Walton carries 11 generated service/Pharmacy
+First pages whose title and H1 this checker verifies against the pattern
+functions in tools/seo-pattern.js, and it had never been proven by direct
+injection against this specific branch despite 32 prior passes on this
+item.
+
+METHOD
+Disposable scratch copy via `git archive HEAD | tar -x` into an isolated
+directory outside the repo mount (outputs/item4.2-seo-pattern-2026-12-03).
+Tracked repo never opened for writing during the injection phase. Baseline
+run of the scratch copy's own tools/check-seo-pattern.js confirmed clean
+first (177 pages checked, 0 failures), and sha256 of the target file
+confirmed identical between the scratch copy and the tracked repo before
+starting (61dadd9d7f41337850147f72fd689cc1ee83c4ea044b95c54d44a253bf1db308).
+
+INJECTION
+modules/service/pages/shingles-treatment-cherry-lane-walton.html: the <h1>
+changed from "Shingles treatment in Walton - Cherry Lane Pharmacy" to
+"Shingles treatment in Liverpool - Cherry Lane Pharmacy" (Liverpool is
+Cherry Lane's addressLocality, not its seoTown, and is not any live
+branch's seoTown either, so this does not also trip the cross-town absence
+rule - a deliberately isolated test of the core pattern-match and
+seoTown-presence rules only).
+
+CAUGHT first attempt. Exit 1, 2 failures, both naming the exact file:
+  shingles-treatment-cherry-lane-walton.html: h1 'Shingles treatment in
+    Liverpool - Cherry Lane Pharmacy' != 'Shingles treatment in Walton -
+    Cherry Lane Pharmacy'
+  shingles-treatment-cherry-lane-walton.html: h1 missing seoTown 'Walton'
+
+INDEPENDENCE
+Full 37-checker sweep of the injected scratch copy: 35/36 clean plus
+check-cdn-pins.js, which failed for its own already-documented, unrelated
+reason (a git-archive scratch copy has no .git directory to resolve CDN
+pin refs against - not a regression, not related to this injection).
+Only check-seo-pattern.js caught the injected H1 - check-nap.js,
+check-jsonld.js, check-branch-identity.js and the other 32 non-network
+checkers all stayed clean on the identical edit, confirming no collateral
+detection.
+
+RESTORE
+shingles-treatment-cherry-lane-walton.html overwritten from the saved
+backup; sha256 reconfirmed identical
+(61dadd9d7f41337850147f72fd689cc1ee83c4ea044b95c54d44a253bf1db308) to both
+the pre-injection scratch copy and the tracked repo's own copy.
+check-seo-pattern.js re-run on the restored scratch copy: clean, 0
+failures.
+
+NEGATIVE CONTROL
+modules/service/pages/uti-treatment-cherry-lane-walton.html: the
+hero-proof paragraph reworded ("Be seen by a pharmacist, with no GP
+appointment needed." -> "Seen quickly by a pharmacist, no GP appointment
+needed."), touching neither the title comment, the h1 nor the meta
+description. check-seo-pattern.js ran clean, exit 0, confirming the H1
+catch above was a genuine rule hit and not scratch-method noise. File
+restored from backup; sha256 reconfirmed identical
+(8de627d91f3c4c25b0433e62fbf682c4eb151fb3ed31317ac09763a905fd74bf) before
+and after.
+
+VERIFICATION
+Full 37-checker suite re-run on the restored scratch copy: only
+check-cdn-pins.js nonzero, for the same already-documented git-archive
+reason - all content checkers clean. Tracked repo confirmed untouched
+throughout: branches.json and both target pages sha256-unchanged before,
+during and after; `git status --porcelain -- modules core branches.json
+gbp-packs tools compliance` showed only the standing .goldenbak debris at
+every check. Scratch directory deleted after use (outside the repo mount).
+
+RESULT
+NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach. Guard
+coverage for item 4.2 now 26 of 37 checkers proven by direct injection
+against this specific pack/branch (up from 25). Remaining never-named
+checkers for this item: check-contraception-copy.js, check-editor-snapshot.js,
+check-fragment-targets.js, check-pharmacy-first-safety-net.js,
+check-pharmacy-first-symptoms.js, check-seo-keywords.js, check-seo-lengths.js,
+check-seo-sheets.js, check-widget-diaries.js (9 remaining, down from 10).
+
+LIVE HALF
+Claude in Chrome, one tab, read-only, closed after. Re-read
+shingles-treatment-cherry-lane-walton.html on cherrylanepharmacy.co.uk: the
+live page's <title> and visible H1 both correctly read "Shingles treatment
+in Walton - Cherry Lane Pharmacy", matching the pattern this pass proved;
+phone (0151 226 2051), address (202 Cherry Lane, Liverpool, L4 8SG) and
+email (pharmacy.FA226@nhs.net) all match branches.json. No live defect
+found on the element this pass closes coverage for.
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 158 total, 9 open
+(Q149, Q151-Q158), none specific to item 4.2. Item 4.2 stays [x] (quality
+pass, not a state change).
