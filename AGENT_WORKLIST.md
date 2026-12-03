@@ -59259,6 +59259,83 @@ repaste.
       scratch by each item's own last dated line rather than assuming 6.6
       or any other item is still oldest - 6.6 now carries a 2026-12-02
       entry.
+
+      Quality pass 2026-12-03 (eighth dated "Quality pass" entry on this item;
+      Cowork scheduled run). SELECTION: among the rotation-pool candidates named
+      by the immediately preceding run's handoff ({5.5, 6.2, 6.3, 6.6}), all four
+      tied at last-touched date 2026-12-02 (6.3's own last paragraph is an answer
+      note about a separate item's Weebly-nav block, not a change to this item's
+      own completion state, and does not alter the tie), so broken per the
+      standing Q152 fewest-"quality pass"-mentions convention: 5.5 had 11
+      mentions in its own block, 6.2 had 39, 6.3 had 30, 6.6 had 9, the fewest.
+      Picked 6.6. REPO HALF: branches.json sha256
+      a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9 and
+      GBP_MANUAL.md sha256
+      8c8639dec3109c9d271bf41d392d7d54ece48aed7f88a6eaa555df88eb465398 both
+      unchanged against the standing anchors. Full 36-checker non-network suite
+      (excl. check-live-hours.js) run individually: 36/36 exit 0. check-cdn-
+      pins.js run separately: clean, same 2 warnings/6 known entries as every
+      prior pass (the Q45 service.js/site-data.js @main second-hop warnings,
+      unchanged). git status --porcelain on branches.json/modules/core/tools/
+      gbp-packs/compliance clean bar the standing untracked .goldenbak debris
+      file. FRESH ANGLE: of check-url-scheme.js's three rules, only rule 1
+      (INSECURE, no http:// on a published surface) had ever been proven by
+      injection, on the 2026-11-23 pass of this same item. Rules 2 (GBPSITE, the
+      GBP_MANUAL.md table must answer to branches.json) and 3 (MAPPED, table rows
+      and PROFILE_TO_BRANCH must cover each other) - the two rules this checker
+      was actually written for, to stop the exact fault that let GBP_MANUAL.md's
+      own state table mark nine wrong rows "correct" - had never been exercised
+      by injection at all. METHOD: scratch copy via `git archive HEAD | tar -x`
+      into .scratch_tmp/item6.6-quality-pass-2026-12-03/ (gitignored); both
+      sha256s reconfirmed identical before mutation; baseline run against the
+      untouched scratch copy clean, 0 failures. INJECTION 1 (GBPSITE):
+      GBP_MANUAL.md:90 Cherry Lane's website value changed from
+      https://www.cherrylanepharmacy.co.uk/ to
+      http://www.cherrylanepharmacy.co.uk/, recreating the exact scheme-
+      divergence pattern this checker exists to catch - CAUGHT first attempt,
+      naming the file, line, profile and both values, reason "SCHEME", exit 1.
+      INJECTION 2 (MAPPED, stale-mapping half): the same Cherry Lane row deleted
+      from the table entirely, PROFILE_TO_BRANCH left untouched - CAUGHT, naming
+      the profile and instructing to remove the entry or restore the row.
+      INJECTION 3 (MAPPED, unmapped-profile half): a fake "Riverside Chemist"
+      row with a well-formed https URL inserted into the table - CAUGHT, naming
+      the file, line and the unmapped profile name. All three restored by binary
+      copy from the pre-mutation backup, sha256-reconfirmed byte-identical to
+      the original each time. NEGATIVE CONTROL: Cherry Lane's row edited to drop
+      only its trailing slash (https://www.cherrylanepharmacy.co.uk/ to
+      https://www.cherrylanepharmacy.co.uk, the same resource under the
+      checker's own unslash() normalisation) - ran clean, 0 failures, confirming
+      rule 2 is not over-broad and does not fire on the cosmetic difference it
+      is documented to ignore. VERIFICATION: tracked repo untouched throughout
+      (git status --porcelain clean bar the standing debris file; both sha256
+      anchors unchanged); full 36-checker suite re-run clean, 36/36, after the
+      round; the scratch copy's own pre-mutation backup file could not be rm'd
+      (the standing EPERM-on-unlink fault) and is left as gitignored debris
+      under .scratch_tmp/, consistent with prior passes' practice. NO IN-REPO
+      DEFECT FOUND - a proof gap closed (rules 2 and 3 of check-url-scheme.js),
+      not a live breach; check-url-scheme.js itself was not changed. ANSWER
+      PICKUP/LIVE HALF: Claude in Chrome navigated read-only (one tab) to
+      https://data.rbhealth.co.uk/api/feedback, which redirected to the
+      Cloudflare Access sign-in page rather than the feedback JSON - logged as
+      unavailable per the task's own instruction, not retried, nothing clicked
+      or typed, tab closed. The canonical-tag absence, http-to-https redirect
+      and the nine corrected GBP website fields were not re-tested this pass
+      (estate-wide clean on 2026-12-01, HTTP-header and sitemap-scheme fresh
+      angles both clean on 2026-12-02, nothing suggests regression and the GBP
+      field re-read needs Rishi's own signed-in Google session). NO NEW
+      QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149, Q151,
+      Q152, Q153, Q154, Q155, Q156, Q157). Files changed this run:
+      AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md (the matching entry). No
+      generator, page, pack, checker or branches.json content changed. Item 6.6
+      stays [x] (quality pass, not a state change). This item's own named
+      artefact (GBP_MANUAL.md's section 5 table, via check-url-scheme.js) now
+      has all three of the checker's rules injection-proven. Rotation pool for
+      the next run: re-derive from scratch - 6.6 now carries a 2026-12-03 entry
+      and is no longer the longest-untouched of {5.5, 6.2, 6.3, 6.6}; the other
+      three (5.5 and 6.3 both last dated 2026-12-02, 6.2 last dated 2026-12-02,
+      twenty-ninth pass) remain the nearest candidates but every completed item
+      in the full pool should be re-measured rather than assumed. Done
+      2026-12-03 (eighth quality pass on this item).
 - [x] 6.7 Bank holiday awareness in the hours checkers: branches.json now
       carries a bankHolidays block (added 2026-08-27, Q79 answered) with
       gov.uk's 2026 England and Wales dates and tradingPolicy: "closed",
