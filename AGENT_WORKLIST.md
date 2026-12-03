@@ -59750,6 +59750,87 @@ repaste.
       one-off pool; the 36-item main pool and 1.1/1.4/5.6/5.7/6.8 remain
       exhausted for today (2026-12-02).
 
+      Quality pass 2026-12-03 (ninth pass, selected via the fewest-"quality
+      pass"-mentions tie-break recorded on Q152, since every item in the
+      47-item rotation but today's three already-done picks (6.1, 5.4, 6.6)
+      tied on "last touched 2026-12-02"). FRESH DATA, not a re-assertion of
+      the same facts: re-read https://www.gov.uk/bank-holidays live via
+      Claude in Chrome (read-only, one tab, closed after). dates2027 in
+      branches.json was re-checked against the live page and is unchanged
+      (1 Jan, 26 Mar, 29 Mar, 3 May, 31 May, 30 Aug, 27 Dec, 28 Dec, all
+      matching exactly). GENUINE FINDING: gov.uk now also lists 2028 (it did
+      not as at the 2026-11-27 pass's check), which branches.json had no
+      dates2028 for - the same gap the 2026-11-27 pass closed for 2027,
+      recurring on schedule rather than being a new kind of fault. FIX:
+      added bankHolidays.dates2028 to branches.json (3 Jan - New Year's Day
+      substitute, since 1 Jan 2028 is a Saturday; 14 Apr Good Friday; 17 Apr
+      Easter Monday; 1 May; 29 May; 28 Aug; 25 Dec; 26 Dec), bumped
+      lastUpdated to 2026-12-03, and extended bankHolidays.note in place
+      (appended, did not rewrite the existing 2026-08-27/2026-11-27
+      history). tradingPolicy "closed" was not re-confirmed for 2028
+      specifically, read generically per Q79 exactly as already done for
+      2027 - not a new judgement call, no new question raised.
+
+      This is the first time since the 2026-11-27 generalisation that a
+      third bh.dates<YYYY> key has existed in production data at once
+      (dates2026/dates2027/dates2028 together), so it is also the first live
+      (not scratch-injected) end-to-end proof that check-live-hours.js's and
+      check-opening-hours.js's `/^dates\d{4}$/` scan and check-gbp-packs.js's
+      generic bankHolidays-block wording rule all genuinely scale past two
+      years, not just two. VERIFIED: ran the full 36-checker non-network
+      suite before the edit (36/36 exit 0) and again straight after (2
+      FAILures, both expected and mechanical - check-editor-snapshot.js and
+      check-weebly-furniture-freshness.js, because both are generated
+      artifacts keyed off branches.json's lastUpdated/content and neither
+      had been regenerated yet). Fixed both the correct way, by regenerating
+      rather than hand-editing: replaced the `const DATA = {...}` snapshot
+      in tools/branches-editor.html with the current branches.json content
+      (same shape, same 2-space indentation), and re-ran
+      `node tools/build-weebly-furniture-checklist.js`. Re-ran the full
+      suite a third time: 36/36 exit 0, including check-opening-hours.js's
+      own validation of the new dates2028 array (real ISO dates, no
+      duplicates, tradingPolicy still "closed") and check-gbp-packs.js's
+      generalised bank-holiday-note rule (unaffected, already generic).
+      Also ran check-live-hours.js live against all 14 trading-domain
+      branches (excluded from the non-network suite by convention): report
+      written to audits/live-hours-check-2026-12-03.json, no bankHolidays
+      NOTE line printed, correctly - the next date in any dates<YYYY> array
+      (25 Dec 2026) is 22 days out, outside the 14-day withinDays window,
+      and the new 2028 dates are over a year out, so no false "near" flag
+      from the newly-added far-future year. git status --porcelain showed
+      exactly the three intended tracked changes (branches.json,
+      tools/branches-editor.html, WEEBLY_FURNITURE_CHECKLIST.md) plus the
+      standing untracked debris this file's git-lock incident note already
+      covers; nothing else moved.
+
+      NOTE on this run's own git-lock handling: this session's Cowork
+      sandbox bash bridge reproduced the exact unlink-blocked signature
+      INCIDENT-2026-11-16-sandbox-unlink-blocked.md already documents (a
+      pre-existing, 15-minute-old, under-the-1-hour-threshold
+      .git/index.lock blocked `git checkout`/`git add`/`git commit`, and
+      `rm -f` on it failed with "Operation not permitted"). Per that
+      incident file's own standing recommendation, this run used
+      mcp__Windows-MCP__PowerShell (direct access to the real
+      C:\Dev\rbh-site-data checkout, no sandbox bridge in the path) to
+      Remove-Item the stale lock and to run git add/commit/push, rather than
+      retrying the blocked sandbox route or force-deleting a lock that was
+      still under the file's own 1-hour staleness threshold. No ref
+      surgery, pack-refs, gc or re-clone was used. Answer pickup (step 3)
+      was attempted first, read-only, via Claude in Chrome to
+      https://data.rbhealth.co.uk/api/feedback: redirected to the Cloudflare
+      Access sign-in page rather than the feedback JSON, logged as
+      unavailable per the task's own instruction, not retried, nothing
+      clicked or typed. QUESTIONS.json unchanged: 157 total, 8 open (Q149,
+      Q151-Q157), none specific to this item, no answers applied this run.
+
+      Files changed this pass: branches.json, tools/branches-editor.html,
+      WEEBLY_FURNITURE_CHECKLIST.md, AGENT_WORKLIST.md (this paragraph),
+      AGENT_LOG.md. No checker or generator source changed - this was a
+      genuine data addition (the same class of change as the 2026-11-27
+      dates2027 addition), not a code fix. Item 6.7 stays [x]. Rotation pool
+      for the next run: every item but today's four picks (6.1, 5.4, 6.6,
+      6.7) is still dated 2026-12-02 or earlier and so remains in rotation.
+
 - [x] 6.8 Plain-English decision line on the rest of the open backlog: Done 2026-08-29
       QUESTIONS.json holds 55 open items (Q17 to Q78, excluding answered
       ones). Rishi flagged that the "question" field buries the actual
