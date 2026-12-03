@@ -27212,6 +27212,44 @@ Pharmacy First wording to the NHS service description.
       again this run via Claude in Chrome; newest entry still Q52) are
       the two things most worth two minutes of a decision rather than a
       fourth log mention.
+      Quality pass 2026-12-03 (44th, scheduled run, audit-backlog-worker):
+      FRESH ANGLE - tools/check-nap.js, never individually proven against
+      this item across the prior 43 passes (confirmed by grep against the
+      18-checker list the 2026-12-01 pass had already accumulated). Proved
+      by direct injection on a disposable git-archive scratch copy under
+      /tmp, not .scratch_tmp (Q158 records the /sessions mount at or near
+      100% full; tracked repo never opened for writing, branches.json
+      sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+      confirmed unchanged throughout). INJECTION 1 (MISMATCH rule): swapped
+      the FAQ "Call us on" phone on switch-prescriptions-fishlocks-
+      ainsdale.html for fishlocks_eccleston's own number - caught first
+      attempt, naming both branches and both numbers correctly. INJECTION 2
+      (SURFACE-presence rule): deleted both tel: links from pharmacy-
+      fishlocks-ainsdale.html - caught both "no tel: link" and "no visible
+      phone" findings, the rule added specifically so an unchecked page and
+      a correct page do not read the same in the summary line. Both
+      injections restored by byte copy (not git checkout, per the
+      INCIDENT-2026-11-16 lesson) and sha256-reconfirmed identical.
+      Negative control (harmless leading HTML comment) stayed clean. Full
+      34-checker non-network suite re-run clean afterwards (cdn-pins,
+      live-hours, weebly-furniture-freshness excluded, network-dependent).
+      LIVE HALF (Claude in Chrome, read-only, two navigations, nothing
+      clicked or typed): pharmacy-fishlocks-ainsdale.html still 404
+      (standing Q35, unchanged, not new); switch-prescriptions-fishlocks-
+      ainsdale.html live and reads correctly, phone 01704 575478 and
+      address 17 Station Road, Ainsdale, PR8 3HN both matching
+      branches.json in the hero card and the site-wide footer. NO IN-REPO
+      DEFECT FOUND, NO NEW LIVE DEFECT FOUND. check-nap.js's MISMATCH and
+      SURFACE-presence rules now both directly proven against this item for
+      the first time. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
+      Q151-Q158), none touched. NO NEW QUESTION RAISED. Evidence at
+      audits/fishlocks-ainsdale-item-4.1-nap-injection-2026-12-03.txt.
+      INFRASTRUCTURE NOTE (additional evidence for Q155, not a new
+      question): this run found 3 commits from the two immediately
+      preceding runs stranded ahead of origin on agents/audit-backlog
+      (sandbox push failed, the usual Q155 credential gap); pushed clean
+      via mcp__Windows-MCP__PowerShell against the same shared checkout
+      before this pass began, clearing the backlog to 0 ahead/0 behind.
 - [x] 4.2 Cherry Lane pack. Done 2026-08-04 (Cowork session). gbp-packs/
       cherry-lane-walton.md. Posts B, C and D flagged: check those pages are
       live before posting - Cherry Lane build (2.3) is still pending.

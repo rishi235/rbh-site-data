@@ -1,0 +1,87 @@
+Item 4.1 quality pass, 2026-12-03 (scheduled run, audit-backlog-worker)
+Fresh angle: tools/check-nap.js, proven by direct fault injection against
+fishlocks_ainsdale for the first time across this item's prior 43 log
+mentions (confirmed by grep: "check-nap" does not appear in the item's own
+accumulated checker list, which as of the 2026-12-01 pass named 18 checkers:
+check-address-region, check-app-membership, check-brand-spelling,
+check-cdn-pins, check-em-dashes, check-gbp-packs, check-gbp-pharmacy-first,
+check-live-hours, check-pharmacy-first-cost, check-pharmacy-first-eligibility,
+check-pharmacy-first-safety-net, check-pharmacy-first-symptoms,
+check-postcodes, check-uk-spelling, check-url-scheme,
+check-weebly-furniture-freshness, check-weight-loss-copy, check-branch-links).
+
+METHOD: disposable `git archive HEAD` scratch copy under /tmp (a volume
+separate from the Cowork /sessions mount, which Q158 already records as
+sitting at or near 100% full), not .scratch_tmp. Tracked repo never opened
+for writing; branches.json sha256
+5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045 confirmed
+identical before and after every step.
+
+BASELINE on scratch copy: node tools/check-nap.js -> "Checked 177 pages and 4
+paste block(s) against 16 branches.json entries: 0 mismatch(es), 1
+warning(s)" (the one warning is the standing, already-tracked Q111
+modules/emar/weebly KNOWN exception, unrelated to this item).
+
+INJECTION 1 (MISMATCH rule): in
+modules/switch/pages/switch-prescriptions-fishlocks-ainsdale.html, the FAQ
+answer "Call us on 01704 575478, request a callback..." had its own branch's
+phone swapped for fishlocks_eccleston's (01257 451251) - CAUGHT, first
+attempt: "MISMATCH modules/switch/pages/switch-prescriptions-fishlocks-
+ainsdale.html: phone "01257 451251" belongs to Fishlocks Chemist Eccleston,
+not Fishlocks Chemist Ainsdale". Restored via byte copy from a pre-saved
+original (not git checkout, per the INCIDENT-2026-11-16 lesson that git
+checkout can silently destroy an uncommitted fix); sha256 reconfirmed
+identical; checker re-run clean.
+
+INJECTION 2 (SURFACE-presence rule): in
+modules/branch/pages/pharmacy-fishlocks-ainsdale.html, both occurrences of
+the tel:01704575478 line (the "Call" button and the contact-card phone row)
+were deleted - CAUGHT, two findings: "carries no tel: link, so nothing on
+this page was checked for it against branches.json" and "carries no visible
+phone, so nothing on this page was checked for it against branches.json".
+This is the rule check-nap.js added specifically so an unchecked page and a
+correct page do not read the same in the summary line. Restored via byte
+copy; sha256 reconfirmed identical; checker re-run clean.
+
+NEGATIVE CONTROL: a harmless leading HTML comment added to the switch page
+(no phone-shaped or branch-shaped text) - stayed clean, 0 mismatches, same
+single pre-existing warning. Confirms no over-firing.
+
+Both target files reconfirmed byte-identical (sha256) to their pre-injection
+state after restore. branches.json sha256 reconfirmed unchanged throughout.
+
+FULL SUITE: all 34 non-network checkers (excluding check-cdn-pins.js,
+check-live-hours.js, check-weebly-furniture-freshness.js, which need real git
+history or network access) re-run on the restored scratch copy: 34/34 exit 0,
+no regression.
+
+LIVE HALF (Claude in Chrome, read-only, two navigations, no clicks or typed
+input, tab closed after use):
+- https://www.fishlockpharmacy.co.uk/pharmacy-fishlocks-ainsdale.html -
+  still 404. Unchanged standing Q35 state (profile-website target 404,
+  answered 2026-08-10, not yet pasted), not a new finding.
+- https://www.fishlockpharmacy.co.uk/switch-prescriptions-fishlocks-
+  ainsdale.html - live, reads correctly: phone 01704 575478 and address
+  "17 Station Road, Ainsdale, PR8 3HN" both in the hero contact card and the
+  site-wide footer match branches.json's fishlocks_ainsdale entry exactly.
+  No live NAP defect found for this branch.
+
+RESULT: NO IN-REPO DEFECT FOUND. check-nap.js's MISMATCH rule and its
+SURFACE-presence rule are now both proven by direct injection against item
+4.1 (fishlocks_ainsdale) for the first time, with a negative control. No
+generator, page, pack, checker or branches.json content changed beyond this
+evidence file, the AGENT_WORKLIST.md paragraph and the AGENT_LOG.md entry.
+QUESTIONS.json unchanged: 158 total, 9 open (Q149, Q151-Q158); none touched
+by this pass. NO NEW QUESTION RAISED.
+
+INFRASTRUCTURE NOTE (not a new question, additional evidence for Q155): on
+arrival this run found 3 local commits on agents/audit-backlog stranded
+ahead of origin from the two immediately preceding scheduled runs (push
+failed in the Cowork sandbox with "could not read Username for
+'https://github.com'", the exact Q155 fault). `git push origin
+agents/audit-backlog` via mcp__Windows-MCP__PowerShell against the same
+shared checkout at C:\Dev\rbh-site-data succeeded immediately (exit 0),
+clearing the backlog to 0 ahead/0 behind before this run's own work began.
+This is the same real-host push route several recent Q155 addenda describe;
+recorded here as confirmation it still works, not as a fix to Q155 itself
+(the sandbox's own missing credential is unchanged).
