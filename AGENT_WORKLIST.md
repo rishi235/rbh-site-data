@@ -60293,3 +60293,37 @@ repaste.
       No new question raised: Q152 already carries the open cadence
       question, and this run only corrected its own formatting defect,
       which does not change its substance or its open status.
+
+      Quality pass 2026-12-03 (Cowork scheduled run, audit-backlog-worker,
+      eleventh touch of this item): no non-blocked worklist item was
+      pickable (3 unchecked, all permanently [BLOCKED]: 5.8/Q16, 6.4/Q60,
+      6.5/Q60), and every other completed item already carried a
+      2026-12-02 or later entry (five others - 6.1, 5.4, 6.7, 6.6, 5.7 -
+      had already been touched earlier today), so this item was the
+      stalest in the pool (last verified 2026-12-02) and came up again in
+      the quality-pass fallback. Re-ran the full check programmatically
+      rather than trusting the previous pass's clean result: QUESTIONS.json
+      still parses, still 157 entries, still 8 open (Q149, Q151-Q157), and
+      every one of the 8 - including Q152, whose comma-for-colon defect
+      the immediately preceding pass fixed - opens its "question" field
+      with "Decision needed:" verbatim. No new questions had been added
+      since the last pass (count unchanged), so there was nothing new to
+      retrofit. check-em-dashes.js, check-postcodes.js and
+      check-url-scheme.js (the three checkers that read QUESTIONS.json)
+      all re-run clean: 0 failures each, the same 3 pre-existing UNOWNED
+      postcode warnings on gbp-packs/TEMPLATE.md and
+      modules/branch/pages/{INDEX,SEO}.md as every recent pass, no change.
+      NO IN-REPO DEFECT FOUND, NO NEW QUESTION RAISED - this pass is a
+      clean re-verification, not a fix. ANSWER PICKUP this run: Claude in
+      Chrome navigated read-only (one tab, closed after) to
+      https://data.rbhealth.co.uk/api/feedback, which redirected to the
+      Cloudflare Access sign-in page rather than the feedback JSON
+      (Rishi's Chrome session on this box is not currently signed in to
+      the portal) - logged as unavailable per the task's own instruction,
+      not retried, nothing clicked or typed. None of the 8 open questions
+      have an answer on record yet. git status --porcelain shows no
+      tracked-file changes from this item's own verification work (the
+      repo's standing untracked debris - .goldenbak, assorted audits/
+      scratch files, scratch.tar - is pre-existing and not touched by this
+      pass). Files changed this run: AGENT_WORKLIST.md (this entry),
+      AGENT_LOG.md (run entry). Item 6.8 stays [x].
