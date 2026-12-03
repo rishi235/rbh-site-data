@@ -6019,6 +6019,63 @@ Quality pass 2026-11-30 (thirty-fifth, unattended scheduled run,
       its 37 passes. Evidence in
       audits/item-3.1-quality-pass-check-jsonld-check-nap-2026-12-02-thirtyseventh.txt.
       Done 2026-12-02.
+      2026-12-03 (38th pass, Cowork scheduled run, audit-backlog-worker):
+      worklist fully [x]/[BLOCKED] bar the three permanent [BLOCKED] lines
+      (5.8/Q16, 6.4/Q60, 6.5/Q60); rotation pool re-derived from
+      AGENT_WORKLIST.md's own per-item max dated line (capped at today,
+      standing exclusion 5.5); 32 items tied oldest at 2026-12-02, 3.1
+      lowest-numbered - picked per the established tie-break convention.
+      BASELINE: branches.json sha256
+      5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+      unchanged; full 33-checker non-network suite 33/33 exit 0; all six
+      generators byte-identical (git status clean bar the standing
+      untracked .goldenbak debris). FRESH ANGLE: tools/check-whatsapp-
+      route.js, confirmed never previously named against item 3.1 across
+      37 prior passes. Disposable `git archive HEAD` scratch copy only,
+      tracked repo never opened for writing, confirmed byte-identical
+      first. INJECTION: earache-treatment-fishlocks-ainsdale.html's own
+      data-wa changed from fishlocks_ainsdale's declared 447521775631 to
+      447999888777 - CAUGHT by check-whatsapp-route.js (exit 1, exact file
+      and branch named), while check-seo-pattern.js, check-nap.js,
+      check-jsonld.js and check-booking-routes.js (all already proven
+      against this item) stayed clean on the identical edit, confirming
+      independent coverage. NEGATIVE CONTROL: a benign body reword on a
+      different Ainsdale page (uti-treatment), no data-wa/phone touched,
+      ran clean. Both injections restored by byte copy from tracked HEAD,
+      sha256-reconfirmed identical after each. Full 34-checker suite
+      re-run clean on the restored scratch copy and again on the tracked
+      repo afterwards; branches.json sha256 and both target pages'
+      sha256 unchanged throughout. Scratch directory deleted cleanly this
+      run. LIVE HALF (Claude in Chrome, read-only, one tab, nothing
+      clicked/typed/submitted, closed after use): earache-treatment-
+      fishlocks-ainsdale.html re-read in full on fishlockpharmacy.co.uk.
+      data-wa="447521775631" matches fishlocks_ainsdale's own branches.json
+      value exactly - no defect on the attribute this pass closes coverage
+      for. Contact card, phone, address and the WhatsApp/callback form all
+      consistent with branches.json. data-branch="Fishlocks Chemist" (the
+      bare brandLabel) rather than the branchName "Fishlocks Chemist
+      Ainsdale" the repo has generated for this exact page since the Q18
+      fix was applied 2026-08-30 - NOT A NEW FINDING, a third
+      reconfirmation of the standing Q18 live-paste-lag (queued 72-page
+      Weebly repaste not yet reached live on this shared-brand pair),
+      after the 2026-09-11 sighting on this branch's own UTI page and the
+      2026-09-16 sighting on both McCanns pages; this is the first time it
+      has been checked specifically on the earache page, so it closes one
+      more page off the "unread for this finding" list without being a new
+      instance of the defect. Not reopening Q18, not raising a new
+      question. NO IN-REPO DEFECT FOUND, NO NEW QUESTION RAISED. Item 3.1
+      stays `[x]` (quality pass, not a state change). QUESTIONS.json
+      unchanged (158 total, 9 open: Q149, Q151-Q158; portal answer pickup
+      via Claude in Chrome redirected to the Cloudflare Access login wall
+      with no stored session, as on every recent run - logged, not
+      retried, nothing clicked or typed). Guard coverage for item 3.1 now
+      spans check-seo-pattern.js, check-seo-lengths.js,
+      check-seo-keywords.js, check-address-region.js, check-brand-spelling.js,
+      check-branch-identity.js, check-uk-spelling.js, check-em-dashes.js,
+      check-pharmacy-first-cost.js, check-jsonld.js, check-nap.js and
+      check-whatsapp-route.js across its 38 passes. Evidence in
+      audits/item-3.1-quality-pass-check-whatsapp-route-2026-12-03-thirtyeighth.txt.
+      Done 2026-12-03.
 - [x] 3.2 Scorah Chemists (Bramhall and Hazel Grove): put the town and
       service words into every page title, description and heading,
       regenerate, check the result. Done 2026-08-04. check-seo-pattern:
