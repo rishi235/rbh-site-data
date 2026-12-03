@@ -36557,6 +36557,43 @@ directly rather than re-deriving the same facts by hand.
       rules 5-11 (SITEUNIQUE, SPLIT, DATA, OUTBOUND, SISTERLINK,
       SERVICELINK, SISTERLABEL) remain unproven specifically against this
       item and are left for a future pass.
+      Quality pass 2026-12-03 (46th, Cowork scheduled run, audit-backlog-
+      worker, Linux sandbox bash tool throughout): fresh angle - the two
+      named-but-untested rules most relevant to this item's own shared-
+      domain pair, SISTERLINK (9) and SERVICELINK (10), plus SISTERLABEL
+      (11) caught as a side effect of the first injection. BASELINE:
+      branches.json sha256 5fb451e8...4c045 unchanged; full 34-checker
+      non-network suite 34/34 exit 0 (a glob-expanded loop redirecting each
+      checker's own output to a same-named /tmp file hit "Permission
+      denied" on every file, traced to pre-existing /tmp files of those
+      exact names left by an unrelated earlier scheduled run that this
+      session could not truncate or delete - same EPERM-on-unlink symptom
+      as the chronic git-lock fault, here on /tmp; switching to $(...)
+      command substitution, which opens no file, avoided it cleanly - worth
+      remembering for a future pass). METHOD: disposable scratch copy via
+      `git archive HEAD | tar -x` into /tmp (not the FUSE-mounted checkout),
+      tracked repo never opened for writing. INJECTION 1: Fishlocks
+      Ainsdale's own sister-link to this branch (pharmacy-fishlocks-
+      ainsdale.html) had its href redirected to pharmacy-mccanns-
+      aigburth.html, label left untouched - caught twice on the one line,
+      rule 9 (wrong host, relative link 404s) and rule 11 (label now stale
+      against sisterNote()'s own rendering for the wrongly-linked branch).
+      INJECTION 2: this branch's own Pharmacy First page's UTI condition
+      card redirected from uti-treatment-fishlocks-eccleston.html to
+      uti-treatment-fishlocks-ainsdale.html (same shared host, so it
+      resolves rather than 404s) - caught by rule 10, naming the exact page,
+      the wrong branch, the right one, and the silent-wrong-booking
+      consequence. Both injections restored and confirmed byte-identical to
+      the tracked repo's own git blob by diff; checker re-run clean on the
+      scratch copy after each. branches.json sha256 reconfirmed unchanged
+      throughout; scratch copy diffed against the tracked repo's modules/,
+      core/, compliance/, tools/ and branches.json after cleanup - byte-
+      identical (only pre-existing untracked audits/*.log files differ,
+      unrelated to this item). NO IN-REPO DEFECT FOUND. NO NEW QUESTION
+      RAISED. Only rules 5 (SITEUNIQUE), 6 (SPLIT), 7 (DATA) and 8
+      (OUTBOUND) of this checker remain unproven specifically against item
+      4.8, for a future pass. See audits/fishlocks-eccleston-item-4.8-
+      branch-identity-rules9-10-2026-12-03.txt for full evidence.
 - [x] 4.9 Clear Chemist Aintree pack. Done 2026-08-04. No opening hours in
       branches.json so the pack says do not paste hours until confirmed
       and added; no Pharmacy First at Clear (no pfLink or widget), so

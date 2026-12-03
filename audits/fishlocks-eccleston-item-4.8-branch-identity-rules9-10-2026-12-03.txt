@@ -1,0 +1,110 @@
+Item 4.8 (Fishlocks Chemist Eccleston GBP pack) - quality pass, 2026-12-03
+46th pass. Fresh angle: tools/check-branch-identity.js rules 9 (SISTERLINK) and
+10 (SERVICELINK), named in the 45th pass (2026-12-02) as untested specifically
+against this item ("rules 5-11 remain unproven specifically against this item
+and are left for a future pass").
+
+BASELINE
+--------
+branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+(today's standing anchor) confirmed unchanged before, during and after this
+pass. Full 34-checker non-network suite (every tools/check-*.js except
+check-cdn-pins.js, check-live-hours.js, check-weebly-furniture-freshness.js)
+run individually against the tracked repo via command substitution (a glob-
+expanded loop redirecting each checker's own stdout to a separate /tmp file
+hit "Permission denied" on every single file - traced to pre-existing /tmp
+files of the same names left behind by an earlier, unrelated scheduled run,
+not a repo fault; switching to $(...) command substitution, which never opens
+a file, avoided it cleanly): 34/34 exit 0, no regressions. check-branch-
+identity.js alone, run directly: clean, "177 page(s) matched to a branch...
+check-branch-identity: clean, every page names the branch it belongs to."
+
+METHOD
+------
+Disposable scratch copy built via `git archive HEAD | tar -x` into /tmp
+(sandbox's own tmpfs/local disk, not the FUSE-mounted C:\dev\rbh-site-data
+checkout - the lesson the 45th pass logged, to sidestep the chronic EPERM-
+on-unlink fault on that mount). Tracked repo never opened for writing.
+branches.json sha256 confirmed identical in the scratch copy before either
+injection.
+
+INJECTION 1 - rule 9 (SISTERLINK) and rule 11 (SISTERLABEL), two for one
+Fishlocks Ainsdale's own landing page (modules/branch/pages/pharmacy-
+fishlocks-ainsdale.html) carries one sister-link to Eccleston:
+    <a href="pharmacy-fishlocks-eccleston.html">Fishlocks Chemist Eccleston</a>
+Its href was changed, label left untouched, to
+"pharmacy-mccanns-aigburth.html" - a real generated page, but for a branch
+on a different host (www.mccannspharmacy.co.uk vs this page's own
+www.fishlockpharmacy.co.uk) and with no serviceAreaList/brand relationship
+to Fishlocks Ainsdale at all.
+RESULT: check-branch-identity.js failed with two findings on the one line:
+  - rule 9 (SISTERLINK): "links to \"pharmacy-mccanns-aigburth.html\", the
+    landing page of mccanns_aigburth on www.mccannspharmacy.co.uk, but this
+    page is served from www.fishlockpharmacy.co.uk. The link is relative, so
+    it cannot reach another website and 404s"
+  - rule 11 (SISTERLABEL): "its link ... reads \"Fishlocks Chemist
+    Eccleston\", but build-branch-landing-pages.js's own sisterNote() logic
+    would render \"McCanns Chemist Aigburth\" for mccanns_aigburth ..."
+Exactly the expected failure shape, correctly naming both the wrong
+destination and the now-stale label, nothing else flagged.
+RESTORED: file restored from the pre-injection copy; diff against
+`git show HEAD:...` on the tracked repo - byte-identical. check-branch-
+identity.js re-run clean on the scratch copy afterward.
+
+INJECTION 2 - rule 10 (SERVICELINK)
+Fishlocks Eccleston's own Pharmacy First overview page (modules/service/
+pages/pharmacy-first-fishlocks-eccleston.html) carries seven condition-card
+links to its own branch's seven service pages. One, the UTI card, had its
+href changed from "uti-treatment-fishlocks-eccleston.html" to
+"uti-treatment-fishlocks-ainsdale.html" - a real generated page belonging to
+the OTHER branch on the SAME shared host, so the link would resolve and
+silently book a patient reading the Eccleston page into the Ainsdale
+diary/branch instead of 404ing.
+RESULT: check-branch-identity.js failed with exactly one finding: "links to
+\"uti-treatment-fishlocks-ainsdale.html\", a service page belonging to
+fishlocks_ainsdale (\"Fishlocks Chemist Ainsdale\"), but the page belongs to
+fishlocks_eccleston (\"Fishlocks Chemist Eccleston\"). Both branches are
+served from www.fishlockpharmacy.co.uk, so the link resolves and the patient
+is quietly booked into the wrong pharmacy's service." Named the exact page,
+the wrong branch and the right one, and the silent-booking consequence -
+precisely the scenario rule 10 was written to catch (the shared-host case,
+the one that does not merely 404).
+RESTORED: file restored from the pre-injection copy; diff against
+`git show HEAD:...` on the tracked repo - byte-identical. check-branch-
+identity.js re-run clean on the scratch copy afterward.
+
+VERIFICATION
+------------
+branches.json sha256 reconfirmed unchanged after both injections and both
+restores. Scratch copy diffed against the tracked repo's own modules/,
+core/, compliance/, tools/ and branches.json after cleanup - byte-identical
+throughout (only the untracked, pre-existing per-run audits/*.log files
+differ, which are not part of this item and were not touched). Scratch
+directory removed after use.
+
+VERDICT
+-------
+Rules 9, 10 and 11 of check-branch-identity.js all proven directly against
+item 4.8 (Fishlocks Chemist Eccleston) and its Ainsdale sister for the first
+time, each firing exactly the expected failure with no false positive or
+false negative. Combined with the 45th pass's rule 4 proof and the earlier
+passes' rules 1-3 proofs (logged against 2.3, 4.2, 4.10, 4.13), this leaves
+only rules 5 (SITEUNIQUE), 6 (SPLIT), 7 (DATA) and 8 (OUTBOUND) of this
+checker still unproven specifically against item 4.8, for a future pass.
+
+NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. No generator, page, pack,
+checker or branches.json content changed by this pass.
+
+ADDITIONAL OBSERVATION (infrastructure, not a repo defect): a glob-expanded
+shell loop (`for f in tools/check-*.js; do ... > "/tmp/out_${base}.log"; ...`)
+failed "Permission denied" opening every single redirect target on first
+attempt in this session's sandbox, even for filenames never seen in this
+session. Traced to pre-existing files of those exact names left over from an
+unrelated earlier scheduled run sharing the same /tmp, which this session
+could not truncate or delete (same EPERM-on-unlink symptom as the chronic
+git-lock fault, here on /tmp rather than the FUSE mount). Command
+substitution ($(...), which opens no file) avoided it entirely and is the
+safer pattern for any future pass needing to capture many checkers' output in
+one sandbox session. Not logged as a new infrastructure question - it is the
+same underlying class as the existing Q158 (sandbox mount at high disk usage)
+and the standing EPERM-on-unlink incident, not a new mechanism.
