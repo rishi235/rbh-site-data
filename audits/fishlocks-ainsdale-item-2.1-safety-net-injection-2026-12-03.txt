@@ -1,0 +1,89 @@
+Item 2.1 (Fishlocks Ainsdale) - injection proof of tools/check-pharmacy-first-safety-net.js
+Run: Sonnet 5, Cowork scheduled run, audit-backlog-worker, 2026-12-03
+
+Why this item, why this checker
+--------------------------------
+All 47 unblocked worklist items are [x]; this is the quality-pass fallback
+(step 5). Item 2.1's own most recent entry (2026-12-02, thirty-ninth pass)
+named check-pharmacy-first-safety-net.js as the one checker never explicitly
+exercised against this item by injection, even though it runs estate-wide
+and already covers Fishlocks Ainsdale's seven Pharmacy First condition pages
+as part of its normal sweep. This closes that named gap.
+
+Method
+------
+Isolated scratch copy only - the real tracked tree at C:\Dev\rbh-site-data
+was never edited. git archive HEAD -o <tmp>.tar from the real checkout,
+extracted to a fresh %TEMP%\rbh-scratch-<ts> directory with bsdtar, then all
+work ran against that copy with Node. After every test the single edited
+file was restored by re-extracting it from the same archive and its SHA256
+checked against the pre-edit hash before the next test ran. Confirmed at the
+end, by hash and by `git status --porcelain`, that the real repo's copy of
+the file was never touched throughout.
+
+Baseline (scratch copy, before any injection)
+-----------------------------------------------
+check-pharmacy-first-safety-net.js: 7 ready conditions, 98 condition pages
+checked (14 branches x 7 conditions), exit 0. One standing WARN (impetigo,
+no urgent route, Q61) - unchanged, not this item's finding.
+
+File under test: modules/service/pages/earache-treatment-fishlocks-ainsdale.html
+Original SHA256: C1BA5CEA1BA7D80837646ED17E7FCD9CB8DCCCD20B16FEC966F45B31C640F25B
+
+Test 1 - rule 7 (cross-condition contamination)
+-------------------------------------------------
+Added one extra <li> to the page's own "When to get different help" block,
+copied verbatim from shingles' eligibleNo in tools/build-service-pages.js
+("A rash near or affecting the eye needs urgent help, contact your GP or
+NHS 111 the same day") - a point that belongs only to shingles, not earache.
+Earache's own three points were left untouched.
+Result: FAIL, exit 1, naming the exact file and "carries a safety-net point
+that belongs to the shingles pathway, not this one (rule 7)", quoting the
+injected line. Caught as expected.
+Restored from archive; SHA256 matched the original exactly.
+
+Test 2 - rule 6 (verbatim drift)
+-----------------------------------
+Changed one word in the page's own third safety-net point: "need urgent
+help" -> "needs urgent help" (singular/plural drift, the kind a hand-edit or
+partial paste leaves behind).
+Result: FAIL, exit 1, naming the file and "a safety-net point is missing
+from the page (rule 6)", quoting the original (unmodified) expected text.
+Caught as expected.
+Restored from archive; SHA256 matched the original exactly.
+
+Test 3 - negative control
+----------------------------
+Edited unrelated copy well outside the safety-net block (the step 1 "How it
+works" sentence: "the same day" -> "that same day"), nothing to do with
+eligibleNo.
+Result: PASS, exit 0, identical output to the clean baseline (same single
+Q61 impetigo WARN, no FAILs). Confirms the checker does not fire on
+unrelated page edits - the two FAILs above are specific to the safety-net
+content, not an artefact of editing the file at all.
+Restored from archive; SHA256 matched the original exactly.
+
+Final state
+-----------
+earache-treatment-fishlocks-ainsdale.html restored to its original content
+(SHA256 verified in the scratch copy) and confirmed byte-identical to the
+real tracked file at C:\Dev\rbh-site-data (same SHA256, `git status
+--porcelain` shows no change to this file).
+
+Wider re-verification (real tracked repo, same run)
+-----------------------------------------------------
+All 6 page generators re-run: byte-identical output (only the pre-existing,
+already-logged untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris shows in git status, not touched by this run).
+35 non-network checkers (all of tools/check-*.js excluding check-cdn-pins.js
+and check-live-hours.js, per standing convention) run individually: 35/35
+exit 0.
+
+Conclusion
+----------
+NO IN-REPO DEFECT FOUND. This is a proof-coverage gap closed, not a live
+breach: check-pharmacy-first-safety-net.js's rules 6 and 7 are now proven,
+by real injection on Fishlocks Ainsdale's own pages, to catch the two
+failure modes they claim to catch, and to stay quiet on an unrelated edit.
+No new question raised.

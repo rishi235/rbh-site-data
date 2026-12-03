@@ -2479,6 +2479,25 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       (quality pass, not a state change). Evidence:
       audits/fishlocks-ainsdale-item-2.1-quality-pass-2026-12-02-thirtyninth.txt.
       Done 2026-12-02.
+      Quality pass 2026-12-03 (fortieth pass): closed the one named gap from
+      the thirty-ninth pass above - check-pharmacy-first-safety-net.js had
+      never been proven against this item by injection. Isolated scratch
+      copy only (git archive HEAD into a fresh %TEMP% directory, real tree
+      never touched, confirmed by SHA256 and git status after). On
+      earache-treatment-fishlocks-ainsdale.html: rule 7 (cross-condition
+      contamination) caught an added shingles-only safety-net point
+      verbatim; rule 6 (verbatim drift) caught a one-word change inside the
+      page's own safety-net point; a negative control (an unrelated edit
+      outside the safety-net block) stayed clean. All three as expected,
+      file restored and SHA256-matched after each. REPO HALF re-verified
+      clean on the real tracked tree: 6/6 generators byte-identical, 35/35
+      non-network checkers exit 0. LIVE not re-read this pass (thoroughly
+      covered yesterday, 2026-12-02, with no live defect found; budget went
+      to the injection proof instead). NO IN-REPO OR LIVE DEFECT FOUND. NO
+      NEW QUESTION RAISED. Guard coverage for item 2.1 is now complete:
+      every checker named against this item has been proven, not just run.
+      Evidence: audits/fishlocks-ainsdale-item-2.1-safety-net-injection-2026-12-03.txt.
+      Item 2.1 stays [x] (quality pass, not a state change). Done 2026-12-03.
 - [x] 2.2 Fishlocks shared-domain split: branch-specific landing pages so
       Ainsdale and Eccleston each have their own local target page. Done 2026-08-04.
       New tools/build-branch-landing-pages.js generates modules/branch/pages/
