@@ -4490,6 +4490,52 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       total, 8 open (Q149, Q151-Q157). Full detail in
       audits/cherry-lane-walton-item-2.3-opening-hours-quality-pass-2026-12-
       02-thirtyeighth.txt. Done 2026-12-02.]
+      [Fifth quality pass 2026-12-03 (thirty-ninth, scheduled run): REPO
+      BASELINE unchanged - branches.json sha256 5fb451e8...4045 (today's
+      earlier item 6.7 bump, not drift); all 34 non-network checkers run
+      individually, 34/34 exit 0; all six generators rebuilt, git status
+      clean bar the standing untracked .goldenbak debris - byte-identical.
+      FRESH ANGLE: check-fragment-targets.js, one of the six checkers the
+      38th pass recorded as never proven by injection against this item
+      specifically (check-editor-snapshot.js, check-gbp-pharmacy-first.js,
+      check-service-links.js, check-widget-diaries.js, plus the two
+      network-dependent checkers remain). METHOD: scratch copy via `git
+      archive HEAD` into an isolated /tmp directory, tracked repo never
+      opened for writing. TWO INJECTIONS on Cherry Lane's own pages, each
+      restored and sha256-confirmed before the next: (1) RULE 1 TARGET +
+      RULE 2 CTA - shingles-treatment-cherry-lane-walton.html, hero CTA
+      href="#book" typoed to href="#booked" - caught first attempt, exit 1,
+      both rules firing (dead target, and the page now has no resolving
+      fragment link and no call to action); (2) RULE 3 DUPID -
+      uti-treatment-cherry-lane-walton.html, a second id="book" added to an
+      unrelated H2 - caught first attempt, exit 1, naming the file and the
+      duplicate count. NEGATIVE CONTROL: reworded the same UTI page's "How
+      it works" H2 text with no id or href touched - ran clean, exit 0,
+      confirming the two catches were specific to fragment/id content.
+      VERIFICATION: tracked repo untouched throughout (sha256 of
+      branches.json, shingles and UTI pages all identical before and
+      after); full 34-checker suite re-run clean on the scratch copy after
+      all testing; scratch directory deleted. NO IN-REPO DEFECT FOUND - a
+      proof gap closed, not a live breach. Guard coverage for item 2.3 now
+      extends to check-fragment-targets.js. LIVE HALF (Claude in Chrome,
+      read-only, one tab, closed after): the two injection-target pages
+      plus the switch page re-read on cherrylanepharmacy.co.uk. Both
+      shingles and UTI pages resolve href="#book" to exactly one real
+      id="book", no live duplicate, no live-paste lag on either fragment
+      target. Switch page's two href="#switch-form-card" occurrences both
+      resolve to the one id="switch-form-card" on the page; footer still
+      correctly shows "Cherry@rbhealth.co.uk" (Q36 stays resolved) with no
+      mojibake detected. STANDING LIVE-ONLY FINDINGS RECONFIRMED, NOT NEW:
+      the switch page's SEO title tag still reads "Switch Your
+      Prescriptions - Cherry Lane Pharmacy Walton" against the paste
+      sheet's "...to Cherry Lane Pharmacy, Walton" (items 3.1, 5.1, Q3's
+      standing live-paste-lag fault); the site-wide `.rbh-seo-footer` hours
+      line still uses en dashes, already logged under
+      WEEBLY_FURNITURE_CHECKLIST.md and outside this repo's tracked output.
+      NO NEW QUESTION RAISED. QUESTIONS.json unchanged, 158 total, 9 open
+      (Q149, Q151-Q158). Full detail in
+      audits/cherry-lane-walton-item-2.3-fragment-targets-quality-pass-
+      2026-12-03-thirtyninth.txt. Done 2026-12-03.]
 
 ## Phase 3 - Town and service words in titles and headings (all pages)
 The core position fix from the audit. Work brand by brand, one item per run.

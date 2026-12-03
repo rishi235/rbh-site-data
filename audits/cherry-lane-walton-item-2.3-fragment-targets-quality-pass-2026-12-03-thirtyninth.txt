@@ -1,0 +1,125 @@
+Item 2.3 (Cherry Lane Pharmacy, Walton) - thirty-ninth quality pass
+Scheduled run, audit-backlog-worker, 2026-12-03
+
+SELECTION
+All 47 unblocked worklist items are [x]; the 3 remaining items (5.8/Q16,
+6.4/Q60, 6.5/Q60) are permanently [BLOCKED] on a live Weebly session this
+unattended worker cannot perform. Step 5 fell through to the quality-pass
+fallback. Parsed every non-blocked item's own block in AGENT_WORKLIST.md for
+its latest valid date (capped at 2026-12-03) rather than trusting AGENT_LOG.md
+prose (a prior run this same morning found the log unreliable as a staleness
+index). 36 items are tied at 2026-12-02; 14 items already carry today's date
+from earlier pickups (1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 3.6, 5.4, 5.6, 5.7, 6.1,
+6.6, 6.7, 6.8). Among the remaining tied pool, item 2.3 is the lowest item
+number - picked per the established tie-break convention.
+
+ANSWER PICKUP (step 3)
+Claude in Chrome navigated read-only to https://data.rbhealth.co.uk/api/feedback,
+redirected to the Cloudflare Access sign-in page as on every recent run.
+Logged unavailable, not retried, nothing clicked or typed, tab closed.
+QUESTIONS.json: 158 total, 9 open (Q149, Q151-Q158), all unchanged by this run.
+
+AUTONOMOUS WINDOW (step 4)
+Grepped the top of AGENT_LOG.md - no "Standing authorisation" heading present.
+Normal rules applied throughout.
+
+REPO BASELINE
+branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4
+c4c4045 (matches the standing anchor; today's earlier item 6.7 bump, not
+drift from this pass).
+All 34 non-network checkers (excl. check-live-hours.js,
+check-weebly-furniture-freshness.js, check-cdn-pins.js) run individually
+against the tracked repo: 34/34 exit 0.
+All six generators (build-branch-landing-pages.js, build-contraception-pages.js,
+build-service-pages.js, build-switch-pages.js, build-travel-clinic-pages.js,
+build-weight-loss-pages.js) re-run; git status --porcelain on modules/, core/,
+branches.json, tools/, gbp-packs/, compliance/ showed only the pre-existing
+untracked modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris file before and after - byte-identical, no drift.
+Note: build-service-pages.js and build-contraception-pages.js both still write
+a copy to the absolute Windows path "C:/Users/rishi/OneDrive - RB Healthcare
+Ltd/Downloads/cowork/..." as a side effect; this is the exact misdirected
+export already raised as Q154 (open, decision pending) and outside this repo's
+tracked tree, so it was left untouched and is not a fresh finding.
+
+FRESH ANGLE: check-fragment-targets.js
+Of the checkers never proven by injection against this item specifically, this
+pass closes check-fragment-targets.js (rules 1 TARGET, 2 CTA and 3 DUPID: every
+href="#name" must resolve to an id="name" on the same page; every page with a
+booking card must carry at least one resolving fragment link; no id may be
+declared twice).
+
+METHOD: scratch copy made via `git archive HEAD` into an isolated /tmp
+directory; the tracked repo was never opened for writing. Baseline run on the
+scratch copy before any injection: clean, exit 0 (177 pages, 1536 ids declared,
+186 fragment links resolved, 187 JS-driven href="#" buttons exempted).
+
+INJECTION 1 (RULE 1 TARGET + RULE 2 CTA): on
+modules/service/pages/shingles-treatment-cherry-lane-walton.html (sha256
+confirmed 61dadd9d7f41337850147f72fd689cc1ee83c4ea044b95c54d44a253bf1db308
+before editing, matching the value recorded by the 2026-12-01 safety-net
+pass), changed the hero CTA's href="#book" to href="#booked" (typo, no
+matching id anywhere on the page). Checker caught it first attempt, exit 1,
+two failures: RULE 1 naming the file and the dead target "#booked", and RULE 2
+because the page now carries no resolving fragment link at all and has lost
+its call to action. File restored from the pre-edit copy; sha256 reconfirmed
+identical. Checker re-run clean, exit 0.
+
+INJECTION 2 (RULE 3 DUPID): on
+modules/service/pages/uti-treatment-cherry-lane-walton.html (sha256 confirmed
+8de627d91f3c4c25b0433e62fbf682c4eb151fb3ed31317ac09763a905fd74bf before
+editing, matching the value recorded by the 2026-12-01 pass), added a second
+id="book" onto an unrelated H2 further down the page. Checker caught it first
+attempt, exit 1, naming the file and "id=\"book\" is declared 2 times". File
+restored from the real tracked repo via `git show HEAD:...`; sha256
+reconfirmed identical.
+
+NEGATIVE CONTROL: on the same UTI page (post-restore, pre-DUPID-cleanup state),
+reworded an H2 heading's text ("How it works at Cherry Lane Pharmacy" ->
+"How this service works at Cherry Lane Pharmacy") with no id or href touched.
+Checker ran clean, exit 0, confirming the two catches above were specific to
+fragment/id content and not an artefact of touching the file.
+
+VERIFICATION: tracked repo confirmed untouched throughout this pass - sha256
+of branches.json and both target pages identical before and after all
+injection work; git status --porcelain on the tracked tree showed only the
+standing untracked .goldenbak debris. Full 34-checker non-network suite
+re-run individually on the scratch copy after all testing: 34/34 exit 0.
+Scratch directory deleted after use.
+
+NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach. Guard
+coverage for item 2.3 now extends to check-fragment-targets.js.
+
+LIVE HALF
+Claude in Chrome, read-only, one tab, closed after use. Three pages read on
+cherrylanepharmacy.co.uk, chosen to match the two pages just injection-tested
+plus the switch page (same set the 2026-12-01 and earlier passes have used):
+
+- shingles-treatment-cherry-lane-walton.html: href="#book" resolves to a real
+  <div id="book">, exactly as generated. Title "Shingles treatment in Walton -
+  Cherry Lane Pharmacy" matches the repo pattern.
+- uti-treatment-cherry-lane-walton.html: href="#book" resolves correctly,
+  exactly one id="book" on the page (no live duplicate). Title "UTI treatment
+  in Walton - Cherry Lane Pharmacy" matches.
+- switch-prescriptions-cherry-lane-walton.html: both href="#switch-form-card"
+  occurrences resolve to the one id="switch-form-card" on the page. Footer
+  reads "Cherry Lane Pharmacy . 202 Cherry Lane, Liverpool, L4 8SG . 0151 226
+  2051 . Cherry@rbhealth.co.uk . Switch your prescriptions / Open Mon-Fri
+  9am-6:30pm, Sat 9am-5pm, Sun closed . Superintendent Pharmacist: Dr S K
+  Kochhar (GPhC 2039034) . Owned and operated by RB Healthcare Ltd . Company
+  No 06223421" - no NHS mailbox typo (Q36 stays resolved since 2026-08-11), no
+  mojibake in the body text (checked programmatically, none found).
+
+STANDING LIVE-ONLY FINDINGS, RECONFIRMED, NOT NEW: the switch page's SEO title
+tag still reads "Switch Your Prescriptions - Cherry Lane Pharmacy Walton"
+against the paste sheet's "Switch Your Prescriptions to Cherry Lane Pharmacy,
+Walton" (items 3.1, 5.1, Q3's standing live-paste-lag fault); the site-wide
+`.rbh-seo-footer` hours line uses en dashes ("9am-6:30pm") against the house
+no-em/en-dash rule, already logged under WEEBLY_FURNITURE_CHECKLIST.md and
+outside this repo's tracked output (confirmed zero occurrences of
+"rbh-seo-footer" in the tracked pages). Neither re-raised as a new question.
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
+Q151-Q158).
+
+Item 2.3 stays [x] (quality pass, not a state change).
