@@ -1,0 +1,153 @@
+Item 5.4 (Cherry Lane Pharmacy Walton, Pharmacy First bridge-page signpost) - quality pass, twenty-fourth, Cowork scheduled run, 2026-12-03.
+
+SELECTION
+AGENT_WORKLIST.md has no pickable item (3 standing [BLOCKED] lines only: 5.8/Q16,
+6.4/Q60, 6.5/Q60). Quality-pass fallback applied. Independently re-derived the
+rotation pool rather than trusting the immediately preceding run's (item 6.1,
+2026-12-03 00:12Z) handoff note at face value: a Python regex scan of every
+top-level item block in AGENT_WORKLIST.md (date tokens capped at today; "quality
+pass" mention count) showed all 46 non-blocked items carrying a 2026-12-02 or
+2026-12-03 date, confirming the date-alone tie the prior run flagged. Broke the
+tie properly this time by cross-referencing AGENT_LOG.md's actual run timestamps
+rather than the worklist's day-level dates: a script splitting AGENT_LOG.md into
+per-run entries and extracting each run's lock-write timestamp plus the item
+worked found item 5.4's own last touch at 2026-12-02T02:35:18Z (the twenty-third
+pass) - by a wide margin the earliest timestamp of any item touched "today"
+(2026-12-02), with every other item in the 46-item pool picked up between
+02:35Z and 00:12:50Z the next day. Confirmed directly against AGENT_WORKLIST.md
+itself: item 5.4's own block has not been appended to since that 02:35Z pass
+(its last six lines still read "...Rotation pool for the next run: {5.5, 6.2,
+6.3, 6.6}." with nothing after), whereas every other item in the pool has a
+later paragraph appended after that time. Item 5.4 picked.
+
+ANSWER PICKUP (step 3)
+QUESTIONS.json: 157 total, 8 open (Q149, Q151-Q157). Navigated Claude in Chrome
+(read-only, one tab) to https://data.rbhealth.co.uk/api/feedback; the tab was
+redirected to a Cloudflare Access sign-in page
+(rbhealth.cloudflareaccess.com/cdn-cgi/access/login/...), confirmed via
+tabs_context_mcp's title ("Sign in . Cloudflare Access"). Per the task's own
+instruction this means the Access session was not held this run - logged as
+unavailable, not retried, nothing clicked or typed, tab closed immediately. No
+answers applied to any of the 8 open questions.
+
+REPO BASELINE
+branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+(standing anchor, unchanged). Target file
+modules/service/weebly-paste/cherry-lane-old-pharmacy-first-replacement.html sha256
+dd5fdcf06489f99f3a9190b5d1d4bfc064a16fbd83306d607096f4cece1ee88d (unchanged,
+matches every prior pass). Full 36-checker non-network suite (all tools/check-*.js
+except check-live-hours.js) run individually against the tracked tree before
+touching anything: 36/36 exit 0. git status --porcelain on modules, core,
+branches.json, tools, gbp-packs, compliance showed only the standing untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak debris
+file (pre-existing, unrelated, not touched).
+
+FRESH ANGLE
+The 2026-12-02 (twenty-third) pass left a named list of checkers that
+structurally read this item's own artefact but had only ever been measured
+clean against it, never injection-proven: check-brand-spelling.js,
+check-uk-spelling.js, check-opening-hours.js (rule 8), check-em-dashes.js,
+check-postcodes.js. Picked check-em-dashes.js - the checker built for the exact
+"no em or en dash reaches public copy" rule this repo enforces estate-wide, and
+one this item's own file had never been deliberately mutated to test.
+
+METHOD
+Scratch copy via `git archive HEAD | tar -x` into a disposable /tmp directory
+(Cowork sandbox scratch space, never the tracked working tree). Both sha256s
+(branches.json, target file) reconfirmed identical in the scratch copy before
+mutating anything. Baseline run of check-em-dashes.js against the untouched
+scratch copy: clean, exit 0, identical output shape to the tracked-repo
+baseline (177 generated pages, 6 non-generated copy files, 591 dashes in paste
+sheet headings/prose, 200 in build comments, 1 in run-time data notes, all
+correctly excluded as structure/comments rather than public copy).
+
+INJECTION
+A realistic editor-drift addition to the file's closing sentence - "Walk in or
+call 0151 226 2051." changed to "Walk in or call 0151 226 2051 - no appointment
+needed." using a literal em dash (U+2014) rather than a hyphen, the natural way
+a human pasting from a word processor introduces this fault class. CAUGHT,
+first attempt: exactly one FAIL, naming the file, line 16, "(em dash)", and
+quoting the injected sentence verbatim. Exit 1.
+
+RESTORATION
+Scratch file restored via a binary copy from the tracked repo's own
+working-tree copy (not a text round trip). sha256 reconfirmed
+dd5fdcf0...1ee88d, byte-identical. Re-ran check-em-dashes.js: clean, exit 0.
+
+NEGATIVE CONTROL
+A benign reword of the same sentence - "Walk in during opening hours or call
+0151 226 2051 to check availability." - touching no dash, ran clean, exit 0,
+confirming the catch above is not an artefact of an overly broad match (e.g.
+flagging ordinary hyphens or punctuation generally).
+
+Scratch file restored a second time via the same binary-copy method, sha256
+reconfirmed dd5fdcf0...1ee88d again. Scratch directory removed
+(`rm -rf /tmp/scratch-5.4`, confirmed gone).
+
+VERIFICATION
+Tracked repo confirmed untouched throughout: branches.json and target-file
+sha256s both unchanged at every checkpoint; git status --porcelain unchanged
+bar the same standing .goldenbak debris file. Full 36-checker non-network
+suite re-run individually against the tracked repo afterwards: 36/36 exit 0.
+
+NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach. check-em-dashes.js
+itself was not changed this pass. This item's own named artefact now has
+check-service-links.js (all three rules, since 2026-09-12/2026-11-29/2026-11-30),
+check-nap.js (since 2026-12-01), check-url-scheme.js (since 2026-12-02) and now
+check-em-dashes.js injection-proven against it. Remaining untested-by-injection
+checkers against this file for a future pass: check-brand-spelling.js,
+check-uk-spelling.js, check-opening-hours.js (rule 8, the clock-time
+prohibition - this file carries no clock time, so the rule has never actually
+fired against it), check-postcodes.js.
+
+LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked/typed beyond
+navigation, closed after use)
+
+Re-fetched both live pages fresh (last separately re-fetched 2026-11-25, over a
+week stale):
+
+https://www.cherrylanepharmacy.co.uk/pharmacy-first-service-walton.html (the
+old bridge page): still carries the signpost paragraph and the green "See the
+full Pharmacy First page and walk-in details" button, linking to
+/pharmacy-first-cherry-lane-walton.html, and the original "You can self refer
+into Pharmacy First - you do not need a Dr's referral - book below" wording for
+the video/booking widget area underneath is unchanged, matching the 2026-11-16
+fix description exactly (top block added, nothing underneath replaced). No
+regression.
+
+Followed the link through:
+https://www.cherrylanepharmacy.co.uk/pharmacy-first-cherry-lane-walton.html
+resolves live, correctly built: all seven Pharmacy First conditions listed
+(UTI, sore throat, sinusitis, earache, impetigo, shingles, infected insect
+bite), booking card and video section present, correct NAP (Cherry Lane
+Pharmacy, 202 Cherry Lane, Liverpool, L4 8SG, 0151 226 2051). No regression.
+
+FRESH FINDING (positive): both pages' footer contact block now reads
+"e: pharmacy.FA226@nhs.net" - the CORRECT NHS mailbox, matching branches.json
+and tools/check-branch-links.js's own pharmacy.<odsCode>@nhs.net pattern. Every
+prior quality pass on this item since the 2026-11-16 fix (2026-11-18, -23, -25,
+-29, -30, 2026-12-01, -02) recorded the standing Q36 typo
+("pharmacy.FA226@mhs.net") as still live on this exact element on both of these
+two pages. It is gone from both now. This does not close Q36 overall - Q36's
+own most recent addendum (item 2.3, 2026-11-27) found the typo still present on
+a different page, contact-us.html, in a separately-edited address block, which
+is outside this item's two named pages and this pass did not re-check it (that
+re-check belongs to item 2.3's own rotation, not 5.4's). Recorded here because
+it directly updates this item's own long-standing addendum to Q36 and is a
+genuine, verified improvement, not carried forward unchanged as "standing, not
+new" the way the last seven passes had to.
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149,
+Q151, Q152, Q153, Q154, Q155, Q156, Q157); Q36 itself is left exactly as
+answered/addended - this run only supplies live evidence for one of its
+already-open addenda threads and does not reopen or re-answer it.
+
+Rotation pool for the next run: re-derive independently from AGENT_LOG.md's
+actual per-run timestamps (not AGENT_WORKLIST.md's day-level dates alone, which
+no longer separate the pool) - item 6.1 (2026-12-03T00:12:50Z) and item 5.4
+(this run) are now the two most recently touched items; everything else in the
+46-item pool was last touched between 2026-12-02T02:35Z and 2026-12-02T23:42Z,
+so the next run's oldest-by-actual-timestamp candidate is whichever of those
+carries the earliest lock-write time in AGENT_LOG.md, which this run did not
+exhaustively re-rank beyond confirming 5.4 itself was the single oldest before
+being picked.

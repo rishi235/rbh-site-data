@@ -53752,6 +53752,56 @@ audits/item-5.1-seo-lengths-rule4-injection-2026-12-02.txt.
       Q154, Q155, Q156, Q157). Full detail in audits/cherry-lane-walton-
       item-5.4-quality-pass-2026-12-02-twentythird.txt. Rotation pool for the
       next run: {5.5, 6.2, 6.3, 6.6}.
+      QUALITY PASS 2026-12-03 (Cowork scheduled run, twenty-fourth): no
+      pickable item (3 standing [BLOCKED] lines only), quality-pass fallback
+      applied. SELECTION re-derived independently via AGENT_LOG.md's actual
+      per-run timestamps rather than the worklist's day-level dates, which no
+      longer separate the pool (all 46 non-blocked items now date to
+      2026-12-02 or 2026-12-03): item 5.4's own last touch was
+      2026-12-02T02:35:18Z, by a wide margin the earliest of any item touched
+      that day, confirmed directly against this item's own block (no
+      paragraph appended since). BASELINE: branches.json sha256
+      a547c26f...2360b9 and target file sha256 dd5fdcf0...1ee88d both
+      unchanged; full 36-checker non-network suite 36/36 exit 0. FRESH ANGLE:
+      picked check-em-dashes.js, the sole remaining untested-by-injection
+      checker from the standing forward-note list that had never been
+      deliberately mutated against this file. METHOD: scratch copy via `git
+      archive HEAD | tar -x` into a disposable /tmp directory, both sha256s
+      reconfirmed identical before mutation. INJECTION: the closing sentence
+      "Walk in or call 0151 226 2051." changed to "Walk in or call 0151 226
+      2051 - no appointment needed." using a literal em dash - CAUGHT, first
+      attempt, exactly one FAIL naming the file, line 16 and the injected
+      sentence, exit 1. RESTORATION: binary-copy restore from the tracked
+      repo's own working-tree copy, sha256 reconfirmed dd5fdcf0...1ee88d,
+      re-run clean. NEGATIVE CONTROL: a benign reword touching no dash ran
+      clean, confirming the catch is not an overly broad match. File restored
+      a second time, sha256 reconfirmed identical; scratch directory removed.
+      VERIFICATION: tracked repo untouched throughout, full 36-checker suite
+      re-run clean, 36/36. NO IN-REPO DEFECT FOUND - a proof gap closed, not a
+      live breach; check-em-dashes.js itself was not changed. This item's own
+      named artefact now has check-service-links.js (all three rules),
+      check-nap.js, check-url-scheme.js and check-em-dashes.js
+      injection-proven against it. Remaining untested-by-injection checkers
+      for a future pass: check-brand-spelling.js, check-uk-spelling.js,
+      check-opening-hours.js (rule 8), check-postcodes.js. LIVE HALF (Claude
+      in Chrome, read-only, one tab, closed after use): both live pages
+      re-fetched fresh (last separately re-fetched 2026-11-25). No regression
+      on either page - signpost paragraph, button to
+      /pharmacy-first-cherry-lane-walton.html, destination page's seven
+      conditions, booking and video sections, NAP all unchanged and correct.
+      FRESH FINDING (positive): both pages' footer contact block now reads
+      "e: pharmacy.FA226@nhs.net" correctly - the standing Q36 typo
+      ("pharmacy.FA226@mhs.net") that every pass since 2026-11-16 recorded as
+      still live on this exact element on both of this item's two pages is
+      gone from both. Does not close Q36 overall - its own most recent
+      addendum (item 2.3, 2026-11-27) found the typo still present on a
+      separate page, contact-us.html, outside this item's scope and not
+      re-checked here. ANSWER PICKUP: Claude in Chrome redirected to a
+      Cloudflare Access sign-in page rather than the feedback JSON - logged
+      as unavailable per the task's own instruction, not retried, tab closed.
+      NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open
+      (Q149, Q151-Q157). Full detail in audits/cherry-lane-walton-item-5.4-
+      quality-pass-2026-12-03-twentyfourth.txt.
 - [x] 5.5 Q13 fast-forward service-module-phase1 to main so the 318
       live page references stop serving code this repo no longer says, and
       re-pin the 15 switch pages to a current commit at the next Weebly paste
