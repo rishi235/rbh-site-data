@@ -3092,6 +3092,54 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       against its own scratch copy; re-runnable standalone, builds its own
       scratch mirror via `git archive HEAD`),
       audits/verify-2.2-2026-12-02-fourteenth-output.txt.
+      Quality pass 2026-12-03 (fifteenth, Cowork scheduled run,
+      audit-backlog-worker): REPO BASELINE unchanged - branches.json
+      sha256 5fb451e8...4045 (today's bankHolidays.dates2028 bump from this
+      morning's separate item 6.7, not drift), both branch landing pages
+      rebuild byte-identical, all 36 non-network checkers (check-live-
+      hours.js excluded) exit 0 individually both before and after this
+      pass's work. FRESH ANGLE: check-map-embeds.js (added 2026-08-11) had
+      never been injection-tested against these two pages specifically,
+      although CLAUDE.md's "map at the bottom of every page" section names
+      the six branch landing pages as the only ones carrying a "Get
+      directions" button and this item owns two of them. Proved against an
+      isolated scratch copy built via `git archive HEAD` (never the tracked
+      working tree; both pages sha256-confirmed byte-identical before,
+      during and after). Four cases: (A) Ainsdale's directions button
+      destination swapped to Eccleston's address, map iframe left correct -
+      CAUGHT by rule [directions]; (B) Ainsdale's map iframe query swapped
+      to an unrelated but real branch address (Gordon Short Crosby's, 159
+      College Road, Liverpool, L23 3AT, chosen over a fabricated address
+      after the first attempt briefly failed check-postcodes.js elsewhere in
+      the repo for carrying an address in no branch record) while the
+      contact card and directions button were left correct - CAUGHT three
+      ways, rules [the address], [agreement] and [directions]; (C) CONTROL,
+      an unrelated hero bullet wording edit touching no address, map or
+      directions string - stayed clean, confirming the checker does not
+      overreach; (D) the same directions-swap injection repeated on the
+      Eccleston sister page - CAUGHT. All four behaved as expected on the
+      first attempt actually committed (the postcode near-miss in test B was
+      corrected before being run against the tracked tree); full 36-checker
+      suite and a full generator rebuild re-run clean against the real
+      tracked tree afterwards. NO IN-REPO DEFECT FOUND - a proof gap closed,
+      not a live breach. LIVE HALF (Claude in Chrome, one connected browser,
+      read-only, one tab, closed after use): re-read
+      www.fishlockpharmacy.co.uk/sitemap.xml only. Unchanged: same 40 URLs,
+      same sitewide lastmod 2026-11-17T13:16:30+00:00 as the fourteenth
+      pass's reading, neither pharmacy-fishlocks-ainsdale.html nor
+      pharmacy-fishlocks-eccleston.html present. Q35's core finding (both
+      generated branch landing pages still unpublished) stands, unchanged
+      since 2026-08-14. ANSWER PICKUP (step 3, same browser session): also
+      navigated read-only to https://data.rbhealth.co.uk/api/feedback,
+      redirected to the Cloudflare Access sign-in page as on every recent
+      run - logged as unavailable, not retried, nothing clicked or typed.
+      NO IN-REPO OR LIVE DEFECT FOUND, NO NEW QUESTION RAISED. QUESTIONS.json
+      unchanged: 157 total, 8 open (Q149, Q151-Q157). Evidence:
+      audits/verify-2.2-2026-12-03-fifteenth.js (self-contained, no import
+      from tools/ beyond invoking the real checker as a child process
+      against its own scratch copy; re-runnable standalone, builds its own
+      scratch mirror via `git archive HEAD`),
+      audits/verify-2.2-2026-12-03-fifteenth-output.txt.
 - [x] 2.3 Cherry Lane Pharmacy (Walton): page-set build item. Header text
       recovered 2026-10-20 (run 342) - see recovery note below.
       [Recovery note, run 342, 2026-10-20, found during the item 2.2 quality
