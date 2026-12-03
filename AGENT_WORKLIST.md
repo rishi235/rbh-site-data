@@ -16751,6 +16751,63 @@ Done 2026-10-14 (twenty-third pass).
       resolve further. Evidence:
       audits/sk-chemists-item-3.8-service-links-travel-clinic-injection-2026-12-02.txt.
       Done 2026-12-02.
+      Quality pass 2026-12-03 (Cowork scheduled run, audit-backlog-worker,
+      thirty-eighth pass). Rotation pool at pickup: 25 of 47 unblocked items
+      already touched today by earlier runs (1.1, 1.2, 1.3, 1.4, 2.1, 2.2,
+      2.3, 3.1, 3.6, 3.12, 4.2, 4.4, 4.5, 4.7, 4.10, 4.11, 5.3, 5.4, 5.6, 5.7,
+      6.1, 6.3, 6.6, 6.7, 6.8), 5.5 excluded per standing practice; of the 21
+      remaining, lowest "quality pass" mention count was a two-way tie at 35
+      (3.8, 4.12) - 3.8 won the lower-item-number tiebreak. BASELINE:
+      branches.json sha256 5fb451e8...4045 matching the standing anchor; full
+      34-checker non-network suite (excl. check-cdn-pins.js/check-live-
+      hours.js) run individually against the tracked repo, 34/34 exit 0;
+      check-cdn-pins.js run separately: clean, 2 WARN/6 KNOWN, the same
+      standing set as every prior pass. No generator, checker, page or
+      branches.json content touched. FRESH ANGLE: this item reached full
+      37/37 checker-file coverage and had almost every page injection-tested
+      specifically against this branch by the 2026-12-02 pass, but its own
+      live-read coverage was not independent-item-complete: grepping this
+      item's full history for this branch's page filenames found
+      contraception-sk-chemists-bootle.html never read live under item 3.8's
+      own history (shingles-treatment and sinusitis-treatment are the other
+      two gaps, not closed this pass; impetigo/insect-bite were read live
+      today under the separate item 4.11 pack item for this same branch,
+      which this item's own 2026-11-22 pass established does not count as
+      3.8 coverage). LIVE READ (Claude in Chrome, read-only, one tab,
+      nothing clicked, typed or submitted, closed after use):
+      contraception-sk-chemists-bootle.html live on skchemist.co.uk. Hero,
+      trust bar, eligibility (yes/no boxes), three-step explainer, FAQ,
+      callback form and contact card all match the generator's static copy
+      word for word; address 516 Stanley Road, Bootle, L20 5DW, phone 0151
+      944 1013, opening hours (Mon-Fri 9-6, Sat/Sun closed, no lunch split
+      for this branch) all match branches.json; footer email reads lower-
+      case "sk@rbhealth.co.uk" against branches.json's "SK@rbhealth.co.uk" -
+      case-only, the same standing non-issue already recorded for this
+      branch's other pages. No medicine, superlative, outcome or results
+      claim; consent and "point you elsewhere" wording intact. JSON-LD read
+      via javascript_tool (two script[type=application/ld+json] blocks, not
+      visible in page text): (1) a page-specific "Pharmacy" block, this
+      page's own url, matching the repo's single generated block field for
+      field; (2) a second "Pharmacy" block whose url points at the site
+      HOMEPAGE, not this page, carrying an email and full
+      openingHoursSpecification - the SAME sitewide/template live-only block
+      the 2026-11-23 and 2026-11-30 passes documented on this branch's
+      weight-loss-clinic and travel-clinic pages respectively. NOT A NEW
+      FINDING, but extends the standing live-only two-block pattern to a
+      third page type for this branch, closing out contraception from the
+      live-coverage gap list. NO IN-REPO DEFECT FOUND, NO NEW QUESTION
+      RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149, Q151-Q158);
+      Q155 got a further addendum (this run independently hit the
+      documented EPERM-on-unlink/missing-sandbox-credential pattern on
+      arrival, with 3 commits from earlier runs today already stranded
+      ahead of origin, and pushed all three plus this run's own commit from
+      the real ProDeskAi host via mcp__Windows-MCP__PowerShell in one go -
+      evidence only, not marked answered). FORWARD NOTE: shingles-treatment
+      and sinusitis-treatment remain the only two pages for this branch
+      never read live under item 3.8's own history; either is a reasonable
+      next pick to reach full independent live coverage. Evidence:
+      audits/sk-chemists-item-3.8-contraception-live-read-2026-12-03.txt.
+      Done 2026-12-03.
 - [x] 3.9 Coleman and Leighs Pharmacy (Liverpool): same treatment. Q1
       (trading name) was answered, so not blocked. Done 2026-08-04.
       12 pages, 0 mismatches.

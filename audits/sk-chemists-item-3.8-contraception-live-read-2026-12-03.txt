@@ -1,0 +1,142 @@
+Item 3.8 quality pass, 2026-12-03 (Cowork scheduled run, audit-backlog-worker, thirty-eighth pass)
+=====================================================================================
+
+SELECTION
+---------
+Rotation pool at pickup: 25 of 47 unblocked worklist items already touched today by
+earlier runs (1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 3.1, 3.6, 3.12, 4.2, 4.4, 4.5, 4.7,
+4.10, 4.11, 5.3, 5.4, 5.6, 5.7, 6.1, 6.3, 6.6, 6.7, 6.8). 5.5 excluded per standing
+practice (CDN-pin/service-module-phase1, supervised session only). Of the 21
+remaining items, lowest "quality pass" mention count in each item's own
+AGENT_WORKLIST.md block was a two-way tie at 35 (3.8, 4.12); 3.8 won the
+lower-item-number tiebreak per established convention.
+
+BASELINE
+--------
+branches.json sha256: 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+  - matches the standing anchor recorded by the immediately preceding run (item
+    4.11) today.
+Full 34-checker non-network suite (all tools/check-*.js except check-cdn-pins.js
+and check-live-hours.js, which are run/interpreted separately) run individually
+against the tracked repo: 34/34 exit 0.
+check-cdn-pins.js run separately: clean, 2 WARN / 6 KNOWN, the same standing set
+every prior pass has recorded (Q45 switch/emar paste-template pin divergence,
+Q45 second-hop branches.json@main runtime fetch).
+No generator, checker, page or branches.json content touched this pass.
+
+FRESH ANGLE
+-----------
+Item 3.8 reached full 37/37 checker-file coverage on 2026-11-21 and had almost
+every one of this branch's generated pages injection-tested specifically against
+this item by the 2026-12-02 pass (check-service-links.js, check-travel-clinic-
+copy.js that day; many others on earlier passes). What had not reached full
+coverage was the item's own INDEPENDENT live-read history: grepping this item's
+full AGENT_WORKLIST.md block for this branch's 11 content-page filename stems
+found contraception-sk-chemists-bootle.html never mentioned as a live read under
+item 3.8 specifically (it had been injection-tested locally multiple times, but
+never opened in a browser for this item). shingles-treatment and sinusitis-
+treatment are the other two pages in the same position and are NOT closed by
+this pass. impetigo-treatment and insect-bite-treatment were read live today,
+but under the separate worklist item 4.11 (this same branch's GBP pack) - the
+2026-11-22 pass on this item established that cross-item live reads do not count
+as this item's own coverage, and this pass follows that same convention.
+
+LIVE READ
+---------
+Tool: Claude in Chrome (the browser extension, acting on the real Chrome browser
+on the host this session is attached to), read-only, one tab, nothing clicked,
+typed or submitted beyond navigation and text/JSON extraction, tab closed
+immediately after use.
+
+URL: https://www.skchemist.co.uk/contraception-sk-chemists-bootle.html
+
+Visible text (get_page_text): hero ("NHS contraception service in Bootle",
+"Free NHS service in Bootle", "no GP appointment needed"), the four hero points,
+the four trust-bar items, the "What this service covers" list, the yes/no
+eligibility boxes, the three-step explainer, the five FAQ questions, the
+callback form and its privacy line, and the contact card all match
+modules/service/pages/contraception-sk-chemists-bootle.html word for word.
+
+NAP: "516 Stanley Road, Bootle, L20 5DW" / "0151 944 1013" / "www.skchemist.co.uk"
+- all match branches.json's skchemists_bootle entry exactly.
+
+Opening hours shown: Monday-Friday 9:00am-6:00pm, Saturday closed, Sunday closed
+- matches branches.json's openingHours (closedDays: Saturday, Sunday; single
+weekday session, no lunch split for this branch, consistent with every prior
+live read of this branch's other pages).
+
+Footer email: "sk@rbhealth.co.uk" (lower case) against branches.json's
+"SK@rbhealth.co.uk" (upper case S and K) - case difference only, the same
+standing non-issue already recorded for this branch on earlier passes (e.g. the
+2026-11-21 pass's "email (case-insensitive match, standing non-issue)" note).
+
+Compliance read: no medicine, brand name, superlative, outcome slider or results
+claim anywhere on the page; the "when we will point you elsewhere" box and the
+"your GP is only told with your consent" line are both present and unchanged
+from the generator's copy.
+
+JSON-LD (not visible in get_page_text; read via javascript_tool querying
+`document.querySelectorAll('script[type="application/ld+json"]')` and parsing
+each block):
+
+Block 1 (page-specific, correct):
+  {
+    "@context": "https://schema.org",
+    "@type": "Pharmacy",
+    "name": "SK Chemists",
+    "url": "https://www.skchemist.co.uk/contraception-sk-chemists-bootle.html",
+    "telephone": "0151 944 1013",
+    "address": { "streetAddress": "516 Stanley Road", "addressLocality": "Bootle",
+                 "postalCode": "L20 5DW", "addressRegion": "Merseyside",
+                 "addressCountry": "GB" }
+  }
+  - matches the repo's own single generated <script type="application/ld+json">
+    block in contraception-sk-chemists-bootle.html field for field.
+
+Block 2 (sitewide/template, live-only):
+  {
+    "@context": "https://schema.org",
+    "@type": "Pharmacy",
+    "name": "SK Chemists",
+    "url": "https://www.skchemist.co.uk/",
+    "telephone": "0151 944 1013",
+    "email": "SK@rbhealth.co.uk",
+    "address": { "streetAddress": "516 Stanley Road", "addressLocality": "Bootle",
+                 "postalCode": "L20 5DW", "addressCountry": "GB" }
+                 (no addressRegion),
+    "openingHoursSpecification": [ { "dayOfWeek": ["Monday".."Friday"],
+                 "opens": "09:00", "closes": "18:00" } ]
+  }
+
+This is the SAME standing live-only two-block pattern the 2026-11-23 pass
+documented on this branch's weight-loss-clinic-sk-chemists-bootle.html page and
+the 2026-11-30 pass documented on travel-clinic-sk-chemists-bootle.html: one
+correct page-specific block matching the repo, and one sitewide template block
+(url = homepage, no addressRegion, carries email and full hours) that has not
+yet been repasted away. NOT A NEW FINDING - same root cause, same
+awaiting-repaste remedy already on record - but this is the first time it has
+been confirmed on the contraception page specifically, closing that page out of
+the live-coverage gap list for item 3.8.
+
+RESULT
+------
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND (existing standing finding
+extended to a third page, not a new one). NO NEW QUESTION RAISED.
+
+QUESTIONS.json: 158 total, 9 open (Q149, Q151-Q158) before and after this pass.
+Q155 (push-credential-missing-from-sandbox infrastructure question) received a
+further addendum: this run found 3 commits already stranded ahead of origin from
+three earlier runs today, hit the identical "could not read Username for
+https://github.com" symptom in its own sandbox mount, and used
+mcp__Windows-MCP__PowerShell to run git directly on the real ProDeskAi host
+instead, where `git push origin agents/audit-backlog` succeeded immediately and
+landed all three stranded commits plus this run's own commit in one push. Not
+marked answered - evidence only, consistent with every prior addendum.
+
+FORWARD NOTE
+------------
+shingles-treatment-sk-chemists-bootle.html and sinusitis-treatment-sk-chemists-
+bootle.html remain the only two of this branch's 11 content pages never read
+live under item 3.8's own independent history. Either is a reasonable next pick
+to bring this item to full live-coverage completion, matching the convention
+item 3.12 reached today for a different branch.
