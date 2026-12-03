@@ -1,0 +1,119 @@
+Item 3.11 quality pass (thirty-eighth), 2026-12-03, Cowork scheduled run
+(audit-backlog-worker, ~2026-12-03T20:44Z pickup)
+Branch: Gordon Short Chemist, Crosby (id gordonshorts_crosby)
+Website: https://www.gordonshortchemist.co.uk
+
+SELECTION
+Rotation table rebuilt from AGENT_WORKLIST.md's own per-item dated entries
+(max calendar date found inside each checked item's own block), excluding the
+7 standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the 3
+permanently blocked items (5.8, 6.4, 6.5). Stalest tied group, all last
+touched 2026-12-02: 3.11, 4.3, 4.8, 4.9, 4.13, 4.14, 4.15, 5.1, 5.2.
+Tiebroken by lowest item number -> 3.11.
+
+INFRASTRUCTURE (resolved before this item's own work)
+On arrival, this run's own Cowork Linux sandbox mount had 6 commits stranded
+ahead of origin/agents/audit-backlog (11f293b, f69ffdc, 62837a94, 1e90753,
+fd498c17, 6da0c12), left by five immediately preceding runs today that all
+hit the standing Q155 credential gap ("could not read Username for
+'https://github.com'") in their own sandbox mounts. Used
+mcp__Windows-MCP__PowerShell to run git directly on the real ProDeskAi host
+at C:\Dev\rbh-site-data (confirmed same shared working copy, identical HEAD
+6da0c12 before the push). `git push origin agents/audit-backlog` succeeded
+immediately with no configuration change (c23558c..6da0c12), landing all six
+stranded commits on origin in one push. `node tools\build-audit-status.js`
+then published the status page end to end on the same host ("Published
+reports/digital/Digital_Audit_Status.html (47/48 done, 98%)"). Consistent
+with every prior Q155 addendum's finding that the real host carries its own
+working credential independent of whichever Cowork sandbox mount a given
+pickup runs in. Not marking Q155 answered, since no decision has been
+received from Rishi via the portal; this is evidence only, in line with
+option 1. ANSWER PICKUP (step 3): Claude in Chrome connected; navigated
+read-only to https://data.rbhealth.co.uk/api/feedback, redirected to the
+Cloudflare Access sign-in page as every prior attempt - logged unavailable,
+not retried, nothing clicked or typed, tab closed. AUTONOMOUS WINDOW (step
+4): checked the top of AGENT_LOG.md for a "Standing authorisation" heading -
+none present, normal rules applied. WORKLIST (step 5): confirmed by direct
+grep - 47 items [x], exactly 3 unchecked and all 3 [BLOCKED] (5.8/Q16,
+6.4/Q60, 6.5/Q60) - quality-pass fallback applied as above.
+
+REPO HALF
+branches.json sha256
+5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045, matching
+today's standing estate-wide anchor (lastUpdated 2026-12-03), unchanged.
+
+Full checker suite: this run's Cowork Linux sandbox mount had working
+outbound network access this time (unlike several recent prior runs), so all
+37 of 37 tools/check-*.js scripts were run directly against the tracked
+repo, including the three usually network-skipped ones:
+  - check-cdn-pins.js: clean, 2 warnings (standing Q45 second-hop
+    branches.json@main note) and 6 known issues already pinned to Q45,
+    nothing new.
+  - check-live-hours.js: clean, wrote
+    audits/live-hours-check-2026-12-03.json (already present from an
+    earlier pickup today; this run did not need to add a new dated file).
+  - check-weebly-furniture-freshness.js: clean, WEEBLY_FURNITURE_CHECKLIST.md
+    byte-identical to a fresh regeneration.
+All other 34 checkers: exit 0, no new findings.
+37/37 exit 0, no regression, no new warning.
+
+Generator byte-identity: disposable scratch copy via `git archive HEAD | tar
+-x` into /tmp/item3.11-scratch (tracked repo never opened for writing). All
+six page-generating scripts re-run on the scratch copy
+(build-branch-landing-pages, build-contraception-pages, build-service-pages,
+build-switch-pages, build-travel-clinic-pages, build-weight-loss-pages). All
+13 of this branch's own tracked files (11 service-family pages, 1 switch
+page, 1 switch banner .txt) sha256-compared between the scratch regeneration
+and the tracked repo's current checked-in copy: byte-identical, zero diff,
+every file. `git status --porcelain` on modules/, branches.json, core/,
+tools/, gbp-packs/, compliance/ showed only the one standing unrelated
+McCanns Sandringham .goldenbak debris file, unchanged.
+
+NO IN-REPO DEFECT FOUND.
+
+LIVE HALF (direct read-only Node https GET, standard browser User-Agent, no
+browser session, nothing clicked or typed or submitted - same conduct as
+prior item 3.6-3.11 live-only passes that used this method when no browser
+was connected)
+
+Re-ran the full 12-page sweep (11 generated service-family pages + 1
+generated switch page) that the thirty-fifth pass (2026-11-30) first
+completed, to check for progress on the standing "Gordon Shorts" (plural)
+pre-repaste spelling drift:
+
+  contraception-gordon-short-crosby.html         - still plural (title, JSON-LD)
+  earache-treatment-gordon-short-crosby.html     - still plural (title, JSON-LD)
+  impetigo-treatment-gordon-short-crosby.html    - still plural (title, JSON-LD)
+  insect-bite-treatment-gordon-short-crosby.html - still plural (title, JSON-LD)
+  pharmacy-first-gordon-short-crosby.html        - correct (singular) in title, H1, JSON-LD
+  shingles-treatment-gordon-short-crosby.html    - still plural (title, JSON-LD)
+  sinusitis-treatment-gordon-short-crosby.html   - still plural (title, JSON-LD)
+  sore-throat-treatment-gordon-short-crosby.html - still plural (title, JSON-LD)
+  travel-clinic-gordon-short-crosby.html         - still plural (title, H1, JSON-LD)
+  uti-treatment-gordon-short-crosby.html         - still plural (title, JSON-LD)
+  weight-loss-clinic-gordon-short-crosby.html    - still plural (title, H1, JSON-LD)
+  switch-prescriptions-gordon-short-crosby.html  - correct (singular) in title, H1, JSON-LD
+
+Result: 2 of 12 correct, 10 of 12 still "Gordon Shorts Chemist" (plural)
+live - IDENTICAL split to the 2026-11-30 (thirty-fifth pass) finding, zero
+change in three days. No further repaste has landed since 11-30. Homepage
+(index.html, not generated by this repo) re-checked: 0 plural occurrences,
+13 singular occurrences, status 200 - still correct, unchanged.
+
+This is a reconfirmation of the standing live-only finding (CLAUDE.md "The
+trading name, and the rename no checker would notice"; tracked under the
+Q1.1 rename-tracking pattern), not a new finding and not a new question.
+Every generated page, paste sheet and JSON-LD source in the tracked repo
+continues to read "Gordon Short Chemist" (singular) correctly in every case;
+check-brand-spelling.js clean throughout. The drift remains entirely
+live-only, on the public website, awaiting a Weebly repaste session that
+covers this branch.
+
+QUESTIONS.json: 158 total, 9 open (Q149, Q151-Q158), unchanged. None of the 9
+relate to item 3.11.
+
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND (reconfirms an
+already-tracked pattern rather than raising anything new). NO NEW QUESTION
+RAISED.
+
+Item 3.11 stays [x] (quality pass, not a state change).

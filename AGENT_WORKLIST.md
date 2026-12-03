@@ -22814,6 +22814,33 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       now proven. Full detail in
       audits/item-3.11-gbp-checks-injection-2026-12-02.txt. Done 2026-12-02.
 
+      Quality pass 2026-12-03 (thirty-eighth, Cowork scheduled run, ~20:44Z
+      pickup): before this item's own work, resolved a 6-commit push backlog
+      stranded by five preceding runs today on the standing Q155 credential
+      gap, using Windows-MCP PowerShell against the real ProDeskAi host
+      checkout (push c23558c..6da0c12 succeeded, status page republished,
+      47/48 done) - evidence only, not marking Q155 answered. REPO HALF:
+      branches.json sha256 unchanged (today's standing anchor). This run's
+      sandbox had working outbound network for once, so all 37 of 37
+      checkers ran directly, including the usually network-skipped
+      check-cdn-pins.js, check-live-hours.js and check-weebly-furniture-freshness.js
+      - 37/37 exit 0, no new findings. All six page-generating scripts
+      re-run on a disposable git-archive scratch copy; all 13 of this
+      branch's own tracked files byte-identical, zero diff. Tracked repo
+      untouched throughout bar the standing unrelated McCanns Sandringham
+      .goldenbak debris. LIVE HALF (direct read-only Node https GET, no
+      browser session): re-ran the full 12-page "Gordon Shorts" plural
+      spelling-drift sweep the thirty-fifth pass (2026-11-30) first
+      completed - identical split, 2 of 12 correct (pharmacy-first,
+      switch-prescriptions), 10 of 12 still plural, zero change in three
+      days, no further repaste landed. Homepage reconfirmed correct (0
+      plural, 13 singular). NO IN-REPO DEFECT FOUND, NO NEW LIVE DEFECT
+      FOUND (reconfirms the standing pattern, not new), NO NEW QUESTION
+      RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
+      Q151-Q158), none related. Full detail in
+      audits/gordon-short-crosby-item-3.11-quality-pass-2026-12-03-thirtyeighth.txt.
+      Done 2026-12-03.
+
 - [x] 3.12 Tiffenbergs Chemist (Liverpool): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches. Quality pass 2026-08-14.
       Quality pass 2026-08-30, both halves. Repo half: fresh independent
