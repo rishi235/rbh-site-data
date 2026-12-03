@@ -25661,6 +25661,37 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       Evidence:
       audits/clear-aintree-item-3.13-quality-pass-2026-12-02-thirtyseventh.txt.
       Done 2026-12-02 (thirty-seventh pass).
+      Quality pass 2026-12-03 (Cowork scheduled run, audit-backlog-worker,
+      thirty-eighth), picked as the stalest untouched-today item (last
+      touched 2026-12-02T00:19:11Z, oldest of the 18 items not yet passed
+      today, by exact git-log timestamp across full history, not just a
+      same-day tie). REPO HALF: 35/35 non-network checkers clean;
+      branches.json sha256 5fb451e8...4045 matches today's standing
+      anchor; all 6 generators rebuilt with no tracked-file drift (only
+      the pre-existing unrelated .goldenbak debris shown); Q154's phantom
+      "C:/Users/rishi/OneDrive.../cowork" path reproduced again as
+      expected (gitignored, not re-raised). LIVE HALF: Claude in Chrome
+      was connected this run (several prior passes for this item logged
+      it unavailable), so this is a genuine fresh angle - full JS-rendered
+      reads rather than raw HTTPS GET. All three generated-but-unpublished
+      pages (switch, weight-loss-clinic, travel-clinic for clear-aintree)
+      confirmed still 404 on the real branded template (Q28/Q29 standing,
+      unchanged). contact-us re-read in full: address/phone/email match
+      branches.json exactly; WhatsApp on the page is still 07512 330 076,
+      distinct from the estate-wide 447521775631 baked into this branch's
+      three generated pages (Q21's already-logged concrete case,
+      unchanged). NO IN-REPO DEFECT FOUND, NO NEW LIVE DEFECT FOUND, NO
+      NEW QUESTION RAISED - every surfaced item this pass is a standing,
+      already-documented finding, not a fresh one. QUESTIONS.json
+      unchanged: 158 total, 9 open (Q149, Q151-Q158). Did not add a
+      further injection-only checker re-proof: all 36 non-network checker
+      files already carry a standing proof against this item from prior
+      passes, and Q152's own addenda (now six) already make the case that
+      another such re-proof is close to zero marginal value - this pass
+      spent its slot on the live JS-rendered read instead, which was
+      genuinely new. Evidence:
+      audits/clear-aintree-item-3.13-quality-pass-2026-12-03-thirtyeighth.txt.
+      Done 2026-12-03 (thirty-eighth pass).
 ## Phase 4 - GBP content packs (drafts only; agents cannot edit GBP)
 One pack per branch, saved to gbp-packs/<branch-slug>.md on this branch.
 Each pack: business description, extra categories to add, services section

@@ -1,0 +1,65 @@
+Item 3.13 (Clear Chemist Aintree) - quality pass, thirty-eighth
+Run: Cowork scheduled run, audit-backlog-worker, 2026-12-03T15:4x UTC
+Selection: lowest-timestamp item among the 18 not yet touched today
+(2026-12-03), by last-commit-date ranking across full history
+(git log --grep "item 3.13" -i). Last prior touch 2026-12-02T00:19:11Z
+(thirty-seventh pass), the oldest of the untouched-today set.
+
+REPO HALF
+- 35/35 non-network checkers (all tools/check-*.js except
+  check-live-hours.js) exit 0.
+- branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e
+  11376b4c4c4045, matching this morning's own anchor (item 3.9/6.1 passes,
+  same day).
+- Ran all 6 page generators (build-branch-landing-pages,
+  build-contraception-pages, build-service-pages, build-switch-pages,
+  build-travel-clinic-pages, build-weight-loss-pages). git status
+  --porcelain -- modules core branches.json gbp-packs tools compliance
+  shows only the pre-existing, unrelated
+  modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+  debris file (untouched by this run) - no tracked-file drift.
+- Confirmed, again, the Q154 phantom-path reproduction: build-service-
+  pages.js and build-contraception-pages.js recreated the gitignored
+  ./C:/Users/rishi/OneDrive - RB Healthcare Ltd/Downloads/cowork/ tree in
+  this Linux-mounted sandbox (git status --ignored shows "!! C:/"). Not a
+  new finding - Q154's own 2026-12-01 addendum already documents this as
+  an actively-reproducing side effect of running these two generators on
+  a non-Windows session. Not re-added to Q154.
+
+LIVE HALF (Claude in Chrome, connected and used this run - several prior
+passes for this item logged the browser as unavailable, so this is a
+genuine fresh angle: full JS-rendered reads, not raw HTTPS GET)
+- https://www.clearchemist.co.uk/switch-prescriptions-clear-aintree.html
+  -> 404 ("Whoops, our mistake..."), contact line shows 0151 203 6535 /
+  customerservices@clearchemist.co.uk. Standing (Q28/Q29), unchanged.
+- https://www.clearchemist.co.uk/weight-loss-clinic-clear-aintree.html
+  -> same 404 template, same contact line. Unchanged.
+- https://www.clearchemist.co.uk/travel-clinic-clear-aintree.html
+  -> same 404 template, same contact line. Unchanged.
+- https://www.clearchemist.co.uk/contact-us re-read in full: address,
+  phone (0151 203 6535) and Customer Services email (admin@
+  clearchemist.co.uk) all match branches.json exactly (Q28 fix holding).
+  WhatsApp displayed on the page is still 07512 330 076 (E.164
+  447512330076), distinct from the estate-wide hardcoded default
+  (447521775631) baked into all three of this branch's generated pages -
+  this is Q21's already-logged concrete case, unchanged, not re-raised.
+  Opening hours text unchanged from the Q112 note already on file.
+
+RESULT: NO IN-REPO DEFECT FOUND, NO NEW LIVE DEFECT FOUND, NO NEW
+QUESTION RAISED. Everything surfaced this pass (404 template contact
+line, WhatsApp divergence, phantom-path regen side effect) is a standing,
+already-documented finding (Q21, Q28, Q29, Q154), reconfirmed rather than
+newly discovered. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
+Q151-Q158).
+
+ENVIRONMENT NOTE: this session's only connected folder is rbh-site-data
+(confirmed: /sessions/.../mnt/ lists only outputs, rbh-site-data, uploads),
+so - consistent with every prior Cowork-sandbox-only pass for this item -
+the Build Pack v2 / Master Plan / Context Pack documents on the host
+filesystem could not be read this run either.
+
+Guard coverage for item 3.13 unchanged at all 36 non-network checker
+files, all previously proven by direct injection across prior passes; no
+new injection attempted this pass since every checker already has a
+standing proof against this item and the marginal value of a further
+injection-only re-proof is near zero at this point (see Q152).
