@@ -1,0 +1,44 @@
+Item 3.10 quality pass (forty-second), 2026-12-03 (Cowork scheduled run, audit-backlog-worker)
+
+REPO HALF
+- branches.json sha256: 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+  (matches today's standing anchor, unchanged)
+- 33 non-network tools/check-*.js: 33/33 exit 0
+  (check-cdn-pins.js, check-live-hours.js, check-weebly-furniture-freshness.js skipped - network)
+- No generator, page, pack, checker or branches.json content changed this pass.
+
+LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked/typed/submitted, closed after use)
+1. https://www.riddingspharmacy.co.uk/switch-prescriptions-riddings-timperley.html -> HTTP 404.
+   The live nav "Switch Prescriptions" link still points at the old short permalink
+   /switch-prescriptions.html, which serves live and still carries the unhedged old copy
+   ("We contact your GP. We handle everything. You do nothing." / "We handle the full switch
+   for you") and the live-only services grid tile "Weight Loss Clinic: Support that delivers
+   results." - all RECONFIRMED, NOT NEW. This is the exact Q53/Q16 finding tracked since
+   2026-08-11 (reconfirmed 2026-08-30, 2026-09-27, 2026-09-28) with an Asana fix task already
+   created 2026-10-04 (gid 1219146122533537). Still unfixed as of today; not actionable from
+   this repo (live-only Weebly content, no generator owns it, needs a Weebly session).
+2. https://www.riddingspharmacy.co.uk/pharmacy-first-riddings-timperley.html -> HTTP 200, reads
+   clean. All seven Pharmacy First conditions and age cohorts match the canon and branches.json
+   exactly (UTI women 16-64, sore throat 5+, sinusitis 12+, earache 1-17, impetigo 1+, shingles
+   18+, infected insect bite 1+). Address, phone and opening hours match branches.json. No
+   medicine name, no efficacy or results claim on this page.
+
+NO IN-REPO DEFECT FOUND. NO NEW LIVE DEFECT FOUND. NO NEW QUESTION RAISED (both live findings
+already tracked under Q53/Q16).
+
+ANSWER PICKUP (step 3): navigated read-only to https://data.rbhealth.co.uk/api/feedback,
+redirected to the Cloudflare Access sign-in page as every prior attempt. Logged unavailable,
+not retried, nothing clicked or typed.
+
+GIT / ENVIRONMENT NOTES FOR THIS RUN
+- .git/index.lock present on arrival (mtime 2026-12-03T19:25:41Z, ~17 min old at first check,
+  under the 1-hour threshold, no git process running) - left in place per the skill's own rule.
+  It blocked `git checkout` (moot, already on agents/audit-backlog) but not `git status`,
+  `git fetch` or `git pull --ff-only` (both ran clean, already up to date).
+- On arrival, HEAD was 4 commits ahead of origin/agents/audit-backlog (1e90753, 62837a9, f69ffdc,
+  11f293b), all from the immediately preceding runs' own unpushed work (see their own AGENT_LOG.md
+  entries). Not re-attempted or altered.
+- `git push origin agents/audit-backlog` (tried standalone before this run's own commit, to
+  gauge whether the standing Q155 credential gap had cleared): failed outright with "could not
+  read Username for 'https://github.com': No such device or address" - the same Q155
+  credential-gap pattern every run today has hit. Not treated as a new question.

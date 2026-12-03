@@ -21327,6 +21327,21 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       unchanged; Chrome fetch of the portal returned nothing newer than Q52 (2026-09-01), none answering
       the 8 open questions - no answers applied. Evidence in
       audits/riddings-item-3.10-quality-pass-2026-12-02-fortyfirst.txt. Done 2026-12-02.
+      Quality pass (forty-second), 2026-12-03 (Cowork scheduled run, audit-backlog-worker):
+      stalest item in the non-excluded rotation pool, tied at 2026-12-02 with 3.11, 4.3, 4.8,
+      4.9, 4.13, 4.14, 4.15, 5.1, 5.2; tiebroken by lowest item number. REPO HALF: branches.json
+      sha256 5fb451e8...4c045 unchanged (today's standing anchor), 33/33 non-network checkers
+      exit 0, nothing changed. LIVE HALF: re-read the switch page and the Pharmacy First page.
+      Switch page still 404s at its own branded permalink and still serves live at the old
+      short permalink /switch-prescriptions.html, unhedged copy and the "Support that delivers
+      results" weight loss tile both still present - the standing Q53/Q16 finding (tracked since
+      2026-08-11, Asana fix task created 2026-10-04, gid 1219146122533537), RECONFIRMED, NOT NEW,
+      still unfixed. Pharmacy First page reads clean: all seven conditions and age cohorts match
+      the canon and branches.json, address/phone/hours correct, no medicine name or efficacy
+      claim. NO IN-REPO DEFECT FOUND; NO NEW LIVE DEFECT FOUND; NO NEW QUESTION RAISED. ANSWER
+      PICKUP: Chrome redirected to the Cloudflare Access sign-in page as every prior attempt -
+      logged unavailable, not retried. Evidence in
+      audits/riddings-item-3.10-quality-pass-2026-12-03-fortysecond.txt. Done 2026-12-03.
 
 - [x] 3.11 Gordon Short Chemist (Liverpool): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
