@@ -53776,6 +53776,20 @@ audits/item-5.1-seo-lengths-rule4-injection-2026-12-02.txt.
       RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149, Q151-Q157),
       none specific to this item. Full detail in
       audits/item-5.3-quality-pass-2026-12-02.txt.
+      Quality pass 2026-12-03 (seventeenth): repo baseline unchanged,
+      branches.json sha256 5fb451e8...4045; all 35 non-network checkers
+      exit 0; all 8 generators rebuilt byte-identical, git status clean
+      bar the standing .goldenbak debris. LIVE HALF (Claude in Chrome,
+      read-only, one tab, closed after): smarttschemist.co.uk's Pharmacy
+      First Bootle page re-read in full. Both standing faults unchanged -
+      hours block and footer both still omit the branch's 1-2pm lunch
+      closure (reads "Monday 9:00am - 6:00pm" etc, branches.json has the
+      split session), and the address block still shows
+      smartts@rbhealth.co.uk against the footer's Smartts@rbhealth.co.uk.
+      Neither is fixable in this repo - this item's own standing note.
+      NO IN-REPO OR LIVE DEFECT FOUND BEYOND STANDING FAULTS. NO NEW
+      QUESTION RAISED. Item 5.3 stays [x] (quality pass, not a state
+      change). Done 2026-12-03.
 - [x] 5.4 Q9 add a signpost paragraph and a button to the new
       Pharmacy First page at the top of the old Cherry Lane Pharmacy First
       page, keeping the existing video and booking widget underneath.
