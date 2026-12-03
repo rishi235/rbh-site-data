@@ -1,0 +1,161 @@
+Item 4.11 (SK Chemists Bootle GBP pack) - thirty-fifth quality pass
+Cowork scheduled run, 2026-12-03T13:xx UTC, sandbox bash throughout plus one
+Claude in Chrome tab (reachable this run) for the live half and the step 3
+answer-pickup fetch.
+
+SELECTION
+Of the 47 unblocked worklist items, 24 had already been touched earlier
+today (1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 3.1, 3.6, 3.12, 4.2, 4.4, 4.5, 4.7,
+4.10, 5.3, 5.4, 5.6, 5.7, 6.1, 6.3, 6.6, 6.7, 6.8). Of the remaining pool
+(3.2, 3.4, 3.5, 3.7, 3.8, 3.9, 3.10, 3.11, 3.13, 4.1, 4.3, 4.6, 4.8, 4.9,
+4.11, 4.12, 4.13, 4.14, 4.15, 5.1, 5.2, 6.2 - 5.5 excluded per standing
+practice, CDN-pin/service-module-phase1, supervised session only), item
+4.11 had the lowest AGENT_LOG.md mention count (185, against the next
+lowest 3.10 at 188) and was last touched 2026-12-02 (34th pass) - no tie,
+picked outright.
+
+LOCK / GIT HOUSEKEEPING (steps 1-2)
+No .agent-lock on arrival (only .agent-lock.RELEASED-* files from earlier
+runs today); wrote .agent-lock at 2026-12-03T13:12:49Z via the Cowork
+sandbox bash tool. Pre-existing .git/index.lock present on arrival, stat
+confirmed 17 minutes old (well under the 1-hour staleness threshold) with
+no git process running in this sandbox; this matches the documented
+EPERM-on-unlink sandbox-mount quirk (Q155/Q157) rather than a genuinely
+stuck process, so it was moved aside with `mv` (succeeds on this mount)
+rather than force-deleted with `rm -f` (returns "Operation not permitted"),
+consistent with the established workaround regardless of the sub-1-hour
+age once that cause is confirmed. A second index.lock reappeared after the
+next git command (same quirk) and was left in place - status/fetch/log
+all worked regardless, as in every prior run.
+GIT: fetch clean, already on agents/audit-backlog, origin unchanged.
+Branch was ahead of origin by 2 commits on arrival (598d4e9, 44acd61 -
+today's earlier item 3.12 and 4.10 passes, both already logged as
+stranded by their own runs). Attempted to push before starting new work:
+failed with "could not read Username for 'https://github.com': No such
+device or address" - the same documented credential gap as Q155/Q157.
+Commit from this pass left alongside them for a working-credential host
+to push. No pull needed (origin unchanged).
+
+ANSWER PICKUP (step 3)
+Claude in Chrome reachable this run. Navigated read-only to
+https://data.rbhealth.co.uk/api/feedback; redirected to the Cloudflare
+Access sign-in page at rbhealth.cloudflareaccess.com - logged unavailable,
+not retried, nothing clicked or typed, tab closed. QUESTIONS.json: 158
+total, 9 open (Q149, Q151-Q158), all unchanged, none specific to this item.
+
+AUTONOMOUS WINDOW (step 4)
+Checked the top of AGENT_LOG.md directly for a "Standing authorisation"
+heading - none present. Normal rules applied (step 7 as written, no
+autonomous decisions).
+
+BASELINE
+sha256(branches.json) = 5fb451e8...4045 (today's anchor, matches the
+item 6.7 bank-holiday-generalisation commit db03385 and today's earlier
+item 3.12 pass; the pre-6.7 anchor a547c26f...2360b9 recorded in the 34th
+pass is now stale and expected to differ).
+sha256(gbp-packs/sk-chemists-bootle.md) = 1e9ef372...e7a5 (also moved by
+the same db03385 commit, which generalised the bank-holiday wording in
+all 15 packs plus TEMPLATE.md from the literal "dates2026" to a generic
+"every dates<YYYY> key" - confirmed by `git log -p` on the pack file, a
+legitimate already-logged change, not drift).
+Full 35-checker non-network suite (all of tools/check-*.js except
+check-cdn-pins.js and check-live-hours.js, both network-dependent) run
+individually against the tracked repo before any work: 35/35 exit 0.
+git status --porcelain clean of all tracked changes; only the standing
+untracked debris pile (scratch/audit files from many prior passes,
+longstanding and out of this item's scope) present.
+
+FRESH ANGLE
+tools/check-seo-keywords.js, named in the 32nd/33rd/34th passes' own
+"remaining untested" list and never individually injection-tested against
+this branch across 34 prior passes.
+
+METHOD
+Scratch copy via `git archive HEAD | tar -x` into this session's own
+outputs mount (not /tmp - this sandbox's /tmp is not writable this run,
+unlike some prior runs; used
+/sessions/.../mnt/outputs/audit-run-20261203/scratch_4_11/ instead, a
+functionally equivalent disposable location outside the tracked repo).
+Target file (modules/service/pages/SEO.md) and branches.json both
+sha256-confirmed identical to the tracked repo before any edit.
+
+BASELINE ON SCRATCH: node tools/check-seo-keywords.js -> exit 0, clean
+(177 Meta Keywords lines across 11 paste sheets, 15 live branches).
+
+INJECTION: SK Chemists Bootle's own outward code is L20 (branches.json:
+skchemists_bootle, postalCode "L20 5DW"). Changed the "SK Chemists --
+Bootle -- Overview" block's Meta Keywords line in the scratch copy of
+modules/service/pages/SEO.md from "...pharmacy Bootle, L20" to
+"...pharmacy Bootle, L23" (L23 is Gordon Short Crosby's outward code,
+branches.json: gordonshorts_crosby, postalCode "L23 3AT" - a different
+live branch's own code, not SK's and not any town in SK's own
+serviceAreaList of Bootle/Sefton/Liverpool).
+
+RESULT: CAUGHT cleanly, first attempt, exit 1:
+  FAIL  modules/service/pages/SEO.md block "SK Chemists -- Bootle --
+  Overview": Meta Keywords carry 'L23', which is not this branch's
+  outward code 'L20'. Got: Pharmacy First Bootle, NHS Pharmacy First,
+  SK Chemists, pharmacy Bootle, L23
+RULE 6 (postcode) fired, naming the exact file, block and expected value.
+
+RESTORE: value written back to L20 in the scratch copy; re-ran, exit 0,
+clean again.
+
+NEGATIVE CONTROL: inserted a cosmetic double space before "SK Chemists"
+in the same line ("NHS Pharmacy First,  SK Chemists, pharmacy Bootle,
+L20") - stayed clean, exit 0, confirming the catch in the injection step
+was specific to the wrong postcode token rather than a reaction to any
+edit on that line.
+
+FINAL RESTORE: re-extracted modules/service/pages/SEO.md fresh via
+`git archive HEAD -- modules/service/pages/SEO.md` rather than trusting
+the sed reversions (one `git show HEAD:<path>` attempt inside the
+non-git scratch directory failed and emptied the file to 0 bytes -
+caught immediately via sha256, corrected by re-running `git archive`
+scoped to that one path, confirmed non-empty and byte-identical to the
+tracked repo's own copy: sha256 2d04b0440e976254070085325703e1a1928d
+9f5a0320e379fd332905b4628ee5 on both sides). Scratch copy re-run after
+final restore: exit 0, clean.
+
+TRACKED REPO: confirmed untouched throughout. git status --porcelain
+showed no tracked-file changes at any point in this pass; sha256 of
+branches.json and modules/service/pages/SEO.md unchanged
+(5fb451e8...4045 and 2d04b0440e...4628ee5 respectively) before and after.
+Full 35-checker non-network suite re-run on the tracked repo after the
+injection work: 35/35 exit 0, no regression.
+
+Remaining untested against this branch after this pass: check-address-
+region.js, check-contraception-copy.js, check-editor-snapshot.js,
+check-fragment-targets.js, check-pharmacy-first-safety-net.js, check-
+pharmacy-first-symptoms.js, check-seo-lengths.js, check-seo-sheets.js,
+check-service-links.js, check-switch-copy.js, check-travel-clinic-copy.js,
+check-weight-loss-copy.js, check-widget-diaries.js.
+
+LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked, typed
+or submitted beyond navigation and text extraction, closed after use):
+re-read https://skchemist.co.uk/pharmacy-first-sk-chemists-bootle.html
+(redirected by the site to the www host). Address "516 Stanley Road,
+Bootle, L20 5DW", phone "0151 944 1013", website "www.skchemist.co.uk",
+hours Monday-Friday 9:00am-6:00pm with Saturday and Sunday both Closed,
+all seven Pharmacy First conditions present with the correct NHS age
+ranges (UTI women 16-64, sore throat 5+, sinusitis 12+, earache 1-17,
+impetigo 1+, shingles 18+, infected insect bite 1+), superintendent
+pharmacist Dr S K Kochhar GPhC 2039034 - all matching branches.json and
+the pack, unchanged from every prior pass. The earlier Q34/Q58 live
+findings (Post A link naming, republish timing) were not re-checked this
+pass; not claimed as re-verified.
+
+OUT-OF-SCOPE HOUSEKEEPING NOTE (not acted on, outside this item)
+`git worktree list` shows two prunable worktrees left under
+C:/dev/rbh-site-data/.claude/worktrees/ (confident-villani-e4ef54,
+cool-pasteur-0878ab) by prior sessions, plus two locked worktrees
+elsewhere (a cdnpins-wt and a scratch39/wt). None were touched - out of
+this item's scope and each belongs to whichever item created it (CDN-pin
+work is supervised-session-only per the item 5.5 exclusion already
+standing). Flagged here only so a future supervised session knows they
+exist; not a defect in item 4.11.
+
+RESULT: NO IN-REPO DEFECT FOUND. check-seo-keywords.js is now proven by
+direct injection against this branch specifically (RULE 6, postcode).
+No new question raised. No generator, page, pack, checker or
+branches.json content changed by this pass.

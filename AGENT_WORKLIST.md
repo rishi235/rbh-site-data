@@ -40424,6 +40424,65 @@ directly rather than re-deriving the same facts by hand.
       generator, page, pack, checker or branches.json content changed.
       Evidence: audits/item-4.11-sk-chemists-bootle-opening-hours-
       injection-2026-12-02.txt. Done 2026-12-02
+      Thirty-fifth quality pass, 2026-12-03 (Cowork scheduled run, sandbox
+      bash throughout, Claude in Chrome reachable this run for the live
+      half and the answer-pickup fetch). BASELINE: sha256(branches.json) =
+      5fb451e8...4045 (today's anchor, moved from the 34th pass's
+      a547c26f...2360b9 by the item 6.7 bank-holiday-generalisation commit
+      db03385, confirmed legitimate via `git log -p`, not drift);
+      sha256(gbp-packs/sk-chemists-bootle.md) = 1e9ef372...e7a5 (moved by
+      the same commit, which generalised all 15 packs' bank-holiday
+      wording beyond the literal "dates2026"). Full 35-checker non-network
+      suite run individually against the tracked repo first: 35/35 exit 0;
+      git status clean bar the standing untracked debris pile. FRESH
+      ANGLE: tools/check-seo-keywords.js, named in the 32nd/33rd/34th
+      passes' own "remaining untested" list and never individually
+      injection-tested against this branch across 34 prior passes.
+      Scratch copy via `git archive HEAD | tar -x` into this session's own
+      outputs mount (tracked repo never opened for writing); target file
+      and branches.json both sha256-confirmed identical to the tracked
+      repo first. INJECTION: changed the "SK Chemists -- Bootle --
+      Overview" block's Meta Keywords line in modules/service/pages/
+      SEO.md from "...pharmacy Bootle, L20" (SK's own outward code) to
+      "...pharmacy Bootle, L23" (Gordon Short Crosby's own outward code,
+      not SK's and not in SK's serviceAreaList) - CAUGHT cleanly, first
+      attempt, exit 1, RULE 6 (postcode) naming the exact file, block and
+      expected value. RESTORE: value written back, checker clean again.
+      NEGATIVE CONTROL: a cosmetic double space inserted before "SK
+      Chemists" in the same line stayed clean, confirming the catch was
+      postcode-specific rather than a reaction to any edit. FINAL RESTORE:
+      re-extracted the file fresh via `git archive HEAD -- <path>` (a
+      `git show HEAD:<path>` attempt inside the non-git scratch directory
+      failed and emptied the file to 0 bytes first - caught immediately by
+      sha256, corrected, re-confirmed byte-identical to the tracked repo).
+      Tracked repo confirmed untouched throughout (git status unchanged,
+      both anchors unchanged); full 35-checker suite re-run clean after
+      the injection work, no regression. Remaining untested against this
+      branch: check-address-region.js, check-contraception-copy.js,
+      check-editor-snapshot.js, check-fragment-targets.js, check-pharmacy-
+      first-safety-net.js, check-pharmacy-first-symptoms.js, check-seo-
+      lengths.js, check-seo-sheets.js, check-service-links.js, check-
+      switch-copy.js, check-travel-clinic-copy.js, check-weight-loss-
+      copy.js, check-widget-diaries.js. LIVE HALF (Claude in Chrome,
+      read-only, one tab, nothing clicked/typed/submitted beyond
+      navigation and text extraction, closed after use): re-read
+      pharmacy-first-sk-chemists-bootle.html on skchemist.co.uk - address,
+      phone, website, hours (Mon-Fri 9-6, Sat/Sun closed) and all seven
+      Pharmacy First conditions with correct NHS age ranges all match
+      branches.json and the pack, unchanged from every prior pass; Q34/
+      Q58 not re-checked this pass. Step 3 answer pickup: Chrome
+      redirected to the Cloudflare Access sign-in page, logged
+      unavailable, not retried, nothing clicked or typed, tab closed.
+      QUESTIONS.json unchanged: 158 total, 9 open (Q149, Q151-Q158), none
+      specific to this item. NO IN-REPO DEFECT FOUND; check-seo-
+      keywords.js is now proven by direct injection against this branch
+      specifically (RULE 6). No new question raised; no generator, page,
+      pack, checker or branches.json content changed. Housekeeping note
+      (not acted on, out of scope): two prunable git worktrees left under
+      .claude/worktrees/ by prior sessions, flagged for a future
+      supervised session, not a defect in this item. Evidence:
+      audits/item-4.11-sk-chemists-bootle-seo-keywords-injection-
+      2026-12-03.txt. Done 2026-12-03
 - [x] 4.12 Coleman and Leighs Pharmacy Walton pack. Done 2026-08-04.
       Confirmed trading name used throughout; paste note to correct the
       live GBP name and any old spellings. Quality pass 2026-08-10: the
