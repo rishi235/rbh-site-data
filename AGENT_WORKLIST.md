@@ -38035,6 +38035,54 @@ directly rather than re-deriving the same facts by hand.
       raised or touched by this item. Evidence: this paragraph; no new
       audits/ file written since no injection was run this pass. Done
       2026-12-02
+      36th quality pass, 2026-12-03 (unattended scheduled run, audit-
+      backlog-worker, Cowork sandbox bash for repo/checker work, Claude in
+      Chrome for all live reads, read-only, nothing clicked or typed
+      beyond navigation). SELECTION: rotation table rebuilt independently
+      (Python scan of AGENT_WORKLIST.md's own per-item blocks for the max
+      calendar date inside each, excluding the 7 standing out-of-rotation
+      items and the 3 permanently blocked items, the same method the
+      immediately preceding runs record using); this item tied oldest at
+      2026-12-02 with 4.13, 4.14, 4.15, 5.1 and 5.2 (4.8 and 4.3, picked by
+      two earlier runs today, had already moved to 2026-12-03 and dropped
+      out of the tied pool), tiebroken by lowest item number (4.9 before
+      4.13). REPO HALF: branches.json unchanged for this branch (phone
+      0151 203 6535, postcode L9 7AS, openingHours still null) though the
+      file's own sha256/lastUpdated moved to 2026-12-03 from other items'
+      edits earlier today; full 35-checker non-network suite run
+      individually, 35/35 exit 0 (check-cdn-pins.js and check-live-hours.js
+      excluded as network-dependent per standing convention).
+      gbp-packs/clear-aintree.md unchanged. No untested checker-angle
+      remains for this item per the 35th pass's own exhaustive sweep,
+      reconfirmed by re-reading it; forcing one would be contrived, so
+      none was. LIVE HALF (Claude in Chrome, one tab, read-only, closed
+      after use): clearchemist.co.uk/contact-us re-read in full - phone
+      0151 203 6535 (Q28, unchanged), WhatsApp 07512 330 076 still
+      distinct from the estate-wide hardcoded 447521775631 (Q21's concrete
+      case, unchanged), hours unchanged (Non-NHS Mon-Fri 8am-4.30pm, NHS
+      Mon-Thu 8am-6pm, matching Q112's note word for word). All three
+      post-target pages (switch-prescriptions-clear-aintree.html, weight-
+      loss-clinic-clear-aintree.html, travel-clinic-clear-aintree.html)
+      re-fetched individually - still 404, same branded template, same
+      phone number in the template copy (Q29 unchanged, homepage-button
+      workaround still correct). NHS.uk's own listing for odsCode FD553
+      re-read - still "Last confirmed: 24 June 2026", still Monday to
+      Thursday 8am-6pm and Friday/Saturday/Sunday all Closed, unchanged
+      since the 33rd pass's Q112 addendum (Q112 unchanged, not resolved,
+      not worsened). FRESH ANGLE TRIED: the branch's own Google Business
+      Profile review link (g.page/r/CYTJCk0EpvxFEAE/review) was opened as
+      a route not previously logged against this item - it redirects to a
+      canvas-rendered Google Maps page with no extractable text, so this
+      route cannot confirm or contradict the profile's own hours; not a
+      defect, just an inconclusive check, noted in case a future pass has
+      a different read method available. NO IN-REPO DEFECT FOUND, NO NEW
+      LIVE DEFECT FOUND, NO NEW QUESTION RAISED. QUESTIONS.json unchanged:
+      158 total, 9 open (Q149, Q151-Q158), none related to this item;
+      answer pickup (step 3) unavailable this run - Claude in Chrome
+      redirected to the Cloudflare Access sign-in page, as every prior
+      attempt, logged and not retried, nothing clicked or typed. Evidence:
+      this paragraph; no new audits/ file written since no injection was
+      run this pass. Done 2026-12-03
 - [x] 4.10 Smartts Chemist Bootle pack. Done 2026-08-04. Medical cannabis
       framed as free eligibility consultation only, no claims.
       Quality pass 2026-08-10: every fact verified against branches.json and
