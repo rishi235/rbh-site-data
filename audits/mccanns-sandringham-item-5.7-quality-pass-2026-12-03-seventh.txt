@@ -1,0 +1,99 @@
+Item 5.7 - McCanns Chemist Sandringham seoTown migration (St Michael's)
+Quality pass 2026-12-03 (seventh). Cowork scheduled run, audit-backlog-worker.
+
+PURPOSE
+Correct and extend the 2026-12-02 (sixth) pass, which concluded "Item 5.7 is
+now fully resolved end to end, repo and live both" after reading only 2 of
+the 13 pages the branch owns.
+
+REPO HALF (unchanged from 2026-12-02, reconfirmed)
+- branches.json sha256: 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+  lastUpdated: 2026-12-03
+- mccanns_sandringham: seoTown "St Michael's", townSlug held at "sandringham",
+  serviceAreaList ["St Michael's", "Lark Lane", "Dingle"]
+- All 36 non-network tools/check-*.js checkers run individually: 36/36 exit 0
+  (check-live-hours.js excluded, needs a live fetch and is covered
+  separately by item 6.7/6.3's own rotation).
+- git status --porcelain on modules/core/branches.json/tools/gbp-packs/compliance:
+  clean bar the standing untracked
+  modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+  debris file.
+
+LIVE HALF - FULL COVERAGE OF ALL 13 OWNED PAGES (Claude in Chrome, read-only,
+one tab, closed after use; all URLs on https://www.mccannspharmacy.co.uk/)
+
+Correct (lead with "St Michael's" throughout - title, H1, hero, trust bar):
+1. switch-prescriptions-mccanns-sandringham.html
+   Title: "Switch Your Prescriptions - McCanns Chemist Sandringham - MCCANNS PHARMACY"
+   H1: "Switch your prescriptions to McCanns Chemist in St Michael's in under 30 seconds"
+   Kicker: "Your local independent pharmacy in St Michael's"
+   Trust bar: "Local St Michael's pharmacy support, not a call centre"
+   Also carries Q49's answered qualified wording verbatim.
+2. pharmacy-first-mccanns-sandringham.html
+   Title: "Pharmacy First at McCanns Chemist, Sandringham - MCCANNS PHARMACY"
+     (title tag itself still says "Sandringham" - this is the Weebly SEO
+     title field, a separate matter from the H1/body; flagging for
+     completeness but not re-raising, since the 2026-08-11 pass already
+     logged the Weebly default-title-suffix question and this is the same
+     SEO-field-vs-H1 distinction, not a new issue)
+   H1: "Pharmacy First at McCanns Chemist in St Michael's"
+   Kicker: "Free NHS service at your local St Michael's pharmacy"
+   Trust bar: "Seen privately by your local St Michael's team"
+
+STILL "Sandringham" throughout (title, H1, hero sentence, trust bar/"Local
+Sandringham team" line, and the callback-form sentence "our Sandringham team
+will call you back"):
+3. contraception-mccanns-sandringham.html
+   Title: "NHS contraception service in Sandringham - McCanns Chemist - MCCANNS PHARMACY"
+   H1: "NHS contraception service in Sandringham"
+4. earache-treatment-mccanns-sandringham.html
+   Title: "Earache treatment in Sandringham - McCanns Chemist - MCCANNS PHARMACY"
+   H1: "Earache treatment for children in Sandringham"
+5. impetigo-treatment-mccanns-sandringham.html
+   Title: "Impetigo treatment in Sandringham - McCanns Chemist - MCCANNS PHARMACY"
+   H1: "Impetigo treatment in Sandringham"
+6. insect-bite-treatment-mccanns-sandringham.html
+   Title: "Infected insect bite treatment in Sandringham - McCanns Chemist - MCCANNS PHARMACY"
+   H1: "Infected insect bite treatment in Sandringham"
+7. shingles-treatment-mccanns-sandringham.html
+   Title: "Shingles treatment in Sandringham - McCanns Chemist - MCCANNS PHARMACY"
+   H1: "Shingles treatment in Sandringham"
+8. sinusitis-treatment-mccanns-sandringham.html
+   Title: "Sinusitis treatment in Sandringham - McCanns Chemist - MCCANNS PHARMACY"
+   H1: "Sinusitis treatment in Sandringham"
+9. sore-throat-treatment-mccanns-sandringham.html
+   Title: "Sore throat treatment in Sandringham - McCanns Chemist - MCCANNS PHARMACY"
+   H1: "Sore throat treatment in Sandringham"
+10. travel-clinic-mccanns-sandringham.html
+    Title: "Travel Clinic at McCanns Chemist, Sandringham - MCCANNS PHARMACY"
+    Kicker: "Private travel health service at your local Sandringham pharmacy"
+    H1: "Travel Clinic at McCanns Chemist in Sandringham"
+11. uti-treatment-mccanns-sandringham.html
+    Title: "UTI treatment in Sandringham - McCanns Chemist - MCCANNS PHARMACY"
+    H1: "UTI treatment in Sandringham"
+12. weight-loss-clinic-mccanns-sandringham.html
+    Title: "Weight Loss Clinic at McCanns Chemist, Sandringham - MCCANNS PHARMACY"
+    Kicker: "Private service - not funded by the NHS - Sandringham"
+    H1: "Weight Loss Clinic at McCanns Chemist in Sandringham"
+
+Not live at all (unchanged, separate backlog):
+13. pharmacy-mccanns-sandringham.html - 404, item 5.2/Q35's six-landing-page
+    backlog, not counted in the ten above.
+
+sitemap.xml cross-check: every URL in the sitemap, including all 13 of this
+branch's own pages, carries the identical sitewide lastmod
+2026-11-17T13:18:32+00:00. This single shared timestamp is Weebly's own
+sitewide value and cannot distinguish a page that was republished on that
+date from one that was not - which is exactly how the 2026-12-02 pass's
+inference went wrong. It is not independent corroboration of a repaste and
+should not be read as such on any future pass.
+
+CONCLUSION
+Of the 13 pages McCanns Chemist Sandringham owns: 2 are correctly repasted
+to "St Michael's" (switch and Pharmacy First), 10 still carry the old
+"Sandringham" wording throughout, and 1 (the branch landing page) is not
+live. The OUTSTANDING repaste note first written 2026-08-10 is reinstated
+with this corrected, itemised scope. No in-repo defect; no generator, page,
+pack, checker or branches.json content changed by this pass. No new
+question raised - the repaste decision was already taken on 2026-08-10 and
+stands; this pass only corrects how much of it has happened.

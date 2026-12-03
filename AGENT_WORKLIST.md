@@ -54779,6 +54779,65 @@ repaste.
       end to end, repo and live both, for the first time since it was
       opened. Evidence: audits/mccanns-sandringham-item-5.7-quality-pass-
       2026-12-02-sixth.txt.
+      Quality pass 2026-12-03 (seventh): CORRECTION TO THE PRECEDING PASS.
+      The 2026-12-02 pass's "fully resolved end to end" conclusion was
+      wrong, and this pass found why while trying to extend it rather than
+      repeat it. REPO HALF re-verified clean first: branches.json unchanged
+      (sha256 5fb451e8...4045, lastUpdated 2026-12-03, mccanns_sandringham
+      still seoTown "St Michael's", townSlug held at "sandringham",
+      serviceAreaList leading St Michael's); all 36 non-network checkers run
+      individually, 36/36 exit 0; git status --porcelain on
+      modules/core/branches.json/tools/gbp-packs/compliance clean bar the
+      standing untracked .goldenbak debris file; a stale .git/index.lock
+      appeared mid-run (the standard sandbox-unlink-blocked pattern) and was
+      quarantined, not deleted, into .git-lock-debris-quarantine-local-only/.
+      FRESH ANGLE: the 2026-12-02 pass read only 2 of the 13 pages the
+      branch owns (the switch page and the Pharmacy First page) before
+      concluding the whole branch had been repasted, reasoning from
+      sitemap.xml's single sitewide <lastmod> as corroboration. That
+      reasoning is the defect: Weebly's sitemap carries one lastmod for the
+      whole site, not one per page (already on record since the 2026-08-11
+      pass, which is where this item's own "default title suffix" finding
+      came from), so a sitewide timestamp cannot tell anyone which pages
+      were actually republished. This pass read all remaining 11 pages the
+      branch owns directly by plain GET (Claude in Chrome, read-only, one
+      tab, closed after use) instead of inferring from the sitemap. RESULT:
+      only the 2 pages the 2026-12-02 pass actually read are correct. The
+      other 10 content pages - contraception-mccanns-sandringham.html,
+      earache-treatment-mccanns-sandringham.html,
+      impetigo-treatment-mccanns-sandringham.html,
+      insect-bite-treatment-mccanns-sandringham.html,
+      shingles-treatment-mccanns-sandringham.html,
+      sinusitis-treatment-mccanns-sandringham.html,
+      sore-throat-treatment-mccanns-sandringham.html,
+      travel-clinic-mccanns-sandringham.html,
+      uti-treatment-mccanns-sandringham.html and
+      weight-loss-clinic-mccanns-sandringham.html - are still live exactly
+      as every pass before 2026-12-02 found them: title, H1, hero sentence
+      and the "Local Sandringham team" / "our Sandringham team will call
+      you back" trust-bar and callback-form lines all still say
+      "Sandringham", not "St Michael's". The branch landing page
+      (pharmacy-mccanns-sandringham.html) still 404s, unchanged, which
+      remains item 5.2/Q35's separate backlog and is not counted in the ten.
+      So of the 13 pages this branch owns, 2 are repasted, 10 still carry
+      the old word, and 1 (the landing page) is not live at all. The
+      OUTSTANDING repaste note first written 2026-08-10 and wrongly marked
+      closed on 2026-12-02 is REINSTATED, with its scope corrected: it is
+      not "the queued repaste" (singular, already done) but a specific,
+      still-open list of 10 named pages, above. NO NEW QUESTION RAISED - the
+      decision to repaste from modules/service/pages/SEO.md,
+      modules/switch/pages/SEO.md and the branch's own paste sheets was
+      already taken on 2026-08-10 and stands; what changed is only how much
+      of it has actually happened. THE RULE WORTH CARRYING, same shape as
+      several other items' own findings in this file: a spot check of some
+      of a set is evidence about the pages read, not about the set, and a
+      shared timestamp that cannot distinguish individual pages should
+      never be read as if it could. No generator, page, pack, checker or
+      branches.json content changed by this pass. Item 5.7 stays [x] (the
+      repo-side fix is genuinely complete; the outstanding item is an
+      external Weebly paste action this unattended worker cannot perform).
+      Evidence: audits/mccanns-sandringham-item-5.7-quality-pass-
+      2026-12-03-seventh.txt.
 - [ ] [BLOCKED] 5.8 Q16 weight loss advertising exposure: fix the five live
       weight loss pages and the estate-wide homepage claim. Rishi's answer to
       Q16 was an instruction to verify the finding against
