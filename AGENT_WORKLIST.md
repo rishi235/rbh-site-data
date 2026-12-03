@@ -48879,6 +48879,69 @@ appended to the line. Do not move them; the status page reads them in place.
       6.7 (2026-11-27T16:42Z) next behind it and 2.2 (2026-11-29) after
       that; the 36-item main pool and 5.6/5.7/6.8 remain exhausted for
       today. Done 2026-12-02.
+      Quality pass 2026-12-03 (scheduled run, rotation pool, 1.1 and 5.5 tied
+      lowest on quality-pass mentions after 6.1/5.4/5.7/6.7/6.6/6.8 had
+      already run today; 5.5 skipped again as the heavier
+      service-module-phase1/CDN-pin item CLAUDE.md flags for a supervised
+      session, same reasoning as every prior pick between the two). REPO
+      HALF: all 35 non-network checkers (excl. check-cdn-pins.js/check-live-
+      hours.js) re-run individually, 35/35 exit 0, check-brand-spelling.js
+      included. branches.json lastUpdated 2026-12-03 (bumped by today's item
+      6.7 pass, bankHolidays.dates2028), consistent with that run's own log
+      entry rather than a drift. All six generators (build-branch-landing-
+      pages, build-contraception-pages, build-service-pages, build-switch-
+      pages, build-travel-clinic-pages, build-weight-loss-pages) re-run;
+      `git status --porcelain` on modules/, branches.json, gbp-packs/,
+      tools/, core/ showed only the pre-existing untracked
+      modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+      debris, confirming byte-identical regeneration.
+      INJECTION, GENUINELY OVERDUE: the 2026-12-02 entry above says "the last
+      one, 2026-08-14, remains the most recent proof and was not yet 30+ days
+      stale" - that is wrong on its own terms (08-14 to 12-02 is well over
+      30 days regardless) and wrong on the facts: the actual last recorded
+      injection proof for this checker was the 2026-09-06 pass (upperForm()
+      widening, CHERRY LANE PHARMACY / MCCANNS CHEMIST), 88 days before this
+      one. Logged here rather than silently corrected, since nobody asked
+      this item to audit its own log. Run this pass: copied
+      modules/branch/pages/pharmacy-fishlocks-ainsdale.html aside, injected
+      "Fishlock Chemist" (dropped s) into the SEO-title line of the leading
+      build comment, re-ran check-brand-spelling.js - exit 1, one failure,
+      "modules/branch/pages/pharmacy-fishlocks-ainsdale.html:4: reads
+      'Fishlock Chemist'. The trading name is 'Fishlocks Chemist'", naming
+      the correct branch and correct trading name. Restored the file from
+      the pre-injection copy; sha256 of the restored file matched the
+      pre-injection hash exactly
+      (f3afbfbd03dbfbbee24f3b135006b5d20b22ecded2b22bd085239e9d3d12e29a),
+      `git diff --stat` on the file empty, and the full 35-checker suite
+      re-run clean (35/35) immediately after. Evidence: /tmp/injection-
+      brand-spelling.log (1 failure) and /tmp/post-revert.log (clean) in
+      this run's sandbox, not committed (scratch only, per CLAUDE.md's rule
+      that generated output is never hand-edited in the tracked tree).
+      LIVE HALF (Claude in Chrome, read-only, one tab, javascript_tool
+      reading document.title/true h1/contact heading via querySelector,
+      closed after use): re-read the same three pages every pass since
+      2026-08-29/2026-11-24/2026-12-02 has read, all three UNCHANGED. (1)
+      gordonshortchemist.co.uk/travel-clinic-gordon-short-crosby.html:
+      title "Travel Clinic at Gordon Shorts Chemist, Crosby", H1 "Travel
+      Clinic at Gordon Shorts Chemist in Crosby", contact heading "Contact
+      Gordon Shorts Chemist" - still the pre-1.1 spelling, still waiting on
+      the Q32/item 5.3 repaste (itself [BLOCKED]). (2)
+      gordonshortchemist.co.uk/pharmacy-first-gordon-short-crosby.html:
+      title "Pharmacy First at Gordon Short Chemist, Crosby", H1 "Pharmacy
+      First at Gordon Short Chemist in Crosby", contact heading "Contact
+      Gordon Short Chemist" - correctly spelled, holding since the
+      2026-11-24 correction (now 9 days). (3)
+      colemanandleighspharmacy.co.uk/insect-bite-treatment-coleman-leigh-
+      walton.html: title "Infected insect bite treatment in Walton -
+      Coleman & Leigh Pharmacy" (ampersand, singular Leigh), H1 still
+      carries no brand at all - same standing paste-lag fault on record
+      since 4.12/2026-09-16/2026-10-20/2026-11-24/2026-12-02.
+      NET RESULT: zero new in-repo defect, zero drift in the checker suite,
+      zero live movement, injection proof refreshed after an 88-day gap the
+      prior entry had misreported as still current. NO IN-REPO OR LIVE
+      DEFECT FOUND beyond the log-accuracy note above. NO NEW QUESTION
+      RAISED. Item 1.1 stays [x] (quality pass, not a state change). Done
+      2026-12-03.
 
 ## Phase 5 - Work authorised by Rishi's answers
 Not part of the original audit backlog. These are the four decisions Rishi
