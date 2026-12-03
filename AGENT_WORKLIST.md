@@ -8647,6 +8647,62 @@ Quality pass 2026-09-16 (nineteenth): no in-repo defect. All unchecked
       state change). Evidence in
       audits/scorah-item-3.2-gbp-pharmacy-first-quality-pass-2026-12-02.txt.
       Done 2026-12-02.
+
+      ITEM 3.3 (Fishlocks Chemist, Ainsdale and Eccleston) quality pass (33rd),
+      2026-12-03 (Cowork scheduled run, audit-backlog-worker). Labelled
+      explicitly because item 3.3 has no checklist line of its own in this
+      file - every genuine pass of this item, back to the ninth, has been
+      appended into this item 3.2 block by past runs (flagged above,
+      2026-12-02; not re-homed, per the convention of not retroactively
+      editing old log text). SELECTION: rebuilt the rotation-staleness table
+      from git log directly (the prior regex-only method undercounts passes
+      worded differently, e.g. "Item 3.2/3.3 quality pass", "run562: quality
+      pass (28th) on item 3.3"); after excluding the 7 standing
+      out-of-rotation items and the 3 permanently blocked items, item 3.3 is
+      genuinely stalest in the pool, last touched 2026-11-30T10:36:33Z (32nd
+      pass), narrowly ahead of item 3.4 (2026-12-02T01:17:35Z). BASELINE:
+      branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+      (today's standing anchor, matches item 3.5's pass earlier today); full
+      36-checker suite against the tracked repo, 36/36 exit 0. FRESH ANGLE:
+      tools/check-gbp-pharmacy-first.js, named by the 32nd pass as the one
+      checker never injection-tested against this item's own files
+      (gbp-packs/fishlocks-ainsdale.md, gbp-packs/fishlocks-eccleston.md).
+      Scratch copy via `git archive HEAD` (Windows-native tar.exe - git's
+      bundled msys tar misparses "C:\..." as a remote-host spec and fails;
+      noted for future runs), tracked repo never opened for writing, both
+      pack files sha256-confirmed identical before editing
+      (89925ff6...2b28080, 2e9930be...53e6a73e). INJECTION (rule 6):
+      fishlocks-ainsdale.md Post A, UTI cohort "women aged 16 to 64" changed
+      to "women aged 18 to 65" - CAUGHT first attempt, exit 1, naming the
+      file, the stated age and the canon's own correct wording. Restored,
+      sha256 reconfirmed. NEGATIVE CONTROL: fishlocks-eccleston.md Post A,
+      reordered "sinusitis, sore throat" to "sore throat, sinusitis" (no
+      condition added/dropped) - ran clean, exit 0, confirming set-membership
+      matching. Restored, sha256 reconfirmed. Full 36-checker suite re-run on
+      the restored scratch copy: 35/36 clean, the one failure
+      (check-cdn-pins.js) the documented plain-`git archive`-has-no-.git
+      limitation this item's own prior passes have already recorded, not a
+      regression (same checker clean against the tracked repo's real .git in
+      the baseline). Tracked repo reconfirmed untouched throughout
+      (`git status --porcelain` showed only the one standing pre-existing
+      untracked debris file; branches.json and both pack files' sha256 all
+      unchanged). Scratch directory and tar file deleted cleanly after use.
+      Guard coverage for item 3.3: check-gbp-pharmacy-first.js now proven by
+      direct injection against this item's own files. LIVE HALF (Claude in
+      Chrome, read-only, one tab, nothing clicked/typed, closed after use):
+      read pharmacy-first-fishlocks-ainsdale.html live on
+      fishlockpharmacy.co.uk for the first time (prior passes read only the
+      Eccleston PF page live) - all seven conditions and age ranges match the
+      canon and the gbp-pack exactly, UTI cohort included. Footer legal line
+      and Ainsdale contact-block heading both still read the singular
+      "Fishlock" (Chemist/Pharmacy); this is the standing Q37 finding already
+      recorded in WEEBLY_FURNITURE_CHECKLIST.md, reconfirmed unchanged, not a
+      new finding. NO IN-REPO DEFECT FOUND, NO NEW QUESTION RAISED.
+      QUESTIONS.json unchanged: 158 total, 9 open (Q149, Q151-Q158), none
+      concerning this item. Evidence in
+      audits/fishlocks-ainsdale-eccleston-item-3.3-gbp-pharmacy-first-rule6-2026-12-03.txt.
+      Done 2026-12-03.
+
 - [x] 3.4 Cherry Lane Pharmacy (Liverpool): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
 Quality pass 2026-08-12 (third): clean on both halves, no defect. All 12

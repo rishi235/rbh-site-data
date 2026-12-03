@@ -1,0 +1,104 @@
+Item 3.3 (Fishlocks Chemist, Ainsdale and Eccleston) quality pass (33rd), 2026-12-03
+Cowork scheduled run, audit-backlog-worker
+
+SELECTION
+Rebuilt the rotation-staleness table directly from git log rather than trusting the
+prior regex-only method: "item \d+\.\d+ quality pass" undercounts because several
+passes use other phrasing ("Quality pass (29th) on item 3.3", "Item 3.2/3.3 quality
+pass (32nd)", "run562: quality pass (28th) on item 3.3"). Corrected method: scan every
+commit subject containing "quality pass" (case-insensitive) for any \d\.\d token in
+range major 1-6 / minor 1-15, take the max date per item. This still has one known
+false-positive mode (a commit about item X that merely mentions item Y's number in
+passing, e.g. "flagged 3.2/3.3 log mislabeling" bumps 3.3's apparent date even though
+it is not a genuine pass of 3.3) - manually verified against the actual commit subject
+in this case and discounted it. After exclusions (standing out-of-rotation: 1.1, 1.4,
+2.2, 5.6, 5.7, 6.7, 6.8; permanently blocked: 5.8/Q16, 6.4/Q60, 6.5/Q60), genuine
+stalest-in-pool is item 3.3, last touched 2026-11-30T10:36:33Z (32nd pass, filed inside
+item 3.2's block - see KNOWN ISSUE below), narrowly ahead of item 3.4
+(2026-12-02T01:17:35Z).
+
+KNOWN ISSUE (pre-existing, not caused by this run)
+AGENT_WORKLIST.md has no dedicated "- [x] 3.3" checklist line. Every genuine item 3.3
+quality pass found by this run (ninth pass onward, dating back to September 2026) has
+been appended inside item 3.2's (Scorah Chemists) block instead, evidently because a
+past run located the insertion point by text search rather than by item number and
+matched into the wrong block, and every run since then. A 2026-12-02 entry inside the
+same block already flagged this ("This looks like a past run writing item 3.3 findings
+into item 3.2's block... flagged for Rishi, no new question raised since nothing here
+needs a decision"). Per CLAUDE.md's "do not resolve this by editing the copy to agree
+with itself" convention applied elsewhere in this repo, and the stated preference not
+to retroactively edit old log text, this run does not try to re-home the historical
+entries or manufacture a missing checklist line. This run's own entry is appended
+after the last item-3.2 entry in that block (2026-12-02, Done) and clearly labelled,
+so it is at least unambiguous going forward. No new question raised (already flagged).
+
+BASELINE (tracked repo)
+branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+(matches today's standing anchor - item 3.5's pass earlier today recorded the same
+hash). Full 36-checker suite (all files in tools/check-*.js, check-live-hours.js and
+check-cdn-pins.js included) run individually against the tracked repo: 36/36 exit 0.
+
+FRESH ANGLE
+tools/check-gbp-pharmacy-first.js had never been injection-tested against this item's
+own files (gbp-packs/fishlocks-ainsdale.md, gbp-packs/fishlocks-eccleston.md) - the
+32nd pass (2026-11-30) named it explicitly as "the clear next target for a future
+pass" after closing out rule 12 on both branches' Pharmacy First overview pages.
+
+METHOD
+Scratch copy via `git archive HEAD` extracted with the Windows-native tar.exe (git's
+bundled msys tar misparses "C:\..." paths as a remote-host spec and fails with
+"Cannot connect to C: resolve failed" - noted here in case a future run hits the same
+thing). Tracked repo never opened for writing. Target files sha256-confirmed identical
+to the tracked repo before editing:
+  gbp-packs/fishlocks-ainsdale.md  89925ff63ffad85f5a393007214608123f5cd8fc49308d252bdfc494f2b28080
+  gbp-packs/fishlocks-eccleston.md 2e9930be1ad423dc26571d53a5ff028d83ac4cfb001ad183595b5aed53e6a73e
+Baseline run on the unmodified scratch copy: check-gbp-pharmacy-first.js OK (7
+pathways, 28 Pharmacy First blocks across 14 packs, all clean).
+
+INJECTION (rule 6, age range): gbp-packs/fishlocks-ainsdale.md Post A, changed the UTI
+cohort "women aged 16 to 64" to "women aged 18 to 65" - CAUGHT first attempt, exit 1:
+"Post A publishes the urinary tract infection service for 'women aged 18 to 65', but
+the canon holds 'Women aged 16 to 64' (tools/build-service-pages.js). The profile and
+the branch's own condition page would state different NHS eligibility." Restored,
+sha256 reconfirmed identical (89925ff6...).
+
+NEGATIVE CONTROL: gbp-packs/fishlocks-eccleston.md Post A, reordered "sinusitis, sore
+throat" to "sore throat, sinusitis" within the same sentence (no condition added,
+dropped or changed) - ran clean, exit 0, confirming set-membership matching rather
+than order-sensitivity. Restored, sha256 reconfirmed identical (2e9930be...).
+
+Full 36-checker suite re-run on the restored scratch copy: 35/36 clean. The one
+failure, check-cdn-pins.js, is the documented limitation of a plain `git archive`
+extraction (no .git history to resolve CDN refs against) that prior passes on this
+item have already recorded - not a regression, since the same checker passed clean
+against the tracked repo's real .git in the baseline above.
+
+Tracked repo reconfirmed untouched throughout: git status --porcelain -- branches.json
+tools modules core gbp-packs compliance showed only the one standing pre-existing
+untracked debris file (modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak);
+branches.json and both pack files' sha256 all unchanged. Scratch directory and tar
+file deleted cleanly after use (no EPERM this run).
+
+Guard coverage for item 3.3: check-gbp-pharmacy-first.js now proven by direct
+injection against this item's own files. Per the 31st/32nd passes' own count (35 of
+37 named checkers at that point, now +1), no further named gap recorded in this
+item's own history remains outstanding that this run is aware of.
+
+LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked or typed, closed
+after use): read pharmacy-first-fishlocks-ainsdale.html live on
+www.fishlockpharmacy.co.uk - not previously sampled live by this item (prior passes
+read the Eccleston PF page; Ainsdale's own PF page had only been the target of a
+repo-side injection, never read live). All seven Pharmacy First conditions and their
+age ranges match the canon and the gbp-pack exactly, UTI "Women aged 16 to 64"
+included. Footer legal line reads "Fishlock Chemist (GPHC no. 1121085 and 1034673)"
+and the Ainsdale contact block heads itself "Fishlock Pharmacy, Ainsdale, Southport" -
+both singular, dropping the trailing s from the trading name. This is NOT a new
+finding: WEEBLY_FURNITURE_CHECKLIST.md (source Q37) already records both exact strings
+for this branch pair, with a note that a separate, correct trust-bar footer block
+exists lower on the same pages and should not be touched. Reconfirmed unchanged, not
+raised again.
+
+QUESTIONS.json: 158 total, 9 open (Q149, Q151-Q158), unchanged by this pass, none
+concerning this item specifically. NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED.
+Item 3.2's checklist line stays `[x]` (unaffected; this pass is about item 3.3, whose
+own checklist line does not exist - see KNOWN ISSUE above).
