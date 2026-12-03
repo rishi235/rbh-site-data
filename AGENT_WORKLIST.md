@@ -30681,6 +30681,62 @@ No new in-repo defect found; no new question raised. QUESTIONS.json
 unchanged: 157 total, 8 open (Q149, Q151-Q157), none specific to this
 item. Files changed: AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md
 (this run's entry).
+Quality pass 2026-12-03 (thirty-first, unattended scheduled run): item
+selection independently re-derived via a Python scan of every item's own
+dated block (same method as the thirtieth pass), excluding the permanently
+blocked items and 5.5 (standing CDN-pin exclusion). 4.4 was the lowest
+"quality pass" mention count (32) among the 30 items still dated 2026-12-02 -
+picked, no tie-break needed.
+BASELINE: branches.json sha256 5fb451e8...4045 matching the standing anchor;
+full 35-checker non-network suite (excl. check-live-hours.js,
+check-cdn-pins.js) run individually against the tracked repo, 35/35 exit 0;
+check-cdn-pins.js run separately, clean (2 WARN/6 KNOWN, same standing set);
+all six generators rebuilt, git status/git diff --stat against branches.json,
+tools, modules and gbp-packs both empty afterwards - byte-identical, no
+drift (only the standing untracked .goldenbak debris shows).
+FRESH ANGLE, INJECTION TEST: guard coverage had stood at 25 of 37 checkers
+proven by injection since the thirtieth pass. check-switch-copy.js had never
+been named against this item. Target: modules/switch/pages/switch-
+prescriptions-scorah-bramhall.html, on the scorah-chemists.co.uk shared
+domain with sister branch scorah_hazel (Hazel Grove) - a genuine fit for the
+checker's RULE 8 (town), which exists precisely to catch a page naming the
+sister branch's town. Methodology: disposable scratch copy via `git archive
+HEAD` into the outputs mount, never the tracked checkout; all checker runs
+used the scratch copy's own tools/check-switch-copy.js (running the tracked
+repo's copy against scratch data resolves ROOT to the wrong tree and reads
+the tracked page instead - caught on the first attempt when it came back
+clean, corrected for every run after). INJECTION: the trust bar's "Local
+Bramhall team" changed to "Local Hazel Grove team" - caught first attempt,
+exit 1, 3 failures: [verbatim] (the resolved line changed, expected side
+effect), [town] missing Bramhall, [town] names Hazel Grove, scorah_hazel's
+own town. INDEPENDENCE: full 35-checker sweep of the scratch copy (excl.
+check-live-hours.js, check-cdn-pins.js, the latter unusable on any git-
+archive scratch copy) found only check-switch-copy.js failing, 34/35 clean,
+no collateral detection from any checker already proven against this item.
+RESTORE: file overwritten from a pristine backup, sha256-reconfirmed
+identical (720e0512...9355961) to the tracked repo's own copy; checker
+re-run clean. NEGATIVE CONTROL: a harmless HTML comment appended after the
+closing </script> tag stayed clean (35/35), confirming the earlier catch was
+a genuine rule hit. Tracked repo confirmed untouched throughout (branches.json
+and the target page both sha256-unchanged; git status showed only the
+standing debris); scratch directory deleted after use. NO IN-REPO DEFECT
+FOUND - a proof gap closed, not a live breach. Guard coverage for item 4.4
+now 26 of 37 checkers proven by injection (up from 25).
+LIVE HALF: brief, not the fresh angle this pass. Claude in Chrome, one tab,
+read-only, closed after. Re-read https://www.scorah-chemists.co.uk/switch-
+prescriptions-scorah-bramhall.html live: trust bar, pill and step 2 all
+correctly name Bramhall, no mention of Hazel Grove's town word in any of the
+three body-copy areas this pass's rule reads (Hazel Grove appears only in
+the nav links and the sitewide footer's own separate branch block, both
+correct and expected). Phone, address and email all match branches.json. The
+standing profile-website 404 (Q43) was not refetched this pass, already
+reconfirmed on 2026-12-01 with no reason to expect a change within 48 hours.
+Sitewide footer hours line still uses en dashes - standing, already-tracked,
+not new, not fixable in this repo.
+NO IN-REPO OR LIVE DEFECT FOUND. NO NEW QUESTION RAISED. QUESTIONS.json
+unchanged: 158 total, 9 open (Q149, Q151-Q158), none specific to this item.
+Item 4.4 stays [x] (quality pass, not a state change). Full detail in
+audits/scorah-bramhall-item-4.4-quality-pass-2026-12-03-thirtyfirst.txt.
 - [x] 4.5 Scorah Chemists Hazel Grove pack. Done 2026-08-04. gbp-packs/
       scorah-hazel-grove.md. Facts from branches.json; same service set as
       Bramhall (BP checks, contraception, PF, weight loss, travel). Paster

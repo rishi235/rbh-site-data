@@ -1,0 +1,163 @@
+Item 4.4 (Scorah Chemists Bramhall pack) - thirty-first quality pass
+Run: Sonnet 5, Cowork scheduled run, audit-backlog-worker, 2026-12-03
+
+SELECTION
+Every non-blocked, non-excluded item's own block in AGENT_WORKLIST.md was parsed
+(Python regex scan for YYYY-MM-DD tokens, filtered to a real calendar date
+capped at today, plus a case-insensitive "quality pass" mention count per
+block). 47 unblocked items, all [x]; 3 permanently [BLOCKED] (5.8/Q16,
+6.4/Q60, 6.5/Q60) - no pickable item, quality-pass fallback applied.
+
+30 items were still dated 2026-12-02 (not yet touched today): 3.2, 3.4, 3.5,
+3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 4.1-4.15, 5.1, 5.2, 5.5, 6.2. Item 5.5
+stays excluded per standing practice (CDN-pin/service-module-phase1, main
+fast-forward, supervised session only). Among the rest, the lowest "quality
+pass" mention count was item 4.4 at 32, clear of the next-lowest (4.10/4.2/
+4.5 at 34) - picked, no tie-break needed.
+
+BASELINE (tracked repo, before any work)
+branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376
+b4c4c4045 - matches the standing anchor already confirmed by every run today.
+Full 35-checker non-network suite (every tools/check-*.js except
+check-live-hours.js and check-cdn-pins.js, both of which require network) run
+individually against the tracked repo: 35/35 exit 0.
+check-cdn-pins.js run separately (network): clean, 2 WARN / 6 KNOWN, same
+standing set already on record (Q45/Q154 family - paste-template @main pins,
+core-asset no-PIN reports, the two runtime branches.json@main fetches).
+All six page generators rebuilt (build-branch-landing-pages.js,
+build-contraception-pages.js, build-service-pages.js, build-switch-pages.js,
+build-travel-clinic-pages.js, build-weight-loss-pages.js):
+`git status --porcelain` / `git diff --stat` against branches.json, tools,
+modules and gbp-packs both empty afterwards - byte-identical, no drift. Only
+the standing untracked modules/service/pages/pharmacy-first-mccanns-
+sandringham.html.goldenbak debris shows in git status, unchanged from every
+prior pass. The standing Q154 phantom Windows-path paste-pack/CONTRACEPTION_
+SEO.md side-effect copy was written again outside the tracked tree by
+build-service-pages.js and build-contraception-pages.js - not a new finding.
+
+FRESH ANGLE
+Item 4.4's own history (25 prior dated "Quality pass" entries, thirtieth pass
+2026-12-02) records guard coverage at 25 of 37 checkers proven by injection
+against this item specifically. A direct scan for each of the 37 checker
+names inside the item's own AGENT_WORKLIST.md block found twelve never
+mentioned at all: check-editor-snapshot.js, check-fragment-targets.js,
+check-pharmacy-first-safety-net.js, check-pharmacy-first-symptoms.js,
+check-seo-keywords.js, check-seo-lengths.js, check-seo-sheets.js,
+check-service-links.js, check-switch-copy.js, check-weebly-furniture-
+freshness.js, check-whatsapp-route.js, check-widget-diaries.js.
+
+check-switch-copy.js was picked: Scorah Bramhall has its own generated switch
+page (modules/switch/pages/switch-prescriptions-scorah-bramhall.html) on the
+scorah-chemists.co.uk shared domain, and the checker's RULE 8 (town) is
+specifically about the failure mode this shared-domain pair is most exposed
+to - a page naming the sister branch's town instead of, or as well as, its
+own. branches.json confirms Bramhall (scorah_bramhall) and Hazel Grove
+(scorah_hazel) share brandLabel "Scorah Chemists" and website
+https://www.scorah-chemists.co.uk, with distinct seoTown values ("Bramhall"
+vs "Hazel Grove") and no exemption for a shared town, so this is a genuine,
+applicable fault shape for this branch, not a contrived one.
+
+METHOD
+Disposable scratch copy made via `git archive HEAD | tar -x` into this
+session's outputs mount (never the tracked checkout). HEAD at time of archive:
+33d1b0b240337dd78a0d649d494e5a0d8d296fc6. Scratch copy's own
+switch-prescriptions-scorah-bramhall.html confirmed byte-identical to the
+tracked repo's copy (diff, then sha256
+720e05125a3e474739cac714caccc122a15578d22b42a6769fde0b57a9355961 on both)
+before any edit. A pristine .orig backup of the scratch file was kept
+throughout for restore and sha256 comparison. All checker runs in this pass
+used the SCRATCH copy's own tools/check-*.js (ROOT resolves relative to
+__dirname, so running the tracked repo's checker script against scratch data
+silently checks the wrong tree - confirmed the hard way on the first attempt,
+which read the tracked page and came back clean; corrected by invoking
+<scratch>/tools/check-switch-copy.js for every subsequent run).
+
+INJECTION
+modules/switch/pages/switch-prescriptions-scorah-bramhall.html, trust-bar
+line: "Local Bramhall team" changed to "Local Hazel Grove team" (own town
+dropped, sister branch's town substituted).
+
+RESULT: check-switch-copy.js (run from the scratch tree) - exit 1, 3
+failures, all naming the exact file:
+  [verbatim] the generator writes "Local Bramhall team" and the page does
+             not carry it.
+  [town]     the trust bar does not name Bramhall, this branch's own town.
+  [town]     the body copy names Hazel Grove, scorah_hazel's town, not this
+             branch's.
+Caught first attempt. The verbatim failure is the same expected side effect
+every prior town-injection pass on other items has recorded (the resolved
+line itself changed), not a separate finding.
+
+INDEPENDENCE CHECK
+Full 35-checker non-network suite (scratch tree's own tools/check-*.js,
+excluding check-live-hours.js and check-cdn-pins.js, the latter unusable on
+any git-archive scratch copy since the archive carries no .git for its
+ref-resolution calls) run against the scratch copy WITH the injection in
+place: 34/35 clean, the single failure being check-switch-copy.js itself.
+No collateral or duplicate detection from any other checker already proven
+against this item (check-gbp-packs.js, check-cdn-pins.js [tracked-repo run
+only], check-app-membership.js, check-brand-spelling.js, check-url-scheme.js,
+check-uk-spelling.js, check-postcodes.js, check-live-hours.js,
+check-gbp-pharmacy-first.js, check-pharmacy-first-cost.js,
+check-pharmacy-first-eligibility.js, check-travel-clinic-copy.js,
+check-contraception-copy.js, check-weight-loss-copy.js, check-em-dashes.js,
+check-address-region.js, check-booking-routes.js, check-branch-identity.js,
+check-jsonld.js, check-map-embeds.js, check-nap.js, check-opening-hours.js,
+check-page-coverage.js, check-branch-links.js among them).
+
+RESTORE
+File overwritten from the pristine .orig backup; sha256 reconfirmed identical
+(720e0512...9355961) to both the pre-edit scratch copy and the tracked repo's
+own file. check-switch-copy.js (scratch tree) re-run: clean, exit 0 ("15
+switch page(s), 33 line(s) of body copy, 15 banner(s) ..., 11 rules, 3
+accepted breach(es) pinned to a question" - the 3 accepted breaches are the
+standing Q45-pinned entries unrelated to this branch).
+
+NEGATIVE CONTROL
+A harmless HTML comment appended after the closing </script> tag (no
+verbatim/town/claim/form text touched): check-switch-copy.js stayed clean,
+exit 0, same output as the restored baseline. Full 35-checker sweep on this
+state: 35/35 clean, confirming the earlier catch was a genuine rule hit, not
+noise from the scratch method or a stray false positive elsewhere. File
+restored again from .orig; sha256 reconfirmed identical.
+
+TRACKED REPO
+Confirmed untouched throughout: branches.json sha256 unchanged
+(5fb451e8...4045); the tracked switch-prescriptions-scorah-bramhall.html
+unchanged (sha256 720e0512...9355961, identical to the scratch .orig
+backup); `git status --porcelain -- branches.json tools modules gbp-packs`
+showed only the standing untracked .goldenbak debris both before and after.
+Scratch directory deleted from the outputs mount after use (outside the repo
+mount, so none of the sandbox's documented .git-unlink EPERM behaviour
+applies to it).
+
+Guard coverage for item 4.4 now 26 of 37 checkers proven by injection (up
+from 25); check-switch-copy.js now counted explicitly. Eleven checkers remain
+never-named against this item specifically: check-editor-snapshot.js,
+check-fragment-targets.js, check-pharmacy-first-safety-net.js,
+check-pharmacy-first-symptoms.js, check-seo-keywords.js, check-seo-lengths.js,
+check-seo-sheets.js, check-service-links.js, check-weebly-furniture-
+freshness.js, check-whatsapp-route.js, check-widget-diaries.js.
+
+LIVE HALF
+Brief, not the fresh angle this pass. Claude in Chrome, one tab, read-only
+(get_page_text, nothing clicked/typed/submitted), closed after use. Fetched
+https://www.scorah-chemists.co.uk/switch-prescriptions-scorah-bramhall.html.
+Confirms: "Local Bramhall team" (not Hazel Grove) in the trust bar; pill
+reads "Your local independent pharmacy in Bramhall"; step 2 reads "Our
+Bramhall team checks your details..."; no mention of Hazel Grove's town word
+anywhere in the body copy areas this pass's rule reads (Hazel Grove appears
+only in the nav links and the sitewide footer's own separate Hazel Grove
+branch block, which is correct and expected on a shared-domain site).
+Phone 0161 439 3744, address "61-63 North Park Road, Bramhall, SK7 3LQ" and
+email pharmacy.FL495@nhs.net (footer) all match branches.json. The standing
+GBP-pack open item (profile-website target pharmacy-scorah-bramhall.html
+still returning an error page, first found 2026-08-11, Q43) was not
+refetched this pass - already reconfirmed unchanged on 2026-12-01 with no
+reason to expect a change within 48 hours, and this pass's live-half budget
+went to the injection target's own page instead. Sitewide footer hours line
+still uses en dashes ("Mon-Fri 9am-6pm" rendered with an en dash) - standing,
+already-tracked finding, not new, not fixable in this repo.
+
+NO IN-REPO OR LIVE DEFECT FOUND. NO NEW QUESTION RAISED.
+Item 4.4 stays [x] (quality pass, not a state change).
