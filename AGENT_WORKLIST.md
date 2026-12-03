@@ -29806,6 +29806,72 @@ Done 2026-12-03.
       audits/hirshmans-ainsdale-item-4.3-branch-links-injection-2026-12-02.txt.
       Item 4.3 stays [x] (quality pass, not a worklist state change). Done
       2026-12-02.
+      Quality pass 2026-12-03 (30th pass, Cowork scheduled run,
+      audit-backlog-worker, ~2026-12-03T21:12Z pickup): no non-blocked
+      worklist item was pickable (3 unchecked, all [BLOCKED]: 5.8/Q16,
+      6.4/Q60, 6.5/Q60); rotation pool rebuilt from this file's own
+      per-item dated entries, excluding the 7 standing out-of-rotation
+      items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the 3 permanently
+      blocked items (5.8, 6.4, 6.5); this item was tied oldest at
+      2026-12-02 with 4.8, 4.9, 4.13, 4.14, 4.15, 5.1, 5.2, tiebroken by
+      lowest item number. FRESH ANGLE: tools/check-booking-routes.js,
+      never run against this item before - every prior pass used
+      check-gbp-packs.js, check-cdn-pins.js, check-live-hours.js,
+      check-url-scheme.js, check-postcodes.js, check-weight-loss-copy.js,
+      check-branch-links.js, check-app-membership.js,
+      check-pharmacy-first-eligibility.js,
+      check-weebly-furniture-freshness.js, check-uk-spelling.js,
+      check-service-links.js, check-pharmacy-first-safety-net.js,
+      check-pharmacy-first-cost.js, check-nap.js,
+      check-gbp-pharmacy-first.js, check-em-dashes.js or
+      check-brand-spelling.js, none of which validate the Appointedd
+      booking-widget routing chain. METHOD: four injections on a
+      disposable `git archive HEAD` scratch copy (tracked repo never
+      opened for writing; branches.json sha256
+      5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+      confirmed identical before, restored after each injection, and
+      unchanged at the end). (1) hirshmans_ainsdale.widgets.weightLoss
+      overwritten with its own pharmacyFirst id - CAUGHT: "services
+      pharmacyFirst and weightLoss share one Appointedd id... a booking
+      for one lands in the other's diary", naming hirshmans_ainsdale. (2)
+      hirshmans_ainsdale.widgets.travelClinic deleted (travelClinic may
+      not fall back to Pharmacy First per CLAUDE.md) - CAUGHT:
+      "travel-clinic-hirshmans-ainsdale.html needs widgets.travelClinic
+      on hirshmans_ainsdale and there is none (this service must not
+      fall back)". (3) hirshmans_ainsdale.brandSlug changed to collide
+      with fishlocks_ainsdale's own routing key - CAUGHT: the keyunique
+      failure naming both branches plus 11 correctly cascading per-page
+      "route" failures, no bleed onto any other branch. (4) (page-level,
+      not branches.json) pharmacy-first-hirshmans-ainsdale.html's
+      data-branch changed from "Hirshmans Chemist" to "Fishlocks
+      Chemist" in the scratch copy only - CAUGHT: "data-branch=\"Fishlocks
+      Chemist\" but the URL resolves to hirshmans_ainsdale... filed
+      against the wrong pharmacy"; restored and confirmed byte-identical
+      to the tracked repo's own git blob (git hash-object matched git
+      ls-tree HEAD exactly). All four fired exactly the expected
+      failure, no false positive, no false negative. Scratch deleted
+      after use; tracked repo confirmed untouched throughout (`git diff
+      --stat` empty, untracked file count unchanged at 58). Full
+      37-checker suite re-run on the tracked repo after scratch work:
+      37/37 exit 0 (this run's sandbox mount had working outbound
+      network access, so check-cdn-pins.js, check-live-hours.js and
+      check-weebly-furniture-freshness.js all ran rather than being
+      skipped), no regression. NO IN-REPO DEFECT FOUND -
+      check-booking-routes.js already protects hirshmans_ainsdale's
+      booking chain on all four axes tested, now proven by direct
+      injection for the first time against this specific item. No
+      generator, page, pack, checker logic or branches.json content
+      changed. LIVE HALF: not attempted - Claude in Chrome reserved for
+      the step 3 answer-pickup fetch only. ANSWER PICKUP (step 3):
+      Chrome navigated read-only to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the
+      Cloudflare Access sign-in page as every prior attempt - logged
+      unavailable, not retried, nothing clicked or typed, tab closed.
+      QUESTIONS.json unchanged: 158 total, 9 open (Q149, Q151-Q158). NO
+      NEW QUESTION RAISED. Evidence:
+      audits/hirshmans-ainsdale-item-4.3-booking-routes-injection-2026-12-03.txt.
+      Item 4.3 stays [x] (quality pass, not a worklist state change).
+      Done 2026-12-03.
 - [x] 4.4 Scorah Chemists Bramhall pack. Done 2026-08-04. gbp-packs/
       scorah-bramhall.md. Facts from branches.json; services drawn from the
       branch widget set (BP checks, contraception, PF, weight loss, travel).
