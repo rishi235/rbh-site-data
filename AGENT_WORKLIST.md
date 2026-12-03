@@ -46927,6 +46927,48 @@ appended to the line. Do not move them; the status page reads them in place.
       eight distinct code points. Standing forward note repeated again:
       thirty-five passes since 2026-08-04, still worth a human decision on
       this item's place in the rotation (Q152). Done 2026-12-02.
+      Quality pass 2026-12-03 (thirty-sixth pass, eleventh scheduled pickup
+      today - log entry kept short deliberately, see AGENT_LOG.md and
+      Q152): REAL FINDING, fourth since 2026-08-13 in the same invisible-
+      Unicode-character family as the 33rd (ZWSP/ZWNJ/ZWJ/word-joiner/BOM),
+      34th (soft hyphen) and 35th (LRM/RLM) passes. ALM (U+061C, Arabic
+      Letter Mark), the singular Arabic counterpart to the LRM/RLM
+      directional-mark pair just fixed, was not in stripInvisible()'s
+      stripped set. Scratch-copy injection (git archive HEAD into /tmp,
+      outside the tracked tree) threaded McCanns Aigburth's own L17 7BP
+      with U+061C in place of McCanns Sandringham's correct L17 4JP in the
+      live contact-line of modules/service/pages/pharmacy-first-mccanns-
+      sandringham.html. Caught nothing before the fix: exit 0, same
+      57-postcode/3-warning baseline as an uninjected run. Negative control
+      (the same character threaded through "Liverpool" on the same page)
+      stayed clean both before and after, confirming the gap is specific to
+      falling outside the stripped set, not general fragility. FIX: added
+      U+061C to stripInvisible()'s character class. RE-TESTED on the fixed
+      checker in the same scratch copy: injection now fails correctly
+      (FOREIGN, naming mccanns_sandringham and L17 7BP/mccanns_aigburth),
+      exit 1; negative control still clean; restored to a clean baseline
+      (exit 0) once the injected lines were reverted. Scratch copy discarded
+      after use, tracked repo never touched by the injection. Tracked-repo
+      diff confined to tools/check-postcodes.js; branches.json sha256
+      5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+      unchanged throughout, confirmed before and after. Full 34-checker
+      non-network suite re-run individually on the tracked, fixed repo:
+      34/34 exit 0. check-cdn-pins.js run separately: clean, 2 warnings, 6
+      known, matching the standing baseline exactly. All six generators
+      re-run: byte-identical output (modules/ content hash unchanged),
+      confirming the fix touched only the checker, not data or generated
+      pages. LIVE HALF: McCanns Sandringham's Pharmacy First page re-read in
+      full, read-only. Contact card and footer both correctly show L17 4JP
+      (Sandringham) and L17 7BP (Aigburth); no CH49 1SX anywhere; no
+      cross-branch mix-up. Standing cosmetic "Sandrigham" typo in the
+      Weebly furniture address block unchanged (already logged under Q39).
+      NO NEW QUESTION raised - the finding is fixed, not merely flagged.
+      QUESTIONS.json unchanged by this item's own work: 158 total, 9 open
+      (Q149, Q151-Q158). Guard coverage for check-postcodes.js's invisible-
+      character handling now proven against nine distinct code points.
+      Standing forward note repeated again: thirty-six passes since
+      2026-08-04, still worth a human decision on this item's place in the
+      rotation (Q152). Done 2026-12-03.
 - [x] 1.2 Verify Hirshmans address reads "56-62 Sherwood House, Station Road,
       Ainsdale" everywhere on the site. Done 2026-08-04. Repo and live site
       both verified correct; no changes needed. One cosmetic note logged

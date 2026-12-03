@@ -554,8 +554,23 @@ Object.keys(NARRATIVE_POSTCODES).forEach(function (pc) { INTEREST[norm(pc)] = 1;
 // mark pair and fixing one without the other would leave an identical
 // gap one character over, as the soft-hyphen pass found for the earlier
 // five.
+// Quality pass 2026-12-03 (thirty-sixth pass): ALM (U+061C, Arabic Letter
+// Mark), the singular Arabic counterpart to the LRM/RLM pair just fixed -
+// same invisible-bidi-control family, same copy-paste origin, no
+// right-to-left counterpart of its own because it is one already. Scratch-
+// copy injection (McCanns Aigburth's own L17 7BP, U+061C-threaded, in
+// place of McCanns Sandringham's correct L17 4JP in the live contact-line
+// of modules/service/pages/pharmacy-first-mccanns-sandringham.html) caught
+// nothing before this fix: exit 0, same 57-postcode/3-warning baseline as
+// an uninjected run. Identical blind spot to the six code points already
+// stripped and to the LRM/RLM pair (35th pass) - one more character one
+// step along the same family. NEGATIVE CONTROL: the same character threaded
+// through "Liverpool" on the same page stayed clean both before and after,
+// confirming the checker does not choke on U+061C generally - the gap is
+// specific to it falling outside the stripped set. Fix: add U+061C to the
+// same stripped set, in the same place, for the same reason.
 function stripInvisible(s) {
-  return String(s).replace(/[​‌‍⁠­﻿‎‏]/g, "");
+  return String(s).replace(/[​‌‍⁠­﻿‎‏؜]/g, "");
 }
 
 function extract(text) {
