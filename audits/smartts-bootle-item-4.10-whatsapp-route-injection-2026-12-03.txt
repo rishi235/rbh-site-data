@@ -1,0 +1,114 @@
+Item 4.10 (Smartts Chemist Bootle GBP pack) - quality pass, 2026-12-03
+Scheduled unattended run (audit-backlog-worker), Cowork Linux sandbox bash tool
+throughout, Claude in Chrome for the read-only answer-pickup fetch and this
+pass's own brief live read.
+
+FRESH ANGLE
+-----------
+Checkers already individually named against item 4.10 across prior passes:
+check-gbp-packs.js, check-uk-spelling.js, check-url-scheme.js,
+check-postcodes.js, check-cdn-pins.js, check-brand-spelling.js,
+check-branch-identity.js, check-app-membership.js, check-service-links.js,
+check-pharmacy-first-eligibility.js, check-pharmacy-first-cost.js,
+check-nap.js, check-live-hours.js, check-gbp-pharmacy-first.js,
+check-em-dashes.js, check-seo-lengths.js, check-jsonld.js (17 of 37).
+tools/check-whatsapp-route.js had never been individually injection-tested
+against this item. Smartts Bootle is a hasApp:true, non-sister-brand branch
+with five service-family generated pages plus one switch page, all carrying
+data-wa, so RULE 4 (page agreement, resolved by the brandSlug-townSlug
+filename suffix) is directly testable against it.
+
+BASELINE
+--------
+branches.json sha256: 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+(standing anchor, unchanged throughout this pass).
+Full 37-checker suite run individually against the tracked repo before any
+work: 37/37 exit 0 (confirmed again on the scratch copy before injection:
+37/37 exit 0).
+
+Target file: modules/switch/pages/switch-prescriptions-smartts-bootle.html
+sha256: e85658172c3e74b9ff35e73f4e80db3ca95d52ba5708b867db0b3a1319ba040d
+(confirmed identical between the tracked repo and the isolated scratch copy
+before any injection, and reconfirmed identical after every restore).
+smartts_bootle.whatsapp (branches.json) = 447521775631, matching the
+estate-wide agreed number and the data-wa already on every Smartts Bootle
+generated page.
+
+METHOD
+------
+Isolated scratch copy via `git archive HEAD | tar -x` into
+.scratch_tmp/item4.10-whatsapp-route-2026-12-03/ (gitignored). Tracked repo
+never opened for writing during injection, negative control or restoration.
+
+INJECTION
+---------
+Changed data-wa="447521775631" to data-wa="447700900123" on
+modules/switch/pages/switch-prescriptions-smartts-bootle.html in the scratch
+copy only.
+
+Result: check-whatsapp-route.js CAUGHT it, exit 1:
+  FAIL [page agreement] modules/switch/pages/switch-prescriptions-smartts-bootle.html:
+  data-wa="447700900123" but smartts_bootle (its own branch) declares 447521775631
+
+INDEPENDENCE
+------------
+Full 37-checker suite re-run on the injected scratch copy: exactly 1 failure
+(check-whatsapp-route.js itself), 36/37 clean - confirming no other checker
+in the suite incidentally covers this fault, so the fresh angle is real
+coverage, not redundant with an already-proven rule.
+
+NEGATIVE CONTROL
+-----------------
+Restored data-wa, then made a benign, unrelated change to the same file (an
+HTML comment before </body>, "negative control comment, unrelated to
+WhatsApp") and re-ran check-whatsapp-route.js: clean, exit 0. Confirms the
+checker is not simply failing on any edit to the file.
+
+RESTORE
+-------
+File restored; sha256 reconfirmed identical to the tracked original
+(e85658172c3e74b9ff35e73f4e80db3ca95d52ba5708b867db0b3a1319ba040d on both
+sides). Full 37-checker suite re-run on the restored scratch copy: 37/37
+clean. Tracked repo confirmed untouched throughout
+(git status --porcelain -- modules core branches.json tools gbp-packs
+compliance showed only the pre-existing untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+debris, not caused by this pass). branches.json sha256 unchanged
+(5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045) on both
+sides at the end.
+
+check-whatsapp-route.js and check-cdn-pins.js also run separately against
+the TRACKED repo, both clean: whatsapp-route clean with 1 known exception
+(modules/emar/emar.js, the separate Borough Care eMAR line); cdn-pins
+clean, 2 warning(s), 6 known issue(s) awaiting a decision (the standing set).
+
+CONCLUSION
+----------
+NO IN-REPO DEFECT FOUND. check-whatsapp-route.js already protects Smartts
+Bootle's WhatsApp route correctly on the one rule (RULE 4, page agreement)
+that is specific to this branch's own generated pages, now proven by direct
+injection for the first time against this item. No generator, page, pack,
+checker logic or branches.json content changed by this pass.
+
+LIVE RE-CHECK
+-------------
+Claude in Chrome, read-only, single tab, nothing clicked, typed or
+submitted, closed after use. Read
+https://www.smarttschemist.co.uk/switch-prescriptions-smartts-bootle.html
+live: "Chat on WhatsApp" and "Send via WhatsApp instead" both present and
+visible; branding ("Smartts Chemist"), address (42 Fernhill Road, Bootle,
+L20 9HH) and phone (0151 922 4984) all match branches.json; no medicine
+name, superlative or results claim on the switch copy itself.
+
+Two STANDING findings reconfirmed, NOT NEW, neither re-examined further this
+pass:
+  - the hand-written services grid still carries "Weight Loss Clinic -
+    Support that delivers results" (Q16, check-service-links.js's standing
+    KNOWN_CLAIM entry against this generator's hardcoded CONFIG table);
+  - the opening-hours sidebar/footer still print a continuous Mon-Fri
+    9:00am-6:00pm with no lunch closure shown, against branches.json's
+    NHS-confirmed split day (the same website-furniture finding already
+    recorded on this item's 2026-08-10/08-11 and 2026-12-02 passes).
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
+Q151-Q158), none concerning this item.

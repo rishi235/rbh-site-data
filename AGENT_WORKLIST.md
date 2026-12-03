@@ -38824,6 +38824,43 @@ directly rather than re-deriving the same facts by hand.
       audits/smartts-bootle-item-4.10-branch-identity-rules123-injection-2026-12-02.txt.
       NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open
       (Q149, Q151-Q157), none concerning this item. Done 2026-12-02.
+      Item 4.10 quality pass (thirty-first pass, scheduled run, 2026-12-03):
+      FRESH ANGLE tools/check-whatsapp-route.js, never individually
+      injection-tested against this item across 17 checkers already named
+      for it over 30 prior passes. Scratch copy via `git archive HEAD`,
+      tracked repo never opened for writing; branches.json sha256
+      5fb451e8...4045 confirmed unchanged throughout. Injection: RULE 4 page
+      agreement, data-wa on switch-prescriptions-smartts-bootle.html changed
+      from its own branch's declared 447521775631 to 447700900123 - CAUGHT,
+      exit 1, correctly named the page and the branch. Re-proven against the
+      full 37-checker suite with exactly 1 failure (36/37 clean); negative
+      control (unrelated HTML comment, same file) stayed clean; file restored
+      and sha256-reconfirmed identical to the tracked original; full
+      37-checker suite re-run clean (37/37) after restore. Tracked repo
+      confirmed untouched (git status --porcelain -- modules core
+      branches.json tools gbp-packs compliance showed only the standing
+      untracked .goldenbak debris). check-whatsapp-route.js and
+      check-cdn-pins.js also run separately on the tracked repo: both clean
+      (1 known exception; 2 WARN/6 KNOWN, the standing set). NO IN-REPO
+      DEFECT FOUND - check-whatsapp-route.js already protects Smartts
+      Bootle's WhatsApp route correctly, now proven by direct injection for
+      the first time against this item. Full detail in
+      audits/smartts-bootle-item-4.10-whatsapp-route-injection-2026-12-03.txt.
+      LIVE RE-CHECK (Claude in Chrome, read-only, single tab, nothing
+      clicked, typed or submitted, closed after use): read
+      switch-prescriptions-smartts-bootle.html live on
+      www.smarttschemist.co.uk - "Chat on WhatsApp" and "Send via WhatsApp
+      instead" both present, branding/address/phone match branches.json, no
+      medicine or results claim on the switch copy itself. Two STANDING
+      findings reconfirmed, NOT NEW: the hand-written services grid still
+      carries "Weight Loss Clinic - Support that delivers results" (Q16,
+      check-service-links.js's standing KNOWN_CLAIM entry); the opening-hours
+      sidebar/footer still print continuous Mon-Fri 9am-6pm with no lunch
+      closure against branches.json's split day (same finding recorded on
+      this item's 2026-08-10/08-11 and 2026-12-02 passes). No generator,
+      page, pack, checker or branches.json content changed. NO NEW QUESTION
+      RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149, Q151-Q158),
+      none concerning this item. Done 2026-12-03.
 - [x] 4.11 SK Chemists Bootle pack. Done 2026-08-04. Wording deliberately
       distinct from Smartts so the two Bootle profiles do not duplicate.
       Quality pass 2026-08-10: the pack verified fact by fact against
