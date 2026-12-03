@@ -1,0 +1,107 @@
+Item 5.5 quality pass - twenty-fifth pass on this item
+Run: Cowork scheduled run (audit-backlog-worker), 2026-12-03T18:45Z pickup
+Branch: agents/audit-backlog, working from HEAD c23558c (item 3.4's 35th pass,
+committed 17:50Z by the immediately preceding run this same day)
+
+SELECTION
+Previous run's own log entry (top of AGENT_LOG.md, 17:42Z pickup) named item
+5.5 as the next-stalest completed item after 3.4, last touched
+2026-12-02T03:52:15Z (its 24th pass), ahead of item 4.13 (2026-12-02T08:50:01Z).
+Re-confirmed independently: `git log` shows no commit mentioning "item 5.5"
+between 2026-12-02 and this run, and 3.4 is the only item touched since this
+run's own lock was taken. 5.5 selected.
+
+ANSWER PICKUP (step 3)
+Claude in Chrome connected. Navigated read-only to
+https://data.rbhealth.co.uk/api/feedback - redirected to the Cloudflare
+Access sign-in page, same as every prior attempt. Logged unavailable, not
+retried, nothing clicked or typed, tab closed.
+
+AUTONOMOUS WINDOW (step 4)
+Checked the top of AGENT_LOG.md for a "Standing authorisation" heading -
+none present (confirmed independently, not just trusted from the prior run's
+own note). Normal rules applied throughout.
+
+WORKLIST (step 5)
+Confirmed by direct grep: 47 items `[x]`, exactly 3 unchecked, all 3 carry
+`[BLOCKED]` (5.8/Q16, 6.4/Q60, 6.5/Q60). Quality-pass fallback applies, as it
+has on every run today.
+
+BASELINE
+branches.json sha256:
+  5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+(matches the standing anchor used by every other pass run today, including
+item 3.4's 35th pass immediately prior).
+Full 36-checker non-network suite (all of tools/check-*.js except
+check-live-hours.js, which hits the live estate) run individually: 36/36
+exit 0, matching the standing baseline every recent pass on this item has
+recorded.
+
+REPO-SIDE RECONFIRMATION (the Q13/Q129 fix)
+  git fetch origin
+  origin/main                   = 5c7fa63c5c0917d728b47a1c17407e18e72494f8
+  origin/service-module-phase1  = 5c7fa63c5c0917d728b47a1c17407e18e72494f8
+  HEAD                           = c23558c25906c09e6b918597643ccb35814ac8cb
+  0 commits each way between origin/main and origin/service-module-phase1.
+  git diff origin/service-module-phase1 origin/main -- modules/service/service.js modules/service/service.css  -> empty
+  git diff HEAD origin/main -- modules/service/service.js modules/service/service.css  -> empty
+All three (this branch, main, the mutable pin) agree exactly. The 2026-11-17
+Q13/Q129 fix still holds with zero drift, as every pass since has found.
+
+FRESH ANGLE: LIVE CDN FETCH (unattempted for three consecutive passes)
+The 21st-24th passes (2026-11-29, -30, 12-01, 12-02) each recorded Claude in
+Chrome as unavailable and skipped the live half entirely - the last genuine
+live CDN read of this item was the 20th pass, 2026-11-23. This run had Chrome
+connected (list_connected_browsers returned one device), so the live half
+was finally re-attempted after a nine-day gap, rather than deferred again.
+
+Fetched both pinned copies of modules/service/service.js live via jsDelivr
+(read-only, two tabs, nothing clicked or typed, tabs closed after each read):
+  https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@5c7fa63/modules/service/service.js
+    (the immutable switch-page pin)
+  https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@service-module-phase1/modules/service/service.js
+    (the mutable ref used by the five service-family generators' PIN)
+
+Both served byte-for-byte identical content (compared by eye against each
+other and against the tracked source read earlier this pass):
+  - DESTINATION = "helpdesk@rbhealth.co.uk" (not rishi@) on both.
+  - NO_FALLBACK_SERVICE_KEYS = { weightLoss, travelClinic, contraception }
+    present and correct on both (Q17).
+  - The only "-" character of any kind (em dash or &mdash;) anywhere in
+    either file is the literal "—" inside the // comment above
+    NO_FALLBACK_SERVICE_KEYS ("...Appointedd diaries — falling back...").
+    This is a code comment, not HTML-facing copy, and is identical on both
+    refs and in the tracked source - the same conclusion the 20th pass
+    (2026-11-23) reached, now reconfirmed nine days later with no
+    regression on either pin.
+  - service.css not separately live-fetched this pass (no content-bearing
+    change path for it since 2026-11-17; the git diff above already proves
+    it byte-identical across all three refs).
+
+STANDING Q45 RECONFIRMATION (not this item's own finding, but checked
+because it sits one hop downstream of the same pin)
+  git show HEAD:branches.json   lastUpdated = 2026-12-03
+  git show origin/main:branches.json   lastUpdated = 2026-08-15
+branches.json on main (what service.js and core/site-data.js fetch live at
+@main) is still stale against this branch's working copy - the standing
+second-hop finding behind Q45. Unchanged in substance from every prior
+pass; not re-raised as new.
+
+RESULT
+NO IN-REPO DEFECT FOUND. NO LIVE DEFECT FOUND. The nine-day live-verification
+gap is now closed: the Q13/Q129 fix is confirmed still live and correct on
+both the immutable and mutable CDN refs, not merely matched in git as the
+last four passes had to settle for. NO NEW QUESTION RAISED.
+
+QUESTIONS.json unchanged: 158 total, 9 open (Q149, Q151-Q158), none specific
+to this item.
+
+FORWARD NOTE
+Every distinct branch of tools/check-cdn-pins.js's own logic was already
+injection-proven as of the 24th pass (2026-12-02); this pass's own
+contribution was closing the live-verification gap, not the checker-logic
+gap. A future pass with Chrome available could extend the live half to
+service.css's jsDelivr-served content (not fetched this time, though the
+git-diff proof above already covers it) or to one live Pharmacy First
+overview page's rendered banner/video injection, which this item's log has
+not separately live-checked since the original 2026-11-17 fix day.

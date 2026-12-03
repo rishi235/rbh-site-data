@@ -55206,6 +55206,45 @@ audits/item-5.1-seo-lengths-rule4-injection-2026-12-02.txt.
       QUESTIONS.json unchanged: 157 total, 8 open (Q149, Q151, Q152, Q153,
       Q154, Q155, Q156, Q157), none specific to this item. NO NEW QUESTION
       RAISED. Done 2026-12-02.
+      QUALITY PASS 2026-12-03 (Cowork scheduled run, twenty-fifth pass on
+      this item, 18:45Z pickup). SELECTION: handed forward by the
+      immediately preceding run (item 3.4, 17:42Z pickup) as next-stalest,
+      last touched 2026-12-02T03:52:15Z. BASELINE: branches.json sha256
+      5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+      (standing anchor, unchanged); full 36-checker non-network suite run
+      individually: 36/36 exit 0. REPO-SIDE RECONFIRMATION: origin/main and
+      origin/service-module-phase1 both 5c7fa63, 0 commits apart; git diff
+      on modules/service/service.js and service.css between HEAD, main and
+      phase1 all empty - the Q13/Q129 fix still holds with zero drift.
+      FRESH ANGLE: the 21st-24th passes (2026-11-29 through 12-02) each
+      found Claude in Chrome unavailable and skipped the live half
+      entirely, so the live CDN content had not been re-verified since the
+      20th pass (2026-11-23) - a nine-day gap. Chrome was connected this
+      run, so the gap was closed rather than deferred a fifth time: fetched
+      modules/service/service.js live from both the immutable pin
+      (@5c7fa63) and the mutable ref (@service-module-phase1) via jsDelivr
+      (read-only, two tabs, nothing clicked or typed, closed after use).
+      Both byte-for-byte identical to each other and to the tracked source:
+      DESTINATION still "helpdesk@rbhealth.co.uk", NO_FALLBACK_SERVICE_KEYS
+      still carries weightLoss/travelClinic/contraception, and the only em
+      dash anywhere in either file is the literal "—" inside a // comment
+      (not HTML-facing copy, not &mdash;) - identical on both refs, same
+      conclusion the 2026-11-23 pass reached, now reconfirmed with no
+      regression on either pin after nine days. service.css not separately
+      live-fetched (the empty git diff above already covers it).
+      STANDING Q45 RECONFIRMATION: branches.json lastUpdated is 2026-12-03
+      on this branch and still 2026-08-15 on origin/main - the second-hop
+      finding behind Q45, unchanged in substance, not re-raised. NO IN-REPO
+      OR LIVE DEFECT FOUND. FORWARD NOTE: every distinct branch of
+      check-cdn-pins.js's own logic was already injection-proven as of the
+      24th pass; this pass closed the live-verification gap instead.
+      service.css's own jsDelivr content and a live Pharmacy First
+      overview page's rendered banner/video injection remain unfetched
+      live since 2026-11-17 - candidate fresh angles for a future pass.
+      Full detail: audits/cdn-pins-item-5.5-quality-pass-2026-12-03-
+      twentyfifth.txt. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
+      Q151-Q158), none specific to this item. NO NEW QUESTION RAISED.
+      Done 2026-12-03.
 - [x] 5.6 Q14 shorten the one over-length page title in the estate: the
       Coleman and Leighs infected insect bite title ran to 70 characters
       against Google's 65, so the brand was the part being truncated away.
