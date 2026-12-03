@@ -1,0 +1,12 @@
+PASS: human() copied verbatim from tools/check-live-hours.js
+PASS: expectedRows() copied verbatim from tools/check-live-hours.js
+PASS: day in closedDays AND specification renders Closed, does not crash, specification silently ignored
+PASS: malformed session (closes before opens) does not throw, renders composed-but-wrong string
+PASS: zero-length session (opens equals closes) does not throw
+PASS: legitimate split day (lunch closure) still composes in opening-time order
+PASS: day in neither list renders Closed (known, guarded upstream by check-opening-hours.js rule 6, not here)
+PASS: HARNESS SELF-TEST: broken sibling (checks specification before closedDays) fails test 1's own shape
+PASS: REAL DATA: no trading branch has a day in both closedDays and specification
+PASS: REAL DATA: no trading branch has a session that does not close after it opens
+
+10 passed, 0 failed

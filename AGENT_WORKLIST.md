@@ -59159,6 +59159,73 @@ as the likely next pick for a future run today.
       specification, the exact shape check-opening-hours.js's own rule 4
       already guards on the GENERATED side - this file has no equivalent
       guard and has never been shown to need one). Done 2026-12-02.
+      Quality pass 2026-12-03 (twenty-eighth, scheduled run): closed the
+      twenty-seventh pass's own forward note - expectedRows()/human(), the
+      branches.json-to-expected-hours composition in tools/check-live-hours.js
+      that every pass's live-half comparison reads but which had never itself
+      been proven by injection. METHOD: both functions copied VERBATIM from
+      the real file (confirmed by a balanced-brace extraction and a
+      whitespace-collapsed string match, not eyeballed) into a standalone
+      harness, audits/verify-expectedrows-6.3-2026-12-03-twentyeighth.js; no
+      network call, no live site touched, the tracked repo opened for reading
+      only. TEN CHECKS: (1)-(2) verbatim confirmation for both functions;
+      (3) a day present in BOTH closedDays and specification (the first named
+      edge case) renders "Closed" without throwing, the specification session
+      silently discarded rather than surfacing a contradiction - a design
+      choice, not a crash; (4) a session with closes before opens (the second
+      named edge case, e.g. 18:00 to 09:00) does not throw and composes the
+      literal, nonsensical "6pm to 9am" - wrong if it ever reached a real
+      page, but see (9)-(10) below for why it structurally cannot; (5) a
+      zero-length session (opens equals closes) does not throw; (6) a
+      genuine split day (lunch closure) still sorts and joins in
+      opening-time order, matching the real McCanns/Scorah/Hirshmans shape -
+      a control, not a new finding; (7) a day in neither list renders
+      "Closed", the known rule-6 gap this file has no guard against by
+      design, since check-opening-hours.js rule 6 already guards
+      branches.json itself estate-wide; (8) HARNESS SELF-TEST - a
+      deliberately broken sibling that checks specification before
+      closedDays wrongly reports the specification's hours instead of
+      "Closed" on test (3)'s own shape, proving (3) discriminates correct
+      from broken behaviour, while the same broken sibling is confirmed
+      indistinguishable from the real function on a clean, non-clashing
+      case (not a strawman); (9)-(10) CROSS-CHECKED AGAINST REAL
+      branches.json directly (not merely inferred from check-opening-
+      hours.js's own green exit): no trading branch currently has a day in
+      both closedDays and specification, and no session anywhere in the
+      estate fails to close after it opens. All 10 checks passed, exit 0.
+      RESULT: NO DEFECT FOUND - expectedRows()/human() behave exactly as
+      documented on both named edge cases (no crash, a silent but harmless
+      fallback), and the real estate structurally cannot reach either edge
+      case because check-opening-hours.js's own rules 4 and 5 already guard
+      branches.json itself, every pass, estate-wide, before expectedRows()
+      ever runs. This closes the twenty-seventh pass's own forward note - a
+      proof gap, not a live breach. FORWARD NOTE for the next pass: every
+      named seam in tools/check-live-hours.js (fetch/retry and error
+      capture, the sitemap success/failure fallback, the hostPages cache,
+      the nearDates cross-year collection, the bankHolidays assembly block,
+      and now expectedRows()/human()) is proven. Nothing further is
+      currently named as unexercised in this file; a future pass should
+      re-read the file in full for any seam this list has missed rather
+      than assume it is exhaustive. REPO HALF (full sweep, this pass):
+      branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df
+      0e11376b4c4c4045 unchanged from today's standing baseline. All 36
+      non-network checkers run individually (tools/check-*.js excluding
+      check-cdn-pins.js and check-live-hours.js): 36/36 exit 0, no new
+      warning. All six page generators (build-branch-landing-pages,
+      build-contraception-pages, build-service-pages, build-switch-pages,
+      build-travel-clinic-pages, build-weight-loss-pages) rebuilt: `git
+      status --porcelain` and `git diff --stat` against tracked files both
+      empty afterwards - byte-identical, no drift; the standing Q154
+      phantom Windows-path paste-pack copy outside the tracked tree was
+      written again by build-service-pages.js and build-contraception-
+      pages.js as usual, not a new finding. LIVE HALF: not attempted this
+      pass - the fresh angle is entirely about the checker's own logic and
+      synthetic data, with no live-page component, consistent with the
+      twenty-fourth through twenty-seventh passes' own precedent for a
+      non-network angle. NO NEW QUESTION RAISED. Evidence:
+      audits/verify-expectedrows-6.3-2026-12-03-twentyeighth.js,
+      audits/verify-expectedrows-6.3-2026-12-03-twentyeighth-output.txt.
+      Done 2026-12-03.
 
 - [ ] [BLOCKED] Q60 6.4 (low priority, cosmetic) McCanns nav button styling: on
       mccannspharmacy.co.uk (shared Aigburth/Sandringham site, Weebly), the
