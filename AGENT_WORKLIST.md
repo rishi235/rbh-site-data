@@ -34751,6 +34751,72 @@ directly rather than re-deriving the same facts by hand.
       Q151-Q157); answer pickup checked the portal fresh this run and found
       no new answers (still tops out at Q52, 2026-09-01). Item 4.7 stays
       [x] (quality pass, not a state change). Done 2026-12-02.
+            Quality pass 2026-12-03 (Cowork scheduled run, audit-backlog-worker):
+      FRESH ANGLE: tools/check-branch-identity.js, never individually
+      injection-tested against this item across all 28 prior quality passes
+      (named only in aggregate 36/37-checker sweeps before now). McCanns is
+      one of the three shared-brandLabel pairs (with Fishlocks and Scorah)
+      this checker's rules 4 (AMBIGUOUS) and 11 (SISTERLABEL) exist for, and
+      rule 11's own header names McCanns Sandringham specifically as the live
+      case that exercises its "does not end with town" branch, since item 5.7
+      moved this branch's seoTown to St Michael's while branchName still ends
+      "Sandringham". BASELINE: isolated scratch copy via git archive HEAD into
+      /tmp (tracked repo never opened for writing during the test phase);
+      branches.json sha256 5fb451e8...4045 confirmed identical, scratch vs
+      tracked; check-branch-identity.js clean on the scratch baseline (177
+      pages, 198 review links, 6 landing links, 238 service links, 6 sister-
+      link labels read). INJECTION 1 (rule 4, AMBIGUOUS): pharmacy-mccanns-
+      sandringham.html's data-branch changed from "McCanns Chemist
+      Sandringham" to the bare brandLabel "McCanns Chemist" - CAUGHT, exit 1,
+      correctly named as ambiguous with the sister shop. INJECTION 2 (rule 11,
+      SISTERLABEL): the sister-link text on pharmacy-mccanns-aigburth.html
+      pointing at Sandringham had its " in St Michael's" qualifier dropped -
+      CAUGHT, exit 1, correctly named against what build-branch-landing-
+      pages.js's own sisterNote() would render, naming the exact expected
+      string. NEGATIVE CONTROL: an unrelated copy change (the delivery FAQ
+      answer's wording, touching no identity, review or sister-link field) on
+      the Sandringham landing page stayed clean. INDEPENDENCE: both injections
+      re-proven after restore, each run individually against the full
+      35-checker non-network suite (every tools/check-*.js bar check-cdn-
+      pins.js and check-live-hours.js) - exactly 1 failure each time (check-
+      branch-identity.js itself), confirming no collateral detection from any
+      other checker and no interference between the two injected files.
+      RESTORE: both files overwritten from pristine in-memory backups,
+      sha256-reconfirmed identical to the originals after every restore.
+      Tracked repo confirmed untouched throughout (branches.json sha256
+      unchanged; git status --porcelain -- modules core branches.json tools
+      gbp-packs compliance showed only the standing untracked pharmacy-first-
+      mccanns-sandringham.html.goldenbak debris, before and after); all 8
+      generators rebuilt on the tracked repo, git status/diff both empty bar
+      that same standing debris - byte-identical, no drift; check-cdn-pins.js
+      run separately on the tracked repo (it needs real git/network access the
+      scratch copy lacks): clean, 2 WARN/6 KNOWN, the same standing set every
+      recent pass has recorded. Scratch directory deleted after use. NO IN-
+      REPO DEFECT FOUND - check-branch-identity.js already protects McCanns
+      Sandringham's identity and sister-label fields correctly in both
+      directions these two rules can fire, now proven by direct injection for
+      the first time against this specific item. 10 checkers remain never
+      individually injection-tested against item 4.7: check-booking-routes.js,
+      check-contraception-copy.js, check-map-embeds.js, check-opening-
+      hours.js, check-page-coverage.js, check-seo-keywords.js, check-seo-
+      lengths.js, check-seo-sheets.js, check-service-links.js, check-whatsapp-
+      route.js. LIVE RE-CHECK (Claude in Chrome, read-only, single tab,
+      nothing clicked/typed/submitted, closed after use): both pharmacy-
+      mccanns-aigburth.html and pharmacy-mccanns-sandringham.html still return
+      404 on www.mccannspharmacy.co.uk - the same standing, already-logged,
+      already-answered (Q35, 2026-09-01) defect this item's own text already
+      records for both branches; re-confirmed, not new, still outside this
+      worker's reach (needs a live Weebly paste session). Because neither live
+      landing page exists yet, this pass's fresh angle (which lives on the
+      landing-page family) has no live counterpart to check beyond the
+      standing 404 - the in-repo proof is this pass's whole contribution.
+      ANSWER PICKUP (step 3): Claude in Chrome navigated read-only to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare
+      Access sign-in page - logged unavailable, not retried, nothing clicked
+      or typed, tab closed. No generator, page, pack, checker or branches.json
+      content changed. NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 158
+      total, 9 open (Q149, Q151-Q158). Item 4.7 stays [x] (quality pass, not a
+      state change). Done 2026-12-03.
 - [x] 4.8 Fishlocks Chemist Eccleston pack. Done 2026-08-04. Strictly
       Eccleston facts; profile website set to the new branch landing page.
       Quality pass 2026-08-10: no defect found in the pack. Verified fact by
