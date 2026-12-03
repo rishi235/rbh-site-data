@@ -54786,6 +54786,32 @@ Weebly repaste (title, description and H1 together) remains exactly as wide
 as the eleventh pass left it. No repo defect found, no field changed, no
 new question - Q14 already describes this and already recommends the
 repaste.
+Quality pass 2026-12-03 (thirteenth pass, unattended, Cowork scheduled run,
+audit-backlog-worker; picked as least recently verified candidate not
+already touched by one of today's earlier pickups, lowest quality-pass
+mention count among the untouched pool, last touched 2026-12-02). REPO
+HALF: clean for the thirteenth pass running. All six generators rebuilt;
+sha256 of every tracked file under modules/ and core/ unchanged before and
+after (byte-identical). The four checkers this item exercises
+(check-seo-lengths, check-seo-pattern, check-seo-sheets,
+check-brand-spelling) all exit 0, KNOWN empty throughout; a wider sweep of
+every non-network checker in tools/ also run clean this pass, 35/35. LIVE
+HALF: read via Claude in Chrome (read-only, one tab, closed after use).
+Title still "Infected insect bite treatment in Walton - Coleman & Leigh
+Pharmacy", 67 characters, ampersand, singular "Leigh" - unchanged since
+2026-08-10/11, across thirteen live reads now. Meta description still
+"Coleman & Leigh Pharmacy" against the repo's own "Coleman and Leighs
+Pharmacy". H1 still "Infected insect bite treatment in Walton" with no
+brand at all, confirmed still diverging from the freshly regenerated repo
+page (grep against the file this run, not memory), which reads "...-
+Coleman and Leighs Pharmacy" post-Q44. No narrowing of the gap: the single
+outstanding Weebly repaste (title, description and H1 together) remains
+exactly as wide as the twelfth pass left it. No repo defect found, no
+field changed, no new question - Q14 already describes this and already
+recommends the repaste. Rotation pool for the next run: today's earlier
+pickups covered 6.1, 5.4, 6.6, 6.7, 5.7, 6.8, 1.1, 1.4, 1.2, 2.2 and 1.3;
+5.6 now joins that list, leaving item 5.3 (next lowest quality-pass count)
+as the likely next pick for a future run today.
 - [x] 5.7 Q15 move the McCanns Sandringham local word from "Sandringham" to
       "St Michael's". Sandringham is the only seoTown in the estate that is
       not a place in its own branch's serviceAreaList, so 12 pages aim at a
