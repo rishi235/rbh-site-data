@@ -484,6 +484,47 @@ pass; not a new finding, and outside this generated-page checker's reach by
 design (Weebly site furniture, not generator output). No in-repo defect
 found, no new question raised. Done 2026-12-02.
 
+Quality pass 2026-12-03 (Cowork scheduled run, ~04:42Z pickup, fallback
+rotation pick - item 1.4 (2026-12-02, qp_count 13) was the oldest eligible
+item after today's earlier picks {1.1, 6.1, 5.4, 5.7, 6.6, 6.7, 6.8} and
+after excluding item 5.5, which CLAUDE.md's own "WhatsApp number" and "CDN
+pins" sections flag for a supervised session, not an unattended run, even
+though it measured oldest/lowest by date and quality-pass count). Full
+34-checker suite (excl. check-cdn-pins.js/check-live-hours.js, network-
+dependent) re-run directly against the tracked repo: 34/34 clean.
+branches.json sha256 `5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045`
+(lastUpdated 2026-12-03, bumped by this morning's separate item 6.7 pass'
+dates2028 addition, not by this one - confirmed as pre-existing, not drift).
+check-nap.js itself: 177 pages, 4 paste block(s), 0 mismatches, 1 warning
+(Q111 emar personal inbox, unchanged since 2026-09-18). All six generators
+re-run; `git status --porcelain` on modules/core/branches.json/tools/gbp-
+packs/compliance showed only the standing untracked
+`modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak`
+debris - byte-identical.
+No fresh injection run this pass: the last one (2026-12-02, Tiffenbergs
+Aintree, lower-case spaceless foreign postcode plus the foreign-brand-name
+sweep) is one day old, not stale by this item's own 30-day convention, so
+budget went to extending LIVE coverage instead, which this item's history
+shows is thin (only three branches - Cherry Lane, McCanns Aigburth/
+Sandringham, Tiffenbergs Aintree - had ever had a live NAP spot-check logged
+under 1.4 before today). LIVE HALF: one live spot-check, Claude in Chrome,
+read-only, one tab opened and closed. Target: Smartts Chemist Bootle's own
+switch page (smarttschemist.co.uk/switch-prescriptions-smartts-bootle.html),
+never read live by this item before. The GENERATED half is NAP-exact:
+contact card and footer both read "42 Fernhill Road, Bootle, L20 9HH",
+"0151 922 4984" and "Smartts@rbhealth.co.uk", all matching branches.json
+exactly. RE-CONFIRMATION, NOT A NEW FINDING: the page's separate "AI
+Information" furniture block (confirmed absent from every generator and
+tool in this repo by grep - Weebly site furniture, not generator output)
+still prints the branch email lower-case, "smartts@rbhealth.co.uk", against
+branches.json's "Smartts@rbhealth.co.uk" and against the correct capitalised
+form the site-wide footer on the SAME page carries - already logged under
+WEEBLY_FURNITURE_CHECKLIST.md's Smartts Chemist entry and confirmed live
+2026-12-02 by item 5.3's own Q8 pass; outside this generated-page checker's
+reach by design, same shape as the Tiffenbergs furniture fault the previous
+pass logged. No in-repo or live defect found beyond this standing,
+already-tracked fault; no new question raised. Done 2026-12-03.
+
 ## Phase 2 - Pilot pair (agreed sequence: one strong, one weak)
 - [x] 2.1 Fishlocks Ainsdale: audit its pages against the Build Pack v2 spec;
       list gaps in AGENT_LOG.md, then fix what can be fixed in-repo. Done 2026-08-04.
