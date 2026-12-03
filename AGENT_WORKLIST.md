@@ -44121,6 +44121,65 @@ directly rather than re-deriving the same facts by hand.
       RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149,
       Q151-Q157). Full detail in
       audits/riddings-timperley-item-4.13-branch-identity-injection-2026-12-02.txt.
+      Quality pass 2026-12-03 (39th, scheduled run, ~22:44Z pickup): fresh
+      angle, tools/check-seo-keywords.js, never individually named
+      against this item across the prior 38 passes (confirmed by
+      grepping every tools/check-*.js filename against this item's own
+      block). Of 35 checkers in tools/, 13 had never been named against
+      this item; this one was picked as the highest-value (the one
+      Weebly SEO field - Meta Keywords - no other checker reads the
+      content of) and clearly per-branch testable.
+      Isolated scratch copy via `git archive HEAD` (tracked repo never
+      opened for writing; sha256 confirmed identical before and after
+      every step). Baseline: full 35-checker non-network suite run
+      individually against the tracked repo first, 35/35 exit 0. TEST 1
+      (rule 4, cross-town absence): "Bootle" injected into Riddings'
+      Pharmacy First Overview page's Meta Keywords line - CAUGHT, 1
+      failure, correctly naming both live Bootle branches (SK Chemists
+      and Smartts) as the towns being wrongly claimed. TEST 2 (rule 6,
+      foreign outward postcode): "L9" injected into the same line -
+      CAUGHT, 1 failure, correctly naming WA15 (Riddings' own outward
+      code) as the one that should have appeared instead. NEGATIVE
+      CONTROL: "Altrincham" injected on its own (already present in
+      riddings_timperley's own serviceAreaList, so a legitimate town for
+      this branch to name) - ran clean, confirming the rule does not
+      over-fire on a town the branch is entitled to claim. All three
+      scratch edits restored and sha256-reconfirmed byte-identical to the
+      tracked repo's own copy after each. Full 36-checker suite re-run on
+      the scratch copy afterwards: 36/36 exit 0. Tracked repo reconfirmed
+      untouched throughout (git status --porcelain showed only the
+      session's own pre-existing untracked debris, nothing new besides
+      this pass's evidence file); 35/35 exit 0 re-run directly on the
+      tracked repo as a final check. NO IN-REPO DEFECT FOUND -
+      check-seo-keywords.js already protects riddings_timperley correctly
+      on both the absence rule and the foreign-postcode rule, now proven
+      by direct injection with a negative control for the first time.
+      LIVE HALF: answer pickup via Claude in Chrome attempted first -
+      redirected to the Cloudflare Access sign-in page as usual, logged
+      unavailable, nothing clicked or typed, tab closed. Read the
+      GENERATED weight-loss-clinic-riddings-timperley.html live (distinct
+      from the old live-only weight-loss-clinic-timperley.html already
+      assessed under item 5.8's territory) for the first time across 39
+      passes: live, resolving, compliant copy - no medicine named, no
+      efficacy superlative, no outcome slider, "from £39.99" carries an
+      explicit "prices shown are indicative" disclaimer, eligibility and
+      exclusion copy present, "private, paid consultation... not an NHS
+      treatment" stated twice, no em or en dash in the page's own body
+      copy. Re-confirmed, not new: the Weebly site-wide footer renders en
+      dashes in its opening-hours line and is not in any tracked file
+      (theme furniture, not generated copy), and the footer's "Timperley,
+      Cheshire" address against JSON-LD addressRegion "Greater
+      Manchester" (Q43, answered, unsure). Live-read coverage for this
+      item now six of eleven generated service pages (shingles,
+      sore-throat, earache, sinusitis, travel-clinic, weight-loss-clinic);
+      remaining live-unread: contraception, impetigo, insect-bite,
+      pharmacy-first, uti-treatment. NO GENERATOR/PAGE/PACK/CHECKER/
+      BRANCHES.JSON CONTENT CHANGED. QUESTIONS.json unchanged: 158 total,
+      9 open (Q149, Q151-Q158), none specific to this item. NO NEW
+      QUESTION RAISED.
+      Full detail in
+      audits/riddings-timperley-item-4.13-seo-keywords-injection-2026-12-03.txt.
+      Done 2026-12-03.
 - [x] 4.14 Gordon Short Chemist Crosby pack. Done 2026-08-04. Split
       lunch-closure hours flagged for correct GBP entry.
       Quality pass 2026-08-10: the pack verified fact by fact against

@@ -1,0 +1,107 @@
+Item 4.13 (Riddings Pharmacy Timperley GBP pack) - 39th quality pass evidence
+Date: 2026-12-03 (scheduled run, audit-backlog-worker, ~22:42Z pickup)
+
+SELECTION: rotation table (max YYYY-MM-DD date per item block in
+AGENT_WORKLIST.md, excluding standing out-of-rotation items 1.1, 1.4, 2.2,
+5.6, 5.7, 6.7, 6.8 and permanently-blocked 5.8, 6.4, 6.5) gave a tied-oldest
+group at 2026-12-02: {4.13, 4.14, 4.15, 5.1, 5.2}. 4.13 wins the tiebreak on
+lowest item number.
+
+FRESH ANGLE: tools/check-seo-keywords.js, never individually named against
+this item across the prior 38 passes (confirmed by grepping every
+tools/check-*.js filename against this item's own AGENT_WORKLIST.md block).
+Of 35 checkers in tools/, 13 had never been named against this item; this
+one was picked as the highest-value (per its own header, it is the one
+Weebly SEO field - Meta Keywords - that no other checker reads the CONTENT
+of) and clearly per-branch testable.
+
+BASELINE: branches.json sha256 5fb451e8...4628ee5; modules/service/pages/SEO.md
+sha256 2d04b044...28bc1b (plus CONTRACEPTION-SEO.md, TRAVEL-CLINIC-SEO.md,
+WEIGHT-LOSS-SEO.md, modules/switch/pages/SEO.md hashes also recorded).
+Full 35-checker non-network suite (excludes check-cdn-pins.js,
+check-live-hours.js) run on the tracked repo before any work: 35/35 exit 0.
+check-seo-keywords.js alone: clean, 177 Meta Keywords lines across 11 sheets,
+15 branches.
+
+METHOD: scratch copy via `git archive HEAD -o .scratch_tmp/item-4.13-seokw.tar`,
+extracted to .scratch_tmp/item-4.13-seo-keywords/work/; sha256 of
+branches.json and modules/service/pages/SEO.md confirmed identical to the
+tracked repo before any edit. Tracked repo never opened for writing.
+
+TEST 1 (rule 4, cross-town absence): Riddings' own Pharmacy First Overview
+block (modules/service/pages/SEO.md line 394) Meta Keywords line had "Bootle"
+inserted (the seoTown of smartts_bootle and skchemists_bootle; not in
+riddings_timperley's serviceAreaList). CAUGHT - exactly 1 failure, correctly
+naming both Bootle branches and quoting the full keywords string. Restored;
+sha256-reconfirmed identical to the tracked repo's own copy.
+
+TEST 2 (rule 6, foreign outward code): same line, "L9" (Fishlocks/Clear
+Aintree's outward code) inserted in place of Bootle. CAUGHT - exactly 1
+failure, correctly naming the branch's own outward code (WA15) as the
+expected value. Restored; sha256-reconfirmed identical.
+
+NEGATIVE CONTROL: same line, "Altrincham" inserted - Altrincham IS in
+Riddings' own serviceAreaList (Timperley, Altrincham, Trafford) and is not
+another live branch's seoTown. Correctly passed clean (no failure), proving
+rule 4 is scoped to the branch's own catchment and does not over-fire.
+Restored; sha256-reconfirmed identical to the tracked repo's own copy as the
+final restore.
+
+Full 36-checker suite (check-cdn-pins.js excluded on the scratch copy only,
+for the documented git-archive-has-no-.git reason every prior pass using
+this method has recorded) re-run on the restored scratch copy: 36/36 exit 0.
+
+Tracked repo reconfirmed untouched throughout: git status --porcelain showed
+no tracked changes at any point; final sha256 of branches.json and all five
+SEO.md sheets touched by the test matched the pre-test baseline exactly.
+Full 35-checker non-network suite re-run directly on the TRACKED repo as a
+final check: 35/35 exit 0.
+
+Scratch directory and tar file could not be removed ("Operation not
+permitted", the same chronic sandbox FUSE-mount unlink restriction every
+prior pass using this method has recorded - confirmed again this run via a
+direct rm/mv/python os.remove probe before any work started, and separately
+discovered to be blocking .git/index.lock removal too, requiring the
+established rename-aside workaround for git fetch/checkout/pull this run).
+Left in place as gitignored debris under .scratch_tmp/, content reconfirmed
+byte-identical to the tracked repo before leaving it.
+
+check-seo-keywords.js is now proven by direct injection against this item's
+own branch record, on two separate rules (4 and 6), with one negative
+control. No in-repo defect found.
+
+LIVE HALF: Claude in Chrome connected (one tab, read-only, nothing clicked
+or typed beyond navigation and text extraction). Answer pickup (step 3)
+attempted first: https://data.rbhealth.co.uk/api/feedback redirected to the
+Cloudflare Access sign-in page as every prior attempt; logged unavailable,
+not retried, tab closed without interaction.
+
+Live page read: https://www.riddingspharmacy.co.uk/weight-loss-clinic-riddings-timperley.html
+- the GENERATED weight loss page (distinct from the old live-only
+weight-loss-clinic-timperley.html already assessed in
+compliance/WEIGHT_LOSS_LIVE_PAGE_ASSESSMENT.md and item 5.8's territory) -
+the first read of this specific URL across 39 passes. Live and resolving
+(not 404). Content matches the generated page's compliant pattern: no
+medicine named, no efficacy superlative, no outcome slider; "from £39.99"
+with an explicit "prices shown are indicative" disclaimer; clinical
+eligibility and exclusion copy present (pregnancy, under-18s, thyroid
+cancer/pancreatitis/eating disorder history, concurrent weight-loss or
+diabetes medication); "This is a private, paid consultation... not an NHS
+treatment" stated twice. No em or en dash found in the page's own body copy.
+
+RE-CONFIRMED, NOT NEW: the site-wide footer line ("Open Mon-Fri 9am-6pm, Sat
+& Sun closed...") renders with en dashes (Mon–Fri, 9am–6pm) and does not
+exist in any tracked file in this repo (confirmed by grep across
+modules/, tools/) - it is Weebly site-wide theme furniture, not generated
+page copy, same standing finding prior passes have logged against this
+branch's other pages. Also re-confirmed, not new: the footer contact block
+reads "Timperley, Cheshire" against branches.json's addressRegion of
+"Greater Manchester" (Q43, answered, unsure).
+
+Live-read coverage for item 4.13 now SIX of eleven generated service pages
+(shingles, sore-throat, earache, sinusitis, travel-clinic from earlier
+passes; weight-loss-clinic added this pass). Remaining live-unread:
+contraception, impetigo, insect-bite, pharmacy-first, uti-treatment.
+
+NO IN-REPO DEFECT FOUND. NO GENERATOR/PAGE/PACK/CHECKER/BRANCHES.JSON
+CONTENT CHANGED. NO NEW QUESTION RAISED.
