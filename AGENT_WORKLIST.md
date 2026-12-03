@@ -23913,6 +23913,52 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       QUESTION RAISED. Evidence:
       audits/tiffenbergs-item-3.12-quality-pass-2026-12-02-thirtysecond.txt.
       Done 2026-12-02 (thirty-second pass).
+      Quality pass thirty-third, 2026-12-03 (Cowork scheduled run). SELECTION:
+      all 47 unblocked items [x], 3 permanently [BLOCKED] (5.8/Q16, 6.4/Q60,
+      6.5/Q60), quality-pass fallback applied; of the pool last verified
+      2026-12-02 (today's already-touched items excluded, 5.5 excluded per
+      standing practice), 3.12 had the lowest quality-pass mention count in
+      its own block (35), no tie, picked outright. BASELINE: branches.json
+      sha256 5fb451e8...4045 matching the standing anchor; full 36-checker
+      non-network suite clean; all six generators rebuilt byte-identical
+      (git status showing only the standing .goldenbak debris). No generator,
+      checker, page or branches.json content touched. FRESH ANGLE: checked
+      this item's full history for any reference to RBH_DIGITAL_BUILD_PACK_v2.md
+      or the Master Plan doc - zero hits across 32 prior passes, because both
+      live on the real host's OneDrive path and are not reachable from this
+      Cowork sandbox (only C:\Dev\rbh-site-data is mounted here); logged as a
+      housekeeping note for a supervised session, not forced past with
+      another tool this pass. With checker-injection coverage already at 30
+      of 36 (the remaining six recorded as not meaningfully applicable to a
+      single-site, no-GBP-pack branch), this pass instead closed the LIVE
+      half's own open item: UTI treatment was the one page of this branch's
+      12 never read live in 32 prior passes (sinusitis and sore throat were
+      each read on earlier passes). LIVE READ (Claude in Chrome, read-only,
+      one tab, nothing clicked/typed/submitted beyond navigation and text
+      extraction, closed after use): uti-treatment-tiffenbergs-aintree.html
+      on tiffenbergschemist.co.uk. Title, address, phone, website, review
+      link, opening hours (Mon-Fri 9-6 with the 1-2pm lunch closure shown as
+      its own line, Sat/Sun closed), the "Women aged 16 to 64" eligibility
+      cohort, the WhatsApp button and the booking mount all match
+      branches.json and the generated page exactly; no medicine named, no
+      superlative or results claim; all seven PF condition nav links point
+      to this branch's own pages. Two findings, BOTH ALREADY KNOWN, NEITHER
+      NEW: live H1 "UTI treatment in Aintree" carries no brand suffix, the
+      same Q44 rollout gap the thirtieth pass found on this branch's other 7
+      family-A pages (Aintree is a shared seoTown with Clear Chemist
+      Aintree) - this read completes the set to all 8 rather than adding a
+      new instance; and the footer email reads "tiffenbergs@rbhealth.co.uk"
+      (plural, lower case) against branches.json's "Tiffenberg@rbhealth.co.uk"
+      (singular, capital T), the same Q56 finding the item 5.3 pass logged in
+      WEEBLY_FURNITURE_CHECKLIST.md on 2026-12-02 and this item's own
+      thirty-second pass reconfirmed the same day, now reconfirmed again on
+      a page neither of those passes read. NO IN-REPO DEFECT FOUND, NO NEW
+      QUESTION RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
+      Q151-Q158), none specific to this item. Live coverage for item 3.12 is
+      now complete, 12 of 12 pages read live at least once, for the first
+      time across 33 passes. Evidence:
+      audits/tiffenbergs-item-3.12-quality-pass-2026-12-03-thirtythird.txt.
+      Done 2026-12-03 (thirty-third pass).
 - [x] 3.13 Clear Chemist (Liverpool): same treatment. Done 2026-08-04.
       Quality pass 2026-11-17 (run506), repo half only: full 35-checker suite clean, branches.json sha256 0385b7c2b2bca55d559903f718ad992fec40804a1f3ab1a1db8bac2ffdd527da unchanged. Fresh angle: check-weebly-furniture-freshness.js, never previously named against this item, proven by direct injection into clearchemist_aintree's phone field (caught, restored, negative control on shortCode clean). Guard coverage for 3.13 now covers all 35 non-network checkers. No in-repo defect. See audits/clear-aintree-item-3.13-quality-pass-2026-11-17.txt.
       Quality pass 2026-11-19 (run539, twenty-ninth), repo half only (live half not repeated - item 4.9 re-read clearchemist.co.uk/contact-us just one day earlier, nothing would be added): full 36-checker suite (excludes only check-live-hours.js, network-dependent) clean except the standing CH1 2AB postcode baseline; branches.json sha256 unchanged. Fresh angle: tools/check-cdn-pins.js, run individually clean against this repo before but never proven by direct injection against Clear Chemist Aintree's own pages across 28 prior passes - this session's full (non-shallow) clone let the checker's git-ref resolution actually run. Injected a mismatched/unresolvable ref (@deadbeef1234) into switch-prescriptions-clear-aintree.html's own switch.js pin - caught on both independent rules (pin-matches-generator, ref-resolves-in-git) first attempt. Restored, sha256-reconfirmed identical. Negative control (clearchemist_aintree.shortCode edited, a field this checker ignores) ran clean. Guard coverage for 3.13 now extends to all 36 non-network checkers. No in-repo defect. Step 3 answer pickup: portal feed read, newest entry still Q52 (2026-09-01), no Q139 answer. See audits/clear-aintree-item-3.13-cdn-pins-quality-pass-2026-11-19-twentyninth.txt.

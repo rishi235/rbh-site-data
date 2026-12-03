@@ -1,0 +1,106 @@
+Item 3.12 (Tiffenbergs Chemist, Liverpool/Aintree) - thirty-third quality pass
+Scheduled run, 2026-12-03 (audit-backlog-worker, Cowork sandbox bash throughout)
+
+SELECTION
+All 47 unblocked worklist items are [x]; the 3 remaining lines (5.8/Q16,
+6.4/Q60, 6.5/Q60) are permanently [BLOCKED] on Rishi's own action. Quality-pass
+fallback applied. Picked by the standing method: scanned every checked item's
+own dated block in AGENT_WORKLIST.md for its most recent "Quality pass
+<date>" / "Done <date>" mention (date-proximity match, case-insensitive,
+tolerant of the heading wrapping onto its own line - a bug in a naive
+"Quality pass YYYY-MM-DD" literal match was caught during this scan: it
+missed item 3.12's own 2026-12-02 pass because that heading reads
+"QUALITY PASS (2026-12-02, 35th)" with a parenthesis between the phrase and
+the date, and separately missed a "Done" that wraps onto the next line before
+its date - both fixed before trusting the result). Items already touched
+today (2026-12-03) excluded; item 5.5 excluded per the standing practice
+(CDN-pin/service-module-phase1, supervised session only). Of the remaining
+pool, last verified 2026-12-02, item 3.12 had the lowest "Quality pass"
+mention count in its own block (35, against the next-lowest at 36) - no tie,
+picked outright.
+
+BASELINE
+branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376
+b4c4c4045, matching the standing anchor quoted by recent passes on other
+items. Full 36-checker non-network suite run individually (every tools/
+check-*.js except check-live-hours.js, which is network-dependent): 36/36
+exit 0. All six page-content generators rebuilt (build-service-pages,
+build-branch-landing-pages, build-contraception-pages, build-switch-pages,
+build-travel-clinic-pages, build-weight-loss-pages): git status afterwards
+showed only the one standing untracked debris file
+(modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak),
+confirming byte-identical regeneration. No generator, checker, page or
+branches.json content touched this pass.
+
+FRESH ANGLE
+Re-read this item's full 1,400-line history for any mention of the Build
+Pack v2 spec (RBH_DIGITAL_BUILD_PACK_v2.md) or the Master Plan v2 doc: zero
+hits across 32 prior passes. Those two reference files live under
+C:\Users\rishi\RB Healthcare Ltd\Rishi - Documents\... on the real host and
+are not reachable from this Cowork sandbox session (only C:\Dev\rbh-site-data
+is mounted here), which is why no pass run from this environment has ever
+compared this item directly against them - a sandbox-reach limitation, not a
+scope decision, and not something to force past with a different tool this
+pass. Logged as a housekeeping note for the "needs a supervised session"
+list rather than a question.
+
+With checker-injection coverage already standing at 30 of 36 as of the
+thirty-first pass (the 6 remaining explicitly recorded as "almost entirely
+not meaningfully applicable to a single-site, no-GBP-pack branch"), this pass
+instead completed the LIVE half, which the item's own log had tracked as
+incomplete: as of the twenty-ninth pass, "Live coverage for this item now 7
+of 12 pages (sinusitis, sore throat and UTI remain live-unread)"; the
+thirtieth and thirty-second passes each separately re-read the sore throat
+page (for the Q44 H1 sweep and then for a title/meta/JSON-LD check), and the
+twenty-ninth pass read sinusitis - but UTI treatment was never read live in
+any of the 32 prior passes. This pass reads it, for the first time, closing
+live coverage to 12 of 12 pages for this item.
+
+LIVE READ (Claude in Chrome, read-only, single tab, nothing clicked, typed or
+submitted beyond navigation and text/structure extraction, tab closed after
+use): https://www.tiffenbergschemist.co.uk/uti-treatment-tiffenbergs-aintree.html
+
+Checked against branches.json's tiffenbergs_longmoor record and the
+generated modules/service/pages/uti-treatment-tiffenbergs-aintree.html:
+- Page title: "UTI treatment in Aintree - Tiffenbergs Chemist" - matches
+  the generator's own SEO title exactly.
+- Address, phone (0151 525 3462), website, Google review link - all match.
+- Opening hours: Monday-Friday 9:00am-6:00pm shown with "(closed 1-2pm)" on
+  every weekday row, Saturday and Sunday Closed - matches branches.json's
+  two-session specification and closedDays exactly, lunch closure correctly
+  rendered as a separate line rather than a single continuous range (the
+  fault class item 3.6's own history records for a sister branch).
+- Eligibility: "Women aged 16 to 64" for the NHS Pharmacy First UTI service,
+  matching the page's own eligibility box.
+- No medicine named, no superlative or results claim anywhere on the page.
+- WhatsApp button present ("Send via WhatsApp instead").
+- Booking widget mount present and the seven PF condition links in both the
+  header and footer nav correctly point to this branch's own pages
+  (tiffenbergs-aintree suffix throughout, no cross-branch link).
+
+Two findings, both ALREADY KNOWN and NOT NEW:
+1. Live H1 reads "UTI treatment in Aintree" with no brand suffix, while the
+   generated page's own H1 (and SEO title) correctly carries
+   "- Tiffenbergs Chemist". This is the same Q44 rollout gap the thirtieth
+   pass found on the other 7 family-A pages for this branch (Aintree is a
+   shared seoTown with Clear Chemist Aintree) - this pass's read confirms the
+   gap is present on the 8th and last untested family-A page too, completing
+   the set rather than adding a new instance. Remedy unchanged: Weebly
+   repaste of this H1, already queued with the other 7.
+2. Footer email reads "tiffenbergs@rbhealth.co.uk" (plural, lower case) both
+   in visible text and in the mailto: link, against branches.json's
+   "Tiffenberg@rbhealth.co.uk" (singular, capital T). This is the same Q56
+   finding already logged in WEEBLY_FURNITURE_CHECKLIST.md by the item 5.3
+   pass on 2026-12-02 and reconfirmed by this item's own thirty-second pass
+   the same day - reconfirmed again here on a page neither of those passes
+   read, not a new fault.
+
+RESULT
+NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. QUESTIONS.json unchanged:
+158 total, 9 open (Q149, Q151-Q158), none specific to this item. Item 3.12
+stays [x] (quality pass, not a state change). Live coverage for item 3.12 is
+now complete: 12 of 12 generated pages have been read live at least once
+across this item's 33 passes, for the first time.
+
+Files changed this pass: AGENT_WORKLIST.md (item 3.12 new paragraph),
+AGENT_LOG.md (dated entry), this file (new).
