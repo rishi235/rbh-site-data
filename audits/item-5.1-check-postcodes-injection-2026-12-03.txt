@@ -1,0 +1,78 @@
+Item 5.1 quality pass (thirty-seventh, Cowork scheduled run, 2026-12-03)
+Checker exercised: tools/check-postcodes.js (never previously exercised against
+item 5.1 by direct injection - see forward note from the thirty-third pass,
+repeated through the thirty-sixth: check-postcodes, check-branch-links,
+check-branch-identity, check-uk-spelling, check-url-scheme all still
+unexercised for this item).
+
+Method: git archive HEAD into /tmp/item51-scratch (Cowork Linux sandbox),
+tracked repo never opened for writing.
+
+BASELINE: node tools/check-postcodes.js against tracked repo before any
+change: 1642 text files scanned, 57 distinct postcodes, 16 live branches,
+0 failures, 3 warnings (the standing UNOWNED template/INDEX/SEO warnings,
+unchanged from every prior pass).
+
+TARGET: modules/switch/pages/switch-prescriptions-riddings-timperley.html,
+never targeted by a postcode injection under item 5.1 before (prior passes
+under this item used Fishlocks Ainsdale/Eccleston for H1 uniqueness and
+Cherry Lane/Smartts Bootle for live NAP spot-checks; Riddings Timperley's
+switch page had not been touched by any item 5.1 injection).
+
+INJECTION: replaced both occurrences of the branch's own postcode, WA15 6BP
+(riddings_timperley per branches.json), with L20 9HH (smartts_bootle's own
+postcode) in the scratch copy only.
+
+RESULT: caught on the first attempt, exit 1, two rules fired together:
+  FOREIGN    modules/switch/pages/switch-prescriptions-riddings-timperley.html:
+             owned by riddings_timperley (WA15 6BP) but carries L20 9HH
+             (smartts_bootle)
+  MISATTRIB  modules/switch/pages/switch-prescriptions-riddings-timperley.html:127:
+             line names Riddings Pharmacy (WA15 6BP) but carries L20 9HH
+             (smartts_bootle)
+Scan total with injection present: 1588 text files (fewer than the 1642
+tracked-repo baseline because `git archive` excludes gitignored/untracked
+debris), 2 failures, 3 warnings (same standing three).
+
+RESTORE: file re-extracted from `git show HEAD:<path>` in the scratch dir;
+sha256 reconfirmed identical to the pre-injection value
+(9ae1f02b8348299f4e0bfbfc4876e46f3f7c333503bf19daf1e4386fc2147a70); re-run
+clean (0 failures, 3 warnings).
+
+NEGATIVE CONTROL: added one harmless leading HTML comment to the same file
+(no postcode, no address field touched); re-run stayed clean (0 failures,
+3 warnings), confirming the rule reacts to postcode content drift only, not
+to any byte change in the file.
+
+File restored again to the exact pre-injection byte content
+(sha256 9ae1f02b8348299f4e0bfbfc4876e46f3f7c333503bf19daf1e4386fc2147a70
+reconfirmed).
+
+FULL SUITE, SCRATCH COPY: all checkers except check-cdn-pins.js,
+check-live-hours.js and check-weebly-furniture-freshness.js (all three need
+real git history or live network access a `git archive` export cannot
+provide) re-run against the fully-restored scratch copy: all exit 0.
+
+VERIFICATION AGAINST TRACKED REPO: branches.json sha256 unchanged
+(5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045, lastUpdated
+2026-12-03, matches this morning's item 6.7 bankHolidays.dates2028 change,
+not drift); switch-prescriptions-riddings-timperley.html sha256 unchanged
+(9ae1f02b8348299f4e0bfbfc4876e46f3f7c333503bf19daf1e4386fc2147a70); `git
+status --porcelain` on modules/core/branches.json/tools/gbp-packs/compliance
+shows only the standing pre-existing untracked debris (the
+pharmacy-first-mccanns-sandringham.html.goldenbak file and the various dated
+audit/probe files already present at session start), nothing new.
+
+RESULT: no in-repo defect. check-postcodes.js's FOREIGN and MISATTRIB rules
+are now proven against item 5.1's switch-page family for the first time.
+
+FORWARD NOTE: of the thirty-third pass's never-exercised list, four remain:
+check-branch-links.js (reads branches.json link fields directly, not scoped
+to any page family - not really applicable to "prove against item 5.1"
+without a reasoned no-op note explaining that scope mismatch),
+check-branch-identity.js (data-branch/JSON-LD name - clearly applicable,
+switch pages carry both), check-uk-spelling.js (applies to any page with
+prose copy, including switch pages), check-url-scheme.js (applies to any
+page with links). Recommend check-branch-identity.js next, since it is the
+most directly on-point for the switch-page family and has not yet been
+exercised under this item.

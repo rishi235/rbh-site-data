@@ -52320,6 +52320,37 @@ would need a reasoned no-op note rather than a forced injection, since none
 obviously apply to the switch-page family. Evidence:
 audits/item-5.1-seo-lengths-rule4-injection-2026-12-02.txt.
 
+      Quality pass 2026-12-03 (thirty-seventh, Cowork scheduled run). Took the
+      thirty-sixth pass's forward note and exercised check-postcodes.js
+      against this item for the first time (never-exercised list from the
+      thirty-third pass). git archive scratch copy only, tracked repo never
+      opened for writing. Baseline clean: 1642 files, 57 postcodes, 16
+      branches, 0 failures. Target: Riddings Timperley's switch page, not
+      previously touched by any item 5.1 injection. Replaced both
+      occurrences of the branch's own WA15 6BP with smartts_bootle's L20 9HH
+      - caught on the first attempt, exit 1, FOREIGN and MISATTRIB both
+      firing, naming both branches and both postcodes correctly. Restored
+      via `git show HEAD:<path>`; sha256 reconfirmed identical
+      (9ae1f02b8348299f4e0bfbfc4876e46f3f7c333503bf19daf1e4386fc2147a70);
+      re-run clean. Negative control (one harmless leading HTML comment, no
+      postcode touched) stayed clean, confirming the rule reacts to postcode
+      content only. Full 49-checker non-network suite re-run on the restored
+      scratch copy: all exit 0. VERIFICATION: tracked repo's branches.json
+      sha256 unchanged
+      (5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045) and
+      the target switch page's sha256 unchanged; `git status --porcelain`
+      shows only the standing pre-existing untracked debris. RESULT: no
+      in-repo defect; check-postcodes.js's FOREIGN and MISATTRIB rules are
+      now proven against item 5.1 for the first time. No new QUESTIONS.json
+      entry. FORWARD NOTE: of the never-exercised list, check-branch-links.js
+      is a branches.json-scoped checker rather than a page-family one, so it
+      needs a reasoned no-op note rather than an injection; check-uk-spelling
+      and check-url-scheme remain untried; check-branch-identity.js is
+      recommended next, since data-branch and JSON-LD name are both directly
+      present on every switch page. Evidence:
+      audits/item-5.1-check-postcodes-injection-2026-12-03.txt.
+
+
 - [x] 5.2 Q11 build branch landing pages for McCanns Aigburth, McCanns
       Sandringham, Scorah Bramhall and Scorah Hazel Grove by adding them to
       the BUILD list in tools/build-branch-landing-pages.js, same pattern as
