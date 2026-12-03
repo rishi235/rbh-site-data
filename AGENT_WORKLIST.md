@@ -15241,6 +15241,60 @@ Done 2026-10-14 (twenty-third pass).
       reconfirmed, git status clean of tracked changes). NO IN-REPO DEFECT
       FOUND, NO NEW QUESTION RAISED. Evidence:
       audits/item-3.7-app-membership-injection-2026-12-02.txt. Done 2026-12-02.
+      Quality pass 2026-12-03 (Cowork scheduled run, audit-backlog-worker,
+      ~19:13Z pickup): rotation pool re-derived from this file's own `- [x]
+      N.N` headers plus the latest date inside each section, excluding the
+      three [BLOCKED] lines (5.8/Q16, 6.4/Q60, 6.5/Q60) and the seven standing
+      out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8); item 3.7 was
+      tied oldest at 2026-12-02 with 3.10, 3.11, 4.3, 4.8, 4.9, 4.13, 4.14,
+      4.15 and 5.1, tiebroken by lowest item number. REPO HALF: branches.json
+      sha256 unchanged (5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e113
+      76b4c4c4045, today's standing anchor); full 36-checker non-network
+      suite run directly against the tracked repo, 36/36 exit 0, no new
+      warning. All seven generators (tools/build-*.js) re-run on a disposable
+      git-archive scratch copy (tracked repo never opened for writing):
+      `diff -rq` across the whole `modules/` tree and against
+      WEEBLY_FURNITURE_CHECKLIST.md found zero differences bar the one
+      pre-existing, unrelated `pharmacy-first-mccanns-sandringham.html.goldenbak`
+      debris file; all twelve of Smartts Bootle's own generated pages
+      (contraception, the seven Pharmacy First condition pages, travel
+      clinic, weight loss, the switch page and the branch landing page are
+      not separately generated for this branch) confirmed byte-identical.
+      No new checker file exists since the 2026-12-02 pass (same 36 names);
+      every checker and every one of this branch's twelve pages has already
+      been proven by direct injection or sampled live at least once across
+      this item's history, so no new "first-time" angle remained to claim.
+      LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked or
+      typed, closed after use): re-read switch-prescriptions-smartts-bootle.html
+      live. GENUINELY FRESH FINDING: the page now serves the hedged Q49 copy
+      verbatim - "We contact your GP where it is needed. We handle what we
+      can. We will tell you if anything else is needed." in the hero, "We
+      handle what we can of the switch for you" and "No interruption to your
+      medication wherever possible" in the bullet list - character-for-
+      character matching the tracked generated page. This is the second
+      branch this item's own history (and the fleet generally) has found
+      carrying the hedged copy live, after Hirshmans Ainsdale earlier today
+      (item 3.5's 16:42Z run) found it there for the first time; every
+      earlier pass on Smartts Bootle, including the 2026-12-01 safety-net
+      pass, had found or implied the old unqualified wording still pending
+      repaste. Confirmed for this branch only, not claimed for any other.
+      Not raised as a new question since Q49 already covers this exact
+      situation; recorded so Rishi can see the repaste programme reaching a
+      second branch the same day. STANDING, NOT NEW, both reconfirmed on the
+      same page: the live services grid still carries the Q16 efficacy claim
+      "Weight Loss Clinic - Support that delivers results" (the hardcoded
+      CONFIG-block tile this checker's own KNOWN_CLAIM list already excuses
+      against Q16); and the visible opening-hours block still shows one
+      continuous "9:00am - 6:00pm" Monday-to-Friday range, omitting the
+      branches.json lunch split (09:00-13:00, 14:00-18:00) - the same Q99
+      (answered) display gap this item has reconfirmed on every page sampled
+      since 2026-11-24. NO IN-REPO DEFECT FOUND, NO NEW LIVE DEFECT FOUND, NO
+      NEW QUESTION RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
+      Q151-Q158), none relating to this item; portal pickup unavailable
+      again this run (Cloudflare Access sign-in page, not retried, nothing
+      clicked or typed). Files changed: AGENT_WORKLIST.md (this paragraph),
+      AGENT_LOG.md (this run's entry). No generator, page, pack, checker or
+      branches.json content changed. Done 2026-12-03.
 - [x] 3.8 SK Chemists (Bootle): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
       Quality pass 2026-08-12 (hundred-and-eighth run, second machine-era
