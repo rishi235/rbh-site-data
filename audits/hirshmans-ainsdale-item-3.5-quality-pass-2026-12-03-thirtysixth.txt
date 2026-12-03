@@ -1,0 +1,95 @@
+Item 3.5 (Hirshmans Chemist, Ainsdale) - quality pass (thirty-sixth), scheduled
+run, audit-backlog-worker, 2026-12-03.
+
+SELECTION
+Item 3.5 was the stalest item in the rotation pool: its last "Item 3.5 quality
+pass" commit (the thirty-fifth, 2026-12-02 00:47:14Z) was ~16 hours older than
+the next stalest item (3.4, 2026-12-02 01:17:35Z), derived from `git log
+--format="%H|%ad|%s"` across the 40-item rotation pool (47 checked top-level
+items minus the 7 standing out-of-rotation items 1.1/1.4/2.2/5.6/5.7/6.7/6.8).
+
+REPO HALF
+- branches.json sha256: 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+  (unchanged from today's other passes, e.g. item 6.2's thirtieth pass).
+- Full non-network checker suite (`for f in tools/check-*.js`, excluding
+  check-cdn-pins.js and check-live-hours.js): 35/35 exit 0.
+- check-cdn-pins.js run separately: clean, standing baseline unchanged
+  (2 WARN - the service.js/site-data.js @main runtime fetch, Q45 - and 6 KNOWN
+  entries, same as every prior pass).
+- Byte-identical regeneration: `git archive HEAD` into a disposable scratch
+  directory outside the tracked repo, all six generators re-run there
+  (build-service-pages.js, build-switch-pages.js, build-weight-loss-pages.js,
+  build-travel-clinic-pages.js, build-contraception-pages.js,
+  build-branch-landing-pages.js), all exit 0. `diff -rq` of modules/ between
+  the scratch copy and the tracked repo found exactly one difference across
+  the whole tree, and it is unrelated to this item: a stray
+  pharmacy-first-mccanns-sandringham.html.goldenbak backup file present only
+  in the tracked repo (not touched, not this item's concern). All 13 Hirshmans
+  Ainsdale generated files (11 service pages, the switch page, and its switch
+  banner .txt) individually `cmp`-confirmed byte-identical between tracked and
+  freshly-regenerated-from-scratch. Tracked repo untouched throughout (no git
+  add, no edits to modules/ or branches.json).
+
+FRESH ANGLE FOR THIS PASS
+Every individual checker has now been injection-tested against this item at
+least once across the prior 35 passes (the thirty-fifth closed the loop with
+check-app-membership.js, "the one checker never previously named against
+this item"). Re-running the same injection tests again would add no new
+evidence about the repo, so this pass puts its effort into the LIVE half
+instead, which checker-only testing cannot cover: whether what is actually
+published for Hirshmans Ainsdale still matches what the repo generates and
+what branches.json records.
+
+LIVE HALF
+Claude in Chrome connected, read-only throughout, nothing clicked, typed or
+submitted beyond navigation and page reads.
+
+(1) https://www.hirshmanspharmacy.co.uk/contraception-hirshmans-ainsdale.html
+    read in full. Matches branches.json and the generated page: address
+    "56-62 Sherwood House, Station Road, Ainsdale, PR8 3HW", phone
+    "01704 577376", nhsEmail "pharmacy.FW378@nhs.net" (displayed verbatim in
+    the footer), hours "Mon-Fri 8:30am-1pm, 2pm-6pm, Sat 9am-1pm, 2pm-5:30pm,
+    Sun closed" (matches the two-session weekday/Saturday specification in
+    branches.json exactly). No medicine name, no efficacy claim, no results
+    heading - clean against check-contraception-copy.js's own rules.
+
+(2) https://www.hirshmanspharmacy.co.uk/switch-prescriptions-hirshmans-ainsdale.html
+    read in full. NOTEWORTHY, GENUINELY NEW THIS PASS: the live page now
+    carries the HEDGED Q49 copy - hero-proof reads "We contact your GP where
+    it is needed. We handle what we can. We will tell you if anything else is
+    needed." and the second hero bullet reads "No interruption to your
+    medication wherever possible" - both confirmed character-for-character
+    against modules/switch/pages/switch-prescriptions-hirshmans-ainsdale.html
+    (lines 21, 26-27) and the Weebly SEO description comment (line 5). Every
+    prior pass that checked this branch's switch page (this item's own
+    2026-09-15 entry among them) found the live page still serving the OLD
+    unqualified copy ("We contact your GP. We handle everything. You do
+    nothing." / "We handle the full switch for you"), on the basis that a
+    repo-only fix needs a manual Weebly repaste per branch (Q7, Q13, Q49).
+    That repaste has now reached Hirshmans Ainsdale - this is the first time
+    this item's live check has found the hedge live rather than still
+    pending. This does not confirm the other 14 branches have been repasted;
+    it is evidence for this one branch only. Not raised as a new question
+    (Q49 is already open and already describes this exact situation), but
+    worth Rishi knowing the repaste programme has reached at least this
+    branch. Address, phone, nhsEmail and hours on this page also matched
+    branches.json exactly, same as the contraception page above.
+
+ANSWER PICKUP (step 3)
+Claude in Chrome connected; navigated read-only to
+https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare Access
+sign-in page as every prior attempt without a signed-in session. Logged
+unavailable, not retried, nothing clicked or typed, tab closed afterwards.
+QUESTIONS.json unchanged: 158 total, 9 open (Q149, Q151-Q158), none of which
+concern item 3.5.
+
+AUTONOMOUS WINDOW (step 4)
+Checked the top of AGENT_LOG.md for a "Standing authorisation - autonomous
+window" heading: none present. Normal rules applied; no autonomous decisions
+taken.
+
+CONCLUSION
+NO IN-REPO DEFECT FOUND. NO LIVE DEFECT FOUND (the switch-page observation
+above is a positive finding - a pending repaste has landed - not a defect).
+NO NEW QUESTION RAISED. Item 3.5 stays `[x]` (quality pass, not a state
+change).

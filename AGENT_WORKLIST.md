@@ -11865,6 +11865,34 @@ questions. NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Item 3.5 stays
 audits/hirshmans-ainsdale-item-3.5-quality-pass-2026-12-02-thirtyfifth.txt.
 Done 2026-12-02.
 
+Quality pass 2026-12-03 (thirty-sixth, scheduled run, audit-backlog-worker):
+REPO HALF unchanged - branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045,
+35/35 non-network checkers clean, check-cdn-pins.js standing baseline
+unchanged (2 WARN/6 KNOWN), all 13 Hirshmans Ainsdale generated files
+byte-identical against a fresh disposable-scratch regeneration (one
+unrelated stray .goldenbak file elsewhere in modules/, not this item's
+concern, not touched). Every checker has now been individually
+injection-tested against this item at least once (closed on the thirty-fifth
+pass), so this pass put its effort into the LIVE half instead. LIVE HALF:
+Claude in Chrome connected, read-only. (1) The contraception page read live
+in full, matching branches.json and the generated page on address, phone,
+nhsEmail and hours exactly, no medicine name or efficacy claim. (2)
+GENUINELY NEW: the switch page now serves the HEDGED Q49 copy live
+("We contact your GP where it is needed..." / "No interruption to your
+medication wherever possible"), matching the generated page character for
+character - every prior pass on this item found the OLD unqualified copy
+still live, so the Weebly repaste has now reached this branch (confirmed for
+Hirshmans Ainsdale only, not the other 14 branches). Not a defect, not a new
+question (Q49 already covers this), but worth Rishi knowing the repaste has
+landed here. Answer pickup: Claude in Chrome redirected to the Cloudflare
+Access sign-in page as every prior unauthenticated attempt; logged
+unavailable, nothing clicked or typed. QUESTIONS.json unchanged: 158 total,
+9 open (Q149, Q151-Q158), none concerning this item. NO IN-REPO OR LIVE
+DEFECT FOUND. NO NEW QUESTION RAISED. Item 3.5 stays `[x]` (quality pass, not
+a state change). Full detail in
+audits/hirshmans-ainsdale-item-3.5-quality-pass-2026-12-03-thirtysixth.txt.
+Done 2026-12-03.
+
 
 - [x] 3.6 McCanns Chemist (Aigburth and Sandringham): same treatment. Done
       2026-08-04. 24 pages, 0 mismatches.
