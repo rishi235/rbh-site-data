@@ -174,8 +174,36 @@ var heroSub = collect(/<p class="hero-sub">([\s\S]*?)<\/p>/g);
 var formSub = collect(/<p class="form-sub">([\s\S]*?)<\/p>/g);
 var trustTeam = collect(/<strong>(Local[\s\S]*?team)<\/strong>/g);
 
+// Each trust-item div pairs a <strong> label with a <span> detail, and the
+// four collectors above (plus trustTeam just above, which only ever read the
+// <strong> half of the fourth item) never looked at any of the four <span>
+// halves. Found on the item 4.5 quality pass, 2026-12-03, by injection: on
+// contraception-scorah-hazel-grove.html, changing the first trust-item's span
+// from "No charge to be seen or supplied" to "Small dispensing charge
+// applies" passed all 35 non-network checkers, because RULE 5 below only
+// reads the FAQ's "no prescription charge" sentence and a short banned-phrase
+// list, neither of which that wording touches. Worse, changing the THIRD
+// trust-item's span from "Your GP is only told with your consent" to "Your
+// GP is always kept informed" - directly contradicting the FAQ consent
+// sentence on the same page - also passed all 35, because RULE 6 below reads
+// the FAQ sentence for presence and a short list of reversed phrasings for
+// absence, and this wording matches neither. Both are exactly the "plausible
+// edit breaks a clinical or confidentiality claim without anyone noticing"
+// shape this file's own header describes, sitting in the one block this
+// checker was not yet reading. Captured here and added to RULE 3's own
+// verbatim comparison, the same remedy the item 3.2 pass above used for the
+// other four lines this parser once missed, rather than opening a new rule.
+var trustDetail = collect(/<div class="trust-item"><strong>[\s\S]*?<\/strong><span>([\s\S]*?)<\/span><\/div>/g);
+
 // Rule 1: the parser found the copy it exists to guard. These counts are floors,
 // not fingerprints: adding copy is fine, losing the ability to see it is not.
+if (trustDetail.length < 4) {
+  failures.push("[source] " + rel(GENERATOR) + ": found only " + trustDetail.length +
+    " trust-item <span> detail(s), against the 4 the trust-bar always carries " +
+    "(free, no GP appointment, consent, local team). The free and consent " +
+    "claims both live in this block, so losing sight of it would silently " +
+    "disable the one verbatim check guarding their exact wording.");
+}
 if (bullets.length < 10) {
   failures.push("[source] " + rel(GENERATOR) + ": found only " + bullets.length +
     " <li> lines of service copy. The generator has been refactored past this " +
@@ -211,7 +239,7 @@ function resolveFor(s, branch) {
   });
 }
 
-var copyLines = bullets.concat(answers, stepText, heroPill, heroSub, formSub, trustTeam);
+var copyLines = bullets.concat(answers, stepText, heroPill, heroSub, formSub, trustTeam, trustDetail);
 
 // ---------------------------------------------------------------------------
 // Which branches the generator builds, read from its own BUILD list so this

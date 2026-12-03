@@ -31931,6 +31931,58 @@ Quality pass 2026-12-02 (thirty-fourth, unattended scheduled run): FRESH
       Q152, Q153, Q154, Q155, Q156, Q157), none concerning this item. Evidence:
       audits/scorah-hazel-grove-item-4.5-booking-routes-injection-2026-12-02.txt.
       Done 2026-12-02.
+Quality pass 2026-12-03 (thirty-fifth, unattended scheduled run): FRESH ANGLE,
+      tools/check-contraception-copy.js, confirmed never individually named
+      against item 4.5 across 34 prior passes by grepping the item's own
+      history for every tools/check-*.js filename, despite Hazel Grove running
+      the NHS Pharmacy Contraception Service (branches.json widgets.contraception
+      present) and the pack's own "Facts from branches.json" line naming
+      contraception explicitly. BASELINE: branches.json sha256
+      5fb451e8...c4045, contraception-scorah-hazel-grove.html sha256
+      031157b2...8d5c10, both unchanged; 35/35 non-network checkers clean;
+      6/6 generators byte-identical. METHOD: git-archive scratch copy in /tmp,
+      tracked repo never opened for writing during the proof phase, every
+      restore by byte copy with sha256 reconfirmed. FOUND AND FIXED A REAL
+      GUARD GAP, not a live defect: the checker's RULE 3 verbatim collectors
+      (bullets, answers, stepText, heroPill, heroSub, formSub, trustTeam) never
+      read the <span> half of any of the four trust-bar <div class="trust-item">
+      blocks the generator emits identically on all 14 pages. TEST 1 (free):
+      changing the first trust-item's span from "No charge to be seen or
+      supplied" to "Small dispensing charge applies" passed all 35 checkers -
+      RULE 5 only reads a separate FAQ sentence and a short banned-phrase/price
+      list, neither touched. TEST 2 (consent): changing the third trust-item's
+      span from "Your GP is only told with your consent" to "Your GP is always
+      kept informed" - directly contradicting the FAQ's consent sentence on the
+      same page - also passed all 35; RULE 6's reversed-phrase list does not
+      match that wording. Negative control (inert HTML comment, genuine hash
+      change) stayed clean, confirming both catches were genuine. FIX: added a
+      trustDetail collector pulling all four trust-item spans out of the
+      generator source (none splices a branch value) into RULE 3's existing
+      copyLines, plus a RULE 1 floor (<4 fails) alongside the existing
+      bullets/answers/summaries floors - extending the established rule rather
+      than opening a new one, the same remedy the item 3.2 pass used for the
+      sibling hero-pill/hero-sub/trustTeam gap. VERIFICATION: both tests re-run
+      against the fixed checker, both CAUGHT (exit 1, naming the exact file and
+      line); floor test (generator's "trust-item" string renamed in a scratch
+      copy only) caught, exit 1; full 35-checker suite clean on the tracked
+      repo with the fix in place and on the scratch copy after every restore;
+      TEST 2 re-run with the full suite live showed exactly 1 failure
+      (check-contraception-copy.js only) - independence confirmed, no cross-
+      fire. Tracked repo: git diff --stat shows exactly one file touched,
+      tools/check-contraception-copy.js (+29/-1); branches.json and the Hazel
+      Grove page sha256-unchanged throughout. LIVE HALF (Claude in Chrome,
+      read-only, single tab, nothing clicked/typed/submitted, closed after
+      use): read contraception-scorah-hazel-grove.html live for the first time
+      on this item - both trust-bar lines this pass is about read correctly
+      ("No charge to be seen or supplied", "Your GP is only told with your
+      consent"), matching branches.json and the generator. Re-confirms, not
+      newly, the 34th pass's Q43 correction (Bramhall footer now reads
+      "Greater Manchester SK7 3LQ" correctly) and that both branches' footer
+      opening-hours lines match their own closedDays. No live defect found. No
+      new question; QUESTIONS.json unchanged, 158 total, 9 open (Q149, Q151-
+      Q158), none concerning this item. Evidence:
+      audits/scorah-hazel-grove-item-4.5-contraception-copy-injection-2026-12-03.txt.
+      Done 2026-12-03.
 
 - [x] 4.6 McCanns Chemist Aigburth pack. Done 2026-08-04.
       Quality pass 2026-08-10: the pack verified fact by fact against

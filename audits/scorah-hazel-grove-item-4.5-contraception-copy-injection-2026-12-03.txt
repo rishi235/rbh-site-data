@@ -1,0 +1,190 @@
+Item 4.5 quality pass (Scorah Chemists Hazel Grove pack), thirty-fifth pass,
+unattended scheduled run (audit-backlog-worker), 2026-12-03.
+
+SELECTION
+---------
+QUESTIONS.json: 158 total, 9 open (Q149, Q151-Q158) at pickup, all pre-existing,
+none concerning this item. Answer pickup (Claude in Chrome, read-only): navigated
+to https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare Access
+sign-in page (Chrome not signed in to the portal this run) - logged unavailable,
+not retried, nothing clicked or typed, tab closed immediately.
+
+AGENT_LOG.md top checked for a "Standing authorisation - autonomous window"
+heading: none present, normal rules applied (no autonomous decisions taken).
+
+AGENT_WORKLIST.md: 3 unchecked lines, all [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60),
+confirmed by direct grep - no pickable item, quality-pass fallback applies.
+A Python scan of every checked item's own dated block (max valid calendar date
+per block, excluding 5.5 which stays excluded per standing practice - CDN-pin/
+service-module-phase1, supervised session only) found 26 items still dated
+2026-12-02 (not yet touched today). Within that pool, counting "quality pass"
+mentions per item's own block gave a two-way tie at 34 between 4.5 and 4.10
+(4.2, last run's item, had already moved to 2026-12-03 and dropped out of the
+pool). 4.5 wins the tie as the lower-numbered item.
+
+BASELINE
+--------
+branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045,
+unchanged throughout this pass.
+modules/service/pages/contraception-scorah-hazel-grove.html sha256
+031157b2e46d9d99d1695411499e9127ef132ca13333fa1708a187fe2f8d5c10, unchanged
+throughout this pass (every injection below restored by byte copy and
+sha256-reconfirmed to this value before moving on).
+35/35 non-network checkers clean on the tracked repo before starting (the two
+network-dependent checkers, check-cdn-pins.js and check-live-hours.js, excluded
+from this count as in all recent passes). All 6 generators rebuilt and found
+byte-identical to the tracked output; git status clean bar the long-standing,
+unrelated debris already named in prior passes (.goldenbak file, assorted
+audits/*.json/.txt from earlier runs, scratch.tar, two .tmp restore files).
+
+FRESH ANGLE
+-----------
+Grepped item 4.5's own history in AGENT_WORKLIST.md (lines 30782-31934, all 34
+prior passes) for every tools/check-*.js filename. Thirteen checkers had never
+been named against this item at all, including the full SEO family
+(check-seo-pattern/-lengths/-sheets/-keywords, proven instead under item 3.2,
+the generated-page item for the same branch pair) and check-contraception-copy.js
+- despite Hazel Grove running the NHS Pharmacy Contraception Service
+(branches.json: scorah_hazel.widgets.contraception present) and the pack's own
+"Facts from branches.json" line naming contraception explicitly as one of its
+five services. Chosen as the fresh angle for being both untested and clinically
+the most sensitive copy this branch carries under this item.
+
+METHOD
+------
+Scratch copy via `git archive HEAD | tar -x` into /tmp (outside the Cowork
+sandbox mount, per the method several recent passes record to avoid the
+sandbox's own disk-space limits). Tracked repo opened for writing only once,
+at the very end, for the deliberate fix described below - never during the
+injection/proof phase. Every restore used a byte copy from a saved pre-edit
+snapshot, sha256-reconfirmed identical, never `git checkout`.
+
+TEST 1 (RULE 5/free, trust-item span) - BASELINE CHECKER
+----------------------------------------------------------
+On the ORIGINAL (pre-fix) check-contraception-copy.js: changed
+contraception-scorah-hazel-grove.html's trust-bar span "No charge to be seen or
+supplied" to "Small dispensing charge applies" - the free-service claim in the
+one trust-item block the checker's four RULE 3 collectors (bullets, answers,
+stepText, heroPill, heroSub, formSub, trustTeam) never read, because none of
+them matches a `<div class="trust-item"><strong>...</strong><span>...</span></div>`
+line. NOT CAUGHT: node tools/check-contraception-copy.js exited 0, "OK - no
+failures". RULE 5's presence check only looks for the separate FAQ sentence
+"no prescription charge", which this page still carries unchanged; RULE 5's
+price regex (currency symbol, "N pounds", "from N") and banned-phrase list
+("there is a charge", "a small fee", "consultation fee", "payable") do not match
+"Small dispensing charge applies" either. Full 35-checker suite also run with
+this injection live: 35/35 clean, confirming no other checker in the estate
+reads this line. Restored by byte copy; sha256-reconfirmed identical.
+
+TEST 2 (RULE 6/consent, trust-item span) - BASELINE CHECKER
+---------------------------------------------------------------
+Same original checker, same page: changed the trust-bar span "Your GP is only
+told with your consent" to "Your GP is always kept informed" - directly
+contradicting the FAQ's "We will only tell your GP that you have used the
+service if you give your consent" on the same page. NOT CAUGHT: exited 0.
+RULE 6's presence regex matches the FAQ sentence, which is untouched; its
+reversed-phrase absence list ("we will always tell your gp", "your gp will be
+told", "we never tell your gp", "we will not tell your gp", "your gp is always
+informed") does not match "Your GP is always kept informed" - different
+wording, same meaning, evades the list. Full 35-checker suite run with this
+injection live: 34/35 clean, check-contraception-copy.js itself the only
+non-failure difference from baseline (i.e. still 0 failures from every OTHER
+checker) - confirmed no cross-fire anywhere in the estate. Restored by byte
+copy; sha256-reconfirmed identical.
+
+NEGATIVE CONTROL
+-----------------
+An inert HTML comment appended after the page's closing </script> (file hash
+genuinely changed, confirmed by diff, no copy line touched) stayed clean on the
+original checker - confirms the two catches above are genuine content findings,
+not an artefact of the restore process. Restored by byte copy; sha256-
+reconfirmed identical.
+
+WHY THIS HAPPENED
+------------------
+trustBar(store) in tools/build-contraception-pages.js (called identically for
+all 14 branches) emits four `<div class="trust-item">` blocks, each pairing a
+<strong> label with a <span> detail. The existing trustTeam collector
+(`<strong>(Local[\s\S]*?team)<\/strong>`) was added on the item 3.2 pass to
+catch a town swapped into the FOURTH item's <strong> half only; no collector
+ever read any of the four <span> halves, including the first item's free claim
+and the third item's consent claim - the two clinically load-bearing statements
+this checker's own file header names as "the kind a plausible-looking copy edit
+breaks without anyone noticing".
+
+FIX APPLIED (tools/check-contraception-copy.js)
+------------------------------------------------
+Added a `trustDetail` collector:
+  /<div class="trust-item"><strong>[\s\S]*?<\/strong><span>([\s\S]*?)<\/span><\/div>/g
+pulling all four trust-item spans (free, no-GP-appointment, consent, local
+team) out of the generator source, none of which splices a branch value (only
+the paired <strong> on the fourth item does, already handled by trustTeam).
+Added to `copyLines` so RULE 3's existing verbatim-with-branch-resolution logic
+covers them on every one of the 14 pages, the same remedy the item 3.2 pass
+used for the hero pill/hero-sub/form-sub/trustTeam gap it found - extending the
+existing rule rather than opening a new one. Added a RULE 1 floor
+(`trustDetail.length < 4`) alongside the existing bullets/answers/summaries
+floors, so a future refactor that moves this markup fails loudly instead of
+silently checking nothing.
+
+VERIFICATION OF THE FIX
+-------------------------
+- node -c tools/check-contraception-copy.js: syntax OK.
+- Tracked repo, fixed checker: clean, now reporting 30 lines of service copy
+  pinned (up from 26 - the +4 trust-item details), 0 failures.
+- Full 35-checker suite on the tracked repo with the fix in place: 35/35 clean.
+- Fresh scratch copy (git archive HEAD + the one uncommitted file copied over,
+  diff-confirmed identical to the working tree): baseline clean, 30 lines
+  pinned.
+- TEST 1 re-run against the fixed checker: CAUGHT, exit 1, naming the exact
+  file and the exact missing line ("No charge to be seen or supplied").
+  Restored by byte copy; sha256-reconfirmed identical to
+  031157b2e46d9d99d1695411499e9127ef132ca13333fa1708a187fe2f8d5c10.
+- TEST 2 re-run against the fixed checker: CAUGHT, exit 1, naming the exact
+  file and the exact missing line ("Your GP is only told with your consent").
+  Full 35-checker suite run with this injection live: 34/35 clean,
+  check-contraception-copy.js the only failure - independence confirmed, no
+  change in any other checker's verdict versus the pre-fix run. Restored by
+  byte copy; sha256-reconfirmed identical.
+- Floor test: renamed "trust-item" to "TRUST-ITEM-RENAMED" in a scratch copy of
+  the generator only (never the tracked file) - caught, exit 1, "[source] ...
+  found only 0 trust-item <span> detail(s)". Restored by byte copy.
+- Final full 35-checker suite on the scratch copy after every restore: 35/35
+  clean.
+- Tracked repo re-confirmed throughout: git status --porcelain clean bar the
+  pre-existing debris named above; branches.json and the Hazel Grove page
+  sha256-unchanged; `git diff --stat` shows exactly one file touched,
+  tools/check-contraception-copy.js, +29/-1.
+
+LIVE HALF
+---------
+Claude in Chrome, read-only, single tab, nothing clicked, typed or submitted,
+closed immediately after reading. Read
+https://www.scorah-chemists.co.uk/contraception-scorah-hazel-grove.html (first
+live read of this specific page on this item). Both trust-bar lines this pass
+is about read correctly live: "No charge to be seen or supplied" and "Your GP
+is only told with your consent", matching branches.json and the generator's
+static copy exactly. The rest of the page (hero, FAQ, callback form, contact
+card, both branches' footer blocks) also matches. Re-confirms, not newly, the
+34th pass's correction: the Bramhall footer block on this domain now reads
+"Greater Manchester SK7 3LQ" correctly (not the earlier-observed "Cheshire"
+mismatch under Q43). Hazel Grove and Bramhall opening-hours lines in the shared
+site footer ("Hazel Grove: ... Sat & Sun closed", "Bramhall: ... Sat
+9am-1pm, Sun closed") both match branches.json's specification and closedDays
+for their respective branches. No live defect found.
+
+RESULT
+------
+NO LIVE DEFECT FOUND. ONE IN-REPO GUARD-COVERAGE DEFECT FOUND AND FIXED:
+tools/check-contraception-copy.js could not see either the free-service claim
+or the GP-consent claim in the trust-bar block on any of its 14 pages, so a
+wording change to either - including one that directly contradicts the FAQ's
+own consent sentence on the same page - would have shipped undetected. Fixed
+by extending RULE 3's existing collector set and RULE 1's existing floor
+checks, not by adding a new rule. Guard coverage for item 4.5 now extends to
+check-contraception-copy.js by direct injection, proven against both of its
+two most sensitive claims on this specific pack's own page. No generator
+output, page content or branches.json content changed - only the checker.
+QUESTIONS.json unchanged, 158 total, 9 open, none concerning this item. No new
+question raised: this was a checker fix within the scope of "fix in-repo
+defects found", not a decision needing Rishi.
