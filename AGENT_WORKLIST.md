@@ -10628,6 +10628,43 @@ Q157), none touched by this pass. NO NEW QUESTION RAISED. Item 3.4 stays
 [x] (quality pass, not a state change). Evidence:
 audits/cherry-lane-walton-item-3.4-url-scheme-quality-pass-2026-12-02-
 thirtyfourth.txt.
+Quality pass 2026-12-03 (35th, Cowork scheduled run): SELECTION rebuilt the
+rotation-staleness table from git log directly (per-commit "item \d.\d"
+scan), excluding the 7 standing out-of-rotation items and the 3 permanently
+[BLOCKED] items - item 3.4 genuinely stalest, last touched
+2026-12-02T01:17:35Z (34th pass), ahead of item 5.5 (03:52:15Z). BASELINE:
+branches.json sha256 5fb451e8...4c045 (today's standing anchor), full
+37-checker suite against the tracked repo, 37/37 exit 0. FRESH ANGLE:
+tools/check-gbp-pharmacy-first.js, one of five checkers the 34th pass
+named as never injection-tested against this item's own files. Disposable
+scratch copy via `git archive HEAD | tar -x`, tracked repo never opened for
+writing, gbp-packs/cherry-lane-walton.md sha256-confirmed identical before
+editing (9471250a...270fa83). INJECTION: UTI cohort "women aged 16 to 64"
+changed to "women aged 18 to 65" - CAUGHT first attempt, exit 1, naming the
+file, the stated age and the canon's correct wording. Restored, sha256
+reconfirmed. NEGATIVE CONTROL: Pharmacy First condition list reordered
+(sinusitis/sore throat/earache/impetigo swapped pairwise), no condition
+added or dropped - ran clean, exit 0, confirming set-membership matching.
+Restored, sha256 reconfirmed. Full 37-checker suite re-run on the restored
+scratch copy: 36/37 clean, the one failure (check-cdn-pins.js) the
+documented plain-`git archive`-has-no-.git limitation, not a regression.
+Scratch directory deleted after use; tracked repo confirmed untouched
+throughout (git status --porcelain showed only the standing 58 pre-existing
+untracked debris files; branches.json and the pack file's sha256 both
+unchanged). Guard coverage for item 3.4: check-gbp-pharmacy-first.js now
+proven by direct injection. LIVE HALF (Claude in Chrome, read-only, one
+tab, nothing clicked/typed/submitted, closed after use): read
+pharmacy-first-cherry-lane-walton.html live - all seven conditions and age
+ranges match the canon and the gbp-pack exactly, UTI cohort included.
+Footer NHS mailbox still reads correctly as pharmacy.FA226@nhs.net, three
+days after the 34th pass first observed the Q36 mhs.net typo fixed -
+reconfirmed, still logged as an observation only given this item's history
+of the typo toggling, not a permanent-fix claim. QUESTIONS.json unchanged:
+158 total, 9 open (Q149, Q151-Q158), none touched by this pass. NO IN-REPO
+DEFECT FOUND, NO NEW QUESTION RAISED. Item 3.4 stays [x] (quality pass, not
+a state change). Evidence:
+audits/cherry-lane-walton-item-3.4-gbp-pharmacy-first-quality-pass-2026-12-03-
+thirtyfifth.txt.
 - [x] 3.5 Hirshmans Chemist (Ainsdale): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches. Quality pass 2026-08-14 (fifth), Done 2026-08-14.
 Quality pass 2026-08-11: all 12 Hirshmans pages re-read from source and clean.

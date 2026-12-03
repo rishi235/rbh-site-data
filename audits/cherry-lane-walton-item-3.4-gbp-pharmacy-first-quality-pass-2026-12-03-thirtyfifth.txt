@@ -1,0 +1,82 @@
+Item 3.4 quality pass (35th) - Cherry Lane Pharmacy (Liverpool/Walton)
+Run: Cowork scheduled run, audit-backlog-worker, 2026-12-03
+
+SELECTION
+Rebuilt the rotation-staleness table directly from git log (per-commit scan
+for "item \d.\d" tokens in commit subjects), excluding the 7 standing
+out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the 3
+permanently [BLOCKED] items (5.8, 6.4, 6.5). Item 3.4 came out stalest,
+last touched 2026-12-02T01:17:35Z (34th pass), ahead of item 5.5
+(2026-12-02T03:52:15Z) and item 4.13 (2026-12-02T08:50:01Z).
+
+BASELINE
+branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+(today's standing anchor, matches earlier passes today). Full 37-checker
+suite run directly against the tracked repo: 37/37 exit 0.
+
+FRESH ANGLE
+tools/check-gbp-pharmacy-first.js, named by the 34th pass's own log entry as
+one of five checkers never injection-tested against this item's own files
+(gbp-packs/cherry-lane-walton.md).
+
+Disposable scratch copy via `git archive HEAD | tar -x`, tracked repo never
+opened for writing. gbp-packs/cherry-lane-walton.md sha256 confirmed
+identical before editing:
+  9471250af5e6608b56d0570ea9b77dc3aac0f5f27b2fae649827bf52c270fa83
+
+BASELINE ON SCRATCH: check-gbp-pharmacy-first.js clean (exit 0) - "7
+pathways read from the generator, 28 Pharmacy First blocks across 14 packs,
+all clean."
+
+INJECTION (rule on UTI age cohort): cherry-lane-walton.md line 106, "women
+aged 16 to 64" changed to "women aged 18 to 65" - CAUGHT first attempt,
+exit 1:
+  "gbp-packs/cherry-lane-walton.md: Post A publishes the urinary tract
+  infection service for 'women aged 18 to 65', but the canon holds 'Women
+  aged 16 to 64' (tools/build-service-pages.js). The profile and the
+  branch's own condition page would state different NHS eligibility"
+
+Restored by direct string replacement, sha256 reconfirmed identical.
+
+NEGATIVE CONTROL: cherry-lane-walton.md Pharmacy First condition list
+reordered ("sinusitis, sore throat, earache, impetigo, shingles, infected
+insect bites" -> "sore throat, sinusitis, impetigo, earache, shingles,
+infected insect bites"), no condition added or dropped - ran clean, exit 0,
+confirming set-membership matching rather than order- or string-sensitive
+matching. Restored, sha256 reconfirmed identical.
+
+Full 37-checker suite re-run on the restored scratch copy: 36/37 clean. The
+one failure (check-cdn-pins.js, "fetches branches.json from ref 'main' at
+run time, and that ref does not resolve in git") is the documented
+plain-`git archive`-has-no-.git limitation this item's prior passes have
+already recorded, not a regression - the same checker is clean against the
+tracked repo's real .git (see BASELINE above).
+
+Scratch directory deleted after use. Tracked repo confirmed untouched
+throughout: git status --porcelain showed only the standing pre-existing
+untracked debris (58 files, unchanged count); branches.json and
+gbp-packs/cherry-lane-walton.md sha256 both unchanged.
+
+Guard coverage for item 3.4: check-gbp-pharmacy-first.js now proven by
+direct injection against this item's own pack file. Checkers still
+genuinely untried for this item per the 34th pass's list: check-editor-
+snapshot.js, check-fragment-targets.js, check-page-coverage.js, check-
+weebly-furniture-freshness.js (network-dependent).
+
+LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked, typed or
+submitted, closed after use)
+Read https://www.cherrylanepharmacy.co.uk/pharmacy-first-cherry-lane-walton.html
+live. All seven Pharmacy First conditions and age ranges match the canon
+and the gbp-pack exactly: UTI (women aged 16 to 64), sore throat (age 5+),
+sinusitis (age 12+), earache (age 1-17), impetigo (age 1+), shingles (age
+18+), infected insect bite (age 1+). Footer NHS mailbox reads correctly as
+pharmacy.FA226@nhs.net, matching branches.json's nhsEmail - the Q36
+mhs.net typo the 34th pass first observed as fixed on 2026-12-02 remains
+fixed today, three days on. Still logged as an observation rather than a
+confirmed permanent fix, per this item's own history of the typo toggling.
+
+QUESTIONS.json: 158 total, 9 open (Q149, Q151-Q158), none touched by this
+pass.
+
+NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Item 3.4 stays [x]
+(quality pass, not a state change).
