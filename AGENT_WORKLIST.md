@@ -13484,6 +13484,18 @@ entry still AUDIT ANSWER Q52 (2026-09-01), none answer the 8 open
 questions. No "Standing authorisation - autonomous window" section present
 at the top of AGENT_LOG.md, normal rules applied. Full detail in
 audits/mccanns-item-3.6-sandringham-retitle-recheck-2026-12-02.txt.
+Quality pass 2026-12-03 (scheduled run): all 37 non-network checkers and all 6
+generators re-run clean (0 failures, no drift). Live re-read of the McCanns
+Aigburth switch page confirms phone/address/email/hours for both Aigburth and
+Sandringham against branches.json. NOTE: the live page's own title tag and
+contact-card sub-headers still say "McCann's Pharmacy", the same naming
+divergence already open as Q153 (found there on the GBP listing) - a second
+consistent sighting, not a new question. Item-selection correction: a prose
+scan of AGENT_LOG.md wrongly read 3.6 as stalest (last seen 2026-11-28); the
+worklist's own per-item dates show 3.6 was last touched 2026-12-02 and that
+2.3 is the correct lowest-numbered stalest pick for the next run. NO IN-REPO
+DEFECT FOUND, NO NEW QUESTION RAISED. Full detail in
+audits/mccanns-item-3.6-quality-pass-2026-12-03.txt.
 - [x] 3.7 Smartts Chemist (Bootle): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches. Quality pass 2026-08-13. Done 2026-08-14.
 Quality pass 2026-08-11: all 12 Smartts pages re-read from source and clean.

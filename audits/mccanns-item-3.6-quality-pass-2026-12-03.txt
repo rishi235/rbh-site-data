@@ -1,0 +1,70 @@
+Item 3.6 quality pass - McCanns Chemist (Aigburth and Sandringham) - 2026-12-03
+Scheduled Cowork run, audit-backlog-worker.
+
+SELECTION NOTE: initial item-selection scan (regex over AGENT_LOG.md "Item X.Y ... quality
+pass" phrasing) wrongly showed 3.6's last touch as 2026-11-28 and picked it as stalest. A
+second, more reliable scan - last date mentioned inside each item's own block in
+AGENT_WORKLIST.md - showed 3.6 was actually last touched 2026-12-02 (a live-only recheck of
+the Sandringham retitle, audits/mccanns-item-3.6-sandringham-retitle-recheck-2026-12-02.txt),
+and that the correct lowest-numbered item tied for stalest (last mentioned 2026-12-02, nothing
+from today) is 2.3 (Cherry Lane). By the time this was found, the 3.6 pass below was already
+complete and clean, so it is kept and logged as this run's item; 2.3 should be the explicit
+pick next run. Noted here so the pattern doesn't repeat: a prose log is not a reliable index -
+the worklist's own per-item blocks are.
+
+REPO HALF
+- All 37 non-network checkers run individually: check-address-region, check-app-membership,
+  check-booking-routes, check-branch-identity, check-branch-links, check-brand-spelling,
+  check-cdn-pins, check-contraception-copy, check-editor-snapshot, check-em-dashes,
+  check-fragment-targets, check-gbp-packs, check-gbp-pharmacy-first, check-jsonld,
+  check-live-hours, check-map-embeds, check-nap, check-opening-hours, check-page-coverage,
+  check-pharmacy-first-cost, check-pharmacy-first-eligibility, check-pharmacy-first-safety-net,
+  check-pharmacy-first-symptoms, check-postcodes, check-seo-keywords, check-seo-lengths,
+  check-seo-pattern, check-seo-sheets, check-service-links, check-switch-copy,
+  check-travel-clinic-copy, check-uk-spelling, check-url-scheme, check-weebly-furniture-freshness,
+  check-weight-loss-copy, check-whatsapp-route, check-widget-diaries.
+  Result: 0 failures across all 37. Only standing KNOWN/pinned warnings tied to already-open
+  questions (Q15, Q16, Q19, Q20, Q45, Q61, Q64, Q111, plus the clearchemist_aintree
+  no-review-link warning) - none new, none touching McCanns.
+- check-nap: 177 pages + 4 paste blocks against 16 branches, 0 mismatches.
+- check-seo-pattern: McCanns Chemist - 26 pages OK (Aigburth + Sandringham/St Michael's family).
+- check-jsonld / check-map-embeds / check-booking-routes / check-branch-identity: all clean,
+  McCanns included in every count, no branch-specific exception raised against McCanns.
+- All 6 generators re-run (build-branch-landing-pages, build-contraception-pages,
+  build-service-pages, build-switch-pages, build-travel-clinic-pages, build-weight-loss-pages):
+  `git status --porcelain` / `git diff --stat` against tracked files empty afterwards - byte-
+  identical output, no drift.
+
+LIVE HALF
+- audits/live-hours-check-2026-12-03.json (already produced earlier today by a prior run)
+  carries both McCanns branches: Aigburth Mon-Fri 9am-1pm/2pm-6pm, Sat 9am-1pm/2pm-5pm, Sun
+  closed; Sandringham Mon-Fri 9am-1pm/2pm-6pm, Sat/Sun closed. Both match branches.json
+  exactly - no live hours defect.
+- Direct read (Claude in Chrome, read-only) of the live switch page
+  https://www.mccannspharmacy.co.uk/switch-prescriptions-mccanns-aigburth.html: phone
+  0151 727 3185, address 112 Aigburth Road, Liverpool, L17 7BP, email aigburth@rbhealth.co.uk,
+  hours as above - all match the generated page and branches.json. Sister Sandringham contact
+  card on the same page (0151 727 3076, 1B Aigburth Road, L17 4JP, sandringham@rbhealth.co.uk,
+  hours as above) also matches.
+- NOTE (not a new defect, not a new question): the live page's own title tag ("... -
+  MCCANNS PHARMACY") and the two contact-card sub-headers ("McCann's Pharmacy - Aigburth",
+  "McCann's Pharmacy - Sandringham Medical Centre") carry the site's own historic brand name
+  rather than the canonical "McCanns Chemist" branches.json/check-brand-spelling.js form. This
+  is standing Weebly-site furniture, not generator output (data-branch and the JSON-LD name on
+  the generated page itself are correctly "McCanns Chemist" per check-branch-identity.js), and
+  it is the same underlying McCanns naming divergence already open as Q153 (there found on the
+  Google Business Profile listing). Recorded here only as a second, consistent sighting of the
+  same already-open question, cross-referenced, not a fresh issue.
+
+ANSWER PICKUP: Claude in Chrome navigated read-only to https://data.rbhealth.co.uk/api/feedback,
+redirected to the Cloudflare Access sign-in page as on every recent run - logged unavailable,
+not retried, nothing clicked or typed.
+
+AUTONOMOUS WINDOW: no "Standing authorisation - autonomous window" heading at the top of
+AGENT_LOG.md - normal rules applied, no autonomous decisions taken.
+
+QUESTIONS.json: 158 total, 9 open (Q149, Q151, Q152, Q153, Q154, Q155, Q156, Q157, Q158), all
+unchanged by this run.
+
+RESULT: NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. Item 3.6 stays [x] (quality pass, not
+a state change).
