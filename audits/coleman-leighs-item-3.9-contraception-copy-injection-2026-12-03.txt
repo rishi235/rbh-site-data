@@ -1,0 +1,144 @@
+Item 3.9 (Coleman and Leighs Pharmacy, Walton) - thirty-fifth quality pass
+Scheduled Cowork run, 2026-12-03
+
+SELECTION
+Worklist's 3 remaining unchecked lines (5.8/Q16, 6.4/Q60, 6.5/Q60) confirmed still
+[BLOCKED] by direct grep. Among the 47 unblocked items, 27 had already been picked
+up by earlier runs today (1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3, 3.1, 3.6, 3.8, 3.12,
+4.2, 4.4, 4.5, 4.7, 4.10, 4.11, 4.12, 5.3, 5.4, 5.6, 5.7, 6.1, 6.3, 6.6, 6.7, 6.8).
+5.5 excluded per standing practice (CDN-pin/service-module-phase1, supervised
+session only). Of the remaining 19-item pool (3.2, 3.4, 3.5, 3.7, 3.9, 3.10, 3.11,
+3.13, 4.1, 4.3, 4.6, 4.8, 4.9, 4.13, 4.14, 4.15, 5.1, 5.2, 6.2), a Python scan of
+each item's own AGENT_WORKLIST.md block counted "quality pass" (case-insensitive)
+mentions per block:
+  3.9=36, 4.6=36 (tie), 4.3=37, 4.9=37, 4.13=37, 5.2=37, 4.14=39, 5.1=39, 6.2=39,
+  3.7=40, 4.15=40, 3.11=41, 3.10=43, 4.1=44, 3.13=46, 4.8=47, 3.5=48, 3.4=50,
+  3.2=80.
+Lowest count tied at 36 between 3.9 and 4.6; lowest item number wins per the
+established convention (3.9 < 4.6). Item 3.9 picked.
+
+BASELINE
+branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+matches the standing anchor. Full 36-checker non-network suite (all tools/check-*.js
+except check-live-hours.js) run individually, directly against the tracked repo:
+36/36 exit 0. All 8 build-*.js generators re-run directly (build-audit-status.js
+included only incidentally via the tools/build-*.js glob; it correctly reported
+"Publish skipped: no credential found in the origin remote URL" rather than
+publishing anything from this sandbox - noted, not treated as a defect, matches
+the documented Q155 credential-gap pattern for this checkout). git status
+--porcelain -- modules core branches.json gbp-packs tools compliance showed only
+the standing untracked pharmacy-first-mccanns-sandringham.html.goldenbak debris
+file both before and after regeneration - byte-identical, no drift.
+
+FRESH ANGLE
+A grep of this item's own ~2,045-line history block for every tools/check-*.js
+filename found check-contraception-copy.js mentioned only once (in passing, not as
+a named injection target) across 34 prior passes, despite Coleman and Leighs
+Walton carrying a live contraception widget (branches.json widgets.contraception
+= 6a478893da29d60a80c8131c) and a generated contraception-coleman-leigh-walton.html
+page. Chosen as the fresh angle for this pass. Timely choice: this exact checker's
+RULE 3 verbatim collectors were extended earlier today (item 4.5 pass, Scorah
+Chemists Hazel Grove) to also read the four trust-bar <span> elements, after that
+pass found they were previously unchecked estate-wide. This pass verifies the fix
+protects a second, unrelated branch, not just the one it was found on.
+
+METHOD
+Scratch copy via `git archive HEAD | tar -x` into
+/tmp/item3.9-contraception-2026-12-03 (outside the Cowork sandbox mount, a
+different filesystem from the tracked working tree, which was never opened for
+writing during the test phase). branches.json and the target page both
+sha256-confirmed identical to the tracked repo before testing:
+  branches.json: 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+  contraception-coleman-leigh-walton.html:
+    d167fefd5efab09b447179de28c8067233ba2420a0dd5e915014346feeb5d1f7
+Baseline run of check-contraception-copy.js against the untouched scratch copy:
+OK, no failures (1 accepted breach in KNOWN: safeguarding::no under-16 step on
+any page, the standing estate-wide exception).
+
+TEST 1 (RULE 3 verbatim / RULE 5 free claim)
+Trust-bar span "No charge to be seen or supplied" changed to "Small dispensing
+charge applies". CAUGHT, first attempt, exit 1, RULE 3 (verbatim) naming the
+exact file and the missing line. Confirms the item 4.5 fix (trustDetail collector
+added to RULE 3's copyLines) generalises correctly to this branch, not just the
+one it was written against. Restored by byte copy; sha256-reconfirmed identical
+to the original; checker re-run clean (OK, no failures).
+
+TEST 2 (RULE 3 verbatim / RULE 7 long-acting)
+"For a coil or implant (long-acting contraception), we will advise where to get
+this locally" changed to "For a coil or implant, we can fit this for you today".
+CAUGHT, first attempt, exit 1, 2 failures: RULE 3 (verbatim, missing the generator
+line) and RULE 7 (larc, "says 'we can fit'. This service supplies oral
+contraception; a coil, implant or injection must be signposted elsewhere, not
+offered here."). This is a clinically meaningful catch: the injected wording
+would have offered a long-acting method this service does not provide, a scope
+and safety issue if it ever reached a live page. Restored by byte copy;
+sha256-reconfirmed identical.
+
+NEGATIVE CONTROL
+An inert HTML comment ("<!-- qa-probe-3.9-2026-12-03 -->") appended before
+</body> left check-contraception-copy.js clean (OK, no failures), confirming
+both catches above were genuine reactions to the injected content rather than
+incidental triggers. Restored; sha256-reconfirmed identical.
+
+INDEPENDENCE
+Full 36-checker non-network suite re-run against the scratch copy with TEST 2's
+injection still applied: 34/36 clean. The 2 failures were check-contraception-copy.js
+(expected) and check-cdn-pins.js, which failed only on the standing, already-
+documented git-archive-scratch-copy artefact (no .git directory in the scratch
+copy for its ref-resolve checks to resolve against - every prior pass on this
+item that used the same scratch method has recorded the identical 6 FAIL / 6
+KNOWN output). Not a regression, not related to the injection. No other checker
+reacted - confirms independence.
+
+FINAL RESTORE AND RE-VERIFICATION
+Scratch copy's contraception-coleman-leigh-walton.html restored by byte copy from
+the pre-test backup; sha256-reconfirmed identical
+(d167fefd5efab09b447179de28c8067233ba2420a0dd5e915014346feeb5d1f7). Full
+36-checker suite re-run on the restored scratch copy: 35/36 clean (same standing
+check-cdn-pins.js artefact, not a regression).
+
+TRACKED REPO
+Confirmed untouched throughout. branches.json sha256 unchanged
+(5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045);
+contraception-coleman-leigh-walton.html sha256 unchanged
+(d167fefd5efab09b447179de28c8067233ba2420a0dd5e915014346feeb5d1f7); git status
+--porcelain -- modules core branches.json gbp-packs tools compliance showed only
+the same standing untracked .goldenbak debris file before and after. Full
+36-checker suite re-run directly against the tracked repo as a final check:
+36/36 exit 0, no regression.
+
+NO IN-REPO DEFECT FOUND. check-contraception-copy.js already protects Coleman and
+Leighs Pharmacy's contraception page correctly on RULE 3, RULE 5 and RULE 7, now
+proven by direct injection with a negative control for the first time against
+this specific branch. No generator, page, pack, checker logic or branches.json
+content changed this pass.
+
+ANSWER PICKUP (step 3)
+Claude in Chrome connected this run (list_connected_browsers returned one
+device). Navigated read-only to https://data.rbhealth.co.uk/api/feedback;
+redirected to the Cloudflare Access sign-in page, the same outcome as every
+recent run. Logged unavailable, not retried, nothing clicked or typed, tab
+closed. QUESTIONS.json: 158 total, 9 open (Q149, Q151-Q158), all unchanged.
+
+LIVE RE-CHECK (Claude in Chrome, read-only, single tab, nothing clicked, typed or
+submitted beyond navigation and text extraction, closed after use)
+contraception-coleman-leigh-walton.html live on colemanandleighspharmacy.co.uk:
+both trust-bar lines this pass tested ("No charge to be seen or supplied", "Your
+GP is only told with your consent") read correctly, matching branches.json and
+the generator. The long-acting signpost line also reads correctly live ("For a
+coil or implant (long-acting contraception), we will advise where to get this
+locally") - no offer to fit or supply one. Address (241 Walton Village,
+Liverpool, L4 6TH), phone (0151 525 3522) and opening hours (Mon-Fri 9-6 with the
+1-2pm lunch closure shown on its own line, Sat/Sun closed) all match
+branches.json. STANDING FINDING, RECONFIRMED NOT NEW: "Coleman & Leigh Pharmacy"
+ampersand spelling in the page title, top banner and footer (Q1 repaste queue,
+most recently reconfirmed under item 4.12 earlier today). NO NEW LIVE DEFECT
+FOUND. NO NEW QUESTION RAISED.
+
+QUESTIONS.json unchanged: 158 total, 9 open (Q149, Q151-Q158), none specific to
+this item. Item 3.9 stays [x] (quality pass, not a state change).
+
+Files changed: AGENT_WORKLIST.md (item 3.9 new paragraph), AGENT_LOG.md (this
+run's entry), audits/coleman-leighs-item-3.9-contraception-copy-injection-2026-12-03.txt
+(this file, new). No generator, page, pack, checker or branches.json content
+changed.

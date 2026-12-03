@@ -18853,6 +18853,59 @@ Quality pass (thirty-first), 2026-11-22 (Cowork scheduled run). REPO HALF:
       to append. Evidence in
       audits/coleman-leighs-item-3.9-pharmacy-first-eligibility-injection-2026-12-02.txt.
       Done 2026-12-02.
+      Quality pass 2026-12-03 (thirty-fifth, Cowork scheduled run). Picked per the
+      standing tie-break convention: worklist's 3 remaining unchecked lines
+      (5.8/Q16, 6.4/Q60, 6.5/Q60) all still [BLOCKED]; among the 19 items not yet
+      touched by today's 27 earlier pickups, 3.9 tied stalest at 36 "quality pass"
+      mentions with 4.6, lowest item number wins. BASELINE: branches.json sha256
+      5fb451e8...4045 unchanged; full 36-checker non-network suite run directly,
+      36/36 exit 0; all 8 generators rebuilt, git status showing only the standing
+      untracked .goldenbak debris - byte-identical, no drift. FRESH ANGLE:
+      check-contraception-copy.js, mentioned only once in this item's own history
+      across 34 prior passes despite this branch carrying a live contraception
+      widget and generated page - closed this pass, and a timely one, since this
+      checker's RULE 3 verbatim collectors were extended today (item 4.5 pass,
+      Scorah Hazel Grove) to read the trust-bar spans for the first time; this
+      pass proves the fix generalises to a second, unrelated branch. METHOD:
+      scratch copy via `git archive HEAD | tar -x` into a disposable directory on
+      a separate mount, tracked repo never opened for writing; branches.json and
+      the target page sha256-confirmed identical throughout. TEST 1 (RULE 3/5,
+      free claim): trust-bar span "No charge to be seen or supplied" changed to
+      "Small dispensing charge applies" - CAUGHT, first attempt, exit 1. TEST 2
+      (RULE 3/7, long-acting): "...we will advise where to get this locally"
+      changed to "...we can fit this for you today" - CAUGHT, first attempt, exit
+      1, 2 failures (verbatim plus the larc rule naming the disallowed offer), a
+      clinically meaningful catch since the service supplies oral contraception
+      only. NEGATIVE CONTROL (inert HTML comment) stayed clean, confirming both
+      catches were genuine. Both injections restored by byte copy and
+      sha256-reconfirmed identical. INDEPENDENCE: full 36-checker suite re-run on
+      the injected scratch copy, 34/36 clean; the 2 failures were
+      check-contraception-copy.js (expected) and check-cdn-pins.js (the standing,
+      already-documented git-archive-scratch-copy artefact, not a regression).
+      Tracked repo confirmed untouched throughout (branches.json and the target
+      page sha256 unchanged; git status showed only the same standing debris);
+      full 36-checker suite re-run directly against the tracked repo afterwards:
+      36/36 exit 0. NO IN-REPO DEFECT FOUND - check-contraception-copy.js already
+      protects this branch's contraception page correctly on rules 3, 5 and 7, now
+      proven by direct injection with a negative control for the first time
+      against this specific branch. No generator, page, pack, checker logic or
+      branches.json content changed. ANSWER PICKUP (step 3): Claude in Chrome
+      navigated read-only to https://data.rbhealth.co.uk/api/feedback, redirected
+      to the Cloudflare Access sign-in page - logged unavailable, not retried,
+      nothing clicked or typed, tab closed. LIVE RE-CHECK (Claude in Chrome,
+      read-only, single tab, nothing clicked/typed/submitted beyond navigation and
+      text extraction, closed after use): contraception-coleman-leigh-walton.html
+      live on colemanandleighspharmacy.co.uk - both tested trust-bar lines and the
+      long-acting signpost line read correctly, matching branches.json and the
+      generator; address, phone and opening hours (lunch closure on its own line)
+      all match branches.json. STANDING FINDING, RECONFIRMED NOT NEW: "Coleman &
+      Leigh Pharmacy" ampersand spelling in the title, banner and footer (Q1
+      repaste queue, most recently reconfirmed under item 4.12 earlier today). NO
+      NEW LIVE DEFECT FOUND, NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 158
+      total, 9 open (Q149, Q151-Q158), none specific to this item. Item 3.9 stays
+      [x] (quality pass, not a state change). Evidence in
+      audits/coleman-leighs-item-3.9-contraception-copy-injection-2026-12-03.txt.
+      Done 2026-12-03.
 
 - [x] 3.10 Riddings Pharmacy (Timperley): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches.
