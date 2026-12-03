@@ -55333,6 +55333,38 @@ repaste.
       mcp__Windows-MCP__PowerShell against the real ProDeskAi checkout, the established
       Q155 workaround. Rotation pool for the next run: independently re-derive rather than
       trust this note alone, per standing practice.
+      QUALITY PASS 2026-12-03 (Cowork scheduled run, eighth pass; item independently
+      re-derived as the sole completed item with the fewest prior "quality pass" mentions
+      (5) once every completed item, main pool and the standing one-off set alike, had
+      been touched at least once on 2026-12-02 and date alone stopped separating them -
+      the exact handover the 2026-12-02 final run of the day flagged). BASELINE:
+      branches.json sha256 a547c26f66fc2e8e766c0a161f5382d71366e47bb27b4c27c03684fac12360b9
+      unchanged; full 36-checker non-network suite (excl. check-live-hours.js) 36/36 exit 0,
+      including check-cdn-pins.js (2 warnings/6 known, unchanged). AHREFS ROUTE: still
+      closed, site-audit-projects returned the same "Insufficient plan" error. LIVE HALF:
+      Clear's robots.txt still carries no Sitemap: directive (unchanged, out of scope).
+      sitemap.xml's two sub-sitemaps both regenerated the day before this pass
+      (lastmod 2026-12-02T03:00:26Z) - fetched fresh via mcp__Windows-MCP__PowerShell
+      (Invoke-WebRequest; the sandbox bash channel's curl hit a Cloudflare challenge page
+      on this domain, confirmed before falling back). sitemap-1-1.xml: 18,619/18,619,
+      zero duplicates. sitemap-1-2.xml: 9,014 total, 5,900 unique, 3,114 duplicates - same
+      14 distinct URLs, same truncation signature, same top offenders as every pass since
+      2026-11-29. Cross-file overlap still 0 (exact Compare-Object check). FRESH ANGLE: the
+      duplicate count has now been exactly 3,114 on all four reads spanning 2026-11-29 to
+      today, while total/unique both moved up and down across the same four reads (today
+      is the first fall rather than rise) - the defect is stable in duplicate count, not
+      "continuing to accumulate" as the 2026-12-01/-02 notes described it; diagnosis and
+      Q151's three options remain accurate, so Q151's text was left unchanged, the trend
+      nuance recorded in the audit file instead. The other 12 estate domains were not
+      re-fetched this pass (all exact-matched clean between 2026-11-25 and 2026-11-29,
+      nothing in this repo that would affect them has changed since). NO IN-REPO DEFECT
+      FOUND. NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open (Q149,
+      Q151, Q152, Q153, Q154, Q155, Q156, Q157). Full detail in
+      audits/sitemap-duplication-item-6.1-quality-pass-2026-12-03-eighth.txt. Rotation
+      pool for the next run: independently re-derive rather than trust this note alone,
+      per standing practice - every completed item is now tied at 2026-12-02 or
+      2026-12-03, so the next run will again need the fewest-mentions tie-break (or a
+      finer method) rather than a date scan alone.
 - [x] 6.2 Broken internal links: "Page has links to broken page" is the Done 2026-08-11
       single most common top issue across nearly every branch site in Site
       Audit. Run a full estate-wide broken-internal-link sweep (Site Audit
