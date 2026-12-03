@@ -48484,6 +48484,31 @@ appended to the line. Do not move them; the status page reads them in place.
       QUESTIONS.json (Q152 addendum only, infrastructure note, not
       item-specific). Item 1.2 stays `[x]` (quality pass, not a state
       change). Done 2026-12-02 (thirty-sixth pass).
+      Thirty-seventh quality pass, 2026-12-03 (Cowork scheduled run, tenth
+      commit-bearing pickup today). SELECTION: worklist fully [x]/[BLOCKED];
+      every candidate's last "item N.N" commit mention fell on 2026-12-02 or
+      today, a tie across the whole rotation; tie-broken on item number,
+      picked 1.2. REPO HALF: branches.json sha256 5fb451e8...4045 unchanged
+      from today's earlier passes; all 36 non-network checkers run
+      individually, 36/36 exit 0; all six generators re-run byte-identical,
+      modules/ git status clean before and after. Repo half closed its last
+      named gap at the 35th pass (2026-12-01), nothing further to prove by
+      injection. LIVE HALF (Claude in Chrome, read-only, one tab, closed
+      after): hirshmanspharmacy.co.uk/contact-us.html re-read in full.
+      Address, phone, both nhsEmail addresses and the Saturday-split opening
+      hours all match branches.json exactly. The two standing cosmetic
+      faults are unchanged: top contact card wraps "Station Road" with no
+      postcode, and shows the phone unspaced where the bottom card and
+      footer show it spaced. NO IN-REPO OR LIVE DEFECT FOUND. Separately,
+      this run's own scratch write failed with "No space left on device"
+      before any checker ran (Cowork sandbox /sessions mount at 100%,
+      0 available; .scratch_tmp 518MB and .quarantine 297MB, both
+      gitignored, 0 files tracked) - not an item 1.2 finding, raised as a
+      new question (Q158) rather than acted on, since clearing .quarantine
+      without inspection risks discarding evidence Q157 says was
+      deliberately preserved. QUESTIONS.json: 158 total, 9 open. Item 1.2
+      stays `[x]` (quality pass, not a state change). Done 2026-12-03
+      (thirty-seventh pass).
 - [x] 1.1 Standardise brand-name spelling across all site data and pages
       (Fishlock vs Fishlocks, Coleman & Leigh vs Leighs, Gordon Short vs
       Shorts). Done 2026-08-04, commit 1ec8f7b. Canonical form fixed to
