@@ -1,0 +1,120 @@
+Item 4.12 (Coleman and Leighs Pharmacy, Walton) - thirty-third quality pass
+Scheduled run, audit-backlog-worker, claude-sonnet-5, 2026-12-03T14:17Z
+
+SELECTION
+47 top-level worklist items all checked or permanently [BLOCKED] (5.8/Q16,
+6.4/Q60, 6.5/Q60), so step 5's quality-pass fallback applied. Of the 21 items
+not yet touched by today's earlier pickups (1.1, 1.2, 1.3, 1.4, 2.1, 2.2, 2.3,
+3.1, 3.6, 3.8, 3.12, 4.2, 4.4, 4.5, 4.7, 4.10, 4.11, 5.3, 5.4, 5.6, 5.7, 6.1,
+6.3, 6.6, 6.7, 6.8 already picked up), item 4.12 had the lowest "quality pass"
+mention count in its own AGENT_WORKLIST.md block (35, against the next-lowest
+at 36, a two-way tie between 3.9 and 4.6) - no tie at the lowest value, picked
+outright.
+
+BASELINE
+branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+matches the standing anchor. Full 37-checker non-network suite run individually
+against the tracked repo before any work: 37/37 exit 0. git status clean bar
+the standing untracked debris pile already present on arrival (none of it
+touched or added by this run).
+
+FRESH ANGLE
+tools/check-service-links.js had never been named anywhere in item 4.12's own
+history across 32 prior passes (confirmed by a direct text search of its
+AGENT_WORKLIST.md block). Coleman and Leighs is a single-domain branch (no
+shared-host sister), so both of this checker's rules are genuinely applicable
+without the shared-host complications that apply to Scorah/Fishlocks/McCanns.
+
+METHOD
+Scratch copy via `git archive HEAD | tar -x` into this session's own outputs
+mount (/sessions/.../mnt/outputs/scratch_4_12); the tracked repo was never
+opened for writing. Baseline scratch branches.json and target files confirmed
+sha256-identical to the tracked repo first.
+
+INJECTION 1 (RULE 1, cross-host target): on the scratch copy, changed one of
+the seven Pharmacy First condition-card links on
+modules/service/pages/pharmacy-first-coleman-leigh-walton.html from
+href="uti-treatment-coleman-leigh-walton.html" to
+href="uti-treatment-fishlocks-ainsdale.html" - a real generated page, but one
+that belongs to www.fishlockpharmacy.co.uk, not
+www.colemanandleighspharmacy.co.uk. CAUGHT, first attempt, exit 1, naming the
+exact file, the broken href and both hosts correctly.
+
+INJECTION 2 (RULE 2, claim): on the scratch copy, changed
+modules/service/pages/weight-loss-clinic-coleman-leigh-walton.html's
+hero-proof line from "Medically-supported weight loss, assessed and
+supervised by a pharmacist." to "Medically-supported weight loss that
+delivers lasting results, assessed and supervised by a pharmacist." CAUGHT,
+first attempt, exit 1, naming the exact file, line and matched phrase
+("promises results").
+
+INDEPENDENCE: full 37-checker suite re-run on the injected scratch copy.
+4 failures: check-service-links.js (both injections, as expected),
+check-weight-loss-copy.js (the claim injection - a second, independent,
+weight-loss-specific detector correctly corroborating INJECTION 2),
+check-branch-identity.js (the cross-host link - a second, independent
+detector correctly corroborating INJECTION 1, naming both branches by id),
+and check-cdn-pins.js (the standing `git archive` scratch-method artifact
+already documented by prior passes - unresolvable git refs on a detached
+archive, not a real finding; separately confirmed clean on the tracked repo
+throughout). No other checker fired. 33/37 clean.
+
+NEGATIVE CONTROL: a harmless HTML comment appended to
+modules/service/pages/sore-throat-treatment-coleman-leigh-walton.html (a
+third, unrelated page) left check-service-links.js's output unchanged - the
+same two failures, no third - confirming the catches were content-specific,
+not a reaction to any edit.
+
+RESTORE: all three touched scratch files re-extracted fresh via
+`git archive HEAD -- <path>` and sha256-reconfirmed identical to
+`git show HEAD:<path>` for each. Full 37-checker suite re-run on the restored
+scratch copy: 36/37 clean, the one remaining failure being the same standing
+check-cdn-pins.js scratch-method artifact, not a regression.
+
+Tracked repo confirmed untouched throughout: git status unchanged bar the
+pre-existing untracked debris; branches.json sha256 unchanged.
+
+check-service-links.js is now proven by direct injection against item 4.12
+on both of its rules, a gap 32 prior passes had left open.
+
+LIVE HALF (Claude in Chrome, read-only, two tabs in sequence, nothing
+clicked/typed/submitted beyond navigation and text extraction, both closed
+after use):
+- pharmacy-first-coleman-leigh-walton.html on colemanandleighspharmacy.co.uk:
+  address, phone, hours (with the 1-2pm lunch closure shown as its own line),
+  and all seven Pharmacy First conditions with correct NHS age ranges all
+  match branches.json and the generated page. No medicine named, no
+  efficacy/results claim. STANDING FINDING, RECONFIRMED NOT NEW: the top
+  banner and footer still read "Coleman & Leigh Pharmacy" (ampersand, no
+  trailing s), the existing Q1 repaste-queue spelling drift already recorded
+  on prior passes (most recently 2026-12-02).
+- weight-loss-clinic-coleman-leigh-walton.html on the same site: no medicine
+  named, no efficacy/results claim, matches the generated page's substance
+  throughout (private/paid framing, no-guarantee disclaimer, eligibility and
+  exclusion lists all present and worded the same). MINOR OBSERVATION, NOT
+  PREVIOUSLY LOGGED IN THIS ITEM'S HISTORY AS FAR AS THIS PASS COULD TELL: the
+  live page renders "...and it is not right for everyone - see below." with
+  what displays as an en dash before "see below", where the generated source
+  (modules/service/pages/weight-loss-clinic-coleman-leigh-walton.html, line 24)
+  reads a full stop: "...and it is not right for everyone. See below." This is
+  cosmetic punctuation drift between the live paste and the generated source,
+  not a claims, medicine-name or NAP/hours fault, and check-em-dashes.js
+  cannot see it because it only reads repository files, never live pages. Not
+  raised as a new question: it is the same class of live-paste-lag already
+  covered by the standing Q1 "Coleman & Leigh" ampersand finding on this same
+  branch (a repaste will fix both at once), and is logged here only so a
+  future pass or the eventual repaste session has the exact wording.
+
+RESULT
+NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 9
+open (Q149, Q151-Q158). Item 4.12 stays [x] (quality pass, not a state
+change).
+
+ANSWER PICKUP (step 3): Claude in Chrome was connected this run (unlike
+several recent runs); navigated read-only to
+https://data.rbhealth.co.uk/api/feedback and was redirected to the Cloudflare
+Access sign-in page - logged unavailable, not retried, nothing clicked or
+typed, tab closed.
+
+AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading present at
+the top of AGENT_LOG.md - normal rules applied throughout.

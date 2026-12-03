@@ -42039,6 +42039,53 @@ directly rather than re-deriving the same facts by hand.
       passes left open. QUESTIONS.json unchanged, 8 of 157 open (Q149,
       Q151-Q157). Evidence: audits/coleman-leigh-walton-item-4.12-quality-
       pass-2026-12-02-thirtysecond.txt. Done 2026-12-02 (thirty-second pass).
+      Thirty-third quality pass 2026-12-03 (Cowork scheduled run,
+      audit-backlog-worker, claude-sonnet-5). All 47 top-level items checked
+      or permanently [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60); quality-pass
+      fallback. Rotation pool: excluded the 3 blocked items and the items
+      already touched by today's 26 earlier pickups; of the remainder, 4.12
+      had the lowest "quality pass" mention count (35), no tie, picked
+      outright. BASELINE unchanged: branches.json sha256
+      5fb451e8...4045; full 37-checker suite 37/37 exit 0 on the tracked
+      repo before any work. FRESH ANGLE: tools/check-service-links.js, never
+      named against this item across 32 prior passes. Proved by direct
+      injection on a `git archive HEAD` scratch copy (tracked repo never
+      opened for writing): (1) a Pharmacy First condition-card link
+      repointed from this branch's own uti-treatment page to Fishlocks
+      Ainsdale's uti-treatment page (same filename family, different host) -
+      CAUGHT on [cross-host target]; (2) the weight loss page's hero-proof
+      line given "delivers lasting results" - CAUGHT on [claim]. Both also
+      independently caught by check-branch-identity.js and
+      check-weight-loss-copy.js respectively, confirming corroboration, not
+      a blind spot. NEGATIVE CONTROL (harmless comment on an unrelated page)
+      stayed clean. Both injections restored and sha256-reconfirmed
+      identical to baseline; full 37-checker suite re-run clean afterwards
+      bar check-cdn-pins.js's own unrelated scratch-method artifact
+      (standing, already recorded by this item's 31st pass), separately
+      confirmed clean on the tracked repo throughout. check-service-links.js
+      now proven by injection against item 4.12 on both its rules, a gap 32
+      prior passes left open. LIVE HALF (Claude in Chrome, read-only, two
+      tabs, nothing clicked/typed/submitted beyond navigation and text
+      extraction, both closed after use): Pharmacy First page - address,
+      phone, hours (lunch closure shown as its own line), all seven
+      conditions and age ranges match branches.json and the generated page;
+      STANDING FINDING, RECONFIRMED NOT NEW, the "Coleman & Leigh Pharmacy"
+      ampersand spelling in the banner and footer (Q1 repaste queue). Weight
+      loss page - no medicine named, no claim, matches the generated page's
+      substance; one MINOR OBSERVATION not previously logged in this item's
+      history: the live page shows an en dash before "see below" in the
+      suitability intro where the generated source has a full stop - cosmetic
+      live-paste punctuation drift, same repaste-queue class as the Q1
+      ampersand finding on this branch, not raised as a separate question.
+      NO IN-REPO DEFECT FOUND; NO NEW LIVE DEFECT FOUND; NO NEW QUESTION
+      RAISED. QUESTIONS.json unchanged, 9 of 158 open (Q149, Q151-Q158).
+      ANSWER PICKUP (step 3): Claude in Chrome connected this run; navigated
+      read-only to https://data.rbhealth.co.uk/api/feedback, redirected to
+      the Cloudflare Access sign-in page - logged unavailable, not retried,
+      nothing clicked or typed, tab closed. AUTONOMOUS WINDOW (step 4): no
+      "Standing authorisation" heading present - normal rules applied.
+      Evidence: audits/coleman-leigh-walton-item-4.12-quality-pass-2026-12-03-
+      thirtythird.txt. Done 2026-12-03 (thirty-third pass).
 - [x] 4.13 Riddings Pharmacy Timperley pack. Done 2026-08-04.
       Quality pass 2026-08-10: the pack verified fact by fact against
       branches.json and rule by rule against TEMPLATE.md, and nothing in it
