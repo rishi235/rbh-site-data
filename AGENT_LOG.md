@@ -63,8 +63,31 @@
       Q151-Q158). WORKLIST (step 7): item 1.2's addendum appended in place
       under its own header (not at the file's end), avoiding the
       misfiling fault a 2026-11-27 pass found and fixed. COMMIT (step 9):
-      this entry and the AGENT_WORKLIST.md addendum committed together.
-      PUBLISH (step 10) and LOCK (step 11): recorded below once completed.
+      this entry and the AGENT_WORKLIST.md addendum committed together as
+      `61707bb`. GIT PUSH: sandbox `git push` failed with the standing
+      Q124/Q155 credential gap ("could not read Username for
+      https://github.com"), confirming it again rather than assuming it;
+      pushed via `mcp__Windows-MCP__PowerShell` against the real host's
+      `C:\Dev\rbh-site-data` checkout instead, first confirming it is the
+      identical on-disk repo (same HEAD `61707bb`, ahead of origin by
+      exactly 1 commit) before pushing, the same safeguard the 13:45Z
+      pickup used. The push's own stderr-as-RemoteException PowerShell
+      wrapping looked like a failure at first glance, but its text
+      included the normal success summary line
+      ("c975611..61707bb agents/audit-backlog -> agents/audit-backlog");
+      re-fetched from the sandbox afterward and confirmed
+      `origin/agents/audit-backlog` at `61707bb`, settling it - the same
+      false-failure shape the immediately preceding run's own correction
+      commit already documents. PUBLISH (step 10): ran
+      `tools/build-audit-status.js` via the same real-host PowerShell
+      route (the sandbox route is known credential-gapped, Q124/Q155, not
+      re-tried) - succeeded: "Published
+      reports/digital/Digital_Audit_Status.html (47/48 done, 98%)". LOCK
+      (step 11): `.agent-lock` could not be deleted (same platform-level
+      delete-protection fault as `.git/index.lock`, confirmed by the
+      earlier `.git/__test_delete_me` test); renamed instead to
+      `.agent-lock.RELEASED-2026-12-04T14-12-42Z`, the same convention
+      every prior run on this mount has used.
 
 ---
 
