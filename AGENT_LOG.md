@@ -1,3 +1,74 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T23:44Z
+      pickup): LOCK: no .agent-lock on arrival, wrote cleanly at
+      2026-12-04T23:44:36Z. GIT: fetch clean, already on
+      agents/audit-backlog, up to date with origin, still 5 commits ahead
+      unpushed (unchanged from the ~22:44Z run). A zero-byte
+      .git/index.lock was present on arrival, about 2 hours old (written
+      ~22:45Z, left in place by the preceding run's own prepend cycle, the
+      documented unlink-EPERM quirk); confirmed no git process running (ps
+      aux showed none) before clearing it by the established mv-aside
+      convention to .git/index.lock.CLEARED-20261204T234500Z, which
+      unblocked status/push. Retested `git push origin agents/audit-backlog`:
+      failed identically, "could not read Username for
+      'https://github.com': No such device or address" - confirms Q155
+      (open since 2026-12-01) still applies; not reopened or duplicated,
+      per the standing HOUSEKEEPING rule and Q115/Q152.
+
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page, same as every recent pickup; nothing
+      clicked or typed, tab closed immediately.
+
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading at
+      the top of this file before this entry was added - proceeded
+      normally, no autonomous decisions taken.
+
+      WORKLIST (step 5): confirmed by direct grep, 50 checkbox items, 47
+      [x], exactly 3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60,
+      6.5/Q60) - nothing pickable, unchanged from the ~22:44Z run an hour
+      prior.
+
+      QUESTIONS.json: 160 total, 11 open (Q149, Q151-Q160). Checked each
+      against today's date (2026-12-04): 9 of the 11 already carry a
+      same-day addendum from earlier pickups today; the remaining two
+      (Q151, Q154) last carry a dated note from 2026-12-03 but raised
+      nothing new that day either, so no fresh ground to cover. Declined a
+      further duplicate addendum on all 11 per the established Q115/Q152
+      anti-duplication convention. Untracked Weight Loss Sales Plan One
+      Page.md and audits/wl-restore-2026-12/ left untouched again, per the
+      ~19:44Z run's scoping decision.
+
+      WHAT THIS RUN DID: lock/git housekeeping (stale index.lock cleared
+      after confirming no process running), a push-credential retest
+      confirming Q155 unchanged, and an answer-pickup attempt confirming
+      the Cloudflare gate unchanged. No new in-repo defect sought, per
+      Q115's answered redirection away from rotation-pool quality passes
+      while the worklist stays blocked-not-exhausted (47/50, 3 permanently
+      [BLOCKED]). No new question raised.
+
+      Repeating, not as a new question (Q152/Q155/Q160 already cover
+      this): this run extends a very long unbroken run of ~30-minute
+      cycles that can only reconfirm the same three structural blockers -
+      the Cloudflare Access gate on answer pickup, the missing git push
+      credential in this sandboxed checkout, and the three worklist items
+      needing a live Weebly session or a policy decision only Rishi can
+      make. None of the three can be resolved by a further automated run;
+      each needs one human step first (signing into Chrome before a run so
+      the session carries the Access cookie, provisioning a git
+      credential into this environment, or Rishi answering Q16/Q60
+      directly). Worth deciding whether this schedule should pause until
+      Q152/Q155/Q160 are actually resolved.
+
+      GIT (step 9): this entry plus the index.lock-clear rename are the
+      only changes; committed and push attempted (failed per Q155 above,
+      queued for the next native-host run alongside the growing backlog of
+      unpushed commits this sandboxed checkout cannot deliver).
+
+      STATUS PAGE (step 10): build-audit-status.js run regardless, per
+      procedure.
+
+      LOCK (step 11): .agent-lock deleted before exit.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T22:44Z
       pickup): LOCK: no .agent-lock on arrival, wrote cleanly at
       2026-12-04T22:44:05Z. GIT: fetch clean, already on
