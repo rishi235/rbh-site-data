@@ -1,3 +1,60 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T21:42Z
+      pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
+      2026-12-04T21:45:29Z. GIT (step 2): fetch clean (both origin and
+      origin-https), already on agents/audit-backlog. A zero-byte
+      .git/index.lock was present on arrival, about 27 minutes old
+      (written 21:18:41Z); confirmed no git process running (ps aux showed
+      none) before clearing it by the established mv-aside convention to
+      .git/index.lock.CLEARED-20261204T214558Z rather than deleting it
+      outright. This unblocked pull/push, which the preceding ~21:12Z run's
+      leftover lock had not yet needed to do. pull --ff-only: already up to
+      date. Tried git push origin agents/audit-backlog to test whether
+      Q155's missing push credential had been resolved: failed identically,
+      "fatal: could not read Username for 'https://github.com': No such
+      device or address" - confirms Q155 (open since 2026-12-01) still
+      applies; not reopened or duplicated as a new question, per the
+      standing HOUSEKEEPING rule and Q115/Q152.
+
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page, same as every recent pickup; nothing
+      clicked or typed, tab closed immediately. AUTONOMOUS WINDOW (step 4):
+      no "Standing authorisation" heading at the top of this file before
+      this entry was added - proceeded normally, no autonomous decisions
+      taken. WORKLIST (step 5): confirmed by direct grep, 50 checkbox
+      items, 47 [x], exactly 3 unchecked, all 3 still [BLOCKED] (5.8/Q16,
+      6.4/Q60, 6.5/Q60) - nothing pickable, unchanged from the ~21:12Z run
+      30 minutes prior.
+
+      QUESTIONS.json: 160 total, 11 open. Checked which of the four
+      sector/business open questions (Q149, Q151, Q153, Q156) that Q115's
+      step-5 fallback points an unattended run at for a live-page recheck
+      had already been rechecked today: all four last touched by git log
+      entries from earlier today's pickups (~18:13Z and before), and the
+      immediately preceding ~21:12Z run's own entry already recorded "11
+      open, all carrying same-day addenda from the last several hours".
+      Per Q115/Q152, declined to force a further same-day duplicate
+      live-page recheck or addendum on any of them, or on the open
+      housekeeping/infra questions (Q154, Q157, Q158, Q159, Q160), none of
+      which this run found any new information on beyond the index.lock
+      clearing already logged above.
+
+      WHAT THIS RUN DID: lock/git housekeeping only (index.lock clear,
+      confirmed no process running first), a push-credential retest
+      confirming Q155 unchanged, and an answer-pickup attempt confirming
+      the Cloudflare gate unchanged. No in-repo defect found or fixed
+      (none was sought this run, given every live-page-recheck candidate
+      already has a same-day entry and re-running the full checker suite
+      30 minutes after the preceding run's clean 36/36 sweep would add
+      nothing). No new question raised.
+
+      GIT (step 9): this entry plus the index.lock debris rename are the
+      only changes; committed and push attempted (expected to fail per
+      Q155 above, queued for the next native-host run alongside the
+      backlog of unpushed commits this sandboxed checkout cannot deliver).
+      STATUS PAGE (step 10): build-audit-status.js run regardless, per
+      procedure. LOCK (step 11): .agent-lock deleted before exit.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T21:12Z
       pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
       2026-12-04T21:16:16Z. GIT (step 2): fetch clean, already on
