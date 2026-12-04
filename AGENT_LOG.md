@@ -1,3 +1,96 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T11:12Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival; a `.git/index.lock`
+      was present, mtime 10:54:31Z (~18 min old on arrival, under the 1-hour
+      threshold, so not treated as stale per the procedure's own cutoff) -
+      matching the immediately preceding run's own RELEASED-agent-lock
+      timestamp exactly, confirming it was left behind by that run's own
+      final git activity rather than by any process still running (`ps aux`
+      confirmed no git process). Left untouched rather than removed, since
+      the 1-hour threshold had not been met; `git fetch`/`git status`/
+      `git pull --ff-only` all completed without needing it (nothing to
+      merge - already up to date), so it did not block this run. Wrote
+      `.agent-lock` 2026-12-04T11:12:31Z. GIT (step 2): already on
+      `agents/audit-backlog`; fetch and `pull --ff-only` both confirmed up
+      to date with origin (no new commits since the preceding run). ANSWER
+      PICKUP (step 3): Claude in Chrome, one tab, navigated read-only to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page, same as every recent run; logged as
+      unavailable, not retried, nothing clicked or typed, tab closed.
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation - autonomous
+      window" heading present at the top of this file on arrival - proceeded
+      normally. WORKLIST (step 5): reconfirmed 44/47 checked, 3 permanently
+      [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60), unchanged; nothing pickable.
+
+Per Q115's answered instruction (no rotation-pool fallback; spend the run on
+      answer-pickup plus a live-page recheck of an already-open question):
+      checked all 9 open questions' own addendum history first and found
+      every one of them had already been rechecked at least once earlier
+      today (00:12Z through 10:45Z, roughly 18 prior pickups), several more
+      than once - Q156 in particular carries its own note from a ~07:16Z
+      pickup flagging that a same-hour duplicate recheck "adds no new
+      information" and asking whoever reviews run cadence (Q152) to note it.
+      Rather than add a tenth-plus near-identical recheck of the same two
+      McCanns Patient Access pages, took up Q156's own second option instead
+      - "check whether the same pattern exists on the other 12 trading
+      branches' Patient Access listings... establishes full scope first" -
+      which nineteen-odd pickups today had not yet done, the same kind of
+      genuine scope-extension the 10:12Z/10:45Z runs completed for Q153
+      (McCanns GBP-naming finding extended to all 15 trading branches).
+
+FINDINGS (Q156 scope extension): read-only throughout, no login. Searched
+      (WebSearch, site:patientaccess.com plus a named-pharmacy fallback
+      search where the site-restricted search returned nothing) for the
+      other 13 trading branches' own Patient Access listings. Found and read
+      live (Claude in Chrome, one tab reused across all nine pages, closed
+      after, nothing clicked or typed beyond navigation and text extraction)
+      9 of the 13: Scorah Chemists Bramhall, Scorah Chemists Hazel Grove,
+      Fishlocks Pharmacy (Ainsdale), Fishlocks Pharmacy (Eccleston), Smartts
+      Chemist, Hirshman's Chemist, SK Chemists, Colemans And Leigh Pharmacy
+      (Patient Access's own spelling - this repo's canonical form is Coleman
+      and Leighs), and Riddings Pharmacy. All nine carry the identical
+      finding already recorded for both McCanns branches: all five weight-
+      loss entries individually bookable by brand name - "Weight loss -
+      Orlistat capsules" (£39.99), "Weight loss: Wegovy tablets
+      (Semaglutide)" (Free), "Weight loss: Mounjaro Injection (Tirzepatide)"
+      (Free), "Weight loss: Saxenda injections (Liraglutide)" (Free on eight
+      of the nine, £55.00 only on Scorah Chemists Bramhall), "Weight loss:
+      Wegovy injection (Semaglutide)" (Free) - identical wording and
+      ordering to the original McCanns finding on every page. Address and
+      phone (or, where shown instead, a direct contact email) all matched
+      branches.json exactly on all nine reads; Hirshmans shows an NHS
+      mailbox (pharmacy.fw378@nhs.net) rather than an rbhealth.co.uk address
+      in this spot, consistent with the dual-email pattern already covered
+      elsewhere in this audit (Q41/Q56).
+
+      Three of the thirteen - Gordon Short Chemist (Crosby), Cherry Lane
+      Pharmacy, and Tiffenbergs Chemist - returned no Patient Access listing
+      after two differently-worded searches each, genuinely absent from this
+      platform as far as a read-only search can establish. The remaining
+      one, Clear Chemist Aintree, also returned no listing, plausibly
+      because Clear runs as a separate online-pharmacy structure (ClearChem
+      Ltd) rather than the same community-pharmacy structure as the other
+      fourteen branches - the same branch already found exempt from the
+      related GBP-naming pattern under Q153.
+
+      SCOPE NOW ESTABLISHED: of the 15 trading branches, 11 (the 2 McCanns
+      branches plus these 9) are confirmed to carry the identical named-
+      medicine weight-loss booking exposure on Patient Access; 4 (Gordon
+      Short, Cherry Lane, Tiffenbergs, Clear) show no listing found by
+      read-only search. One estate-wide pattern, not eleven separate
+      findings, same convention as Q153's completed extension.
+
+QUESTIONS (step 8): no new question raised - this extends Q156's own scope
+      rather than opening a new one; Q156's `status` left `open` since the
+      decision (what to do about the exposure) is still Rishi's to make,
+      only the scope is now established. Not actioned autonomously: a live
+      patient-facing claim naming prescription-only medicines is explicitly
+      barred from an autonomous decision even in an authorised autonomous
+      window, and no such window was active this run regardless. GIT (step
+      9): `git add` QUESTIONS.json, commit, push origin agents/audit-backlog.
+      PUBLISH (step 10): `node tools/build-audit-status.js` to run
+      regardless. LOCK (step 11): `.agent-lock` deleted before this run
+      exits.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T10:45Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival, but `.git/index.lock`
       and `.git/HEAD.lock` were both present, mtime 10:19:49Z (~26 min old,
