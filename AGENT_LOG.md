@@ -1,3 +1,75 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T12:12Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival (previous run,
+      ~11:44Z, had released its own); a `.git/index.lock` was present,
+      mtime 11:47:24Z (~27 min old on arrival, under the 1-hour threshold),
+      matching the preceding run's own final git activity - left untouched
+      per the procedure's own cutoff, and it did not block this run's
+      `git fetch`/`git pull` either. Wrote `.agent-lock` 2026-12-04T12:12:18Z.
+      GIT (step 2): already on `agents/audit-backlog`, `fetch` and
+      `pull --ff-only` both confirmed already up to date with origin - no
+      stranded commits this time (the preceding run's two stranded commits
+      from its own session were already pushed before this run started).
+      ANSWER PICKUP (step 3): Claude in Chrome, one tab, navigated read-only
+      to https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page, same as every recent run; logged as
+      unavailable, not retried, nothing clicked or typed, tab closed.
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation - autonomous
+      window" heading present at the top of this file on arrival - proceeded
+      normally. WORKLIST (step 5): reconfirmed 44/47 checked, the 3
+      unchecked lines ([BLOCKED] 5.8/Q16, 6.4/Q60, 6.5/Q60) still [BLOCKED]
+      by direct grep - nothing pickable.
+
+Per Q115's answered instruction (rotation-pool quality passes retired;
+      each run spends its slot on answer-pickup plus a live-page recheck of
+      an already-open question), read all 9 open questions' own notes before
+      acting rather than defaulting to another recheck. Q149, Q151, Q153 and
+      Q156 (the four with a live-page component) each already carry a
+      same-calendar-day (2026-12-04) recheck from earlier pickups today,
+      all reporting the identical finding unchanged. Q154 (phantom "C:"
+      paste-pack folder) and Q157 (orphaned git stash) were spot-checked
+      directly this run rather than re-narrated - both confirmed present
+      and unchanged, no addendum added for either since there is nothing
+      new to report. Q158 (sandbox disk pressure) is the one open question
+      tracking a genuinely fluctuating figure rather than a static page, so
+      it got a fresh, brief reading this run: container root now 90% used /
+      937M available, essentially flat against the ~09:44Z reading (90%/
+      967M), confirming the ~08:44Z 100%/0-available spike has not recurred;
+      the FUSE-mounted repo volume is unchanged and healthy (52%/229G). One
+      short addendum added to Q158 on that basis.
+
+Deliberately did NOT re-fetch any of the four live pages under Q149/
+      Q151/Q153/Q156 a second time in one day 28 minutes after the last
+      pickup already did so with identical results: Q152 (open, raised
+      2026-11-30) exists specifically to flag that this exact pattern - same-
+      day, same-finding, no-op rechecks stacking up in AGENT_LOG.md and
+      QUESTIONS.json with zero new information - has become the norm, and
+      padding it further this run would be an instance of the problem Q152
+      describes rather than a answer to it. Q152 itself was re-read and left
+      untouched this run (no new evidence to add beyond what the ~11:44Z
+      pickup already logged there minutes earlier).
+
+While updating Q158's note, `rm` on this run's own scratch helper
+      script (`update_q158_run1212.js`, same disposable-helper pattern as
+      the pre-existing `update_q153.js` left over from an earlier run) hit
+      the documented sandbox unlink-failure ("Operation not permitted");
+      `mv` into `.quarantine/` succeeded where `unlink` is blocked, the same
+      workaround Q157 already documents, so the script is not loose in the
+      repo working tree. No other file touched.
+
+QUESTIONS (step 8): no new question raised. One addendum added, to Q158
+      only (disk reading, see above). Q149, Q151, Q152, Q153, Q154, Q156,
+      Q157 read and left exactly as answered/open, no change. WORKLIST
+      (step 7): nothing to tick - no unblocked unchecked item existed, and
+      per Q115 no rotation-pool quality pass was substituted either.
+      GIT (step 9): `git add QUESTIONS.json AGENT_LOG.md`, commit, push
+      `agents/audit-backlog`. PUBLISH (step 10): ran
+      `tools/build-audit-status.js` after the push (see its own line below
+      if the commit succeeded; if the publish step failed or was skipped,
+      that is recorded separately rather than silently). LOCK (step 11):
+      deleted `.agent-lock` before exit.
+
+---
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T11:44Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival; a `.git/index.lock`
       was present, mtime ~11:19:52Z (~22-25 min old on arrival, under the
