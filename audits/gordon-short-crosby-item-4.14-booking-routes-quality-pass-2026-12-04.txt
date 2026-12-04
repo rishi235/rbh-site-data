@@ -1,0 +1,101 @@
+Item 4.14 (Gordon Short Chemist Crosby, branch id gordonshorts_crosby) - 35th quality
+pass, 2026-12-04, unattended scheduled run (audit-backlog-worker).
+
+FRESH ANGLE: tools/check-booking-routes.js. Named by the 34th pass (2026-12-02) as the
+highest-value untested checker-angle against this item ("five distinct widget ids").
+
+Method: disposable `git archive HEAD` scratch copy under /tmp/item414-scratch (not
+.scratch_tmp - the Cowork sandbox-to-mount bridge cannot unlink files created on that
+mount; /tmp is native to the sandbox and deletes cleanly). Tracked repo never opened
+for writing. branches.json sha256 throughout:
+5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+
+BASELINE (scratch copy, before any injection):
+  check-booking-routes
+    156 page(s) with a booking mount, 156 routed to a branch
+    service.js routes 11 service slug(s); 3 may not fall back to the Pharmacy First diary
+    7 Pharmacy First condition(s) read from the overview pages
+    6 widget id(s) shared between sister branches (one diary per pair, expected)
+  check-booking-routes: clean, every booking mount routes to the right branch and the
+  right diary.
+  exit 0
+
+INJECTION 1 - widget/no-fallback rule. Deleted gordonshorts_crosby.widgets.weightLoss
+from the scratch branches.json (weightLoss is in service.js's NO_FALLBACK_SERVICE_KEYS,
+so it must not silently fall back to the Pharmacy First diary).
+Result (first attempt):
+  FAIL  weight-loss-clinic-gordon-short-crosby.html needs widgets.weightLoss on
+  gordonshorts_crosby and there is none (this service must not fall back), so the
+  booking box renders empty
+  exit 1
+Caught correctly: names the page, the branch and the widget key, and states the
+fallback-barred reason. Restored from pristine copy; sha256 reconfirmed identical;
+re-run clean (exit 0).
+
+INJECTION 2 - diary rule, within-branch collision. Set
+gordonshorts_crosby.widgets.contraception equal to gordonshorts_crosby's own
+widgets.bloodPressure value (66b9e9e8a1aa58f7426edab6).
+Result (first attempt):
+  FAIL  gordonshorts_crosby: services bloodPressure and contraception share one
+  Appointedd id (66b9e9e8a1aa58f7426edab6), so a booking for one lands in the other's
+  diary
+  exit 1
+Caught correctly: names the branch and both colliding services. Restored from pristine
+copy; sha256 reconfirmed identical; re-run clean (exit 0).
+
+NEGATIVE CONTROL A - harmless re-serialisation (same data, re-dumped with a different
+key order and indent width, no structural change). Result: clean, exit 0, 0 failures.
+
+NEGATIVE CONTROL B - misattribution check. Injected the identical diary-collision fault
+(bloodPressure id copied onto contraception) into a DIFFERENT single-brand branch,
+riddings_timperley, leaving gordonshorts_crosby untouched.
+Result (first attempt):
+  FAIL  riddings_timperley: services bloodPressure and contraception share one
+  Appointedd id (66b9c5450712ffe0d87e12c5), so a booking for one lands in the other's
+  diary
+  exit 1
+A case-insensitive grep for "gordon" across the full failure output returned no match,
+confirming the checker names only the branch actually at fault and does not
+misattribute. Restored from pristine copy; sha256 reconfirmed identical.
+
+FINAL STATE: branches.json restored byte-for-byte (sha256
+5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045, matching the
+pre-injection value throughout). Full 35-checker non-network suite (all tools/check-*.js
+except check-cdn-pins.js, check-live-hours.js and check-weebly-furniture-freshness.js,
+which are network-dependent) re-run individually on the restored scratch copy: 35/35
+exit 0, no regression. Scratch directory deleted in full from /tmp (no unlink
+restriction there).
+
+TRACKED REPO: confirmed untouched throughout this exercise. branches.json sha256
+unchanged before and after. `git status --porcelain -- modules core branches.json
+gbp-packs tools compliance` showed only the standing pre-existing untracked
+modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak debris file,
+unrelated to this run and left exactly as found.
+
+LIVE HALF: not run this pass (repo half only, consistent with the established
+30-45 minute run budget and the immediately preceding run's own precedent on item 4.6).
+Standing live findings for this branch from the 2026-12-02 (thirty-fourth) pass stand
+unrevised: gordonshortchemist.co.uk/contact-us.html address, phone and both opening-
+hours sessions matched branches.json exactly; lowercase "shorts@rbhealth.co.uk" vs
+branches.json's "Shorts@rbhealth.co.uk" case variance (standing, already logged);
+hasApp false with no app content present, correct.
+
+ANSWER PICKUP (step 3, run-level, not item-specific): Claude in Chrome navigated
+read-only to https://data.rbhealth.co.uk/api/feedback; redirected to the Cloudflare
+Access sign-in page, as every prior attempt. Logged as unavailable, not retried,
+nothing clicked or typed, tab closed.
+
+RESULT: NO IN-REPO DEFECT FOUND. check-booking-routes.js's widget/no-fallback rule and
+diary (within-branch collision) rule are now both directly proven by injection against
+item 4.14's own branch record, with a cross-branch negative control confirming no
+misattribution risk. Guard coverage for item 4.14 now extends to 22 of 37 checkers
+proven by injection specifically against this item (up from 21 after the 2026-12-02
+pass). NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
+Q151-Q158), none specific to this item.
+
+FORWARD NOTE: 15 checkers remain never injection-proven against this item specifically.
+Highest-value untested angles for the next pass: tools/check-seo-pattern.js and
+tools/check-seo-lengths.js (title/H1/permalink pattern, not yet proven against this
+branch's own 11 generated service pages), and tools/check-seo-keywords.js (Meta
+Keywords field content - the same gap was closed for item 4.13's branch on 2026-12-03
+but not yet for this one).

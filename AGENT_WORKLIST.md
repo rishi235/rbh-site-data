@@ -45808,6 +45808,73 @@ directly rather than re-deriving the same facts by hand.
       service pages). Evidence:
       audits/gordon-short-item-4.14-branch-identity-quality-pass-2026-12-02.txt.
       Done 2026-12-02.
+      Quality pass 2026-12-04 (thirty-fifth, unattended scheduled run): all
+      three remaining unchecked worklist items (5.8/Q16, 6.4/Q60, 6.5/Q60)
+      confirmed still [BLOCKED] via direct grep; quality-pass fallback
+      applied. SELECTION: tied-oldest group at 2026-12-02 was {4.6, 4.14,
+      4.15, 5.2}; the immediately preceding run today took 4.6, leaving
+      {4.14, 4.15, 5.2} tied, tiebroken by lowest item number to 4.14 again.
+      Baseline unchanged: branches.json sha256
+      5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045;
+      full 35-checker non-network suite run individually against the
+      tracked repo first, 35/35 exit 0.
+      FRESH ANGLE: tools/check-booking-routes.js, the highest-value
+      untested angle named by the 2026-12-02 (thirty-fourth) pass's own
+      forward note ("five distinct widget ids"), never previously proven
+      by injection against this item. Gordon Short Chemist Crosby holds
+      five of its own Appointedd ids (bloodPressure, contraception,
+      pharmacyFirst, weightLoss, travelClinic), all distinct, across 11
+      generated service pages. Proved on a disposable `git archive HEAD`
+      scratch copy under /tmp (not .scratch_tmp, per Q158's open finding
+      that the sandbox mount sits at or near full; tracked repo never
+      opened for writing). Baseline on the scratch copy matched the
+      tracked repo exactly: 156 booking mounts, 156 routed, 0 failures.
+      INJECTION 1 (widget/no-fallback rule): deleted gordonshorts_crosby's
+      own weightLoss widget id - caught first attempt, exit 1, naming the
+      branch, weight-loss-clinic-gordon-short-crosby.html and the barred-
+      fallback reason correctly. INJECTION 2 (diary rule, within-branch
+      collision): set gordonshorts_crosby's contraception id equal to its
+      own bloodPressure id - caught first attempt, exit 1, naming the
+      branch and both services sharing the one Appointedd id. Both
+      restored by byte copy from a pre-saved pristine original, sha256
+      reconfirmed identical to the pre-injection state each time; checker
+      re-run clean after each restore. NEGATIVE CONTROL A (harmless
+      re-serialisation, same data, different key order and whitespace)
+      stayed clean. NEGATIVE CONTROL B (the same diary-collision fault
+      injected into a different single-brand branch, riddings_timperley)
+      was caught correctly, naming only riddings_timperley; a grep for
+      "gordon" across the full failure output returned no match,
+      confirming no misattribution. Restored again, sha256-reconfirmed
+      identical. Full 35-checker non-network suite re-run on the restored
+      scratch copy afterwards: 35/35 exit 0, no regression; scratch
+      directory deleted in full from /tmp (no unlink restriction there,
+      unlike .scratch_tmp on the bridge mount). Tracked repo confirmed
+      untouched throughout: branches.json sha256 unchanged, `git status
+      --porcelain` showed only the standing pre-existing untracked
+      `pharmacy-first-mccanns-sandringham.html.goldenbak` debris.
+      LIVE HALF not run this pass (repo half only, per the established
+      30-45 minute budget and the immediately preceding run's own
+      precedent); standing live findings from the 2026-12-02 pass stand
+      unrevised. ANSWER PICKUP (logged once for the run, not specific to
+      this item): Claude in Chrome connected, navigated read-only to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the
+      Cloudflare Access sign-in page as every prior attempt - logged
+      unavailable, not retried, nothing clicked or typed, tab closed.
+      NO IN-REPO DEFECT FOUND - check-booking-routes.js's widget/no-
+      fallback and diary rules now both directly proven against this
+      item's own branch for the first time, with a cross-branch negative
+      control. Guard coverage for item 4.14 now extends to 22 of 37
+      checkers proven by injection specifically against this item (up
+      from 21). NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 158
+      total, 9 open (Q149, Q151-Q158), none specific to this item.
+      Forward note: 15 checkers remain never injection-proven against
+      this item; highest-value untested angles are check-seo-pattern.js/
+      check-seo-lengths.js (title/H1/permalink pattern, not yet proven
+      against this branch's own 11 service pages) and check-seo-
+      keywords.js (Meta Keywords content, the same gap closed for item
+      4.13 on 2026-12-03 but not yet for this branch). Evidence:
+      audits/gordon-short-crosby-item-4.14-booking-routes-quality-pass-2026-12-04.txt.
+      Done 2026-12-04.
 - [x] 4.15 Tiffenbergs Chemist Aintree pack. Done 2026-08-04. Leads with
       Aintree per seoTown; lunch-closure hours flagged for GBP entry.
       Quality pass 2026-08-10: the pack verified fact by fact against
