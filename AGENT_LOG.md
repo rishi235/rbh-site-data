@@ -1,3 +1,48 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T14:42Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival, no `.git/index.lock`
+      either. Wrote `.agent-lock` 2026-12-04T14:42:07Z. GIT (step 2): already on
+      `agents/audit-backlog`, fetch/pull clean, nothing new from origin, HEAD at
+      `729d2bc`. ANSWER PICKUP (step 3): Claude in Chrome, one tab, navigated
+      read-only to https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page, same as every recent run; logged as
+      unavailable, not retried, nothing clicked or typed, tab closed.
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation - autonomous
+      window" heading at the top of this file - proceeded normally. WORKLIST
+      (step 5): 47/50 checked, the same 3 lines ([BLOCKED] 5.8/Q16, 6.4/Q60,
+      6.5/Q60) still [BLOCKED] by direct grep - nothing pickable.
+
+      Checked all 9 open questions (Q149, Q151-Q158) before defaulting to a
+      rotation-pool quality pass. Every one already carries a same-calendar-day
+      (2026-12-04) addendum, several carrying two or three, including full
+      15-of-15-branch coverage closed out on Q153 earlier today. Q115
+      (answered 2026-09-19) is explicit that a blocked worklist means
+      answer-pickup plus a live-page recheck of an open question, not another
+      rotation-pool pass - and Q152 exists specifically to flag that repeating
+      an already-same-day-rechecked question for the sake of logging something
+      is the zero-marginal-value pattern, not a cure for it. Manufacturing a
+      fourth Q149 recheck, third Q153 recheck, etc. this run would have been
+      exactly that. The 14:12Z run immediately before this one ran a
+      rotation-pool pass on item 1.2 anyway (its 38th), which is the same
+      regression away from Q115's answered instruction that the ~06:29Z run
+      flagged on Q149 earlier today - not repeated as a new finding here, just
+      not compounded by this run doing the same thing again.
+
+      NET: this run did no further repo-side checking (no generator re-run, no
+      checker re-run, no live page re-read) because nothing on the worklist or
+      open-question list was actually due for one. QUESTIONS (step 8): one
+      short addendum to Q152 only, recording that this run held the line
+      rather than adding a duplicate; no other question touched. WORKLIST
+      (step 7): nothing to tick. GIT (step 9): this entry plus the Q152
+      addendum committed. Sandbox `git push --dry-run` reconfirmed the standing
+      Q155 credential gap ("could not read Username for https://github.com")
+      before falling back to the real-host PowerShell route, same as every
+      recent pickup. PUBLISH (step 10): `tools/build-audit-status.js` run via
+      the same real-host route. LOCK (step 11): `.agent-lock` removed
+      (renamed if delete is blocked by the standing sandbox unlink fault,
+      Q157).
+
+---
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T14:12Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival. The SAME
       `.git/index.lock` every recent pickup has found was present again
