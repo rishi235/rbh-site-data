@@ -196,3 +196,22 @@ Notes for the paster:
   not retyped here so they cannot drift; read them from branches.json at
   paste time. Added on the item 4.5 quality pass, 2026-08-30; generalised
   beyond dates2026 on the item 6.7 quality pass, 2026-12-02.
+- LIVE NAME MISMATCH, found 2026-12-04 by reading the public Google Maps
+  listing read-only (no sign-in, nothing clicked or typed), extending the
+  Q153 finding first made on the McCanns pair across the rest of the
+  estate: the profile is not published as "Coleman and Leighs Pharmacy" as
+  this pack and branches.json both say. It is published as "Coleman &
+  Leighs - Travel Vaccination and Simple Weight Loss Clinic" - "&" in
+  place of "and", the word "Pharmacy" dropped from the name entirely. The
+  ampersand form is one of the exact near-miss variants
+  tools/check-brand-spelling.js is built to catch in generated or
+  hand-typed copy; this is the same drift on a live Google listing, which
+  no checker in this repo can read. Address (241 Walton Village, Liverpool
+  L4 6TH) and phone (0151 525 3522) both matched branches.json exactly on
+  the same read, so this is a name-field issue only. The suffix is the
+  same keyword-stuffing pattern as every other branch checked, naming
+  "Simple Weight Loss Clinic" while that brand's status is parked. Not
+  fixed here: this needs sign-in access to the live profile and the same
+  Q153 decision, plus a separate decision on correcting the name itself.
+  Do not paste a "Name on GBP" field from this or any other pack without
+  first checking what the profile is actually publishing.

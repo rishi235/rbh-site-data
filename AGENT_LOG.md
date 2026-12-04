@@ -1,3 +1,134 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T10:45Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival, but `.git/index.lock`
+      and `.git/HEAD.lock` were both present, mtime 10:19:49Z (~26 min old,
+      under the 1-hour threshold) - matching exactly the immediately preceding
+      run's own final commit timestamp (ab9a6f4), confirming these were left
+      behind by that run's own successful commit rather than by any process
+      still running; `ps aux` confirmed no git process running. Per the
+      established chronic FUSE-mount EPERM-on-unlink pattern (Q157, ~400 prior
+      `.CLEARED-`/`.debris-` renamed-aside lock files already in `.git/`), moved
+      both aside with `mv` (`index.lock.CLEARED-20261204T104522Z`,
+      `HEAD.lock.CLEARED-20261204T104522Z`) rather than force-deleting; this
+      cleared them and let git proceed. Wrote `.agent-lock` 2026-12-04T10:45:26Z.
+      GIT (step 2): already on `agents/audit-backlog`; `fetch` and
+      `pull --ff-only` both completed (each re-created and left behind its own
+      index.lock/ORIG_HEAD.lock pair with the same "unable to unlink" warning,
+      moved aside again before the later commit, same pattern, non-fatal both
+      times); `git rev-parse HEAD` vs `origin/agents/audit-backlog` identical
+      (ab9a6f4), confirming no stranded commits and nothing to push before
+      starting. ANSWER PICKUP (step 3): Claude in Chrome, navigated read-only
+      to https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare
+      Access sign-in page as every recent run - logged unavailable, not
+      retried, nothing clicked or typed, tab closed. AUTONOMOUS WINDOW (step 4):
+      no "Standing authorisation - autonomous window" heading present at the
+      top of this file on arrival - proceeded normally. WORKLIST (step 5):
+      reconfirmed 44/47 checked, 3 permanently [BLOCKED] (5.8/Q16, 6.4/Q60,
+      6.5/Q60), unchanged; nothing pickable. Per Q115's answered instruction
+      (no rotation-pool fallback; spend the run on answer-pickup plus a
+      live-page recheck of an already-open question), completed Q153 (McCanns
+      Aigburth/Sandringham live Google Business Profile name mismatch,
+      extended across the estate) by checking the seven branches the
+      immediately preceding run's own addendum left as the next slice:
+      Hirshmans Ainsdale, SK Chemists Bootle, Coleman and Leighs, Riddings
+      Timperley, Gordon Short Crosby, Cherry Lane and Tiffenbergs Longmoor.
+      All read-only, via plain Google Search knowledge panels rather than the
+      Maps app itself (the g.page/r/ review links and the Maps search UI are
+      both canvas-rendered and returned no extractable text; a Google Search
+      for the branch name plus postcode renders the same "Your business on
+      Google" admin panel as plain-enough HTML/text or, confirmed by
+      screenshot where text extraction came back empty, the same information
+      visually) - no sign-in, nothing clicked or typed beyond navigation,
+      tab closed after use.
+
+FINDINGS: six of the seven carry the same pattern - Riddings Pharmacy,
+      Gordon Short Chemist and Tiffenbergs Chemist have the trading name
+      right, only the keyword-stuffed suffix wrong ("... - Travel
+      Vaccination and Simple Weight Loss Clinic"). Hirshmans Chemist
+      Ainsdale and SK Chemists are worse, like the Fishlocks pair: published
+      as "Hirshmans Pharmacy" (Chemist swapped for Pharmacy) and "S K
+      Chemist" (singular, split into two letters) respectively, both also
+      carrying the suffix. Coleman and Leighs Pharmacy is a third variant:
+      published as "Coleman & Leighs" - the ampersand form
+      tools/check-brand-spelling.js is specifically built to catch as a
+      near-miss - with "Pharmacy" dropped as well as the suffix. Gordon
+      Short Chemist's listing is worth flagging alongside the item 4.14 log:
+      the GBP profile correctly uses the singular "Gordon Short", while
+      several of this branch's own live website pages still drift to the
+      plural "Gordon Shorts" - the two live surfaces disagree with each
+      other, not only on the suffix. The seventh, Cherry Lane Pharmacy, is
+      clean - published simply as "Cherry Lane Pharmacy", no suffix, no
+      weight loss mention, the second clean branch after Clear Chemist
+      Aintree; unlike Clear, Cherry Lane is run under the same pharmacy-brand
+      structure, and this read did not show the "You manage this Business
+      Profile" admin banner the other fourteen showed, recorded as a data
+      point about who may hold sign-in access rather than a naming
+      conclusion. Address and phone matched branches.json exactly on all
+      seven reads; every finding is a name-field issue only.
+
+COVERAGE NOW COMPLETE: 15 of 15 trading branches checked under Q153. Final
+      tally: 13 of 15 carry the keyword-stuffed suffix naming the parked
+      Simple Weight Loss brand, 2 of 15 are clean (Clear Chemist Aintree,
+      Cherry Lane Pharmacy); of the 13, 7 also carry a wrong or malformed
+      trading name in the name field itself (McCanns Aigburth, McCanns
+      Sandringham, Fishlocks Ainsdale, Fishlocks Eccleston, Hirshmans
+      Ainsdale, SK Chemists, Coleman and Leighs) and 6 have the suffix only
+      with the trading name otherwise correct (Scorah Bramhall, Scorah Hazel
+      Grove, Smartts Bootle, Riddings Timperley, Gordon Short Crosby,
+      Tiffenbergs Longmoor). This is a single estate-wide pattern - a
+      business-name field keyword-stuffed at setup, outside this repo
+      entirely, editable only by a signed-in profile manager - not fifteen
+      separate findings. Documented in each branch's own gbp-pack
+      (hirshmans-ainsdale.md, sk-chemists-bootle.md, coleman-leigh-walton.md,
+      riddings-timperley.md, gordon-short-crosby.md, tiffenbergs-aintree.md,
+      cherry-lane-walton.md) and as a completing addendum to Q153 in
+      QUESTIONS.json, same LIVE NAME MISMATCH / CLEAN convention used
+      throughout. The decision needed is unchanged from the original
+      question: whether and how to correct the estate-wide pattern, and
+      specifically whether "Simple Weight Loss Clinic" belongs in a live
+      public listing at all while that brand is paused. Nothing in this repo
+      and no read-only browser pass can change a live Google listing.
+
+SELF-CAUGHT DEFECT IN THIS RUN'S OWN DRAFT: the first version of the
+      tiffenbergs-aintree.md bullet quoted the live page's own address order
+      ("388 Longmoor Ln, Fazakerley, Liverpool L9 9DB", copying what Google's
+      panel displayed) and this tripped tools/check-gbp-packs.js's own
+      catchment-run rule - "Fazakerley, Liverpool" are both genuine
+      serviceAreaList towns for this branch, so two-or-more in sequence reads
+      as a claimed catchment run, and the leading "Longmoor Ln" then failed
+      as an unrecognised claimed town. Caught by rerunning the checker before
+      committing (1 failure on first run), not by inspection; reworded to
+      branches.json's own address order ("388 Longmoor Lane, Liverpool L9
+      9DB", with a parenthetical noting the live page's own display order is
+      Google's geocoding, not a branches.json field) and the rule passed.
+      check-gbp-packs.js then ran clean - 0 failures, the same 9 pre-existing
+      KNOWN warnings as before this run's edits (Q64 address post-town
+      question x5, one pre-existing stray phone-like string in
+      hirshmans-ainsdale.md quoting an old listing, the Q71 Aigburth-address
+      warning, and one live-only link target warning on
+      riddings-timperley.md, none introduced by this run). check-em-dashes.js
+      also reran clean (177 pages, 16 GBP packs ASCII-only, no change), and
+      check-brand-spelling.js was run as an extra check given this entry
+      quotes several wrong live names in markdown - clean, all quoted
+      variants correctly read as evidence of a live page rather than a claim.
+
+QUESTIONS (step 8): no new question raised - this completes Q153 rather than
+      opening a new one; Q153's `status` left `open` since the underlying
+      decision (whether/how to correct the estate-wide pattern) is still
+      Rishi's to make, only the evidence-gathering is now complete.
+      GIT (step 9): `git add` the 7 gbp-pack files and QUESTIONS.json,
+      commit, push origin agents/audit-backlog - any fresh index.lock debris
+      from these commands moved aside the same way if it recurred. PUBLISH
+      (step 10): `node tools/build-audit-status.js` to run regardless.
+      LOCK (step 11): `.agent-lock` deleted (or renamed aside if unlinkable,
+      per the same chronic fault) before this run exits. One untracked
+      scratch file (`update_q153.js`, the Node script used to write the
+      QUESTIONS.json addendum) could not be removed after use - `rm` and `mv`
+      both returned "Operation not permitted", the same EPERM-on-unlink
+      pattern as the git locks but on a plain file this time rather than
+      inside `.git/`; left in place alongside the repo's existing untracked
+      debris rather than fought further, never `git add`ed, confirmed not to
+      appear in `git status --porcelain` against any tracked path.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker,
       ~2026-12-04T10:12Z pickup): LOCK (step 1): no `.agent-lock` on arrival
       (the 09:44Z run's own lock had already been cleared); wrote

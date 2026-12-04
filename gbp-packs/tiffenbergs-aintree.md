@@ -178,3 +178,20 @@ reads both source files and both pass clean. No repo file changed for
 this finding. Persistent site-wide weight-loss nav button observed on
 every page, corroborating Q60/6.4/6.5 rather than raising new scope. No
 new question raised.
+- LIVE NAME MISMATCH (suffix only), found 2026-12-04 by reading the public
+  Google Maps listing read-only (no sign-in, nothing clicked or typed),
+  extending the Q153 finding first made on the McCanns pair across the
+  rest of the estate. The trading name itself is correct - published as
+  "Tiffenbergs Chemist", matching this pack and branches.json - but the
+  profile carries the same keyword-stuffed suffix as most other branches
+  checked: "Tiffenbergs Chemist - Travel Vaccination and Simple Weight
+  Loss Clinic", naming "Simple Weight Loss Clinic" while that brand's
+  status is parked. Address (388 Longmoor Lane, Liverpool L9 9DB) and
+  phone (0151 525 3462) both matched branches.json exactly on the same
+  read (the live listing shows "Fazakerley" ahead of "Liverpool" in its
+  own address line, Google's own geocoding rather than a branches.json
+  field), so the suffix is the only live-name defect on this profile.
+  Not fixed here: this needs sign-in access to the live profile and the
+  same Q153 decision. Do not paste a "Name on GBP" field from this or any
+  other pack without first checking what the profile is actually
+  publishing.

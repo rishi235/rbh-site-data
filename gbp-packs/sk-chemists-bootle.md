@@ -191,3 +191,19 @@ Notes for the paster:
   copy an unattended run may not decide). No new question raised. Q80 and
   Q81, this item's two residual checker-widening questions, remain open and
   untouched; no autonomous window was active this run.
+- LIVE NAME MISMATCH, found 2026-12-04 by reading the public Google Maps
+  listing read-only (no sign-in, nothing clicked or typed), extending the
+  Q153 finding first made on the McCanns pair across the rest of the
+  estate: the profile is not published as "SK Chemists" as this pack and
+  branches.json both say. It is published as "S K Chemist - Travel
+  Vaccination and Simple Weight Loss Clinic" - singular "Chemist", and the
+  brand split into two spaced letters "S K" rather than the canonical
+  "SK". Address (516 Stanley Rd, Bootle L20 5DW) and phone (0151 944 1013)
+  both matched branches.json exactly on the same read, so this is a
+  name-field issue only. The suffix is the same keyword-stuffing pattern
+  as every other branch checked, naming "Simple Weight Loss Clinic" while
+  that brand's status is parked. Not fixed here: this needs sign-in access
+  to the live profile and the same Q153 decision, plus a separate decision
+  on correcting the name itself. Do not paste a "Name on GBP" field from
+  this or any other pack without first checking what the profile is
+  actually publishing.

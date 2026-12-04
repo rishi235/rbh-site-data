@@ -170,3 +170,21 @@ Notes for the paster:
   (item 4.1) and cherrylane_liverpool (item 4.2) were fixed earlier the same
   day - so all fifteen GBP packs now carry the same qualified wording and
   KNOWN_CLINIC_QUALIFIER no longer holds any Q72 entries.
+- LIVE NAME MISMATCH, found 2026-12-04 by reading the public Google Maps
+  listing read-only (no sign-in, nothing clicked or typed), extending the
+  Q153 finding first made on the McCanns pair across the rest of the
+  estate: the profile is not published as "Hirshmans Chemist Ainsdale" as
+  this pack and branches.json both say. It is published as "Hirshmans
+  Pharmacy - Travel Vaccination and Simple Weight Loss Clinic". Address
+  (56-62 Station Rd, Ainsdale) and phone (01704 577376) both matched
+  branches.json exactly on the same read, so this is a name-field issue
+  only. Here the name itself is wrong as well as the suffix: "Pharmacy"
+  instead of "Chemist" breaks the canonical trading name
+  tools/check-brand-spelling.js pins, the same substitution found on the
+  Fishlocks pair. The suffix is the same keyword-stuffing pattern as every
+  other branch checked, naming "Simple Weight Loss Clinic" while that
+  brand's status is parked. Not fixed here: this needs sign-in access to
+  the live profile and the same Q153 decision, plus a separate decision on
+  correcting the name itself. Do not paste a "Name on GBP" field from this
+  or any other pack without first checking what the profile is actually
+  publishing.

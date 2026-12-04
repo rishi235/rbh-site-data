@@ -190,3 +190,22 @@ Notes for the paster:
   page checked, most likely a corrupted close-button multiplication sign in
   a site-wide banner snippet, not branch-specific and not in any repo file.
   No pack fact affected.
+- LIVE NAME MISMATCH (suffix only), found 2026-12-04 by reading the public
+  Google Maps listing read-only (no sign-in, nothing clicked or typed),
+  extending the Q153 finding first made on the McCanns pair across the
+  rest of the estate. The trading name itself is correct and singular -
+  published as "Gordon Short Chemist", matching this pack and
+  branches.json - but the profile carries the same keyword-stuffed suffix
+  as most other branches checked: "Gordon Short Chemist - Travel
+  Vaccination and Simple Weight Loss Clinic", naming "Simple Weight Loss
+  Clinic" while that brand's status is parked. Worth noting alongside the
+  item 4.14 finding immediately above: the GBP listing gets the singular
+  "Gordon Short" right where several of this branch's own live website
+  pages still drift to the plural "Gordon Shorts" - the two live surfaces
+  disagree with each other as well as with the suffix issue. Address (159
+  College Rd, Crosby, Liverpool L23 3AT) and phone (0151 924 3449) both
+  matched branches.json exactly on the same read, so the suffix is the
+  only live-name defect on this profile. Not fixed here: this needs
+  sign-in access to the live profile and the same Q153 decision. Do not
+  paste a "Name on GBP" field from this or any other pack without first
+  checking what the profile is actually publishing.

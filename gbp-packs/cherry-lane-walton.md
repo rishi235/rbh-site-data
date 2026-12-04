@@ -164,3 +164,17 @@ Notes for the paster:
   cherrylane_liverpool removed in the same commit. hirshmans_ainsdale is the
   same Q72 decision and still carries the older wording as of this date -
   not fixed by this run, scope was this branch's own pack only.
+- LIVE NAME CHECKED, CLEAN - found 2026-12-04 by reading the public Google
+  Maps listing read-only (no sign-in, nothing clicked or typed), as part
+  of extending the Q153 live-name check (McCanns pair, Scorah pair,
+  Fishlocks pair, Smartts, Clear, Hirshmans, SK Chemists, Coleman and
+  Leighs, Riddings, Gordon Short, Tiffenbergs) across the estate. This
+  profile matches: published simply as "Cherry Lane Pharmacy", no keyword
+  suffix, no mention of Simple Weight Loss Clinic. Address (202 Cherry Ln,
+  Liverpool L4 8SG) and phone (0151 226 2051) both matched branches.json
+  exactly. Worth noting: this search returned the knowledge-panel layout
+  rather than the "Your business on Google" admin layout the other
+  fourteen reads showed, so this account may not be the profile's manager
+  - recorded as a data point for whoever does hold sign-in access, not a
+  claim about who manages it. Second branch found clean alongside Clear
+  Chemist Aintree, out of eleven checked so far.
