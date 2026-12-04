@@ -1,3 +1,50 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T17:17Z
+      pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly.
+      .git/index.lock present, mtime ~20 min old on arrival (under the 1-hour
+      threshold), left in place, not blocking. GIT (step 2): fetch clean,
+      already up to date with origin/agents/audit-backlog, nothing to pull.
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback - redirected to Cloudflare
+      Access sign-in again, same as every recent pickup; not retried, nothing
+      clicked or typed, tab closed. AUTONOMOUS WINDOW (step 4): no "Standing
+      authorisation" heading at the top of this file - proceeded normally.
+      WORKLIST (step 5): confirmed by direct grep, 47 items [x], exactly 3
+      unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) - nothing
+      pickable.
+
+      QUESTIONS.json: 159 total, 10 open (Q149, Q151-Q159). Read each open
+      question's note field directly rather than trusting the prior entry:
+      every content/live-page question (Q149, Q151, Q153, Q154, Q156) already
+      carries a 2026-12-04 addendum confirming the finding unchanged, and the
+      infrastructure questions (Q152, Q155, Q157, Q158, Q159) have each been
+      re-raised to Rishi multiple times today already. Per Q115 (repurpose
+      runs to answer-pickup plus live-page recheck, not rotation-pool passes)
+      and Q152 (a further same-day addendum that only restates "nothing
+      changed" is the zero-marginal-value pattern Q152 exists to flag), this
+      run did not force another same-day live-page recheck or addendum on any
+      of the 10 open questions.
+
+      WHAT THIS RUN DID INSTEAD: ran the full checker suite fresh rather than
+      citing a prior run's result - all 36 tools/check-*.js scripts, one at a
+      time, exit code captured for each: 36/36 exit 0. Read every log for
+      WARN/FAIL/stale/error text rather than trusting exit codes alone: the
+      only warnings present are the same pre-existing, already-documented
+      ones tied to open or answered questions (Q15 townSlug/seoTown, Q45
+      branches.json @main CDN hop, Q61 impetigo safety net, Q64 GBP pack
+      post-town vs addressLocality, Q111 eMAR inbox, plus the standing
+      clearchemist_aintree/hirshmans-ainsdale/clear-aintree phone-shape and
+      postcode-ownership warnings) - zero new findings, zero regressions
+      since the last full run. This is a genuinely fresh data point (every
+      checker actually re-executed this run, not cited from memory), distinct
+      from the live external-page rechecks already done today, and it is the
+      one thing this run could usefully add without duplicating today's prior
+      work or touching the three blocked items.
+
+      WORKLIST (step 7): nothing to tick. QUESTIONS (step 8): no new
+      question - no new finding this run. GIT (step 9): this entry only,
+      committed and pushed. PUBLISH (step 10): tools/build-audit-status.js
+      run regardless. LOCK (step 11): removed.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T16:42Z
       pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
       2026-12-04T16:42:12Z. .git/index.lock present, mtime ~27 min old on
