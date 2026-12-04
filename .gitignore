@@ -173,3 +173,67 @@ archive/
 # failure cannot recur on another machine or sandbox mount that creates a
 # worktree the same way.
 /.claude/worktrees/
+
+# Found on the Cowork scheduled-run audit-backlog-worker pickup, 2026-12-04
+# ~19:44 UTC, following directly from the ~19:12 run's own forward note
+# ("candidate for a future .gitignore-pattern pass"). That run split the
+# then-68 untracked paths into a genuine data gap (committed separately) and
+# 25 left untouched; this pass worked through those 25 one by one rather than
+# assuming them all debris. Two were found NOT to be debris and are
+# deliberately left out of this list, matching every prior run's own scoping
+# (see this file's own log for 2026-12-02/12-03): "Weight Loss Sales Plan One
+# Page.md" is Rishi's own planning note, explicitly addressed to a different
+# session ("Not Cowork"), and audits/wl-restore-2026-12/ is a live working set
+# (before/after HTML, a PLAN) for a Cherry Lane weight-loss page change, not
+# yet acted on. Neither belongs in .gitignore - that would hide them from
+# `git status` entirely, which is the opposite of what an unresolved item
+# needs. Three more of the 25 turned out to be genuine committable audit
+# records with the same "generated after the main commit step, never
+# captured" shape as the ~19:12 run's finding, confirmed by name-pattern
+# comparison against git history (siblings for other dates already tracked,
+# these dates were gaps) and committed directly rather than ignored:
+# audits/mccanns-build-check-2026-08-31.txt, audits/verify-3.6-2026-08-31.js,
+# audits/tiffenbergs-aintree-item-4.15-safety-net-quality-pass-2026-12-01.txt.
+# The remaining patterns below are the genuine debris, each confirmed before
+# being added: the five "*.tmp"/"*.md" entries are intermediate drafts of
+# AGENT_LOG.md entries already fully present, verbatim, in AGENT_LOG.md
+# itself (grepped and confirmed, not assumed); QUESTIONS.json.restore.tmp is
+# a stale 157-entry backup superseded by the current 160-entry file;
+# modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak is
+# byte-identical (diff -q, zero output) to the live tracked page it backs up,
+# the same "golden snapshot before injection-testing a checker" pattern
+# .scratch_tmp/ already covers above, just a different naming shape; the four
+# audits/*-jsonld.log files are tiny (336-422 bytes) injection-test scratch
+# from the same pattern, confirmed by content and by the names themselves
+# (control/injection/restored/scratch-baseline); the .txt.local-<timestamp>
+# file is a byte-identical (diff -q) duplicate of an already-tracked sibling
+# file minus the suffix; scratch.tar is a 48MB tar snapshot of the whole
+# working tree taken 2026-12-03, clearly a one-off safety backup rather than
+# repo content, too large to want committed even if it were; update_q153.js
+# matches the established-but-never-committed convention (visible throughout
+# AGENT_LOG.md) of a disposable node script that patches one QUESTIONS.json
+# entry's "note" field and is not reused; and the four short underscore/zzz-
+# prefixed files are empty or near-empty probe/test writes, same purpose as
+# the dotted /.probe*, /.zzz-test* etc. above, just missing the leading dot.
+# Root-anchored throughout so none of these can catch a similarly-named file
+# deliberately placed inside tools/, modules/ etc.
+/.new_log_entry.tmp
+/.new_log_entry_this_run.md
+/.scratch_log_entry_*.md
+/.scratch_new_log_entry_*.md
+/.scratch_test_*.tmp
+/AGENT_LOG.md.tmp_direct
+/QUESTIONS.json.restore.tmp
+/modules/service/pages/*.goldenbak
+/audits/control-jsonld.log
+/audits/injection-jsonld.log
+/audits/restored-jsonld.log
+/audits/scratch-baseline-jsonld.log
+/audits/*.txt.local-*
+/scratch.tar
+/update_q*.js
+/_gittest_probe.txt
+/_new_log_entry.tmp
+/_probe_test_local2.txt
+/zzz_fuse_overwrite_test.txt
+/zzz_probe2.moved.txt

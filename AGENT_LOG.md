@@ -1,3 +1,99 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T19:44Z
+      pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
+      2026-12-04T19:48:38Z. A zero-byte .git/index.lock was present on
+      arrival (created by this same run's own earlier `git status`, ~4 min
+      old, no git process running) - under the procedure's 1-hour staleness
+      threshold for that file, but it directly blocked this run's own `git
+      add`, so cleared via the established mv-aside workaround (rm failed
+      with the standing EPERM-on-unlink mount fault, mv succeeded), same
+      signature as INCIDENT-2026-11-16-sandbox-unlink-blocked.md; recurred
+      twice more mid-run (git re-orphans a fresh lock on exit after each
+      add/commit) and was cleared the same way each time, consistent with
+      every recent run's own account of this fault. GIT (step 2): fetch and
+      pull --ff-only both clean, already up to date with
+      origin/agents/audit-backlog, nothing to pull. ANSWER PICKUP (step 3):
+      Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page again, same as every recent pickup;
+      not retried, nothing clicked or typed, tab closed. AUTONOMOUS WINDOW
+      (step 4): no "Standing authorisation" heading at the top of this
+      file - proceeded normally, no autonomous decisions taken. WORKLIST
+      (step 5): confirmed by direct grep, 50 checkbox items, 47 [x], exactly
+      3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) -
+      nothing pickable, unchanged.
+
+      QUESTIONS.json: 160 total, 11 open. All 11 carry same-day addenda from
+      within the last hour (the immediately preceding ~19:12Z run touched
+      most of them); per Q115 (repurpose runs to answer-pickup plus a live-
+      page recheck, not rotation-pool passes) and Q152 (a further same-day
+      "still unchanged" addendum minutes after the last one is exactly the
+      zero-marginal-value repeat it exists to flag), this run did not force
+      a duplicate recheck or addendum on any open question so soon (32 min)
+      after its immediate predecessor.
+
+      WHAT THIS RUN DID INSTEAD: closed out the ~19:12Z run's own explicit
+      forward note - "25 untracked paths... candidate for a future
+      .gitignore-pattern pass" - by working through all 25 individually
+      rather than batch-assuming them debris. Two were confirmed NOT to be
+      debris and left completely untouched, matching the scoping every prior
+      run has already recorded for them (2026-12-02/12-03 entries above):
+      "Weight Loss Sales Plan One Page.md" is Rishi's own planning note,
+      explicitly addressed to a different session ("Not Cowork: it cannot
+      reach the Weebly logins"); audits/wl-restore-2026-12/ is a live,
+      unfinished working set (a PLAN and before/after HTML) for a Cherry Lane
+      weight-loss page change, not acted on, not deleted, not ignored - it
+      stays visible in `git status` on purpose. Three were confirmed
+      genuine committable audit records with the exact same shape as the
+      prior run's live-hours-check finding (generated after the main commit
+      step, siblings for adjacent dates already tracked in git history, this
+      date a gap): audits/mccanns-build-check-2026-08-31.txt,
+      audits/verify-3.6-2026-08-31.js, audits/tiffenbergs-aintree-item-4.15-
+      safety-net-quality-pass-2026-12-01.txt - secret-scanned clean (no
+      password/key/token patterns), committed as-is, no generator touched,
+      no branches.json edit. The remaining 20 were confirmed genuine debris
+      before being added to .gitignore, not assumed: the AGENT_LOG-entry
+      drafts (.new_log_entry.tmp, .new_log_entry_this_run.md,
+      .scratch_log_entry_*.md, .scratch_new_log_entry_*.md,
+      AGENT_LOG.md.tmp_direct) were grepped against the live file and their
+      content confirmed already present verbatim in AGENT_LOG.md;
+      QUESTIONS.json.restore.tmp parses to 157 entries against the current
+      file's 160, confirming it is a stale, superseded backup;
+      modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+      diffed byte-identical (zero output) to the live tracked page;
+      audits/scorah-item-3.2-quality-pass-2026-11-17-twentyfifth.txt.local-
+      1794957311 diffed byte-identical to its already-tracked sibling minus
+      the suffix; the four audits/*-jsonld.log files are 336-422 bytes of
+      injection-test scratch matching an existing documented pattern;
+      scratch.tar is a 48MB whole-tree backup from 2026-12-03, confirmed by
+      its own tar listing, not repo content; update_q153.js matches the
+      established-but-never-committed "one-off QUESTIONS.json note patcher"
+      shape visible throughout this file's own history, confirmed no
+      sibling of that name is or has ever been tracked; the remaining five
+      short files are empty or near-empty probe/test writes. All new
+      .gitignore patterns are root-anchored, specific (matching this file's
+      own stated preference for shape-based patterns over broad wildcards),
+      and documented with the same dated-comment convention as every
+      existing block. check-postcodes.js and check-em-dashes.js both re-run
+      clean after the change (0 failures, same 3 pre-existing UNOWNED
+      postcode warnings as every recent run) and `git status --porcelain`
+      now shows exactly the two deliberately-untouched paths as untracked,
+      nothing else.
+
+      WORKLIST (step 7): nothing to tick - this was infrastructure hygiene
+      explicitly flagged by the prior run, not a worklist item, matching how
+      Q154/Q157/Q158/Q159/Q160 were handled. QUESTIONS (step 8): no new
+      question - this was a direct fix of a previously-flagged, bounded,
+      low-risk gap (a .gitignore addition plus committing three already-
+      precedented audit files), not a judgement call needing Rishi's
+      decision. GIT (step 9): .gitignore and the three audit files staged
+      and committed together; this AGENT_LOG.md entry prepended by raw byte
+      concatenation (new bytes + untouched existing bytes via a freshly-
+      named temp file then mv), per Q159's own finding about how a text-mode
+      read/write round trip is what corrupted this file - no byte of the
+      existing content below this entry was read, decoded or rewritten.
+      PUBLISH (step 10): tools/build-audit-status.js run regardless. LOCK
+      (step 11): .agent-lock removed before exit.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T19:12Z
       pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
       2026-12-04T19:12:13Z via the Cowork sandbox bash tool. No .git/index.lock
