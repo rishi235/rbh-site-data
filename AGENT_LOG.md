@@ -1,3 +1,73 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T14:12Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival. The SAME
+      `.git/index.lock` every recent pickup has found was present again
+      (mtime read as "now" at first stat, 0 minutes old by that reading -
+      consistent with this mount's established pattern of reporting a
+      fresh mtime on a lock no process actually holds, not a genuine new
+      lock). Tried `rm -f` per the procedure's literal wording - failed,
+      "Operation not permitted", confirmed via a second, independent test
+      (a file created fresh by this session, `.git/__test_delete_me`,
+      could also not be deleted) that this is the connected folder's own
+      platform-level delete protection rather than a git-level or
+      OS-level lock contest; `ps aux` showed no git process either way.
+      `mv` (rename, to `index.lock.RELEASED-20261204T141335Z`) succeeded
+      immediately, the same workaround Q157's existing addenda already
+      document in full - not filed as a new Q157 addendum since it adds
+      no new information, only a same-day reconfirmation. Wrote
+      `.agent-lock` 2026-12-04T14:12:42Z. GIT (step 2): fetch/pull on
+      `agents/audit-backlog` clean, nothing new from origin, HEAD at
+      `c975611`. ANSWER PICKUP (step 3): this run had a connected browser
+      (`list_connected_browsers` returned one, unlike several recent
+      pickups that found none). Claude in Chrome, one tab, navigated
+      read-only to https://data.rbhealth.co.uk/api/feedback - redirected
+      to the Cloudflare Access sign-in page, same as every recent run;
+      logged as unavailable, not retried, nothing clicked or typed, tab
+      closed. AUTONOMOUS WINDOW (step 4): no "Standing authorisation -
+      autonomous window" heading present at the top of this file on
+      arrival - proceeded normally. WORKLIST (step 5): reconfirmed by
+      direct grep that the only 3 unchecked lines (5.8/Q16, 6.4/Q60,
+      6.5/Q60) are all still [BLOCKED], nothing pickable. Quality-pass
+      fallback: rotation pool re-derived from scratch with an independent
+      Python script (own, not inherited) that splits AGENT_WORKLIST.md
+      into per-item blocks at each header in file order, takes the
+      maximum valid date per block, and excludes the seven standing
+      out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) plus the
+      three blocked lines. 32 items came back tied stalest at 2026-12-03;
+      1.2 (Hirshmans Ainsdale address) wins the lowest-item-number
+      tiebreak under a correct major.minor comparison (the naive float
+      comparison a literal `float(itemnum)` sort would give collapses
+      "3.1" and "3.10" onto the same key, which this run's script avoided
+      by comparing (major, minor) as two integers instead). REPO HALF: all
+      36 non-network checkers (the 35-file grep list this run first built
+      had silently dropped check-cdn-pins.js with no error - caught by
+      cross-checking the count against the file's own "36 non-network
+      checkers" convention rather than trusting the first pass's printed
+      total, then confirmed present via direct `ls` and run standalone)
+      exit 0 individually; branches.json sha256 unchanged at
+      `5fb451e8...4045`. Canonical sweep: hirshmans_ainsdale's record read
+      directly from branches.json and compared field by field against both
+      the repo (grep sweep for the neighbouring Fishlocks Ainsdale
+      postcode PR8 3HN - one hit, in that branch's own gbp-packs file, not
+      a mix-up) and the live site. LIVE HALF (Claude in Chrome, one tab,
+      read-only, closed after): hirshmanspharmacy.co.uk/contact-us.html
+      re-read in full; address, phone, both email forms and the
+      Saturday-split opening hours all match branches.json exactly; the
+      two standing cosmetic faults (Station Road wrapping with no
+      postcode on the top card, unspaced phone on the top card only) are
+      unchanged, already on this item's own standing record, not new. NO
+      IN-REPO OR LIVE DEFECT FOUND. Full write-up filed under item 1.2 in
+      AGENT_WORKLIST.md (its thirty-eighth quality pass) rather than
+      repeated here. QUESTIONS (step 8): no new question raised; nothing
+      found this run that Q157 or any other open question does not
+      already cover. QUESTIONS.json unchanged, 158 total, 9 open (Q149,
+      Q151-Q158). WORKLIST (step 7): item 1.2's addendum appended in place
+      under its own header (not at the file's end), avoiding the
+      misfiling fault a 2026-11-27 pass found and fixed. COMMIT (step 9):
+      this entry and the AGENT_WORKLIST.md addendum committed together.
+      PUBLISH (step 10) and LOCK (step 11): recorded below once completed.
+
+---
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T13:45Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival (previous run,
       ~13:11Z, had released its own, though - like the two before it - it

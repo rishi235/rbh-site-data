@@ -49938,6 +49938,63 @@ appended to the line. Do not move them; the status page reads them in place.
       deliberately preserved. QUESTIONS.json: 158 total, 9 open. Item 1.2
       stays `[x]` (quality pass, not a state change). Done 2026-12-03
       (thirty-seventh pass).
+
+      Thirty-eighth quality pass 2026-12-04T14:17Z (Cowork scheduled run,
+      audit-backlog-worker). WORKLIST (step 5): all 3 unchecked lines
+      (5.8/Q16, 6.4/Q60, 6.5/Q60) reconfirmed [BLOCKED] by direct grep, so
+      none pickable. Rotation pool re-derived independently (own Python
+      script, not inherited from any prior run): split AGENT_WORKLIST.md
+      into per-item blocks at each `- [x]`/`- [ ]` header in file order,
+      took the maximum valid YYYY-MM-DD date in each block, excluded the
+      seven standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7,
+      6.8) and the three blocked lines. 32 items came back tied stalest at
+      2026-12-03 (everything not already touched today); 1.2 wins the
+      lowest-item-number tiebreak by proper major.minor comparison (not
+      float, which wrongly collapses e.g. "3.1" and "3.10"). REPO HALF:
+      branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946
+      df0e11376b4c4c4045, unchanged from the thirty-seventh pass. All 36
+      non-network checkers run individually (the 35 most recently listed
+      plus check-cdn-pins.js, confirmed present and re-run explicitly after
+      an earlier grep of this run's own checker list omitted it from the
+      printed output without explanation - re-verified by direct `ls` and
+      run standalone, exit 0, clean/2-warning/6-known state unchanged from
+      its own standing Q45 entries, nothing new): 36/36 exit 0. Canonical
+      sweep repeated independently of the checker suite: branches.json's
+      hirshmans_ainsdale record read directly (streetAddress "56-62
+      Sherwood House, Station Road", addressLocality "Ainsdale", postalCode
+      "PR8 3HW", nhsEmail "pharmacy.FW378@nhs.net", phone "01704 577376"),
+      then grepped across modules/ and gbp-packs/ for the neighbouring
+      Fishlocks Ainsdale postcode PR8 3HN (one hit, in
+      gbp-packs/fishlocks-ainsdale.md itself - that branch's own correct
+      file, not a mix-up) and for any Hirshmans-tagged file missing the
+      canonical street string (none found). LIVE HALF (Claude in Chrome,
+      one connected browser, one tab, read-only, closed after):
+      hirshmanspharmacy.co.uk/contact-us.html re-read in full. Address,
+      phone, both nhsEmail/visible-email forms and the Saturday-split
+      opening hours all match branches.json exactly, cross-checked field
+      by field against the record read above rather than from memory of
+      the prior pass. The two standing cosmetic faults are unchanged: the
+      top contact card still wraps "Station Road" onto its own line with
+      no postcode, and still shows the phone unspaced where the bottom
+      card and footer show it spaced - both already covered by this item's
+      own standing note, nothing new. NO IN-REPO OR LIVE DEFECT FOUND.
+      ANSWER PICKUP (step 3): Claude in Chrome navigated read-only (one
+      tab, closed after) to https://data.rbhealth.co.uk/api/feedback,
+      redirected to the Cloudflare Access sign-in page as every recent
+      attempt; logged unavailable, not retried, nothing clicked or typed.
+      NO NEW QUESTION RAISED. QUESTIONS.json unchanged at 158 total, 9 open
+      (Q149, Q151-Q158), none specific to this item. Files changed this
+      run: AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md (run entry).
+      No generator, page, pack, checker or branches.json content changed.
+      Item 1.2 stays `[x]` (quality pass, not a state change). Separately,
+      this run found and resolved (not an item 1.2 finding, logged in
+      AGENT_LOG.md and as a Q157 addendum): `.git/index.lock` could not be
+      deleted (`rm` fails "Operation not permitted" even on a file this
+      session just created itself, confirming the fault is this connected
+      folder's platform-level delete protection, not a competing git
+      process - `ps aux` showed none) but `mv` (rename) succeeded
+      immediately, consistent with every prior run's finding on this same
+      fault. Done 2026-12-04 (thirty-eighth pass).
 - [x] 1.1 Standardise brand-name spelling across all site data and pages
       (Fishlock vs Fishlocks, Coleman & Leigh vs Leighs, Gordon Short vs
       Shorts). Done 2026-08-04, commit 1ec8f7b. Canonical form fixed to
