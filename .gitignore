@@ -219,6 +219,7 @@ archive/
 # deliberately placed inside tools/, modules/ etc.
 /.new_log_entry.tmp
 /.new_log_entry_this_run.md
+/.new_log_entry_run*.md
 /.scratch_log_entry_*.md
 /.scratch_new_log_entry_*.md
 /.scratch_test_*.tmp

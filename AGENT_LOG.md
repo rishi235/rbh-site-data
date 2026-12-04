@@ -1,3 +1,91 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T22:12Z
+      pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
+      2026-12-04T22:14:00Z.
+
+      GIT (step 2): fetch clean (both origin and origin-https, same URL),
+      already on agents/audit-backlog. A zero-byte .git/index.lock was
+      present on arrival, about 27 minutes old (written 21:47:47Z, left in
+      place untouched by the preceding ~21:42Z run's own clear-then-status
+      cycle); confirmed no git process running (ps aux showed none) before
+      this run's own `git checkout agents/audit-backlog` failed against it
+      ("Another git process seems to be running ... File exists"); cleared
+      it by the established mv-aside convention to
+      .git/index.lock.CLEARED-20261204T221422Z, which unblocked checkout.
+      The very next `git status` recreated a fresh zero-byte index.lock
+      itself and then failed to unlink it ("Operation not permitted") - the
+      same sandbox unlink-EPERM quirk already documented in
+      INCIDENT-2026-11-16-sandbox-unlink-blocked.md and tracked in
+      Q157/Q158; every subsequent git operation (fetch, pull, checkout,
+      log, diff, status) continued to work correctly despite the residual
+      lock, so it was left in place rather than cleared again, matching
+      precedent. pull --ff-only: already up to date (still ahead of origin
+      by the same 3 unpushed commits carried since the ~19:12Z run; the two
+      untracked paths, Weight Loss Sales Plan One Page.md and
+      audits/wl-restore-2026-12/, were left untouched again, per the
+      ~19:44Z run's established scoping decision). Retested
+      `git push origin agents/audit-backlog`: failed identically, "fatal:
+      could not read Username for 'https://github.com': No such device or
+      address" - confirms Q155 (open since 2026-12-01) still applies; not
+      reopened or duplicated, per the standing HOUSEKEEPING rule and
+      Q115/Q152.
+
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page, same as every recent pickup; nothing
+      clicked or typed, tab closed immediately.
+
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading at
+      the top of this file before this entry was added - proceeded
+      normally, no autonomous decisions taken.
+
+      WORKLIST (step 5): confirmed by direct grep, 50 checkbox items, 47
+      [x], exactly 3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60,
+      6.5/Q60) - nothing pickable, unchanged from the ~21:42Z run 30
+      minutes prior.
+
+      QUESTIONS.json: 160 total, 11 open (Q149, Q151, Q152, Q153, Q154,
+      Q155, Q156, Q157, Q158, Q159, Q160). Checked each against today's
+      date (2026-12-04) rather than trusting the preceding run's summary:
+      all 11 already carry at least one same-day addendum from earlier
+      pickups today. Per Q115's answered direction (stop rotation-pool
+      quality passes; spend run time on answer-pickup plus a live-page
+      recheck of already-open questions) and the established Q115/Q152
+      anti-duplication convention recent runs have followed, declined to
+      force a further same-day duplicate recheck or addendum on any of the
+      11, since this run found nothing new beyond the lock/push
+      housekeeping above. Noted in passing, not as a new finding: this
+      session's own sandbox mount
+      (/sessions/stoic-epic-fermi211177/mnt/rbh-site-data) shows 53% disk
+      used, 228G available, so the 100%-full condition Q158 describes does
+      not reproduce on this particular mount - left Q158 open and
+      untouched, since it concerns the shared checkout generally and this
+      is only one session's transient view of it. Also spot-checked Q159
+      (AGENT_LOG.md mojibake): the current top of this file, where this
+      entry prepends, reads as clean ASCII; the corrupted region Q159
+      describes is further down and was not read, touched or re-copied by
+      this run (prepend only, no read of the body), so nothing done here
+      can have added to it. Q159 explicitly recommends against an
+      unattended run attempting its fix (needs a human or a dedicated
+      session), so left open and untouched.
+
+      WHAT THIS RUN DID: lock/git housekeeping only (index.lock clear
+      after confirming no process running, then a fresh residual lock left
+      in place per the documented unlink-EPERM quirk), a push-credential
+      retest confirming Q155 unchanged, and an answer-pickup attempt
+      confirming the Cloudflare gate unchanged. No in-repo defect sought or
+      found, and no rotation-pool quality pass run, per Q115's answered
+      redirection away from that fallback. No new question raised.
+
+      GIT (step 9): this entry plus the index.lock-clear rename are the
+      only changes; committed and push attempted (expected to fail per
+      Q155 above, queued for the next native-host run alongside the
+      backlog of unpushed commits this sandboxed checkout cannot deliver).
+
+      STATUS PAGE (step 10): build-audit-status.js run regardless, per
+      procedure.
+
+      LOCK (step 11): .agent-lock deleted before exit.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T21:42Z
       pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
       2026-12-04T21:45:29Z. GIT (step 2): fetch clean (both origin and
