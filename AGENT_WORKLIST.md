@@ -57211,6 +57211,52 @@ as the likely next pick for a future run today.
       duplicates, same 14 URLs) - re-fetching again within the same day would not add
       information. Q151 stands exactly as written. NO IN-REPO DEFECT FOUND. NO NEW
       QUESTION RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149, Q151-Q158).
+      QUALITY PASS 2026-12-04 (Cowork scheduled run, tenth pass; item
+      independently selected as not yet touched today while four items (4.6,
+      4.14, 4.15, 5.2) already were, and the fewest prior quality-pass mentions
+      of any untouched item, per the standing Q152 tie-break convention).
+      BASELINE: branches.json sha256
+      5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045 unchanged,
+      matching this morning's own anchor exactly; full 36-checker non-network
+      suite (including check-cdn-pins.js) 36/36 exit 0; check-cdn-pins.js
+      separately clean, 2 warnings/6 known, unchanged; git status --porcelain
+      clean bar the standing untracked
+      pharmacy-first-mccanns-sandringham.html.goldenbak debris. AHREFS ROUTE:
+      still closed, site-audit-projects returned the same "Insufficient plan"
+      error as every prior attempt since 2026-11-23.
+      LIVE HALF: re-fetched Clear's two sub-sitemaps fresh today via
+      mcp__Windows-MCP__PowerShell (Invoke-WebRequest; read-only, nothing
+      clicked, typed or submitted). sitemap-1-1.xml: 18,699/18,699, zero
+      duplicates. sitemap-1-2.xml: 8,937 total, 5,823 unique, 3,114
+      duplicates - the SAME 14 distinct duplicated URLs, same
+      fixed-length-131-character truncation signature, same 373x maximum
+      repeat count on the worst offender, as every reading since 2026-11-29.
+      FRESH DATA POINT: the duplicate count is now exactly 3,114 on SEVEN
+      consecutive reads spanning 2026-11-29 to today (six calendar days),
+      while total and unique entry counts have moved both up and down across
+      the same reads (today's total, 8,937, is the lowest yet) - strengthening
+      the 2026-12-03 note's conclusion that this is a stable, static defect
+      rather than one "continuing to accumulate". Cross-file overlap
+      re-confirmed at exactly 0 (Compare-Object on both full unique sets).
+      robots.txt re-read: still carries no "Sitemap:" directive at all,
+      unchanged, out of this item's scope (duplication, not discoverability)
+      and out of this repo's ownership (no generator exists for Clear's
+      e-commerce platform).
+      FRESH ANGLE, NOT PREVIOUSLY DONE ON THIS ITEM: spot-checked freshness on
+      two of the twelve Weebly-hosted branch domains not re-fetched since the
+      fifth pass closed exact-match coverage on 2026-11-29 (five days stale) -
+      Hirshmans (28/28, zero duplicates, matching 2026-11-29 exactly) and
+      Smartts (30/30, zero duplicates, matching 2026-11-29 exactly). Both
+      unchanged, no drift, no new duplication appearing on either domain in
+      the intervening five days.
+      NO IN-REPO OR LIVE DEFECT FOUND BEYOND Q151'S STANDING, UNCHANGED
+      FINDING. NO NEW QUESTION RAISED; Q151 re-read in full, found to need no
+      update - only the exact counts moved (recorded here, not in the
+      question text). QUESTIONS.json unchanged: 158 total, 9 open (Q149,
+      Q151-Q158); portal answer pickup via Claude in Chrome redirected to the
+      Cloudflare Access sign-in page as on every recent run - logged as
+      unavailable, not retried, nothing clicked or typed. Item 6.1 stays [x]
+      (quality pass, not a state change). Done 2026-12-04.
 - [x] 6.2 Broken internal links: "Page has links to broken page" is the Done 2026-08-11
       single most common top issue across nearly every branch site in Site
       Audit. Run a full estate-wide broken-internal-link sweep (Site Audit
