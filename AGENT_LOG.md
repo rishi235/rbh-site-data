@@ -1,3 +1,35 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T22:44Z
+      pickup): LOCK: no .agent-lock on arrival, wrote cleanly at
+      2026-12-04T22:44:05Z. GIT: fetch clean, already on
+      agents/audit-backlog, up to date with origin, still 4 commits ahead
+      unpushed (unchanged); residual .git/index.lock from the ~22:12Z run
+      left untouched, same documented unlink-EPERM quirk, no git operation
+      blocked by it. Push retested (`git push origin agents/audit-backlog`):
+      failed identically, "could not read Username for 'https://github.com'"
+      - confirms Q155 unchanged, not reopened. ANSWER PICKUP: Claude in
+      Chrome, one read-only tab to https://data.rbhealth.co.uk/api/feedback,
+      redirected to the Cloudflare Access sign-in page as every recent
+      pickup; nothing clicked or typed, tab closed immediately. AUTONOMOUS
+      WINDOW: no "Standing authorisation" heading present, proceeded
+      normally. WORKLIST: 50 checkbox items, 47 [x], 3 unchecked, all 3
+      still [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) - nothing pickable, 32
+      minutes after the ~22:12Z run found the same. QUESTIONS.json: 160
+      total, 11 open (Q149, Q151-Q160), all already carrying a same-day
+      addendum from earlier pickups today; declined a further duplicate
+      per Q115/Q152. Untracked Weight Loss Sales Plan One Page.md and
+      audits/wl-restore-2026-12/ left untouched again per the ~19:44Z run's
+      scoping decision. WHAT THIS RUN DID: lock/git/pickup housekeeping
+      only, no new in-repo defect sought given Q115's redirection away from
+      rotation-pool quality passes while the worklist stays
+      blocked-not-exhausted. No new question raised. Flagging for Rishi,
+      not as a new question (Q152/Q160 already cover this): this run is
+      the latest in a very long unbroken run of ~30-minute cycles that can
+      only confirm the same three blockers (Cloudflare Access gate, no git
+      push credential, three items needing a live Weebly session or a
+      policy decision only Rishi can make) - worth deciding whether this
+      schedule should pause until Q152/Q155/Q160 are actually resolved,
+      since no further automated run can make progress on them.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T22:12Z
       pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
       2026-12-04T22:14:00Z.
