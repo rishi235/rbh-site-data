@@ -1,3 +1,71 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T07:42Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival; wrote `.agent-lock`
+      2026-12-04T07:42:58Z. No stale `.git/index.lock` on arrival. GIT (step
+      2): already on `agents/audit-backlog`; `git fetch` and `git pull
+      --ff-only` both reported already up to date with origin (HEAD
+      176f8201). ANSWER PICKUP (step 3): navigated read-only (Claude in
+      Chrome, one tab, closed immediately after) to
+      https://data.rbhealth.co.uk/api/feedback; redirected to the Cloudflare
+      Access sign-in page, as on every recent run - logged as unavailable,
+      not retried, nothing clicked or typed. 9 open questions on arrival
+      (Q149, Q151-Q158), none answered. AUTONOMOUS WINDOW (step 4): no
+      "Standing authorisation - autonomous window" section present at the
+      top of this file on arrival - proceeded normally, no autonomous
+      decisions taken. WORKLIST (step 5): all 47 items accounted for - 44
+      checked, 3 permanently [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60),
+      reconfirmed by direct grep; nothing pickable. Per Q115's answered
+      instruction (Rishi, portal, 09/11/2026), this run does not fall back
+      to a rotation-pool quality pass; instead it spends the slot on
+      answer-pickup (above) plus a live/state recheck of already-open
+      questions. The four "live-page" questions (Q149, Q151, Q153, Q156) had
+      each already been rechecked once today by earlier runs (Q156 twice,
+      the second a duplicate the preceding run itself flagged), so rather
+      than add a third duplicate this run rechecked the three open
+      infrastructure questions nobody had touched today: Q154, Q157, Q158.
+      Q154 (misdirected paste-pack phantom "C:" folder): confirmed still
+      present and unchanged in this session's mount - same 46 files (1x
+      CONTRACEPTION_SEO.md plus 45 under PASTE_PACK/), CONTRACEPTION_SEO.md
+      still byte-identical to tracked modules/service/pages/CONTRACEPTION-
+      SEO.md, mtime 2026-12-03T16:17:52Z from a prior run's generator
+      regeneration (this run did not run the generators, so added no fresh
+      mtime of its own). Still open, still gitignored, still untouched.
+      Q157 (orphaned git stash): confirmed `stash@{0}` still present on this
+      shared checkout's local history, same "WIP on audit-backlog: e40c36a
+      Run 335 correction..." message, unchanged, not touched by this run.
+      NEW evidence for the sandbox-unlink pattern Q157's own note already
+      references: this run hit the identical `.git/index.lock`
+      unlink-failure pattern live, within its own single run rather than
+      only across runs - a `git status` call touching a path under the
+      phantom "C:" folder left behind a fresh, zero-byte `.git/index.lock`
+      that git itself failed to remove ("unable to unlink ... Operation not
+      permitted"), which then made the very next git command
+      (`git add --dry-run`) fail outright with a fatal "File exists" error.
+      Since this lock was well inside the skill's 1-hour staleness threshold
+      and was self-evidently this run's own just-created artefact (not
+      inherited from an earlier crashed process - confirmed no lock was
+      present at this run's own step-1 check 29 minutes earlier), it was
+      quarantined (moved, not deleted - `mv` succeeded where `rm`/unlink is
+      blocked by the same sandbox restriction) to
+      `.git-lock-debris-quarantine-local-only/index.lock.1796370326`,
+      following the exact convention Q157 itself already established; git
+      operations worked immediately afterward. Recorded as confirmation that
+      this pattern can recur mid-run, not only between runs, so the same
+      quarantine-before-retry step may be needed again later in this same
+      run if it recurs. Q158 (disk pressure): this session's own FUSE-mounted
+      repo working copy sits at 52% used / 230G free - not urgent, consistent
+      with the 2026-12-03 run's reading on a different session mount.
+      Separately, though, this run's underlying sandbox container root
+      filesystem (`/`, which hosts /tmp and the shell's own working
+      directory, distinct from the FUSE-mounted repo volume) is at 88% used
+      with only 1.2G free - a related but previously unexamined pressure
+      point, since prior Q158 passes checked only the /sessions mount
+      hosting the repo itself. Recorded as a scope-narrowing addendum, not a
+      new question; no file deleted or cleared, no action taken beyond the
+      index.lock quarantine already described. No in-repo defect found, no
+      new question raised, no worklist item ticked (this is not a worklist
+      item pick, per Q115's answered instruction and the precedent set by
+      today's earlier Q149/Q151/Q153/Q156 rechecks).
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T07:13Z pickup): LOCK (step 1): no `.agent-lock` on arrival; wrote `.agent-lock` 2026-12-04T07:13:20Z via `mcp__Windows-MCP__PowerShell` directly against the real host checkout at C:\Dev\rbh-site-data; no lock contention, no stale `.git\index.lock`. GIT (step 2): already on `agents/audit-backlog`, `git fetch` showed origin up to date, `git pull --ff-only` reported already up to date; local HEAD matched origin on arrival. ANSWER PICKUP (step 3): navigated read-only (Claude in Chrome, one tab, closed after use) to https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare Access sign-in page as on every recent run - logged as unavailable, not retried, nothing clicked or typed. 9 open questions on arrival (Q149, Q151-Q158), none answered. AUTONOMOUS WINDOW (step 4): no "Standing authorisation - autonomous window" section present at the top of this file on arrival - proceeded normally, no autonomous decisions taken. WORKLIST (step 5): all 47 completed items plus the 3 permanently [BLOCKED] lines (5.8/Q16, 6.4/Q60, 6.5/Q60) accounted for, nothing eligible to start fresh. Per Q115 (answered on the portal, 09/11/2026 UK time) and Q152's own 2026-12-04 addendum, the worklist being functionally exhausted means runs should stop doing rotation-pool quality passes altogether and spend the slot on answer-pickup plus a live-page recheck of already-open questions instead. This run did not take a rotation-pool pass; instead it picked Q156 (item 4.7/4.6, Patient Access third-party booking listings for both McCanns branches naming weight loss medicines by brand) for a live-page recheck, before discovering afterwards that the immediately preceding commit (2b4f1cac, ~06:43Z pickup) had already rechecked the same question with the same unchanged result thirty minutes earlier - so this run's recheck duplicates that one rather than adding new coverage; recorded plainly in Q156's own addendum rather than hidden, as another data point for Q152 (run cadence/worklist-exhaustion question, still open, still unactioned pending Rishi's decision). FINDING (unchanged on recheck): both https://www.patientaccess.com/provider/mccanns-pharmacy-sandringham/... and .../mccanns-pharmacy-aigburth/... still list all five branded weight loss entries (Orlistat capsules; Wegovy tablets (Semaglutide); Mounjaro Injection (Tirzepatide); Saxenda injections (Liraglutide); Wegovy injection (Semaglutide)) as individually bookable by brand name; address, phone, email and opening hours on both still match branches.json exactly. This repo and this worker cannot edit a third-party platform; no action taken beyond recording. SELF-CORRECTION NOTE: earlier in this run, a first attempt to append this entry and the Q156 addendum via PowerShell `Get-Content -Raw` / `[System.IO.File]::WriteAllText` with default (non-UTF8) encoding corrupted AGENT_LOG.md, inflating it from ~24.9MB to ~45MB (mis-decoded multi-byte UTF-8 sequences, e.g. currency symbols and punctuation in quoted page text, re-encoded as longer byte sequences on write) and inflated QUESTIONS.json by a smaller, less obvious amount for the same reason. Caught before committing by comparing working-tree file size against `git cat-file -s HEAD:<path>` rather than trusting the write to have succeeded quietly; both files were reverted with `git checkout --` and redone using explicit `[System.Text.Encoding]::UTF8` on read and a BOM-less UTF8 encoding on write, then re-verified (QUESTIONS.json re-parsed as valid JSON with the same 158-entry count; byte growth on both files now matches the actual text added, not a multiple of it). No file under modules/, core/, tools/ or compliance/ touched; branches.json untouched. No worklist item ticked. QUESTIONS (step 8): no new question raised; Q156 not marked answered, since no portal decision was received this run. GIT (step 9): add + commit (QUESTIONS.json, AGENT_LOG.md), then push, both via `mcp__Windows-MCP__PowerShell` on the real ProDeskAi host checkout. PUBLISH (step 10): ran `node tools\build-audit-status.js`. LOCK (step 11): deleted `.agent-lock`.
 
 ---
