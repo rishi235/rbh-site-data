@@ -1,3 +1,73 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T16:42Z
+      pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
+      2026-12-04T16:42:12Z. .git/index.lock present, mtime ~27 min old on
+      arrival (under the 1-hour threshold in the procedure) - left in place
+      rather than renamed or deleted, since it was not blocking git status and
+      no git process was running (ps aux confirmed); dealt with only if it
+      actually blocked this run's own commit. GIT (step 2): fetch clean,
+      local HEAD and origin/agents/audit-backlog both at fab6677 - nothing to
+      pull, confirmed independently on both the sandbox checkout and the
+      real-host checkout at C:\Dev\rbh-site-data. ANSWER PICKUP (step 3):
+      Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the Cloudflare
+      Access sign-in page again, same as every recent pickup; not retried,
+      nothing clicked or typed, tab closed. AUTONOMOUS WINDOW (step 4): no
+      "Standing authorisation - autonomous window" heading at the top of this
+      file - proceeded normally. WORKLIST (step 5): confirmed by direct grep,
+      47 items [x], exactly 3 unchecked, all 3 still [BLOCKED]
+      (5.8/Q16, 6.4/Q60, 6.5/Q60) - nothing pickable.
+
+      QUESTIONS.json: 158 open-9 before this run, all 9 open questions
+      (Q149, Q151-Q158) read individually rather than trusted from the prior
+      entry - every one already carries a 2026-12-04 addendum, no new portal
+      answer, nothing new to add on any of them. Per Q115 (blocked worklist
+      means answer-pickup plus a live-page recheck, not a rotation-pool pass)
+      and Q152 (a further addendum that only restates "nothing changed" is
+      the zero-marginal-value pattern the question exists to flag, not a cure
+      for it), this run did not force a further same-day addendum to any of
+      those 9, a rotation-pool pass, or a duplicate recheck of a question
+      already rechecked today - and is not re-flagging Q152/Q155/Q157/Q158 to
+      Rishi again, since the prior run (16:13Z, 29 minutes earlier) already
+      did so in full.
+
+      WHAT THIS RUN ACTUALLY DID INSTEAD: rather than defaulting straight to
+      a log-only entry, read AGENT_LOG.md itself byte-for-byte (something no
+      recent run appears to have done - every recent pickup reads the top via
+      head/grep and prepends, never the whole file) and found it is roughly
+      two thirds cascading mojibake, not log content: 16.66MB of this file's
+      24.98MB is non-ASCII (66.7%), against a 0.02-0.04% baseline in the
+      sibling AGENT_WORKLIST.md and QUESTIONS.json files, both confirmed
+      clean. The last genuine '## run (' header is the 2026-11-20T12:44Z
+      entry; a quoted SEO.md fragment partway through that same entry
+      degrades into multi-generation UTF-8-as-Latin-1 mojibake, and git
+      history shows the file compounding from 5.73MB right after that commit
+      to 24.98MB today over two weeks, not from one catastrophic commit -
+      consistent with several of this file's own already-logged incidents
+      (stale /tmp prepends, failed 'git checkout --' recoveries) having
+      repeatedly copied an already-corrupted fragment forward rather than
+      fixing it. Raised as Q159 with full detail, three options and a
+      recommendation (extract any genuinely new findings trapped in the
+      corrupted stretch before truncating, since the file's own tail still
+      reads as coherent narrative, not uniform noise) - no byte of
+      AGENT_LOG.md itself touched or reordered by this run, since every
+      version remains fully recoverable from git regardless of what the
+      working copy looks like. This is likely the concrete root cause behind
+      the "tens of MB, growing for no new information" complaint several
+      recent runs have already raised to Rishi without identifying why.
+
+      PUSH CREDENTIAL (Q155, evidence only, not re-filed as a new addendum):
+      independently reconfirmed from this session's own sandbox checkout -
+      git push --dry-run fails with "could not read Username for
+      'https://github.com'", consistent with every prior finding. Pushed this
+      entry and Q159 via the real-host PowerShell route instead. WORKLIST
+      (step 7): nothing to tick. QUESTIONS (step 8): Q159 added (new finding,
+      not an addendum to an existing question). GIT (step 9): this entry plus
+      QUESTIONS.json committed and pushed. PUBLISH (step 10):
+      tools/build-audit-status.js run regardless. LOCK (step 11):
+      .agent-lock removed.
+
+---
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T16:13Z
       pickup): LOCK: none on arrival, wrote cleanly. GIT: already in sync with
       origin at fe0f5c6, nothing to fetch or pull. ANSWER PICKUP: Claude in
