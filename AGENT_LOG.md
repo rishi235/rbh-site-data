@@ -1,3 +1,94 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T18:45Z
+      pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
+      2026-12-04T18:42:12Z. No .git/index.lock present on arrival. GIT
+      (step 2): fetch clean, already up to date with origin/agents/audit-
+      backlog, nothing to pull, nothing stranded locally on arrival. ANSWER
+      PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page again, same as every recent pickup;
+      not retried, nothing clicked or typed, tab closed. AUTONOMOUS WINDOW
+      (step 4): no "Standing authorisation" heading at the top of this
+      file - proceeded normally, no autonomous decisions taken. WORKLIST
+      (step 5): confirmed by direct grep, 50 checkbox items, 47 [x], exactly
+      3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) -
+      nothing pickable.
+
+      QUESTIONS.json: 159 total on arrival, 10 open. Checked each open
+      question's own note field for how recently it was actually touched
+      rather than assuming: Q149 was freshly rechecked 29 minutes ago (the
+      ~18:13Z pickup), and the 17:17Z pickup before that ran the full
+      36-checker suite fresh with zero new findings. Q151, Q153, Q154, Q156
+      and the four other infrastructure questions (Q152, Q155, Q157, Q158,
+      Q159) all carry same-day addenda from within the last few hours with
+      no change recorded. Per Q115 (repurpose runs to answer-pickup plus
+      live-page recheck, not rotation-pool passes) and Q152 (a further
+      same-day "still unchanged" addendum on any of these, 29-89 minutes
+      after the last one, is exactly the zero-marginal-value repeat it
+      exists to flag), this run did not force another live-page recheck or
+      duplicate addendum on any of the ten already-open questions.
+
+      WHAT THIS RUN DID INSTEAD: this session has the scheduled-tasks
+      management tool available (mcp__scheduled-tasks__list_scheduled_tasks),
+      which no prior run's log entry mentions having used. Called it
+      read-only - no schedule was changed. It surfaced a genuinely new,
+      previously undiagnosed finding, distinct from Q152/Q155/Q157/Q158/Q159:
+      audit-backlog-worker is confirmed live and enabled on this computer,
+      running every 30 minutes (cron 0,30 * * * *). audit-backlog-daily-
+      digest - the task described as a "Daily 17:15 digest of what the
+      audit-backlog agents did" - is disabled, lastRunAt 2026-09-24T16:19Z,
+      and is itself only the paused local copy of a task that moved to the
+      cloud (so the live cloud original, if any, may differ). Separately,
+      nine of the other ten scheduled tasks seen in the same listing carry
+      the same 2026-09-24 (or 2026-09-08/09-21) lastRunAt cutoff and the same
+      "moved to cloud, paused locally" status - audit-backlog-worker is the
+      only one of twelve still running from this local copy, which may mean
+      it was simply missed in a cutover rather than kept by deliberate
+      choice. This is the most direct explanation on record for why Q152's
+      repeated flagging, and Q115's own recommendation, have sat open for
+      weeks without reaching a decision: the channel built to summarise
+      findings for Rishi went quiet two and a half months ago, while the
+      worker generating findings did not. Raised as Q160 in QUESTIONS.json,
+      with four concrete options (restore the digest; drop the worker's own
+      cadence instead; do both - recommended; or leave both as they are) and
+      a full note. No scheduled task was enabled, disabled, or reconfigured
+      by this run.
+
+      SEPARATE INFRASTRUCTURE OBSERVATION (not a new question, folded into
+      Q157/Q158 context): this run's own /tmp write of a plainly-named
+      scratch file ("new_log_entry.md") failed with "Permission denied", and
+      a follow-up mv into AGENT_LOG.md's place failed with "unable to remove
+      target: Operation not permitted" - caught before anything was written,
+      no corruption resulted. Root cause, confirmed by stat: /tmp on this
+      sandbox is shared and persistent across runs, and a file by that exact
+      name already existed, left over from 2026-12-02, owned by uid 65534
+      (nobody) rather than this run's own user, mode 0644 - readable but not
+      writable by a different run's identity, and not removable either
+      (sticky bit on /tmp). /tmp itself is cluttered with at least nine
+      stale 24MB+ AGENT_LOG*.md working copies from 2026-12-02 through
+      2026-12-04, and root filesystem usage has climbed to 91% (870M free),
+      up from Q158's last reading. Recovered this run by using a unique,
+      timestamped scratch directory instead of fixed filenames; no existing
+      file touched. This is a concrete mechanism for exactly the kind of
+      "git checkout --" and unlink failures Q157/Q158 already describe -
+      scripts across many runs reusing the same plain filenames in a shared,
+      multi-owner /tmp - and worth cross-referencing there rather than
+      opening as a fifth near-duplicate infrastructure question.
+
+      WORKLIST (step 7): nothing to tick - no worklist item touched, and
+      Q160 is a process finding like Q152/Q159, not tied to any single
+      worklist line. QUESTIONS (step 8): one new question, Q160, appended
+      via a node script that parsed, pushed and re-serialised the array
+      (160 entries on exit, valid JSON re-verified); no existing entry's
+      bytes touched. GIT (step 9): QUESTIONS.json and this AGENT_LOG.md
+      entry committed and pushed. This entry was prepended by raw byte
+      concatenation (new content + untouched existing file, via cat into a
+      freshly-named temp file, then mv), not a text-mode read/write round
+      trip, per Q159's own finding about how that round trip is what has
+      been corrupting this file - no byte of the existing content below
+      this entry was read, decoded or rewritten. PUBLISH (step 10): tools/
+      build-audit-status.js run regardless. LOCK (step 11): removed before
+      exit.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T18:13Z
       pickup): LOCK (step 1): no .agent-lock on arrival. .git/index.lock
       present on arrival, mtime ~53 min old (under the 1-hour threshold) -
