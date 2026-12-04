@@ -46999,6 +46999,76 @@ appended to the line. Do not move them; the status page reads them in place.
       check-switch-copy.js, check-weebly-furniture-freshness.js,
       check-weight-loss-copy.js, check-whatsapp-route.js,
       check-widget-diaries.js. Done 2026-12-02.
+      Quality pass 2026-12-04 (32nd re-verification, Cowork scheduled run,
+      audit-backlog-worker, ~01:12Z pickup): baseline confirmed (branches.json
+      sha256 5fb451e8...4045 matching the standing anchor; full 34-checker
+      non-network suite 34/34 clean on a disposable scratch copy beforehand).
+      FRESH ANGLE: tools/check-branch-links.js, the checker the 31st pass's
+      own forward note named first among the 16 never-proven-by-injection
+      against this item - the sole checker reading odsCode, nhsEmail,
+      nhsReviewUrl, googleReviewUrl, website and pfLink directly out of
+      branches.json. METHOD: scratch copy via `git archive HEAD | tar -x`
+      into /tmp (not .scratch_tmp/ or the /sessions bridge mount, which sits
+      at 100% disk per Q158, reconfirmed this run via `df -h /sessions`;
+      the repo's own FUSE mount has 231G available). Tracked repo never
+      opened for writing, branches.json sha256 unchanged throughout.
+      INJECTION 1 (pfLink, cross-host and cross-owner): repointed
+      tiffenbergs_longmoor.pfLink at smartts_bootle's own Pharmacy First
+      page - CAUGHT first attempt, exit 1, both the host rule and the
+      filename-owner-resolution rule fired independently on the same field,
+      naming both branches correctly. INJECTION 2 (googleReviewUrl,
+      cross-branch collision): set tiffenbergs_longmoor.googleReviewUrl
+      equal to gordonshorts_crosby's own - CAUGHT first attempt, exit 1,
+      naming the colliding branch correctly. Cross-checker check (same
+      injected copy): check-booking-routes.js, check-nap.js and
+      check-jsonld.js stayed clean (none read this field);
+      check-branch-identity.js and check-gbp-packs.js both also fired, but
+      on different, less diagnostic grounds (page-side consequence on
+      gordonshorts_crosby's own pages, and a pack/data text-disagreement,
+      respectively) rather than the data-level collision itself, confirming
+      check-branch-links.js is the sole guard for this specific fault class
+      - same pattern as this morning's item 4.6 pass. Both injections
+      restored by byte copy from pre-saved pristine originals, sha256
+      reconfirmed identical each time; checker re-run clean after each
+      restore. NEGATIVE CONTROL (harmless key-order re-serialisation of the
+      branch's own object, no value changed) stayed clean. Full 34-checker
+      suite re-run on the restored scratch copy afterwards: 34/34 exit 0,
+      no regression. VERIFICATION: tracked repo confirmed untouched
+      throughout (`git status --porcelain` on modules, core, branches.json,
+      gbp-packs, tools, compliance showed only the standing untracked
+      .goldenbak debris); branches.json sha256 unchanged. NO IN-REPO DEFECT
+      FOUND - check-branch-links.js's host rule, ownership rule and
+      googleReviewUrl uniqueness rule all now proven against item 4.15's
+      own branch record for the first time. LIVE HALF (Claude in Chrome,
+      read-only, one tab, nothing clicked or typed beyond navigation and
+      text extraction, closed after use): pharmacy-first-tiffenbergs-
+      aintree.html read live on tiffenbergschemist.co.uk - phone, address,
+      opening hours and all seven Pharmacy First condition cards match
+      branches.json and the generated page exactly, no medicine named, no
+      efficacy superlative. One item seen, NOT NEW: live contact card and
+      footer both show the branch email as "tiffenbergs@rbhealth.co.uk"
+      (plural, lower case) against branches.json's "Tiffenberg@rbhealth.co.uk"
+      (singular, capitalised) - the standing Q56 finding, reconfirmed again
+      on this specific page, no new information. ANSWER PICKUP (step 3):
+      Claude in Chrome navigated read-only to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the
+      Cloudflare Access sign-in page as every prior attempt - logged
+      unavailable, not retried, nothing clicked or typed. NO NEW QUESTION
+      RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149, Q151-Q158),
+      none specific to this item. Files changed this run: AGENT_WORKLIST.md
+      (this paragraph), AGENT_LOG.md, audits/tiffenbergs-aintree-item-4.15-
+      branch-links-injection-2026-12-04.txt (new evidence file). No
+      generator, page, pack, checker or branches.json content changed. Item
+      4.15 stays [x] (quality pass, not a state change). Forward note: of
+      the 35 non-network checkers, 15 now remain never-named against this
+      item (down from 16): check-address-region.js,
+      check-booking-routes.js, check-editor-snapshot.js,
+      check-fragment-targets.js, check-page-coverage.js,
+      check-pharmacy-first-symptoms.js, check-seo-keywords.js,
+      check-seo-lengths.js, check-seo-sheets.js, check-service-links.js,
+      check-switch-copy.js, check-weebly-furniture-freshness.js,
+      check-weight-loss-copy.js, check-whatsapp-route.js,
+      check-widget-diaries.js. Done 2026-12-04.
 - [x] 1.3 Sweep all pages for the McCanns Sandringham postcode error
       (CH49 1SX appearing anywhere; correct is L17 4JP). Done 2026-08-04.
       Repo, repo history and live site all clean; correct L17 4JP throughout.

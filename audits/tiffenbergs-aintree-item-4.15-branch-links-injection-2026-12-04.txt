@@ -1,0 +1,132 @@
+Item 4.15 (Tiffenbergs Chemist Aintree, GBP pack) - 32nd quality pass
+Scheduled run, audit-backlog-worker, ~2026-12-04T01:12Z pickup
+Checker under test: tools/check-branch-links.js (never previously proven by
+direct injection against this item; forward note left by the 31st pass on
+2026-12-02 named it among 16 never-named checkers)
+
+BASELINE
+- branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045,
+  matching the standing anchor.
+- Scratch copy made via `git archive HEAD | tar -x` into /tmp/item415_scratch
+  (not .scratch_tmp/ or the /sessions bridge mount - the /sessions bridge
+  sits at 100% disk per the open Q158 finding, confirmed again this run via
+  `df -h /sessions`: 9.8G, 0 available. The repo's own FUSE mount has ample
+  space, 231G available, confirmed via `df -h` on the checkout path).
+- Tracked repo never opened for writing throughout.
+- check-branch-links.js alone on the untouched scratch copy: clean, 16
+  branch records read, 1 standing warning (clearchemist_aintree missing
+  nhsReviewUrl, deliberate per the checker's own header), 0 failures.
+- Full 34-checker non-network suite (excl. check-cdn-pins.js,
+  check-live-hours.js, check-weebly-furniture-freshness.js) run individually
+  on the scratch copy: 34/34 exit 0.
+
+TARGET BRANCH RECORD
+tiffenbergs_longmoor ("Tiffenbergs Chemist", seoTown Aintree). This branch
+has no sister on a shared website or brand (unlike Scorah/McCanns/Fishlocks),
+so the pfLink-ownership "shared-domain-is-blind" scenario the checker's own
+header describes does not arise here naturally; the injections below instead
+prove the checker's two underlying mechanisms (host match and filename-owner
+resolution) directly, and the googleReviewUrl uniqueness rule, which is
+global across all branches regardless of shared domain.
+
+INJECTION 1 (pfLink, cross-host plus cross-owner):
+  Before: tiffenbergs_longmoor.pfLink =
+    https://www.tiffenbergschemist.co.uk/pharmacy-first-tiffenbergs-aintree.html
+  After:  https://www.smarttschemist.co.uk/pharmacy-first-smartts-bootle.html
+  Result: CAUGHT first attempt, exit 1, two failures on the same field:
+    - host rule: "is ... which is not on this branch's own site
+      (https://www.tiffenbergschemist.co.uk)"
+    - ownership rule: "a Pharmacy First page belonging to smartts_bootle
+      ("Smartts Chemist"), not to this branch ("Tiffenbergs Chemist"). It
+      also sits off this branch's own host."
+  Both branches named correctly, both of the field's two separate rules
+  fired independently on the same injected value.
+  Restored by byte copy from the pre-saved pristine original; sha256
+  reconfirmed identical; checker re-run clean (0 failures, 1 standing
+  warning).
+
+INJECTION 2 (googleReviewUrl, cross-branch collision):
+  Before: tiffenbergs_longmoor.googleReviewUrl =
+    https://g.page/r/CdfQf2a16Bn4EAE/review
+  After:  https://g.page/r/CZcVDM6emi6OEAE/review (gordonshorts_crosby's own)
+  Result: CAUGHT first attempt, exit 1: "is the same link as
+    gordonshorts_crosby, so a review meant for one branch would land on the
+    other's listing."
+  Cross-checker characterisation (same injected copy, same convention as the
+  item 4.6 pass this morning): check-booking-routes.js, check-nap.js and
+  check-jsonld.js all stayed clean against this fault (none of them read the
+  googleReviewUrl field at all). check-branch-identity.js and
+  check-gbp-packs.js both also fired, but on different, less diagnostic
+  grounds than the data-level collision: check-branch-identity.js named ten
+  of gordonshorts_crosby's OWN pages as publishing "the wrong" review link
+  (a page-side consequence of the swapped value, reported against the wrong
+  branch's pages rather than the branches.json field itself), and
+  check-gbp-packs.js failed on tiffenbergs-aintree.md's pack no longer
+  containing a review link that matches the branch record (a pack/data
+  text-disagreement, not a cross-branch collision finding). Neither names
+  the actual fault the way check-branch-links.js does. This confirms
+  check-branch-links.js is the sole guard for the googleReviewUrl
+  uniqueness rule specifically, matching the same pattern already
+  established for item 4.6 (McCanns Aigburth) this morning.
+  Restored by byte copy from the pre-saved pristine original; sha256
+  reconfirmed identical.
+
+NEGATIVE CONTROL
+  Harmless re-serialisation: reversed the key order of
+  tiffenbergs_longmoor's own object (no value changed). check-branch-links.js
+  ran clean, 0 failures, confirming no over-firing on a structurally
+  different but semantically identical record.
+  Restored by byte copy; sha256 reconfirmed identical to the pristine
+  original throughout.
+
+FINAL VERIFICATION
+- Full 34-checker non-network suite re-run on the restored scratch copy:
+  34/34 exit 0, no regression.
+- Tracked repo confirmed untouched throughout this run: branches.json
+  sha256 unchanged (5fb451e8...4045); `git status --porcelain -- modules
+  core branches.json gbp-packs tools compliance` showed only the standing
+  pre-existing untracked
+  modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+  debris, left exactly as found.
+
+LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked or typed
+beyond navigation and text extraction, tab closed after use):
+- Answer pickup (step 3): navigated to
+  https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare
+  Access sign-in page, as every prior attempt. Logged unavailable, not
+  retried, nothing clicked or typed.
+- pharmacy-first-tiffenbergs-aintree.html on tiffenbergschemist.co.uk read
+  live. Phone (0151 525 3462), street address (388 Longmoor Lane, Liverpool,
+  L9 9DB), opening hours (Mon-Fri 9-6 with the 1-2pm lunch closure shown as
+  its own line, Sat/Sun closed) and the seven Pharmacy First condition cards
+  all match branches.json and the generated page exactly. No medicine
+  named, no efficacy superlative.
+  One item seen, NOT NEW: the live contact card and site footer both show
+  the branch email as "tiffenbergs@rbhealth.co.uk" (plural, lower case),
+  while branches.json holds "Tiffenberg@rbhealth.co.uk" (singular,
+  capitalised T) - this is the standing Q56 finding, raised originally on
+  this item's own 2026-08-11 pass and reconfirmed on multiple later passes
+  (most recently item 3.12's 33rd pass on 2026-12-03 and item 1.4's pass on
+  2026-12-02); reconfirmed again here on the Pharmacy First page
+  specifically (a page not previously re-read for this specific check),
+  no new information, no new question raised.
+
+RESULT
+NO IN-REPO DEFECT FOUND. check-branch-links.js's host rule, ownership rule
+and googleReviewUrl uniqueness rule are all now directly proven against item
+4.15's own branch record for the first time, with a negative control
+confirming no over-firing and a cross-checker comparison confirming this
+checker is the sole guard for the googleReviewUrl collision class of fault.
+NO NEW LIVE DEFECT FOUND (Q56 reconfirmed, not new). NO NEW QUESTION RAISED.
+
+Guard coverage for item 4.15: of the 16 checkers the 31st pass (2026-12-02)
+recorded as never-named-by-injection against this item, check-branch-links.js
+is now proven, leaving 15: check-address-region.js, check-booking-routes.js,
+check-editor-snapshot.js, check-fragment-targets.js, check-page-coverage.js,
+check-pharmacy-first-symptoms.js, check-seo-keywords.js, check-seo-lengths.js,
+check-seo-sheets.js, check-service-links.js, check-switch-copy.js,
+check-weebly-furniture-freshness.js, check-weight-loss-copy.js,
+check-whatsapp-route.js, check-widget-diaries.js.
+
+QUESTIONS.json unchanged this run: 158 total, 9 open (Q149, Q151-Q158), none
+answered, none specific to this item.
