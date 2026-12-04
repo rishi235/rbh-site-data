@@ -1,3 +1,55 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker,
+      ~2026-12-04T09:44Z pickup): LOCK (step 1): no `.agent-lock` on
+      arrival; wrote `.agent-lock` 2026-12-04T09:42:04Z. No stale
+      `.git/index.lock` on arrival at step 1, but a fresh zero-byte one was
+      created and immediately hit the unlink-failure warning during this
+      run's own `git status` calls (the same sandbox-unlink pattern Q157
+      already documents) - quarantined via `mv` (not deleted) to
+      .git-lock-debris-quarantine-local-only/index.lock.1796377428;
+      confirmed this does not block ordinary git commands, only prints a
+      warning. GIT (step 2): already on `agents/audit-backlog`; fetch and
+      pull --ff-only both up to date with origin (HEAD b06ec76, unchanged
+      since the immediately preceding ~09:12Z run, confirming no new work
+      landed in the intervening ~30 minutes). ANSWER PICKUP (step 3):
+      navigated read-only (Claude in Chrome, one tab, closed immediately
+      after) to https://data.rbhealth.co.uk/api/feedback; redirected to the
+      Cloudflare Access sign-in page, same as every recent run - logged as
+      unavailable, not retried, nothing clicked or typed. 9 open questions
+      on arrival (Q149, Q151-Q158), none answered. AUTONOMOUS WINDOW (step
+      4): no "Standing authorisation - autonomous window" section present
+      at the top of this file on arrival - proceeded normally. WORKLIST
+      (step 5): reconfirmed directly against AGENT_WORKLIST.md - 44/47
+      checked, 3 permanently [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60); nothing
+      pickable, unchanged from the immediately preceding two runs.
+
+Per Q115's answered instruction, this run does not fall back to a
+      rotation-pool pass. It also does not add a further live-page recheck
+      of the 9 open questions this pickup: the preceding two runs (08:44Z
+      and 09:12Z) already found every one touched 2-3+ times today with
+      zero new findings, and this run's own infra check shows the same -
+      HEAD identical to the 09:12Z run's own commit, meaning literally
+      nothing changed in the interim. Adding a third consecutive
+      near-identical pass inside one hour would be the exact
+      diminishing-returns pattern Q152 already describes, so this entry
+      stays short and reports only the two genuinely new data points this
+      run found: the live index.lock/unlink recurrence above (new evidence
+      for Q157, now confirmed non-blocking rather than merely present), and
+      the sandbox container root filesystem reading, which has recovered
+      from 100% used/0 available (the 08:44Z escalation) to 90% used/967M
+      available (new incremental reading for Q158; the repo's own FUSE
+      mount remains healthy separately at 52% used/230G free).
+
+QUESTIONS (step 8): addenda to Q157 (lock recurrence confirmed
+      non-blocking, quarantined) and Q158 (disk-root reading improved but
+      not resolved) only; one further addendum to Q152 recording that this
+      is the third consecutive run (roughly 16th pickup today) with nothing
+      pickable and nothing changed since the last pickup, strengthening the
+      case that the cadence question itself is now the single highest-value
+      thing this worker could usefully have decided for it. No worklist
+      item ticked (none pickable). STATUS PAGE (step 10): published via
+      `tools\build-audit-status.js`. LOCK (step 11): `.agent-lock` deleted
+      before exit.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T09:12Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival; wrote `.agent-lock`
       2026-12-04T09:12:05Z. No stale `.git/index.lock` on arrival. GIT (step
