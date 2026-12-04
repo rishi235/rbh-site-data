@@ -23,6 +23,19 @@ Source: RBH_DIGITAL_MASTER_PLAN_v2.md and RBH_DIGITAL_BUILD_PACK_v2.md
   AGENT_LOG.md narrative the same opening sentence when one is written for
   the same finding.
 
+## Step-5 fallback, superseded when the worklist is exhausted
+Rishi answered this (Q115, portal, 09/11/2026 22:38:39 UK time): once every
+unchecked worklist line is [BLOCKED] (currently 5.8/Q16, 6.4/Q60, 6.5/Q60 -
+all three need a supervised Weebly or GBP session this worker cannot run),
+do NOT fall through to the generic step-5 rotation-pool quality pass.
+Spend the run on answer-pickup (step 3) plus a live-page recheck of an
+already-open question instead - that is the one thing an unattended run can
+still usefully do while questions sit open. Q152 (open) tracks a related,
+narrower point about thinning the rotation generally; this note exists so a
+run reading only this file's top, not the full QUESTIONS.json history,
+does not keep re-discovering Q115's answer by accident (it had already
+happened at least twice by 2026-12-04 before this note was added).
+
 ## Rule set by Rishi 2026-11-16 - what goes to Rishi, and how it is worded
 This overrides anything above or in older log entries that conflicts with it.
 Rishi has asked for this three times. Follow it on every run.
@@ -55463,6 +55476,40 @@ audits/item-5.1-seo-lengths-rule4-injection-2026-12-02.txt.
       NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 157 total, 8 open
       (Q149, Q151-Q157). Full detail in audits/cherry-lane-walton-item-5.4-
       quality-pass-2026-12-03-twentyfourth.txt.
+      QUALITY PASS 2026-12-04 (Cowork scheduled run, twenty-fifth): stalest
+      completed item in the rotation pool, re-derived from git commit
+      timestamps naming "item <N.N>" (last named 2026-12-03T00:51:14Z, the
+      oldest of all 47 completed items by a clear margin). FRESH ANGLE:
+      check-brand-spelling.js, never deliberately mutated against this file
+      before. INJECTION: H1 "Cherry Lane Pharmacy" to "Cherry Lanes
+      Pharmacy" (trailing s), leaving the file's "202 Cherry Lane" street
+      reference untouched so the checker's street-name masking could not be
+      credited with a false negative - CAUGHT first attempt, exit 1, exact
+      file and line named. RESTORED (binary copy, sha256 reconfirmed
+      dd5fdcf0...1ee88d). NEGATIVE CONTROL clean (benign reword, no brand
+      touch). INDEPENDENCE: full 37-checker suite on the re-injected copy
+      showed only 2 failures - check-brand-spelling.js (intended) and
+      check-cdn-pins.js, the latter confirmed as a pre-existing unrelated
+      scratch-copy artefact (git-archive export has no remote, so the
+      pinned refs can never resolve - fails identically on the clean copy
+      too) rather than a second genuine catch. Scratch directory removed,
+      tracked repo untouched throughout (both sha256s and git status
+      unchanged). This item's own artefact now has check-service-links.js,
+      check-nap.js, check-url-scheme.js, check-em-dashes.js and
+      check-brand-spelling.js injection-proven against it. Remaining for a
+      future pass: check-uk-spelling.js, check-opening-hours.js (rule 8 -
+      this file carries no clock time at all), check-postcodes.js. LIVE
+      HALF: re-fetched pharmacy-first-service-walton.html fresh - bridge
+      paragraph, button and video/booking section all unchanged, brand name
+      and NAP (including the Q36-fixed nhs.net mailbox) correct, no
+      regression. Fresh cross-check (not done before on this item): footer
+      opening hours word-for-word match branches.json's
+      cherrylane_liverpool specification (Mon-Fri 9-6:30, Sat 9-5, Sun
+      closed) - exact. NO NEW QUESTION RAISED. QUESTIONS.json unchanged:
+      158 total, 9 open (Q149, Q151-Q158). Full detail in
+      audits/cherry-lane-walton-item-5.4-quality-pass-2026-12-04-
+      twentyfifth.txt. Rotation pool for the next run: {6.6, 6.7, 5.7, 6.8}
+      by oldest commit timestamp.
 - [x] 5.5 Q13 fast-forward service-module-phase1 to main so the 318
       live page references stop serving code this repo no longer says, and
       re-pin the 15 switch pages to a current commit at the next Weebly paste

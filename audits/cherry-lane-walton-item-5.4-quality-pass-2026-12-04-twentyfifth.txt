@@ -1,0 +1,143 @@
+Item 5.4 (Cherry Lane Pharmacy Walton, Pharmacy First bridge-page signpost) - quality pass, twenty-fifth, Cowork scheduled run, 2026-12-04.
+
+SELECTION
+AGENT_WORKLIST.md's only unchecked lines are the 3 standing [BLOCKED] items
+(5.8/Q16, 6.4/Q60, 6.5/Q60) - quality-pass fallback applied, per step 5. Rather
+than trust worklist day-level dates (which no longer separate same-day items),
+re-derived the rotation pool from git commit history: for all 47 completed
+items, took the most recent commit whose message names "item <N.N>" and
+compared timestamps. Item 5.4's last named commit was 2026-12-03T00:51:14Z -
+by a clear margin the oldest of the 47 (next-oldest: 6.6 at 01:28Z, 6.7 at
+01:55Z, 5.7 at 02:19Z; every other item 2026-12-03 03:46Z or later, most
+2026-12-03 afternoon/evening or 2026-12-04 early hours). Item 5.4 picked.
+
+ANSWER PICKUP (step 3)
+QUESTIONS.json: 158 total, 9 open (Q149, Q151-Q158). Navigated Claude in Chrome
+(read-only, one tab) to https://data.rbhealth.co.uk/api/feedback; redirected to
+a Cloudflare Access sign-in page (rbhealth.cloudflareaccess.com). Per the
+task's own instruction this means the Access session was not held this run -
+logged as unavailable, not retried, nothing clicked or typed, tab closed
+immediately. No answers applied to any of the 9 open questions.
+
+REPO BASELINE
+branches.json sha256 (tracked repo)
+5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045 (differs from
+the 2026-12-03 pass's recorded anchor a547c26f...2360b9 because item 6.7's
+2028 bank-holiday addition landed between passes - expected, not a drift).
+Target file modules/service/weebly-paste/cherry-lane-old-pharmacy-first-
+replacement.html sha256 dd5fdcf06489f99f3a9190b5d1d4bfc064a16fbd83306d607096f4
+cece1ee88d - unchanged, matches every prior pass back to its 2026-08-05
+creation.
+
+FRESH ANGLE
+The 2026-12-03 (twenty-fourth) pass left four checkers that structurally read
+this item's own artefact but had never been injection-proven against it:
+check-brand-spelling.js, check-uk-spelling.js, check-opening-hours.js (rule 8),
+check-postcodes.js. Picked check-brand-spelling.js - the checker that pins
+"Cherry Lane Pharmacy" as this branch's one canonical spelling
+(cherrylane_liverpool in its CANONICAL table) and derives near-miss variants
+(trailing s, apostrophe-s, & for and) - never deliberately mutated against
+this file before, despite the brand name appearing twice in it (the H1 and the
+closing contact line).
+
+METHOD
+Scratch copy via `git archive HEAD | tar -x` into a disposable Cowork sandbox
+/tmp directory, never the tracked working tree. Both sha256s (branches.json,
+target file) reconfirmed identical in the scratch copy before mutating
+anything. Baseline run of check-brand-spelling.js against the untouched
+scratch copy: clean, exit 0 (16 trading branches, 13 distinct trading names
+pinned, 226 files scanned, 27 quoted live-page readings correctly read as
+evidence not claims).
+
+INJECTION
+Changed the H1 "Pharmacy First at Cherry Lane Pharmacy in Walton" to
+"Pharmacy First at Cherry Lanes Pharmacy in Walton" (trailing s added to
+"Lane"), leaving the file's other "Cherry Lane Pharmacy" occurrence and its
+"202 Cherry Lane" street-address reference untouched, so the checker's
+documented street-name masking (Cherry Lane is also the road) could not be
+credited with any false negative. CAUGHT, first attempt: exactly one FAIL,
+naming the file, line 6, quoting "Cherry Lanes Pharmacy" and stating the
+correct trading name is "Cherry Lane Pharmacy". Exit 1.
+
+RESTORATION
+Scratch file restored via binary copy from the tracked repo's own working-tree
+copy. sha256 reconfirmed dd5fdcf0...1ee88d, byte-identical. Re-ran
+check-brand-spelling.js: clean, exit 0.
+
+NEGATIVE CONTROL
+A benign reword of the closing sentence - "Walk in or call 0151 226 2051."
+changed to "Walk in today, or ring 0151 226 2051." - touching no brand name,
+ran clean, exit 0, confirming the catch above is not an artefact of an overly
+broad match.
+
+INDEPENDENCE
+Re-injected the H1 mutation and ran the full 37-checker non-network suite
+against the scratch copy: 2/37 failed - check-brand-spelling.js (the intended
+catch) and check-cdn-pins.js. Confirmed check-cdn-pins.js's failure is a
+pre-existing, unrelated scratch-copy artefact and not a second independent
+catch of this injection: re-ran check-cdn-pins.js alone against the CLEAN
+(no-injection) scratch copy first, and it failed identically (6 failures, 0
+new) - it cannot resolve the 'service-module-phase1'/'5c7fa63'/'main' git refs
+from a `git archive` export with no remote, the same class of false failure
+documented against earlier items' scratch-copy proofs. So the brand-spelling
+catch is genuinely sole and independent.
+
+Scratch file restored a second time via the same binary-copy method, sha256
+reconfirmed dd5fdcf0...1ee88d again. Scratch directory removed (confirmed
+gone).
+
+VERIFICATION
+Tracked repo confirmed untouched throughout: branches.json and target-file
+sha256s both unchanged at every checkpoint; `git status --short` on the
+target file empty. A standing cosmetic `.git/index.lock` (0 bytes, created by
+this run's own git commands, matching the documented INCIDENT-2026-11-16
+sandbox-unlink quirk) could not be removed by `rm` (EPERM) but did not block
+any git read command this run.
+
+NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach.
+check-brand-spelling.js itself was not changed this pass. This item's own
+named artefact now has check-service-links.js (all three rules),
+check-nap.js, check-url-scheme.js, check-em-dashes.js and now
+check-brand-spelling.js injection-proven against it. Remaining
+untested-by-injection checkers for a future pass: check-uk-spelling.js,
+check-opening-hours.js (rule 8, the clock-time prohibition - this file
+carries no clock time at all, so the rule has never actually had anything to
+fire against here), check-postcodes.js.
+
+LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked or typed
+beyond navigation, closed after use)
+
+Re-fetched https://www.cherrylanepharmacy.co.uk/pharmacy-first-service-
+walton.html fresh (last separately re-fetched 2026-12-03, so this is a
+same-day re-confirmation rather than a long-stale re-check): the bridge
+paragraph, the green "See the full Pharmacy First page and walk-in details"
+button linking to /pharmacy-first-cherry-lane-walton.html, and the original
+"You can self refer into Pharmacy First..." wording for the video/booking
+widget beneath are all present and unchanged - matches the 2026-08-05 bridge
+build exactly, no regression. Brand name reads correctly as "Cherry Lane
+Pharmacy" in both the page heading and the footer contact block (the injection
+tested above, "Cherry Lanes Pharmacy", is NOT present live - a live sanity
+check in the same direction as the repo-side proof, not a substitute for it).
+
+NAP cross-check: footer reads "Cherry Lane Pharmacy, 202 Cherry Lane,
+Liverpool, L4 8SG, 0151 226 2051, e: pharmacy.FA226@nhs.net" - matches
+branches.json's cherrylane_liverpool record field for field, including the
+corrected nhs.net mailbox the 2026-12-03 pass first found fixed (still fixed,
+no regression on the Q36 addendum for this item's two pages).
+
+FRESH CHECK (not done in the 2026-12-03 pass): footer opening hours "Open
+Mon-Fri 9am-6:30pm, Sat 9am-5pm, Sun closed" cross-checked word-for-word
+against branches.json's cherrylane_liverpool openingHours.specification
+(Mon-Fri 09:00-18:30, Sat 09:00-17:00, closedDays: [Sunday]) - exact match, no
+discrepancy. This is page furniture outside the bridge-block artefact's own
+scope, but a quick, free cross-check worth recording since it had not been
+done on this item before.
+
+NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
+Q151-Q158).
+
+Rotation pool for the next run: re-derive independently from git commit
+timestamps naming "item <N.N>" (more reliable than AGENT_WORKLIST.md's
+day-level dates once multiple items share a day). After this pass, the
+oldest-by-commit-timestamp candidates are item 6.6 (2026-12-03T01:28:25Z),
+item 6.7 (01:55:50Z), item 5.7 (02:19:53Z) and item 6.8 (03:46:28Z).
