@@ -1,3 +1,72 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T21:12Z
+      pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
+      2026-12-04T21:16:16Z. GIT (step 2): fetch clean, already on
+      agents/audit-backlog, pull --ff-only clean, nothing to pull (still
+      ahead of origin by the one commit the ~20:42Z run made and could not
+      push). A zero-byte .git/index.lock was present on arrival, ~27 minutes
+      old at the time it was checked - under the procedure's 1-hour
+      staleness threshold and, unlike several recent runs, it did not block
+      this run's own git status/fetch/pull, so it was left in place
+      untouched rather than cleared via the established mv-aside workaround;
+      no git process was running. Tried `git push origin agents/audit-
+      backlog` anyway to see whether the missing push credential Q155
+      describes had been resolved: it failed the same way, "fatal: could
+      not read Username for 'https://github.com': No such device or
+      address" - confirms Q155 (open since 2026-12-01) still applies exactly
+      as recorded; not reopened or duplicated as a new question, per the
+      standing HOUSEKEEPING rule and Q115/Q152.
+
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page again, same as every recent pickup;
+      nothing clicked or typed, tab closed immediately. AUTONOMOUS WINDOW
+      (step 4): no "Standing authorisation" heading at the top of this
+      file - proceeded normally, no autonomous decisions taken. WORKLIST
+      (step 5): confirmed by direct grep, 50 checkbox items, 47 [x], exactly
+      3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) -
+      nothing pickable, unchanged from the ~20:42Z run 30 minutes prior.
+
+      QUESTIONS.json: 160 total, 11 open, all carrying same-day addenda
+      from the last several hours. Per Q115 and Q152, did not force a
+      further duplicate "still unchanged" addendum across them so soon
+      after the immediately preceding run.
+
+      WHAT THIS RUN DID INSTEAD: with nothing pickable and nothing new to
+      add to the open questions, ran a genuine regression sweep rather than
+      just re-confirming the worklist count. All 36 static checkers in
+      tools/check-*.js were run fresh (check-address-region,
+      check-app-membership, check-booking-routes, check-branch-identity,
+      check-branch-links, check-brand-spelling, check-cdn-pins,
+      check-contraception-copy, check-editor-snapshot, check-em-dashes,
+      check-fragment-targets, check-gbp-packs, check-gbp-pharmacy-first,
+      check-jsonld, check-map-embeds, check-nap, check-opening-hours,
+      check-page-coverage, check-pharmacy-first-cost,
+      check-pharmacy-first-eligibility, check-pharmacy-first-safety-net,
+      check-pharmacy-first-symptoms, check-postcodes, check-seo-keywords,
+      check-seo-lengths, check-seo-pattern, check-seo-sheets,
+      check-service-links, check-switch-copy, check-travel-clinic-copy,
+      check-uk-spelling, check-url-scheme,
+      check-weebly-furniture-freshness, check-weight-loss-copy,
+      check-whatsapp-route, check-widget-diaries) - all 36 exited 0 and
+      reported clean (existing KNOWN/warning entries unchanged, no new
+      failures). check-live-hours.js was also re-run separately: it
+      regenerated audits/live-hours-check-2026-12-04.json and `git diff`
+      showed zero byte difference from the version already committed this
+      morning (12170e4), so live Weebly opening hours for all 14 trading
+      branches checked still agree with branches.json - no drift since
+      that commit. No defect found anywhere in the sweep, so nothing to fix
+      and no worklist item to tick.
+
+      GIT (step 9): nothing to commit from the sweep itself (no tracked
+      file changed; the regenerated live-hours report matched byte for
+      byte) - only this AGENT_LOG.md entry, prepended by raw byte
+      concatenation via a freshly-named temp file then mv, the same
+      convention recent runs have used for the same reason (the file is
+      ~25MB and partially mojibake-corrupted per Q159; no bytes below this
+      entry were read, decoded or rewritten). The ~20:42Z commit remains
+      unpushed (Q155). PUBLISH (step 10): tools/build-audit-status.js run
+      regardless. LOCK (step 11): .agent-lock removed before exit.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T20:42Z
       pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
       2026-12-04T20:42:31Z. GIT (step 2): fetch and pull --ff-only both clean,
