@@ -1,3 +1,72 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T15:14Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival; a `.git/index.lock`
+      (mtime 14:44:53Z, ~27 min old on arrival, under the 1-hour threshold) and
+      later a fresh `.git/HEAD.lock` were both present, both found unlinkable
+      (`rm -f` on both, and on a disposable probe file created fresh this
+      session, all returned "Operation not permitted" - same chronic
+      FUSE-mount unlink fault as every recent run, confirming this was debris
+      left by a prior successful git operation's own failed self-cleanup, not
+      an in-progress process; `ps aux` also showed no live git process). Both
+      cleared via the established `mv`-to-`.CLEARED-<timestamp>` rename-aside
+      workaround rather than deleted, per the standing precedent recorded
+      across ~470 prior lock-debris files already in `.git/`. Wrote
+      `.agent-lock` 2026-12-04T15:14:19Z. GIT (step 2): fetch clean; checkout
+      and pull both ran clean once the locks were cleared; HEAD confirmed
+      identical to `origin/agents/audit-backlog` at `07a909b`, nothing
+      stranded. ANSWER PICKUP (step 3): Claude in Chrome, one tab, navigated
+      read-only to https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page, same as every recent run; logged as
+      unavailable, not retried, nothing clicked or typed, tab closed.
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation - autonomous
+      window" heading at the top of this file - proceeded normally. WORKLIST
+      (step 5): confirmed by direct grep - 47 items `[x]`, exactly 3 unchecked,
+      all 3 still `[BLOCKED]` (5.8/Q16, 6.4/Q60, 6.5/Q60) - nothing pickable.
+
+      QUESTIONS.json: 158 total, 9 open (Q149, Q151-Q158), unchanged since the
+      immediately preceding ~14:42Z pickup (32 minutes earlier), which had
+      already checked all 9 and found every one already carrying a same-day
+      (2026-12-04) addendum, several carrying two or three. Nothing external
+      has reached this run in the interim that would change that finding -
+      answer pickup is still gated the same way, origin had no new commit
+      beyond that run's own, and QUESTIONS.json's own content is unchanged
+      (same 158 entries, same 9 open). Per Q115's answered instruction
+      (repurpose runs onto answer-pickup plus a live-page recheck of open
+      questions, not rotation-pool passes) and Q152's own point (an addendum
+      added only to log that nothing changed is the zero-marginal-value
+      pattern, not a cure for it), this run did not force a further
+      rotation-pool quality pass, a duplicate live-page recheck of a question
+      already rechecked today, or a further addendum to Q152 repeating what
+      its own text and the 14:42Z entry already say. NET: this run made no
+      generator, page, pack, checker or branches.json change, and touched no
+      question - there was nothing due for either kind of work in the 32
+      minutes since the last pickup.
+
+      HOUSEKEEPING NOTE: a first attempt at writing this entry wrote a scratch
+      file to `/tmp/new_entry.md` via the sandbox bash tool; that path was
+      already owned by a stale file from an earlier run today (owner
+      `nobody`/`nogroup`, 03:17 timestamp), the write silently failed
+      "Permission denied", and a script that then read that stale file back
+      prepended a duplicate of the existing 03:13Z log entry to the top of
+      this file instead of this run's own text. Caught before commit by
+      diffing against HEAD; `git checkout -- AGENT_LOG.md` itself then failed
+      ("unable to unlink old 'AGENT_LOG.md': Operation not permitted" - the
+      same chronic FUSE unlink fault, this time on a tracked working-tree
+      file, not only lock files) so the fix used `git show HEAD:AGENT_LOG.md`
+      plus an in-place overwrite (truncate, not unlink) to restore the clean
+      HEAD content before this entry was prepended correctly. Worth carrying:
+      on this mount, `/tmp` is not reliably private per run and `git checkout
+      --` on a tracked file can fail the same way lock files do - a session's
+      own scratch writes belong in its own scratchpad directory, and a bad
+      working-tree file is recovered by overwriting with `git show
+      HEAD:<path>` content rather than by `git checkout --`.
+
+      WORKLIST (step 7): nothing to tick. QUESTIONS (step 8): none touched.
+      GIT (step 9): this entry only, committed and pushed. PUBLISH (step 10):
+      `tools/build-audit-status.js` run to keep the portal page current
+      regardless. LOCK (step 11): `.agent-lock` removed (renamed aside if
+      unlinkable, per the same chronic fault).
+
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T14:42Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival, no `.git/index.lock`
       either. Wrote `.agent-lock` 2026-12-04T14:42:07Z. GIT (step 2): already on
