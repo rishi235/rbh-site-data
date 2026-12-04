@@ -1,3 +1,73 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T18:13Z
+      pickup): LOCK (step 1): no .agent-lock on arrival. .git/index.lock
+      present on arrival, mtime ~53 min old (under the 1-hour threshold) -
+      no git process running (Get-Process confirmed), left in place per the
+      literal procedure; it did not end up blocking this run (git status,
+      fetch and pull all succeeded against the real ProDeskAi host checkout
+      at C:\Dev\rbh-site-data; only an unnecessary checkout-to-same-branch
+      call hit it, and that call was redundant anyway since the branch was
+      already checked out). GIT (step 2): fetch clean, already up to date
+      with origin/agents/audit-backlog, nothing to pull, nothing stranded
+      locally on arrival. ANSWER PICKUP (step 3): Claude in Chrome, one
+      read-only tab to https://data.rbhealth.co.uk/api/feedback - redirected
+      to the Cloudflare Access sign-in page again, same as every recent
+      pickup; not retried, nothing clicked or typed, tabs closed.
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading at the
+      top of this file - proceeded normally. WORKLIST (step 5): confirmed by
+      direct grep, 47 items, 44 [x], exactly 3 unchecked, all 3 still
+      [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) - nothing pickable.
+
+      QUESTIONS.json: 159 total, 10 open (Q149, Q151-Q159). Read Q115
+      (answered 2026-09-19 via portal) directly rather than trusting a
+      paraphrase: Rishi's actual instruction is to stop rotation-pool
+      quality passes and spend each run on answer-pickup plus a live-page
+      recheck of an already-open question. Checked each open question's own
+      note field for how stale its last check is rather than assuming: the
+      five infrastructure questions (Q152, Q155, Q157, Q158, Q159) were each
+      re-addended multiple times today already with no new information, so
+      this run added nothing further to any of them. Of the five
+      content/live-page questions, Q153 (GBP trading-name/keyword-stuffing)
+      already has full 15-of-15 branch coverage recorded earlier today - a
+      further read now would be the exact zero-marginal-value repeat Q152
+      describes, so this run did not touch it. Q149 (Fishlocks Pharmacy
+      First live page missing the NHS prescription-charge caveat) was last
+      read at ~06:29Z, roughly 12 hours before this pickup - a genuinely
+      stale enough gap to be worth a fresh read rather than a duplicate.
+
+      WHAT THIS RUN DID: re-fetched
+      www.fishlockpharmacy.co.uk/pharmacy-first-service-eccleston-ainsdale.html
+      live, read-only, via Claude in Chrome (navigate + get_page_text,
+      nothing clicked or typed, tab closed after). Unchanged from every
+      prior read: "NHS-Funded Treatment: Receive treatment at no cost for
+      seven common conditions" still appears with no prescription-charge
+      caveat anywhere on the page. The seven Pharmacy First
+      conditions/cohorts, NAP and hours for both branches still check out
+      clean against branches.json. The incidental dual-email pattern
+      (pharmacy.FK848@nhs.net / pharmacy.FKJ81@nhs.net in the body copy vs
+      ainsdale@rbhealth.co.uk / eccleston@rbhealth.co.uk in the footer) also
+      still stands, already covered by Q41/Q56, not raised as new. Addendum
+      recorded on Q149 in QUESTIONS.json (note field only, appended via a
+      byte-precise node script, diff confirmed scoped to that one field,
+      valid JSON re-verified after write, entry count unchanged at 159).
+
+      Did NOT do a rotation-pool pass (Q115's answer retires that as the
+      step-5 default while the worklist sits blocked) and did NOT re-open
+      Q159's AGENT_LOG.md corruption question beyond what is already
+      recorded - no byte of the existing file content below this entry was
+      read, decoded or rewritten; this entry was prepended by raw buffer
+      concatenation (new bytes + untouched existing bytes) specifically to
+      avoid compounding that known corruption via a lossy text-mode
+      read/write round trip, per Q159's own finding about how the file got
+      this way.
+
+      WORKLIST (step 7): nothing to tick - no worklist item touched.
+      QUESTIONS (step 8): no new question; one addendum to the existing
+      open Q149 only, no new finding warranting a new question. GIT (step
+      9): QUESTIONS.json and this AGENT_LOG.md entry committed and pushed
+      from the real host checkout. PUBLISH (step 10): tools/build-audit-
+      status.js run regardless. LOCK (step 11): none existed to remove (no
+      .agent-lock was created this run - see step 1).
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T17:17Z
       pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly.
       .git/index.lock present, mtime ~20 min old on arrival (under the 1-hour
