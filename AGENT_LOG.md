@@ -1,3 +1,13 @@
+Addendum to this run's Q154/Q157/Q158 infra-recheck entry: push/publish
+      failure (Q155 recurrence). `git push origin agents/audit-backlog`
+      failed twice, outright, with "fatal: could not read Username for
+      'https://github.com': No such device or address" - no credential
+      helper, no token env var, no gh CLI present in this checkout's mount,
+      same cause as every prior occurrence. Commit b744f9b2 (the Q154/
+      Q157/Q158 recheck) is stranded locally ahead of origin pending a push
+      from the real ProDeskAi host or a supervised session with working
+      push credentials. QUESTIONS.json Q155 given a dated recurrence note.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T07:42Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival; wrote `.agent-lock`
       2026-12-04T07:42:58Z. No stale `.git/index.lock` on arrival. GIT (step
