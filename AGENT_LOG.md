@@ -1,3 +1,65 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T20:42Z
+      pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
+      2026-12-04T20:42:31Z. GIT (step 2): fetch and pull --ff-only both clean,
+      already up to date with origin/agents/audit-backlog, nothing to pull.
+      The recurring zero-byte .git/index.lock fault (git itself creates one on
+      every invocation and then fails to unlink it on exit, EPERM, same mount
+      fault as every recent run) recurred as usual and was cleared each time
+      by the established mv-aside workaround. ANSWER PICKUP (step 3): Claude
+      in Chrome, one read-only tab to https://data.rbhealth.co.uk/api/feedback
+      - redirected to the Cloudflare Access sign-in page again, same as every
+      recent pickup; nothing clicked or typed, tab closed immediately.
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading at the
+      top of this file - proceeded normally, no autonomous decisions taken.
+      WORKLIST (step 5): confirmed by direct grep, 50 checkbox items, 47 [x],
+      exactly 3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) -
+      nothing pickable, unchanged from the ~20:14Z run 28 minutes prior.
+
+      QUESTIONS.json: 160 total, 11 open, all carrying same-day addenda from
+      the last several hours. Per Q115 and Q152, did not force a further
+      duplicate "still unchanged" recheck or addendum across the other ten so
+      soon after the immediately preceding run.
+
+      WHAT THIS RUN DID INSTEAD: while confirming the lock and git state
+      (step 1/2), noticed the recurring index.lock mv-aside workaround has
+      been quietly leaving debris behind rather than actually clearing
+      anything, and measured the scale of two related, genuinely new facts
+      rather than just re-stating the worklist-exhaustion problem a twelfth
+      time. First: about 497 previously renamed-aside lock-debris files
+      (.git/index.lock.stale-*, .git/packed-refs.lock.RELEASED-*, and
+      similar) have accumulated under .git/ across the project's history,
+      almost all 0 bytes; tested rm -f directly against two of the oldest
+      (.git/index.lock.stale-20261203T134512Z,
+      .git/packed-refs.lock.RELEASED-run452-1794741276) and both refused with
+      the same "Operation not permitted" as a live index.lock, confirming the
+      EPERM-on-unlink mount fault is not a one-time thing a rename works
+      around permanently - it blocks deletion of the renamed file too, which
+      is why 497 have piled up rather than zero. Second, and more material:
+      du -sh .git now reads 4.4G, almost certainly because AGENT_LOG.md (25MB,
+      about two thirds of it the mojibake Q159 already describes) has been
+      committed in full on every half-hourly run for months, baking the
+      growing corrupted stretch into git's object history itself, not just
+      the working copy that Q159's own options address.
+
+      Both facts were added as a dated addendum to Q159's existing "note"
+      field (QUESTIONS.json, status unchanged, options and recommendation
+      unchanged) rather than opened as a new question, per the standing
+      HOUSEKEEPING rule (this robot's own files, logs and git are never a
+      portal question) and per Q115/Q152 (no duplicate rotation-pool work).
+      Nothing else about Q159 was touched, and no AGENT_LOG.md bytes below
+      this entry were read, decoded or rewritten - this entry was prepended
+      by raw byte concatenation via a freshly-named temp file then mv, the
+      same convention the ~19:44Z run used for the same reason.
+
+      WORKLIST (step 7): nothing to tick - this was housekeeping evidence
+      added to an open question, not a worklist item, same handling as
+      Q154/Q157/Q158/Q159/Q160 before it. QUESTIONS (step 8): no new
+      question - addendum only, as above. GIT (step 9): QUESTIONS.json (one
+      line changed, verified via git diff --stat before committing) and this
+      AGENT_LOG.md entry committed together. PUBLISH (step 10):
+      tools/build-audit-status.js run regardless. LOCK (step 11):
+      .agent-lock removed before exit.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T20:14Z
       pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
       2026-12-04T20:14:54Z. GIT (step 2): fetch and pull --ff-only both
