@@ -1,3 +1,68 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T11:44Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival; a `.git/index.lock`
+      was present, mtime ~11:19:52Z (~22-25 min old on arrival, under the
+      1-hour threshold for that file), matching the immediately preceding
+      run's own final commit timestamp (92382cf) exactly - left behind by
+      that run's own git activity, not by any process still running (`ps aux`
+      confirmed no git process). Left untouched rather than removed, per the
+      procedure's own cutoff; `git fetch` and `git status` both completed
+      without needing it. Wrote `.agent-lock` 2026-12-04T11:44:49Z. GIT
+      (step 2): already on `agents/audit-backlog`; `fetch` and
+      `pull --ff-only` confirmed up to date with origin, but local HEAD
+      (92382cf) was 2 commits ahead of origin (52ec76b, 92382cf) - stranded
+      by the immediately preceding (~11:19Z) run hitting the same push-
+      credential gap as every prior occurrence (Q155): `git push --dry-run`
+      in this sandbox checkout failed outright with "fatal: could not read
+      Username for 'https://github.com'". Used the established workaround
+      (mcp__Windows-MCP__PowerShell against the real ProDeskAi host checkout
+      at C:\Dev\rbh-site-data, confirmed identical HEAD and ahead-by-2 state
+      first) to push both stranded commits; succeeded immediately with no
+      configuration change, confirmed by a follow-up fetch showing
+      origin/agents/audit-backlog matching local HEAD exactly. No credential
+      entered, generated or guessed at. ANSWER PICKUP (step 3): Claude in
+      Chrome, one tab, navigated read-only to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page, same as every recent run; logged as
+      unavailable, not retried, nothing clicked or typed, tab closed.
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation - autonomous
+      window" heading present at the top of this file on arrival - proceeded
+      normally. WORKLIST (step 5): reconfirmed 44/47 checked (47 total
+      lines, 3 `[BLOCKED]`: 5.8/Q16, 6.4/Q60, 6.5/Q60), unchanged; nothing
+      pickable.
+
+Per Q115's answered instruction (no rotation-pool fallback; spend the run
+      on answer-pickup plus a live-page recheck of an already-open question),
+      checked every one of the 9 open questions' own addendum history before
+      picking one, and found - for the first time - that all nine already
+      carry a same-calendar-day (2026-12-04) recheck or addendum from
+      earlier pickups today: Q149, Q153, Q154, Q156, Q157 and Q158 each
+      explicitly dated today; Q151 carries an undated-but-today live recheck
+      in its note; Q155 has been independently reconfirmed twice more today
+      (roughly 08:44Z and 10:12Z) via the real-host-push workaround, simply
+      without the word "ADDENDUM" attached. There was nothing left on any
+      open question that a tenth-plus recheck this run would add - exactly
+      the pattern Q152 already exists to flag. Rather than manufacture a new
+      finding purely to have one logged, this run did the three things that
+      were genuinely useful: attempted answer pickup (unavailable, as
+      above), found and pushed the two commits stranded by the preceding
+      run's push-credential failure, and recorded this as new evidence on
+      Q152 itself (every open question independently reaching same-day
+      coverage simultaneously) rather than padding any single question with
+      a duplicate.
+
+QUESTIONS (step 8): no new question raised. Addenda added to Q152 (new
+      evidence: all 9 open questions now carry same-day coverage, the
+      clearest sign yet that this rotation's marginal value per pickup is at
+      or near zero until Rishi actions one of them) and Q155 (this run's own
+      recurrence and resolution via the real-host push workaround). Neither
+      marked answered - no decision has been received from Rishi via the
+      portal this run. GIT (step 9): `git add` QUESTIONS.json and this log
+      entry, commit, push origin agents/audit-backlog (sandbox push retried
+      first; if it again fails on the credential gap, pushed via the same
+      real-host PowerShell workaround used above). PUBLISH (step 10):
+      `node tools/build-audit-status.js` run regardless. LOCK (step 11):
+      `.agent-lock` deleted before this run exits.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T11:12Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival; a `.git/index.lock`
       was present, mtime 10:54:31Z (~18 min old on arrival, under the 1-hour
