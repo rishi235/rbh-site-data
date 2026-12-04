@@ -178,3 +178,15 @@ Notes for the paster:
   by confirming both windows with the branch, recording them in
   branches.json, and then correcting the profile. Raised as Q112. Do not
   assume the current published hours are safe to leave as they are.
+- LIVE NAME CHECKED, CLEAN - found 2026-12-04 by reading the public Google
+  Maps listing read-only (no sign-in, nothing clicked or typed), as part of
+  extending the Q153 live-name check (McCanns pair, Scorah pair, Fishlocks
+  pair, Smartts Bootle) across the estate. This is the one branch checked
+  so far where the profile matches: published simply as "Clear Chemist",
+  no keyword suffix, no mention of Simple Weight Loss Clinic. Address (20,
+  Brookfield Trade Centre, Brookfield Dr, Aintree, Liverpool L9 7AS) and
+  phone (0151 203 6535) both matched branches.json exactly. Worth noting
+  for Q153's decision: Clear is run as ClearChem Ltd, a different entity
+  and team from the pharmacy brands, which may be why its profile was not
+  set up with the same suffix convention as the others - this is the first
+  evidence the pattern is not universal across all sixteen listings.

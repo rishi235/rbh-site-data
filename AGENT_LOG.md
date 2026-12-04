@@ -1,5 +1,85 @@
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker,
-      ~2026-12-04T09:44Z pickup): LOCK (step 1): no `.agent-lock` on
+      ~2026-12-04T10:12Z pickup): LOCK (step 1): no `.agent-lock` on arrival
+      (the 09:44Z run's own lock had already been cleared); wrote
+      `.agent-lock` 2026-12-04T10:12:49Z. No stale `.git/index.lock` present.
+      GIT (step 2): already on `agents/audit-backlog`; fetch and
+      `pull --ff-only` both confirmed up to date with origin (HEAD bf9b3c5,
+      unchanged since the preceding run - no new work landed in the
+      intervening ~28 minutes). ANSWER PICKUP (step 3): navigated read-only
+      (Claude in Chrome, one tab, closed immediately after) to
+      https://data.rbhealth.co.uk/api/feedback; redirected to the Cloudflare
+      Access sign-in page, same as every recent run - logged as unavailable,
+      not retried, nothing clicked or typed. AUTONOMOUS WINDOW (step 4): no
+      "Standing authorisation - autonomous window" section present at the
+      top of this file on arrival - proceeded normally. WORKLIST (step 5):
+      reconfirmed against AGENT_WORKLIST.md - 44/47 checked, 3 permanently
+      [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60), unchanged.
+
+Per Q115's answered instruction (no rotation-pool fallback; spend the run
+      on answer-pickup plus a live-page recheck of an already-open
+      question), and given the preceding two runs (09:12Z, 09:44Z) had
+      already found the 9 open questions unchanged within the hour, this run
+      did not re-touch those 9. Instead it extended Q153 (the McCanns
+      Aigburth/Sandringham live Google Business Profile name mismatch) along
+      the line its own note already recommended: "check the same live-name
+      question on the other fourteen GBP packs as their own quality passes
+      come up". Read-only, via public Google Maps, no sign-in, nothing
+      clicked or typed, six more of the fifteen trading branches were
+      checked this way (bringing the total checked to 8/15):
+
+- Scorah Chemists Bramhall: published as "Scorah Chemists Bramhall - Travel
+  Vaccination and Simple Weight Loss Clinic". Trading name correct; only the
+  keyword-stuffed suffix is wrong, naming the parked Simple Weight Loss
+  brand. Address (61-63 N Park Rd, Bramhall, Stockport SK7 3LQ) and phone
+  (0161 439 3744) both matched branches.json exactly.
+- Scorah Chemists Hazel Grove: identical pattern - "Scorah Chemists Hazel
+  Grove - Travel Vaccination and Simple Weight Loss Clinic". Address (87
+  Macclesfield Rd, Hazel Grove, Stockport SK7 6BG) and phone (01625 872267)
+  both matched.
+- Smartts Chemist: identical suffix pattern - "Smartts Chemist - Travel
+  Vaccination and Simple Weight Loss Clinic". Address (42 Fernhill Rd,
+  Bootle L20 9HH), phone (0151 922 4984) and the lunch closure (closes 1pm,
+  reopens 2pm) all matched. This branch has no sister on a shared domain, so
+  the pattern is not limited to shared-domain pairs as the McCanns/Scorah
+  comparison alone might have suggested.
+- Fishlocks Chemist Ainsdale: worse than the suffix-only cases - published
+  as "Fishlocks Pharmacy - Travel Vaccination and Simple Weight Loss
+  Clinic", so both the trading name (Pharmacy instead of Chemist, town
+  dropped) and the suffix are wrong. Address (17 Station Rd, Ainsdale,
+  Southport PR8 3HN) and phone (01704 575478) both matched.
+- Fishlocks Chemist Eccleston: the worst drift found so far - published as
+  "Fishlock Pharmacy - Travel Vaccination and Simple Weight Loss Clinic",
+  dropping the trailing "s" as well as substituting Pharmacy for Chemist and
+  dropping the town. Address (Unit 3, The Carrington Centre, New Mill St,
+  Eccleston, Chorley PR7 5SZ) and phone (01257 451251) both matched.
+- Clear Chemist Aintree: clean. Published simply as "Clear Chemist", no
+  suffix, no weight loss mention. Address (20, Brookfield Trade Centre,
+  Brookfield Dr, Aintree, Liverpool L9 7AS) and phone (0151 203 6535) both
+  matched. The first evidence the pattern is not universal across all
+  sixteen listings - plausibly because Clear is run as ClearChem Ltd, a
+  separate entity and team from the pharmacy brands.
+
+Every finding is a name-field issue only; address, phone and (where
+      checked) hours matched branches.json on all six reads, same as the
+      original McCanns pair. Documented in each branch's own gbp-pack
+      (scorah-bramhall.md, scorah-hazel-grove.md, fishlocks-ainsdale.md,
+      fishlocks-eccleston.md, smartts-bootle.md, clear-aintree.md), same
+      "LIVE NAME MISMATCH" convention as mccanns-aigburth.md, and an
+      addendum added to Q153 in QUESTIONS.json with the full detail. Nothing
+      in this repo and no read-only browser pass can fix a live listing;
+      this remains Rishi's decision, now informed by 8 of 15 branches
+      instead of 2. Seven branches remain unchecked this way (Hirshmans
+      Ainsdale, SK Chemists Bootle, Coleman and Leighs, Riddings Timperley,
+      Gordon Short Crosby, Cherry Lane, Tiffenbergs Longmoor) - left for a
+      future run under the same question, not a new one, per Q152's
+      diminishing-returns concern about not over-running any single angle in
+      one sitting.
+
+No housekeeping actions beyond the above were needed this run: no stale
+      `.agent-lock` or `.git/index.lock` found, no untracked debris added by
+      this run's own actions.
+
+
       arrival; wrote `.agent-lock` 2026-12-04T09:42:04Z. No stale
       `.git/index.lock` on arrival at step 1, but a fresh zero-byte one was
       created and immediately hit the unlink-failure warning during this

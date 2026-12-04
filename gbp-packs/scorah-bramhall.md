@@ -178,3 +178,19 @@ Notes for the paster:
   not retyped here so they cannot drift; read them from branches.json at
   paste time. Added on the item 4.5 quality pass, 2026-08-30; generalised
   beyond dates2026 on the item 6.7 quality pass, 2026-12-02.
+- LIVE NAME MISMATCH, found 2026-12-04 by reading the public Google Maps
+  listing read-only (no sign-in, nothing clicked or typed), extending the
+  Q153 finding first made on the McCanns pair: the profile is not published
+  as "Scorah Chemists Bramhall" as this pack and branches.json both say. It
+  is published as "Scorah Chemists Bramhall - Travel Vaccination and Simple
+  Weight Loss Clinic". Address (61-63 N Park Rd, Bramhall, Stockport SK7
+  3LQ) and phone (0161 439 3744) both matched branches.json exactly on the
+  same read, so this is a name-field issue only. Unlike the McCanns pair,
+  the branch name itself is spelled correctly here; the fault is only the
+  added suffix, which is keyword-stuffing against Google's own Business
+  Profile guidelines and names "Simple Weight Loss Clinic" specifically
+  while that brand's status is parked pending a decision. Not fixed here:
+  this needs sign-in access to the live profile and the same Q153 decision
+  on whether to drop "Simple Weight Loss Clinic" from a live listing. Do not
+  paste a "Name on GBP" field from this or any other pack without first
+  checking what the profile is actually publishing.

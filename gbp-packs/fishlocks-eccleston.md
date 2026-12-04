@@ -149,3 +149,22 @@ Notes for the paster:
   not retyped here so they cannot drift; read them from branches.json at
   paste time. Added on the item 4.5 quality pass, 2026-08-30; generalised
   beyond dates2026 on the item 6.7 quality pass, 2026-12-02.
+- LIVE NAME MISMATCH, found 2026-12-04 by reading the public Google Maps
+  listing read-only (no sign-in, nothing clicked or typed), extending the
+  Q153 finding first made on the McCanns pair: the profile is not published
+  as "Fishlocks Chemist Eccleston" as this pack and branches.json both say.
+  It is published as "Fishlock Pharmacy - Travel Vaccination and Simple
+  Weight Loss Clinic". Address (Unit 3, The Carrington Centre, New Mill St,
+  Eccleston, Chorley PR7 5SZ) and phone (01257 451251) both matched
+  branches.json exactly on the same read, so this is a name-field issue
+  only. This is the worst name drift found across the branches checked so
+  far: the trailing "s" is dropped ("Fishlock" not "Fishlocks", the exact
+  near-miss shape tools/check-brand-spelling.js is built to catch in repo
+  copy, here on a surface no repo checker reaches), "Pharmacy" replaces
+  "Chemist", and the town "Eccleston" is dropped from the name entirely -
+  the same three-part pattern as the sister Ainsdale listing. The suffix
+  again names "Simple Weight Loss Clinic" while that brand's status is
+  parked. Not fixed here: this needs sign-in access to the live profile and
+  the same Q153 decision, plus a separate decision on correcting the name
+  itself. Do not paste a "Name on GBP" field from this or any other pack
+  without first checking what the profile is actually publishing.

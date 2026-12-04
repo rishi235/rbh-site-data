@@ -176,3 +176,19 @@ Notes for the paster:
   not retyped here so they cannot drift; read them from branches.json at
   paste time. Added on the item 4.5 quality pass, 2026-08-30; generalised
   beyond dates2026 on the item 6.7 quality pass, 2026-12-02.
+- LIVE NAME MISMATCH, found 2026-12-04 by reading the public Google Maps
+  listing read-only (no sign-in, nothing clicked or typed), extending the
+  Q153 finding first made on the McCanns pair: the profile is not published
+  as "Smartts Chemist" as this pack and branches.json both say. It is
+  published as "Smartts Chemist - Travel Vaccination and Simple Weight
+  Loss Clinic". Address (42 Fernhill Rd, Bootle L20 9HH) and phone (0151
+  922 4984) both matched branches.json exactly on the same read, including
+  the lunch closure (Open, closes 1pm, reopens 2pm), so this is a
+  name-field issue only. The branch name itself is spelled correctly here;
+  the fault is only the added suffix, the same keyword-stuffing pattern
+  found on every other branch checked, naming "Simple Weight Loss Clinic"
+  while that brand's status is parked. This branch has no sister on a
+  shared domain, so the pattern is not limited to shared-domain pairs. Not
+  fixed here: this needs sign-in access to the live profile and the same
+  Q153 decision. Do not paste a "Name on GBP" field from this or any other
+  pack without first checking what the profile is actually publishing.
