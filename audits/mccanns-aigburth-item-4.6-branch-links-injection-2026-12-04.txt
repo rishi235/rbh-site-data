@@ -1,0 +1,107 @@
+item 4.6 (McCanns Chemist Aigburth GBP pack) - thirty-fifth quality pass
+2026-12-04, Cowork scheduled run, audit-backlog-worker, claude-sonnet-5
+
+FRESH ANGLE
+tools/check-branch-links.js had never been named against this item across the
+prior 34 passes, despite covering exactly the branches.json fields a shared-
+domain sister pair like McCanns most needs guarded: odsCode, nhsEmail,
+nhsReviewUrl, googleReviewUrl, website and pfLink. Confirmed by direct grep of
+AGENT_WORKLIST.md's own item 4.6 block: "check-branch-links" 0 hits,
+"odsCode" 0, "nhsReviewUrl" 0, "googleReviewUrl" 0, "nhsEmail" 0 ("pfLink" had
+9 hits, all the standing 5.3/Q8 legacy-link warning, not this checker).
+
+BASELINE
+branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+(tracked repo, unchanged throughout this pass). HEAD 5c543fd89f45d54ce755b3392ddf5c9e60a49c5a.
+Disposable scratch copy made via `git archive HEAD | tar -x` into /tmp
+(not .scratch_tmp, per the open Q158 finding that the sandbox mount sits at
+or near 100% full); tracked repo never opened for writing during this pass.
+Scratch copy's branches.json sha256 confirmed identical to the tracked repo's
+before any injection. Full 34-checker non-network suite (excluding
+check-cdn-pins.js, check-live-hours.js, check-weebly-furniture-freshness.js,
+all of which need live git-ref resolution or network access a scratch copy
+cannot provide) run individually against the scratch copy first: 34/34 exit 0.
+check-branch-links.js baseline: clean, 16 branch records, 1 standing warning
+(clearchemist_aintree.nhsReviewUrl, already known and unrelated to this item).
+
+INJECTION 1 - pfLink ownership (the rule item 2.1's own quality pass proved
+against Fishlocks Ainsdale/Eccleston; never proved against this McCanns pair)
+Repointed mccanns_aigburth.pfLink from its own Pharmacy First page
+(https://www.mccannspharmacy.co.uk/pharmacy-first-mccanns-aigburth.html) to
+its sister's (https://www.mccannspharmacy.co.uk/pharmacy-first-mccanns-sandringham.html).
+Both branches share the mccannspharmacy.co.uk host, so the host-only half of
+the rule cannot see this, exactly the gap item 2.1 found on Fishlocks.
+CAUGHT first attempt, exit 1, one failure naming both branches correctly:
+"mccanns_aigburth.pfLink ... a Pharmacy First page belonging to
+mccanns_sandringham ("McCanns Chemist Sandringham"), not to this branch
+("McCanns Chemist Aigburth"). Both branches are served from
+https://www.mccannspharmacy.co.uk, so the link resolves and every Pharmacy
+First route this field feeds - the landing page and the GBP pack button -
+quietly books the patient into the wrong pharmacy."
+
+CROSS-CHECK (injection 1 still in place): ran check-booking-routes.js,
+check-branch-identity.js, check-gbp-packs.js, check-nap.js and
+check-jsonld.js against the same injected scratch copy. All five stayed
+clean. pfLink is a data field that feeds the landing page's PF route and the
+GBP pack's Post A button, but nothing else in the estate compares the field's
+own value against the branch that should own it - check-branch-links.js is
+the sole guard for this specific fault on this specific branch pair.
+
+RESTORE 1: branches.json replaced from a pristine byte copy taken before
+injection; sha256 reconfirmed identical to the baseline. check-branch-links.js
+re-run: clean, back to the one standing warning.
+
+INJECTION 2 - googleReviewUrl collision (never proved against this item)
+Set mccanns_aigburth.googleReviewUrl to mccanns_sandringham's own value
+(https://g.page/r/CbMDr1qOLqnrEAE/review), leaving Sandringham's record
+unchanged - the same shape as a copy-paste between two adjacent sister
+records the CLAUDE.md "hasApp" section already warns is the estate's
+besetting failure mode. CAUGHT second attempt, exit 1: "mccanns_sandringham.
+googleReviewUrl: is the same link as mccanns_aigburth, so a review meant for
+one branch would land on the other's listing."
+
+CROSS-CHECK (injection 2 still in place):
+- check-gbp-packs.js: FAILED too, but on a different, less diagnostic
+  message - "mccanns-aigburth.md: branch review link
+  https://g.page/r/CbMDr1qOLqnrEAE/review does not appear anywhere in the
+  pack" (the pack's own text still cites Aigburth's real link, which no
+  longer matches the now-swapped data field). It flags that the pack and the
+  data disagree, not that two branches now share one review link.
+- check-branch-identity.js: WARNED (not failed) - "modules/branch/pages/
+  pharmacy-mccanns-aigburth.html: review link
+  https://g.page/r/CdDj9KyelDVyEAE/review matches no googleReviewUrl or
+  nhsReviewUrl in branches.json" (the generated page still carries Aigburth's
+  real, pre-injection link baked in from the last regeneration, which is now
+  orphaned because the data field it should match has moved).
+- check-nap.js, check-booking-routes.js: stayed clean.
+This is the finding worth keeping: three checkers see three different
+symptoms of the same one-line data fault (collision, pack/data disagreement,
+orphaned page link), and only check-branch-links.js's own message names the
+actual problem - which two branches collide and on which field. A paster or
+a future pass reading only the page-side or pack-side warnings would not
+learn that the root cause is a data-level collision at all.
+
+RESTORE 2: branches.json replaced from the same pristine byte copy; sha256
+reconfirmed identical a second time.
+
+NEGATIVE CONTROL: branches.json re-serialised with no structural change
+(re-written through json.dump with identical content) - ran clean, 0
+failures, same one standing warning, confirming the checker does not
+over-fire on a harmless re-save. Restored to the exact pristine byte copy
+afterwards; sha256 reconfirmed identical to the tracked repo's own hash.
+
+FINAL VERIFICATION: full 34-checker non-network suite re-run on the restored
+scratch copy: 34/34 exit 0, no regression. `diff` of the scratch copy's
+branches.json against the tracked repo's own branches.json: identical, byte
+for byte. Scratch directory and all intermediate files removed after use.
+Tracked repo's branches.json sha256 reconfirmed unchanged throughout and
+afterwards (5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045);
+`git status --porcelain -- modules core branches.json gbp-packs tools
+compliance` showed only the one pre-existing unrelated debris file
+(modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak),
+untouched by this pass.
+
+RESULT: NO IN-REPO DEFECT FOUND. Guard coverage for item 4.6 now extends to
+check-branch-links.js on both its pfLink-ownership and googleReviewUrl-
+collision rules, proven by direct injection with a negative control, for the
+first time against this specific branch pair. No new question raised.

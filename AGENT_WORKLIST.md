@@ -33702,6 +33702,74 @@ Quality pass 2026-12-03 (thirty-fifth, unattended scheduled run): FRESH ANGLE,
       (established workaround for Q155's sandbox push-credential gap),
       then tools\build-audit-status.js run on the same host. Done
       2026-12-02.
+      Thirty-fifth quality pass 2026-12-04 (Cowork scheduled run,
+      audit-backlog-worker, claude-sonnet-5). Rotation pool re-derived
+      independently by a fresh script scan of every item block's own
+      embedded dates, excluding the 7 standing out-of-rotation items
+      (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the 3 permanently [BLOCKED]
+      items (5.8, 6.4, 6.5); tied-oldest group at 2026-12-02 was {4.6,
+      4.14, 4.15, 5.2} (4.1 and 5.1, picked by the two immediately
+      preceding runs today, had already moved to 2026-12-03 and dropped
+      out of the tied pool), tiebroken by lowest item number to 4.6.
+      BASELINE: branches.json sha256
+      5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e11376b4c4c4045
+      unchanged (standing anchor, matching the 34th pass). Full
+      34-checker non-network suite 34/34 exit 0 on a disposable
+      `git archive HEAD` scratch copy under /tmp (not .scratch_tmp, per
+      the open Q158 finding that the sandbox mount sits at or near 100%
+      full); tracked repo never opened for writing. FRESH ANGLE: a grep
+      of this item's own block for every checker name found
+      tools/check-branch-links.js never once named across the prior 34
+      passes, despite it being the only checker reading the branches.json
+      link fields themselves (odsCode, nhsEmail, nhsReviewUrl,
+      googleReviewUrl, website, pfLink) - exactly the fields a shared-host
+      sister pair like McCanns needs guarded, and the one surface the
+      28th pass's "ten pack-side checkers exhausted" finding did not
+      cover, because this checker reads data, not a pack. INJECTION 1:
+      repointed mccanns_aigburth.pfLink at its sister's own Pharmacy First
+      page (same mccannspharmacy.co.uk host, so the host-only half of the
+      rule cannot see it) - CAUGHT first attempt, exit 1, naming both
+      branches and the booking-safety consequence correctly. Cross-checked
+      check-booking-routes.js, check-branch-identity.js,
+      check-gbp-packs.js, check-nap.js and check-jsonld.js against the
+      same injected copy: all five stayed clean, confirming this checker
+      is the sole guard for this fault on this branch pair. Restored,
+      sha256 reconfirmed identical. INJECTION 2: set
+      mccanns_aigburth.googleReviewUrl to mccanns_sandringham's own value
+      - CAUGHT second attempt, exit 1, "is the same link as
+      mccanns_aigburth". Cross-check this time found two OTHER checkers
+      also failing or warning, on different and less diagnostic grounds:
+      check-gbp-packs.js failed because the pack's own text still quoted
+      Aigburth's real link, which no longer matched the swapped data
+      field, and check-branch-identity.js warned because the generated
+      page's baked-in review link was now orphaned against the data.
+      Neither names the actual fault, a data-level collision between two
+      branches; only check-branch-links.js's own message does. Restored a
+      second time, sha256 reconfirmed identical. NEGATIVE CONTROL:
+      branches.json re-serialised with no structural change - ran clean,
+      confirming no over-firing on a harmless re-save; restored to the
+      exact pristine byte copy. Full 34-checker suite re-run on the
+      restored scratch copy: 34/34 exit 0, no regression; scratch copy's
+      branches.json diffed byte-identical against the tracked repo's own.
+      Scratch directory removed after use. Tracked repo confirmed
+      untouched throughout: sha256 unchanged, `git status --porcelain --
+      modules core branches.json gbp-packs tools compliance` showed only
+      the one pre-existing unrelated debris file
+      (modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak).
+      NO IN-REPO DEFECT FOUND - a proof gap closed, not a live breach.
+      Guard coverage for item 4.6 now extends to check-branch-links.js on
+      both its pfLink-ownership and googleReviewUrl-collision rules.
+      LIVE HALF not run this pass (repo half only, per the established
+      30-45 minute budget); the standing live verdicts, including open
+      Q153, stand unrevised. ANSWER PICKUP (step 3): navigated read-only
+      to https://data.rbhealth.co.uk/api/feedback via Claude in Chrome;
+      redirected to the Cloudflare Access sign-in page, as every prior
+      attempt - logged unavailable, not retried, nothing clicked or
+      typed, tab closed. QUESTIONS.json: 158 total, 9 open (Q149,
+      Q151-Q158), unchanged, none answering any open question. No
+      generator, page, pack, checker or branches.json content changed.
+      Evidence: audits/mccanns-aigburth-item-4.6-branch-links-injection-2026-12-04.txt.
+      Done 2026-12-04.
 - [x] 4.7 McCanns Chemist Sandringham pack. Done 2026-08-04. Carries the
       NOTE FOR PASTING that its description replaces the faulty live
       Hirshmans-copied text naming two POMs (Q4) in full.
