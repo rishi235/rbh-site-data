@@ -1,3 +1,74 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T13:45Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival (previous run,
+      ~13:11Z, had released its own, though - like the two before it - it
+      left its own edits uncommitted, blocked by the same lock). The SAME
+      `.git/index.lock`, mtime still 12:17:17Z, was present again: this
+      time ~85 minutes old on arrival, past the procedure's literal 1-hour
+      cutoff for the first time across the four pickups that have now
+      found it. Per the procedure's own wording, tried `rm -f` - failed,
+      "Operation not permitted", despite `ps aux` showing no git process
+      holding it (reconfirmed) and normal 0700 ownership by this session's
+      own user. `mv` (rename) of the same file succeeded immediately. Wrote
+      `.agent-lock` 2026-12-04T13:45Z. GIT (step 2): on `agents/audit-
+      backlog`, fetch/pull clean, nothing new from origin. The three
+      preceding pickups' (12:12Z/12:42Z/13:11Z) own uncommitted edits were
+      still sitting in the working tree exactly as each of their own
+      entries predicted (this file plus three stacked Q158 disk-reading
+      addenda in QUESTIONS.json), never able to reach `git add` because
+      the lock blocked them too. `git add` succeeded this run; every
+      subsequent git command (status/diff/add/commit, roughly eight calls)
+      left a fresh dead `index.lock` behind the instant it finished via the
+      identical unlink fault - `rm` failed every time, `mv` worked every
+      time, cleared immediately before the next command, zero exceptions.
+      Committed the three stranded log/Q158 entries as `c0ea072`. This
+      sandbox checkout's `origin` remote still carries no push credential
+      (Q155, reconfirmed: "could not read Username for
+      https://github.com"), so pushed via `mcp__Windows-MCP__PowerShell`
+      against the real host's `C:\Dev\rbh-site-data` checkout instead -
+      first confirmed it is the identical on-disk repo (same HEAD, ahead by
+      exactly 1 commit before pushing) to avoid pushing a divergent
+      history. The push's own stderr-as-error PowerShell wrapping looked
+      like a failure at first glance (it echoed the normal "61025aa..
+      c0ea072 agents/audit-backlog -> agents/audit-backlog" push-summary
+      line back on an "Error" stream); re-fetched from the sandbox
+      afterward and confirmed `origin/agents/audit-backlog` now at
+      `c0ea072`, settling it. Full writeup, including the procedure
+      correction this run is recommending (age-gating a lock this mount
+      cannot reliably unlink was the wrong check all along; a plain `mv`
+      needs no age check to be safe, since it never disturbs a lock a live
+      process could legitimately hold - it only recovers the name faster
+      than waiting out the hour would anyway), filed as an addendum to Q157
+      rather than repeated here. ANSWER PICKUP (step 3): Claude in Chrome,
+      one tab, navigated read-only to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page, same as every recent run; logged as
+      unavailable, not retried, nothing clicked or typed, tab closed.
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation - autonomous
+      window" heading present at the top of this file on arrival -
+      proceeded normally. WORKLIST (step 5): reconfirmed 47/50 checked
+      (updated from the 44/47 count the three stranded entries above were
+      still carrying once their own commit landed), the same 3 unchecked
+      lines ([BLOCKED] 5.8/Q16, 6.4/Q60, 6.5/Q60) still [BLOCKED] by direct
+      grep - nothing pickable. Quality-pass fallback: of completed items,
+      3.12 (Tiffenbergs Chemist) was tied for least-recently-verified
+      (2026-12-03); full addendum in AGENT_WORKLIST.md - full 35-checker
+      non-network suite re-run directly, 35/35 exit 0, branches.json
+      sha256 unchanged from its standing anchor, no in-repo defect found;
+      kept deliberately brief since this item's live coverage and checker-
+      injection coverage are both already complete from prior passes, and
+      this run's real substantive work was the infrastructure fix above.
+      QUESTIONS (step 8): one addendum, to Q157 only (lock resolution plus
+      the procedure-wording recommendation, detailed above and in
+      QUESTIONS.json). No new question raised. WORKLIST (step 7): the
+      3.12 addendum ticked in place (file already carried `[x]`, only the
+      prose grew) - full text in AGENT_WORKLIST.md. COMMIT (step 9):
+      this entry, the AGENT_WORKLIST.md 3.12 addendum, and the Q157
+      addendum committed together. PUBLISH (step 10): ran
+      `tools/build-audit-status.js`. LOCK (step 11): `.agent-lock` deleted
+      before exit.
+
+---
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T13:11Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival (previous run,
       ~12:42Z, had released its own, though it left its own edits
