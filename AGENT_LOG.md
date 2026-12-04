@@ -1,3 +1,45 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T16:13Z
+      pickup): LOCK: none on arrival, wrote cleanly. GIT: already in sync with
+      origin at fe0f5c6, nothing to fetch or pull. ANSWER PICKUP: Claude in
+      Chrome, one read-only tab to https://data.rbhealth.co.uk/api/feedback,
+      redirected to Cloudflare Access sign-in again - unavailable, nothing
+      clicked or typed, tab closed. AUTONOMOUS WINDOW: none present. WORKLIST:
+      47 done, 3 still [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) - nothing
+      pickable. QUESTIONS.json: 158 total, same 9 open as the 15:42Z run 31
+      minutes prior, every one already addended today. Per Q115/Q152
+      (duplicate "nothing changed" entries are the zero-marginal-value
+      pattern Q152 exists to flag), this run did not add a further addendum,
+      rotation-pool pass or live-page recheck - log entry only.
+
+      NOTE: this run's first attempt at writing this very entry hit the same
+      /tmp staleness fault AGENT_LOG.md already documents from an earlier run
+      (a pre-existing file left at /tmp/new_log_entry.md by a prior process,
+      write silently failed, stale content got prepended instead) - caught via
+      git diff before commit, restored from git show HEAD, redone here using
+      a scratch path inside this repo's own mounted working tree instead of
+      /tmp. Worth a line since it is the second time this exact failure mode
+      has been hit.
+
+      FLAGGED FOR RISHI DIRECTLY, separate from the questions already on file:
+      this schedule is firing roughly every 25-30 minutes and has done so for
+      weeks with the worklist 47/50 complete and the last 3 items permanently
+      blocked on a decision only you can make. Q152 (infrastructure: worklist
+      rotation/schedule cadence), Q155 (push credential missing from the
+      Cowork sandbox - every push this week has had to go via the real
+      ProDeskAi host instead), Q157 (orphaned git stash from 2026-10-20,
+      untouched) and Q158 (sandbox disk pressure) have each been re-raised in
+      AGENT_LOG.md/QUESTIONS.json addenda a dozen-plus times apiece with no
+      answer landing via the portal in months. AGENT_LOG.md and
+      AGENT_WORKLIST.md are each tens of MB now, growing every ~30 minutes
+      for no new information. Recommend either slowing this schedule
+      substantially (e.g. a few times a day, not every half hour) until the
+      blocked items and the four infrastructure questions are actually
+      decided, or pausing it outright and resuming once you've answered
+      them - this worker has no authority to change its own cadence, so
+      nothing will change here until you do. GIT (step 9): this entry only,
+      committed and pushed. PUBLISH (step 10): tools/build-audit-status.js
+      run regardless. LOCK (step 11): removed.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T15:42Z
       pickup): LOCK: none on arrival, wrote and cleared normally, no .git lock
       debris this run. GIT: already in sync with origin at db78dd4, nothing to
