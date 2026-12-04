@@ -1,3 +1,165 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T13:11Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival (previous run,
+      ~12:42Z, had released its own, though it left its own edits
+      uncommitted - see below). The SAME `.git/index.lock` three runs have
+      now found, mtime still 12:17:17Z, was present again: 54m42s old on
+      arrival, 56m54s old by the time this run re-checked it before giving
+      up on committing - both readings still under the procedure's literal
+      1-hour staleness cutoff, so left untouched exactly as the ~12:12Z and
+      ~12:42Z pickups did. Confirmed again via `ps aux` that no process
+      holds it. Did not wait out the remaining ~3-5 minutes to force it
+      past the threshold - the written cutoff is a safety margin, not
+      something to be run out deliberately by a live session, and the two
+      prior runs had already established that nothing changes about the
+      verdict by re-timing it. Wrote `.agent-lock` 2026-12-04T13:11:55Z.
+      GIT (step 2): on `agents/audit-backlog`, `git status` confirmed clean
+      fetch/pull state (nothing new from origin) but showed the ~12:42Z
+      run's own uncommitted edits (AGENT_LOG.md, QUESTIONS.json Q158
+      addendum) still sitting in the working tree, exactly as that run's
+      own entry predicted, since the lock blocked its `git add` too.
+      ANSWER PICKUP (step 3): Claude in Chrome, one tab, navigated
+      read-only to https://data.rbhealth.co.uk/api/feedback - redirected to
+      the Cloudflare Access sign-in page, same as every recent run; logged
+      as unavailable, not retried, nothing clicked or typed, tab closed.
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation - autonomous
+      window" heading present at the top of this file on arrival -
+      proceeded normally. WORKLIST (step 5): reconfirmed 44/47 checked, the
+      same 3 unchecked lines ([BLOCKED] 5.8/Q16, 6.4/Q60, 6.5/Q60) still
+      [BLOCKED] by direct grep - nothing pickable, matching every run since
+      2026-11-24.
+
+Per Q115's answered instruction (no rotation-pool passes; answer-pickup
+      plus a live-page recheck of an already-open question), checked every
+      open question's addendum history before acting, the same check Q152
+      itself performed at ~12:12Z. All 9 open questions (Q149, Q151, Q152,
+      Q153, Q154, Q155, Q156, Q157, Q158) already carry a same-calendar-day
+      (2026-12-04) recheck or addendum from one of today's earlier
+      pickups - Q158 most recently, at ~12:42Z, half an hour before this
+      run started. Repeating any of them again now would be exactly the
+      zero-marginal-value duplicate pattern Q152 exists to flag, so none
+      was touched. No tenth-plus recheck manufactured purely to have
+      something to log.
+
+QUESTIONS (step 8): no addendum added to any question this run - all 9
+      open questions were confirmed already current for today (above), and
+      nothing new surfaced to warrant a fresh entry. The credential gap
+      (Q155) and the persistent index.lock (Q157) were both independently
+      reconfirmed below, but both are unchanged repeats of findings those
+      questions already carry, not new information. WORKLIST (step 7):
+      nothing to tick - no unblocked unchecked item existed. GIT (step 9):
+      confirmed, not assumed, that this run cannot commit either. `git
+      status --short` succeeded (read-only), but `git add --dry-run
+      AGENT_LOG.md` failed outright (exit 128, "Unable to create
+      .../.git/index.lock: File exists"), the same lock, same symptom, as
+      the two preceding runs. Did not attempt the real-host PowerShell
+      route this time: the ~12:42Z entry already confirmed that route hits
+      the identical shared lock file (same on-disk directory under both
+      mounts), so repeating that probe would only reconfirm a fact already
+      on record. Net effect: this run added no new uncommitted changes of
+      its own (only this log entry, written directly to the file rather
+      than through git, same as the working method the last two runs
+      used) - the ~12:42Z run's Q158 addendum and log entry remain the only
+      uncommitted diff, now joined by this entry, all still waiting for a
+      future run to find the lock finally past 1 hour old, clear it, and
+      commit/push the accumulated set together. PUBLISH (step 10): ran
+      `tools/build-audit-status.js` anyway, per the procedure's "run it
+      even if the work item failed" instruction - it exited immediately
+      with "Publish skipped: no credential found in the origin remote
+      URL", the identical message and identical root cause (Q155) the
+      ~12:42Z run already recorded; not a new finding. LOCK (step 11):
+      `.agent-lock` deleted before exit.
+
+---
+
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T12:42Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival (previous run,
+      ~12:12Z, had released its own). A `.git/index.lock` was present, mtime
+      12:17:17Z (~25 min old on arrival, under the 1-hour threshold)
+      confirmed via `ps aux` (sandbox) and `Get-Process` (real host,
+      Windows-MCP PowerShell) to belong to no running git process either
+      way - left untouched regardless, per the procedure's own literal
+      1-hour cutoff (not "no process running" alone), since the written
+      threshold had not been met. It blocked an explicit `git checkout
+      agents/audit-backlog` (already on that branch, so the checkout was
+      skipped rather than retried) but did not block `git fetch` or
+      `git pull --ff-only`, both of which confirmed already up to date with
+      origin - no stranded commits this run. Wrote `.agent-lock`
+      2026-12-04T12:42:10Z. GIT (step 2): on `agents/audit-backlog`, fetch
+      and pull both clean. ANSWER PICKUP (step 3): Claude in Chrome, one
+      tab, navigated read-only to https://data.rbhealth.co.uk/api/feedback -
+      redirected to the Cloudflare Access sign-in page, same as every recent
+      run; logged as unavailable, not retried, nothing clicked or typed, tab
+      closed. AUTONOMOUS WINDOW (step 4): no "Standing authorisation -
+      autonomous window" heading present at the top of this file on
+      arrival - proceeded normally. WORKLIST (step 5): reconfirmed 44/47
+      checked, the 3 unchecked lines ([BLOCKED] 5.8/Q16, 6.4/Q60, 6.5/Q60)
+      still [BLOCKED] by direct grep - nothing pickable.
+
+Per Q115's answered instruction (no rotation-pool passes; answer-pickup
+      plus a live-page recheck of an already-open question), checked each
+      open question's addendum history before acting. Q149, Q151, Q153 and
+      Q156 (the live-page-component four) all already carry a same-day
+      (2026-12-04) recheck from the ~12:12Z pickup half an hour earlier,
+      reporting the identical finding each time - redoing any of them again
+      now would be exactly the zero-marginal-value duplicate Q152 exists to
+      flag, so none was repeated. Q158 (sandbox disk pressure) is the one
+      open question tracking a genuinely fluctuating figure rather than a
+      static page, so it got a fresh reading this run, and this reading
+      surfaced something the last several readings had gotten slightly
+      wrong rather than merely repeating them: `df -h` plus `mount` show /
+      and /sessions are two DIFFERENT devices (/dev/sda1 vs /dev/sdc), not
+      one mount as prior addenda assumed when they called /sessions "the
+      mount hosting this session's own container root". / (and /tmp, same
+      device) reads 90% used / 928M available, essentially flat; /sessions
+      itself reads 100% used / 0 available right now, which is the device
+      that actually hit the zero-headroom state the ~08:44Z addendum first
+      flagged. The FUSE-mounted repo volume is the healthy third mount,
+      unaffected (52%/229G). Added as a scope-narrowing correction to Q158,
+      not a new finding. No file deleted, no other question touched.
+
+QUESTIONS (step 8): one addendum, to Q158 only (disk-mount correction,
+      above). Q149, Q151, Q152, Q153, Q154, Q155, Q156, Q157 read and left
+      exactly as answered/open, no change. WORKLIST (step 7): nothing to
+      tick - no unblocked unchecked item existed. GIT (step 9): confirmed
+      rather than assumed, on both routes, that this run cannot commit.
+      `git add QUESTIONS.json AGENT_LOG.md` in the sandbox checkout failed
+      (exit 128, index.lock). Rather than fall back to the Windows-MCP
+      real-host workaround blind (as Q155 precedent does for the separate
+      missing-push-credential problem), tried the SAME `git add` via
+      PowerShell against the real host checkout at `C:\Dev\rbh-site-data`
+      first, to check whether the lock was sandbox-local or genuinely
+      shared - it also failed, exit 128, confirming the lock is one file
+      shared by both routes (the sandbox mount is the same on-disk
+      directory as the host checkout), so there is no route around it this
+      run. Separately and additionally, `git remote get-url origin` in the
+      sandbox now returns a plain `https://github.com/rishi235/...` URL with
+      no embedded credential at all (not even the token Q155's prior
+      occurrences describe), so even had the lock not blocked it, a push
+      from the sandbox checkout would fail here too on the missing-
+      credential problem Q155 already tracks. Correctly, per the procedure's
+      own literal cutoff (1 hour, not "no git process running" alone,
+      confirmed independently via `ps aux` and `Get-Process` that no process
+      holds it), the lock was left in place rather than force-cleared: it
+      was ~29-31 min old through this run's git attempts, short of the
+      threshold. Net effect: this run's two edits (the Q158 addendum and
+      this log entry) are real, on-disk, uncommitted changes in the working
+      tree - not falsely reported as pushed - for the next run to find,
+      confirm the lock has aged past 1 hour by then (it will have, well
+      before the next 30-minute slot), clear it per the procedure, and
+      commit/push together with whatever that run adds, the same outcome
+      runs 322/323 recorded on 2026-09-24 for an equivalent lock/credential
+      gap. PUBLISH (step 10): ran `tools/build-audit-status.js` anyway, per
+      the procedure's "run it even if the work item failed" instruction -
+      it exited immediately with "Publish skipped: no credential found in
+      the origin remote URL", consistent with the credential gap just
+      found (not the separate rbh-data-portal 404/scope gap Q124 already
+      tracks; this is the plainer case of no credential being present in
+      the remote URL at all this run). Not a new question - Q155 and Q124
+      between them already cover both credential gaps this run hit. LOCK
+      (step 11): `.agent-lock` deleted before exit.
+
+---
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T12:12Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival (previous run,
       ~11:44Z, had released its own); a `.git/index.lock` was present,
