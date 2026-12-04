@@ -64,8 +64,16 @@
       prose grew) - full text in AGENT_WORKLIST.md. COMMIT (step 9):
       this entry, the AGENT_WORKLIST.md 3.12 addendum, and the Q157
       addendum committed together. PUBLISH (step 10): ran
-      `tools/build-audit-status.js`. LOCK (step 11): `.agent-lock` deleted
-      before exit.
+      `tools/build-audit-status.js` from the sandbox first - skipped
+      cleanly ("no credential found in the origin remote URL", the
+      standing Q124/Q155 gap, not a new finding); re-ran the identical
+      script via `mcp__Windows-MCP__PowerShell` against the real host
+      checkout, same route as the push - this time it succeeded:
+      "Published reports/digital/Digital_Audit_Status.html (47/48 done,
+      98%)". Not investigated further (no credential was read, entered or
+      guessed at via either route; this just records which route
+      currently works, the same split already established for `git push`
+      itself). LOCK (step 11): `.agent-lock` deleted before exit.
 
 ---
 
