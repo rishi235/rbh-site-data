@@ -1,0 +1,117 @@
+Item 5.2 - 34th quality pass - 2026-12-04 (Cowork scheduled run, audit-backlog-worker, ~01:43Z pickup)
+
+SELECTION
+Independent Python scan of AGENT_WORKLIST.md's own per-item blocks for the max
+valid calendar date inside each (capped at today 2026-12-04), excluding the 7
+standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and the 3
+permanently blocked items (5.8, 6.4, 6.5). Only one item carried 2026-12-02 as
+its most recent date with none newer: 5.2 (all other eligible items carry
+2026-12-03 or 2026-12-04). No tiebreak needed.
+
+BASELINE (tracked repo, C:\Dev\rbh-site-data, branch agents/audit-backlog,
+HEAD 936ceb3, confirmed up to date with origin before and after this pass)
+- branches.json sha256: 5FB451E8495C821A2C96DF8F4218E4CB2EE74484BA4946DF0E11376B4C4C4045
+  (standing anchor, unchanged)
+- Full 35-checker non-network suite (all of tools/check-*.js except
+  check-cdn-pins.js and check-live-hours.js) run individually against the
+  tracked repo: 35/35 exit 0.
+- check-cdn-pins.js run separately: clean, 2 WARN / 6 KNOWN, all previously
+  logged (Q45 family) - no change from standing state.
+- git status --porcelain -- modules core branches.json gbp-packs tools
+  compliance WEEBLY_FURNITURE_CHECKLIST.md: only the standing pre-existing
+  untracked modules/service/pages/pharmacy-first-mccanns-sandringham.html.goldenbak
+  debris, left exactly as found, out of scope.
+
+ANSWER PICKUP (step 3, before this item was picked)
+Claude in Chrome connected this run. Navigated read-only to
+https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare Access
+sign-in page as every prior attempt. Logged unavailable, not retried, nothing
+clicked or typed, tab closed. QUESTIONS.json: 158 total, 9 open (Q149,
+Q151-Q158), unchanged; none answers an open question against this item.
+
+AUTONOMOUS WINDOW (step 4)
+No "Standing authorisation - autonomous window" heading present at the top of
+AGENT_LOG.md. Normal rules applied; no autonomous decisions taken.
+
+FRESH ANGLE
+After 33 prior passes, the thirty-first pass had already confirmed no
+genuinely-in-scope checker remained untested against this item's own six
+pages (15 of then-35 checkers proven by direct injection specifically against
+this item; check-booking-routes.js confirmed correctly out of scope). This
+pass checked whether any checker ADDED since has moved that picture, rather
+than assuming it is still final.
+
+Checked every check-*.js that mentions "modules/branch" (the directory
+build-branch-landing-pages.js writes to) or that is estate-wide and would
+cover this item's four later-added branches (McCanns Aigburth, McCanns
+Sandringham, Scorah Bramhall, Scorah Hazel Grove): check-gbp-pharmacy-first.js
+and check-widget-diaries.js, check-pharmacy-first-safety-net.js and
+check-pharmacy-first-symptoms.js were all confirmed OUT OF SCOPE by reading
+their own headers/paths - they guard gbp-packs/ Pharmacy First copy or the
+service-family condition pages (modules/service/pages), never
+modules/branch/pages or the branch landing pages' own content.
+
+check-weebly-furniture-freshness.js (added 2026-09-18, item 5.1's 22nd pass)
+was confirmed GENUINELY IN SCOPE and never previously mentioned anywhere in
+item 5.2's own history (0 matches across the full block). It guards
+WEEBLY_FURNITURE_CHECKLIST.md staleness against the current branches.json,
+estate-wide, and its own worked example in the file header even uses Scorah
+Chemists Bramhall - one of this item's own four branches - making it a
+directly relevant, untested angle rather than a tangential one.
+
+INJECTION (disposable scratch copy only, via `git archive --format=zip HEAD`
+expanded into a fresh %TEMP% directory on the real host, worked directly via
+mcp__Windows-MCP__PowerShell rather than the Cowork sandbox bridge, which the
+open Q158 finding records as sitting at or near full disk; tracked repo never
+opened for writing throughout)
+- Scratch branches.json sha256 confirmed matching the tracked repo exactly
+  before editing: 5FB451E8495C821A2C96DF8F4218E4CB2EE74484BA4946DF0E11376B4C4C4045.
+- Scratch baseline: check-weebly-furniture-freshness.js clean (336/336 lines
+  match a fresh rebuild).
+- Changed mccanns_aigburth's phone in the scratch branches.json from
+  "0151 727 3185" to "0151 727 9999", leaving WEEBLY_FURNITURE_CHECKLIST.md
+  untouched - caught cleanly, first attempt, exit 1, naming the exact branch
+  ("McCanns Chemist Aigburth (mccanns_aigburth)"), the exact line (67) and
+  both the stale and current values.
+- Cross-checker comparison on the same injected scratch copy: full 35-checker
+  suite re-run showed 7 failures total (check-weebly-furniture-freshness.js,
+  check-nap.js, check-jsonld.js, check-gbp-packs.js, check-switch-copy.js,
+  check-travel-clinic-copy.js, check-editor-snapshot.js), each reading a
+  different artifact (generated pages, GBP packs, switch/travel-clinic copy,
+  the snapshot-touched flag). check-weebly-furniture-freshness.js remains the
+  sole guard for THIS fault class - a stale paster-facing checklist file
+  going out of step with branches.json - which none of the others read.
+- NEGATIVE CONTROL: restored the phone (byte copy from the pre-injection
+  backup, sha256 reconfirmed identical), then changed mccanns_aigburth's
+  googleReviewUrl (a field the checklist table does not carry) to a harmless
+  "-TESTHARMLESS" suffix. check-weebly-furniture-freshness.js stayed clean,
+  confirming the rule is scoped to the fields it actually renders (trading
+  name, brand, address, county, phone, NHS mailbox, general email, website),
+  not "branches.json touched at all" (the broader signal check-editor-snapshot
+  already owns).
+- Restored again (byte copy), sha256 reconfirmed identical to the original
+  scratch baseline both times. Full 35-checker suite re-run on the restored
+  scratch copy: 35/35 exit 0, no regression. Scratch directory deleted in
+  full afterwards (clean delete on the real host, no undeletable debris).
+- Tracked repo confirmed untouched throughout: branches.json sha256 unchanged
+  before and after, git status --porcelain scoped to the relevant paths
+  showed only the standing pre-existing .goldenbak debris.
+
+LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked or typed
+beyond navigation and text extraction, closed after use)
+Claude in Chrome was reachable this run (unlike several recent passes).
+Re-read all six of this item's branch landing URLs directly:
+- https://www.mccannspharmacy.co.uk/pharmacy-mccanns-aigburth.html - 404
+- https://www.mccannspharmacy.co.uk/pharmacy-mccanns-sandringham.html - 404
+- https://www.scorah-chemists.co.uk/pharmacy-scorah-bramhall.html - 404
+- https://www.scorah-chemists.co.uk/pharmacy-scorah-hazel-grove.html - 404
+- https://www.fishlockpharmacy.co.uk/pharmacy-fishlocks-ainsdale.html - 404
+- https://www.fishlockpharmacy.co.uk/pharmacy-fishlocks-eccleston.html - 404
+All six unchanged since 2026-08-10/11. Q35 (how these six pages go live)
+stands exactly as before, not re-claimed as new.
+
+RESULT
+NO IN-REPO DEFECT FOUND. check-weebly-furniture-freshness.js is now proven by
+direct injection against one of item 5.2's own branches for the first time
+(16 of 37 checkers now proven by direct injection against this item across
+its history, up from 15). NO NEW QUESTION RAISED.

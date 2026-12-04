@@ -54389,6 +54389,53 @@ audits/item-5.1-seo-lengths-rule4-injection-2026-12-02.txt.
       QUESTION RAISED. Evidence:
       audits/item-5.2-quality-pass-2026-12-02-thirtythird.txt.
       Done 2026-12-02 (thirty-third pass).
+      Quality pass 2026-12-04 (thirty-fourth, Cowork scheduled run,
+      audit-backlog-worker, ~01:43Z pickup; only item whose max date was
+      2026-12-02 with none newer, so no tiebreak needed). BASELINE confirmed
+      first: branches.json sha256 5fb451e8...c4c4045 unchanged, full
+      35-checker suite 35/35 exit 0 on the tracked repo, check-cdn-pins.js
+      clean separately (2 WARN/6 KNOWN, all previously logged), git status
+      clean bar the standing .goldenbak debris. FRESH ANGLE: re-checked
+      whether any checker added since the thirty-first pass's exhaustive
+      sweep had moved the picture, rather than assuming it was still final.
+      check-gbp-pharmacy-first.js, check-widget-diaries.js,
+      check-pharmacy-first-safety-net.js and check-pharmacy-first-symptoms.js
+      all confirmed out of scope (they guard gbp-packs/ or
+      modules/service/pages, never modules/branch/pages).
+      check-weebly-furniture-freshness.js (added 2026-09-18, item 5.1's
+      22nd pass) confirmed genuinely in scope and never once mentioned in
+      this item's own history - its own file header even uses Scorah
+      Chemists Bramhall, one of this item's own four branches, as its
+      worked example. INJECTION (disposable scratch copy via
+      `git archive --format=zip HEAD`, worked directly on the real host via
+      Windows-MCP PowerShell, not the Cowork sandbox bridge per the open
+      Q158 finding; tracked repo never opened for writing): changed
+      mccanns_aigburth's phone in the scratch branches.json only, leaving
+      WEEBLY_FURNITURE_CHECKLIST.md untouched - caught cleanly, first
+      attempt, exit 1, naming the exact branch, line and both values.
+      Cross-checker comparison: 6 other checkers also fired on the same
+      injected copy (check-nap, check-jsonld, check-gbp-packs,
+      check-switch-copy, check-travel-clinic-copy, check-editor-snapshot),
+      each reading a different artifact; check-weebly-furniture-freshness.js
+      remains the sole guard against a stale paster-facing checklist file
+      specifically. NEGATIVE CONTROL: restored the phone, then changed the
+      same branch's googleReviewUrl (a field the checklist table does not
+      carry) - stayed clean, confirming the rule is scoped to the fields it
+      actually renders rather than firing on any branches.json edit.
+      Restored again, sha256 reconfirmed identical both times; full
+      35-checker suite re-run on the restored scratch copy: 35/35 exit 0.
+      Tracked repo confirmed untouched throughout (sha256 unchanged, git
+      status clean bar the standing debris). LIVE HALF: Claude in Chrome
+      reachable this run; re-read all six landing URLs directly (read-only,
+      nothing clicked or typed) - all six still a Weebly 404, unchanged
+      since 2026-08-10/11; Q35 stands exactly as before, not re-claimed as
+      new. NO IN-REPO DEFECT FOUND; check-weebly-furniture-freshness.js is
+      now proven by direct injection against one of item 5.2's own branches
+      for the first time (16 of 37 checkers now proven by direct injection
+      against this item across its history, up from 15). NO NEW QUESTION
+      RAISED. Evidence:
+      audits/item-5.2-quality-pass-2026-12-04-thirtyfourth.txt.
+      Done 2026-12-04 (thirty-fourth pass).
 - [x] 5.3 Q8 repoint the 11 Post A Pharmacy First links in the GBP
       packs, and paste those pages to Weebly in the same run.
       Done 2026-11-16/17 in a supervised session: all 11 generated Pharmacy
