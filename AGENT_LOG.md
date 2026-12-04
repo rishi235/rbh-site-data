@@ -1,3 +1,40 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T20:14Z
+      pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
+      2026-12-04T20:14:54Z. GIT (step 2): fetch and pull --ff-only both
+      clean, already up to date with origin/agents/audit-backlog, nothing to
+      pull. ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page again, same as every recent pickup;
+      not retried, nothing clicked or typed, tab closed. AUTONOMOUS WINDOW
+      (step 4): no "Standing authorisation" heading at the top of this
+      file - proceeded normally, no autonomous decisions taken. WORKLIST
+      (step 5): 50 checkbox items, 47 [x], exactly 3 unchecked, all 3 still
+      [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) - nothing pickable, unchanged
+      since the ~19:44Z run 30 minutes prior.
+
+      QUESTIONS.json: 160 total, 11 open (Q149, Q151, Q152, Q153, Q154,
+      Q155, Q156, Q157, Q158, Q159, Q160). All 11 carry same-day addenda or
+      were raised within the last hour by the immediately preceding run.
+      Per Q115 (answered: repurpose runs to answer-pickup plus a live-page
+      recheck, not rotation-pool passes) and Q152 (a further "still
+      unchanged" addendum minutes after the last one is the zero-marginal-
+      value repeat it exists to flag), this run did not force a duplicate
+      recheck, addendum or quality pass so soon (30 minutes) after its
+      immediate predecessor. No new worklist item was pickable and no new
+      committable infrastructure gap was found this run.
+
+      WORKLIST (step 7): nothing to tick. QUESTIONS (step 8): no new
+      question - Q152 (worklist exhaustion, open since 2026-11-30) and Q160
+      (digest channel disabled since 2026-09-24, open since today) already
+      state the structural problem this run would otherwise be repeating
+      for the twelfth-plus time: the worklist is functionally exhausted (44
+      of 47 unblocked items done, 3 permanently blocked on a supervised
+      Weebly session), and this scheduled worker keeps running every 30
+      minutes with no working digest to surface any of it to Rishi.
+      Flagging again here only that both remain open and unanswered, and
+      that this run, like the last several, found nothing new to add to
+      either. LOCK (step 11): deleted cleanly before exit.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T19:44Z
       pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
       2026-12-04T19:48:38Z. A zero-byte .git/index.lock was present on
