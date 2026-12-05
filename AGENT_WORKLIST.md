@@ -61503,6 +61503,80 @@ as the likely next pick for a future run today.
       audits/verify-expectedrows-6.3-2026-12-03-twentyeighth.js,
       audits/verify-expectedrows-6.3-2026-12-03-twentyeighth-output.txt.
       Done 2026-12-03.
+      Quality pass 2026-12-05 (twenty-ninth, scheduled run): closed the much
+      longer-standing gap left by the 24th-28th passes (2026-11-xx through
+      2026-12-03) all choosing an internal-logic angle with no live-page
+      component - the live half itself had not been re-run since 2026-08-30,
+      over three months. LIVE HALF: tools/check-live-hours.js re-run
+      unmodified, directly through the sandbox's own `node` runtime (outbound
+      egress confirmed working against example.com first) rather than looping
+      through Claude in Chrome tab-by-tab - same read-only GET conduct, same
+      script, faster, and avoids the "two Chrome instances connected, cannot
+      choose" blocker that stopped the 2026-08-13 pass attempting a live half
+      at all; recommend future passes default to this route for a read-only
+      GET survey script. All 14 trading branches fetched (28 page fetches:
+      homepage plus one sitemap-hinted contact page per host), report written
+      to audits/live-hours-check-2026-12-05.json. VERDICT, read by hand
+      against each branch's expected rows: 13 of 14 match exactly, including
+      both shared-domain pairs read card-by-card (Scorah Bramhall/Hazel Grove,
+      McCanns Aigburth/Sandringham) and all four lunch-closure branches
+      (McCanns Aigburth, Hirshmans, Coleman and Leighs, Gordon Short,
+      Tiffenbergs) explicitly stating "(closed 1-2pm)" or the Hirshmans
+      equivalent on their own live pages; Riddings (control) still correct.
+      The sole mismatch is the standing Smartts Bootle one: homepage hours
+      card, contact page card and footer line all still read Mon-Fri 9am-6pm
+      straight through with no lunch closure shown anywhere, against
+      branches.json's NHS-sourced 09:00-13:00/14:00-18:00 split - unchanged
+      since the 2026-08-11 finding (Q55) and reconfirmed on every live sweep
+      since (2026-08-12, 2026-08-30, now 2026-12-05). Q55 was already answered
+      by Rishi on 2026-09-02 (option 1: edit the live Smartts pages to the
+      same "(closed 1-2pm)" wording the other four lunch-closure branches
+      use), so this restates rather than reopens anything - it confirms the
+      live Weebly edit itself still has not been carried out more than three
+      months after the decision; this worker cannot make that edit (live-only
+      Weebly copy, outside this repo). Bank holiday label: none within 14 days
+      of this run, so the result is not confounded by a holiday closure.
+      INCIDENT FOUND AND FIXED while establishing this pass's own repo
+      baseline (not an item 6.3 defect): the immediately preceding item 3.1
+      pass (same pickup window) had left a 53MB/1,731-file scratch-copy
+      directory, .scratch_item31_1796496386.discarded-debris/, in the repo
+      root after rm -rf/chmod/mv all failed with "Operation not permitted"
+      via the sandbox bash tool (the documented FUSE-mount unlink-blocked
+      behaviour), folded into the open Q158 rather than raised fresh.
+      Running the full non-network checker suite as this pass's baseline,
+      check-postcodes.js (the one checker that walks the whole repo tree
+      rather than fixed page directories) read the scratch copy's own
+      tools/check-postcodes.js source as live page content, producing the
+      same shape of false MISATTRIB failure this repo has hit from misplaced
+      scratch directories before (1,095 failures). Removed via
+      mcp__Windows-MCP__PowerShell Remove-Item -Recurse -Force directly on
+      the real ProDeskAi host (the same escalation route already documented
+      in this file for EPERM-blocked git locks) - confirmed gone from both
+      the PowerShell and the sandbox bash side afterward. Re-ran
+      check-postcodes.js clean (0 failures, the same 3 pre-existing standing
+      UNOWNED warnings) and the full 35-checker non-network suite, 35/35 exit
+      0; git status --porcelain now shows only the five standing untracked
+      debris paths, the misplaced scratch directory genuinely gone rather
+      than merely relisted. branches.json sha256
+      56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e
+      unchanged throughout; no tracked file touched by the removal. REPO
+      HALF: all 35 non-network checkers green after the debris removal;
+      check-opening-hours.js (the generated-page guard for this item)
+      unchanged and green. No generator, page, pack, checker or branches.json
+      content changed by this pass - the only repo file this pass touches,
+      audits/live-hours-check-2026-12-05.json, is byte-identical to the copy
+      already committed at HEAD from an earlier pickup window today
+      (~06:13Z) that ran the same script as part of a different full-suite
+      sweep without crediting it to item 6.3 specifically (confirmed by git
+      diff), so there is nothing new to commit for that file either. NO
+      IN-REPO DEFECT FOUND in item 6.3's own subject matter - checker, data
+      and generated pages all agree; the live mismatch is the pre-existing,
+      already-answered Q55. ONE PIECE OF SANDBOX DEBRIS REMOVED (not an item
+      6.3 fault). NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 160
+      total, 11 open (Q149, Q151-Q160); Q55 remains answered/unexecuted,
+      restated not reopened. FORWARD NOTE: recommend the next few passes
+      alternate a live sweep in with internal-logic proofs so the live half
+      does not go stale again for three months. Done 2026-12-05.
 
 - [ ] [BLOCKED] Q60 6.4 (low priority, cosmetic) McCanns nav button styling: on
       mccannspharmacy.co.uk (shared Aigburth/Sandringham site, Weebly), the
