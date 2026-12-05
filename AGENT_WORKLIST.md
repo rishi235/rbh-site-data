@@ -31813,6 +31813,72 @@ NO IN-REPO OR LIVE DEFECT FOUND. NO NEW QUESTION RAISED. QUESTIONS.json
 unchanged: 158 total, 9 open (Q149, Q151-Q158), none specific to this item.
 Item 4.4 stays [x] (quality pass, not a state change). Full detail in
 audits/scorah-bramhall-item-4.4-quality-pass-2026-12-03-thirtyfirst.txt.
+Quality pass 2026-12-05 (thirty-second, unattended scheduled run): item
+selection independently re-derived via a Python scan of every `- [x]` item's
+own latest dated commit-subject mention (`git log --pretty=format:"%ad||%s"`),
+excluding the seven standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7,
+6.7, 6.8) and the three permanently [BLOCKED] lines (5.8, 6.4, 6.5). 4.4 was
+stalest at 2026-12-03T10:24:38Z, a clear margin ahead of the next item (4.5,
+2026-12-03T11:26:19Z) - no tiebreak needed.
+LOCK NOTE (full detail in AGENT_LOG.md): on arrival the repo carried three
+stray git lock files (HEAD.lock, index.lock, ORIG_HEAD.lock, all 19:14-19:22Z,
+left behind by the immediately preceding ~19:12Z run's own commit/publish) and
+no `.agent-lock`. Confirmed no git process running on the real ProDeskAi host
+via `Get-Process` through `mcp__Windows-MCP__PowerShell`, then cleared all
+three the same way; `git fetch`/`checkout`/`pull --ff-only` then clean,
+already up to date at ec88bdc.
+ANSWER PICKUP (step 3): Claude in Chrome navigated read-only (one tab) to
+https://data.rbhealth.co.uk/api/feedback - redirected to the Cloudflare
+Access sign-in page, same as every recent run. Nothing clicked or typed, tab
+closed immediately after. QUESTIONS.json unchanged: 160 total, 11 open
+(Q149, Q151-Q160). No answers applied.
+FRESH ANGLE, INJECTION TEST: guard coverage for this item had stood at 26 of
+37 checkers proven by injection since the 2026-12-03 pass. check-seo-
+keywords.js had never been injection-tested against this branch. Target:
+modules/service/pages/WEIGHT-LOSS-SEO.md's own "Scorah Chemists — Bramhall"
+block, chosen because weight loss is the one service family where an
+efficacy-claim injection in the Meta Keywords line (RULE 7) is the most
+clinically meaningful fault this checker can catch, and no prior pass had
+named this checker against this item at all. Methodology: disposable
+scratch copy via `git archive HEAD` into the outputs mount, never the
+tracked checkout. BASELINE: scratch copy's own `node tools/check-seo-
+keywords.js` clean (177 Meta Keywords lines, 177/177 pass); full 35-checker
+non-network suite (excl. check-live-hours.js, check-cdn-pins.js, the latter
+unusable on any git-archive scratch copy per every prior pass on this item)
+run on the scratch copy, 35/35 clean. INJECTION: appended ", rapid weight
+loss Bramhall" to the branch's own Meta Keywords line - CAUGHT first
+attempt, exit 1, naming the file, the block ("Scorah Chemists — Bramhall"),
+the rule (efficacy claim, /rapid weight loss|fast weight loss/i) and the
+full offending string. INDEPENDENCE: re-ran the same 35-checker sweep on the
+injected scratch copy - only check-seo-keywords.js failed, the other 34
+(including all 26 previously-proven checkers) stayed clean, confirming no
+collateral false positive and no checker already quietly covering this
+fault class. RESTORE: file overwritten from a pristine pre-injection backup,
+sha256-reconfirmed identical
+(4ff908bcf82d0886a5598f1ec2a0669aa16b3a770152a859f823026c62d58e2a) to the
+scratch copy's own `git archive` original; checker re-run clean. NEGATIVE
+CONTROL: a harmless trailing double space appended to the same line (a
+field no rule reads as a token boundary) stayed clean across all 35
+checkers, confirming the earlier catch was a genuine rule hit and not noise
+from the scratch method. Final restore re-confirmed by sha256 and a last
+35-checker sweep, 35/35 clean. Scratch directory deleted from the outputs
+mount after use; tracked repo confirmed untouched throughout (`git status
+--porcelain -- branches.json tools modules gbp-packs` empty; branches.json
+sha256 56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e
+unchanged, matching the standing anchor). Guard coverage for item 4.4 now
+27 of 37 checkers proven by injection (up from 26; check-seo-keywords.js
+now counted explicitly).
+LIVE HALF: brief, not the fresh angle this pass. Claude in Chrome, one tab,
+read-only, closed after. Re-fetched only the standing open item, the
+profile-website target pharmacy-scorah-bramhall.html: still a 404, unchanged
+since first found 2026-08-11, now over sixteen weeks (Q43, restated not
+reopened). Posts A to D not refetched this pass, already confirmed resolving
+on 2026-12-03 with no reason to expect a change within 48 hours.
+NO IN-REPO OR LIVE DEFECT FOUND beyond the standing, already-answered Q43
+404 above. NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 160 total, 11
+open (Q149, Q151-Q160), none specific to this item. Item 4.4 stays [x]
+(quality pass, not a state change). Files changed: AGENT_WORKLIST.md (this
+paragraph), AGENT_LOG.md (this run's entry).
 - [x] 4.5 Scorah Chemists Hazel Grove pack. Done 2026-08-04. gbp-packs/
       scorah-hazel-grove.md. Facts from branches.json; same service set as
       Bramhall (BP checks, contraception, PF, weight loss, travel). Paster
