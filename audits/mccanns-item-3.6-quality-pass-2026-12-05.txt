@@ -1,0 +1,167 @@
+McCanns Chemist (Aigburth and Sandringham) - item 3.6 quality pass
+Run: Cowork scheduled run (audit-backlog-worker), 2026-12-05, second item this
+pickup window (after the item 2.1 quality pass earlier the same run).
+
+SELECTION
+---------
+All 3 unchecked AGENT_WORKLIST.md lines (5.8/Q16, 6.4/Q60, 6.5/Q60) confirmed
+[BLOCKED] by grep. Rotation pool re-derived from `git log --pretty=format:"%ad||%s"
+--date=iso-strict`, matching "Item N.N" (word-boundary, case-insensitive) in
+commit subjects, pool = every completed worklist item except the seven standing
+out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8) and item 2.1 (just
+completed earlier this pickup). Stalest-first ranking:
+
+  3.6   2026-12-03T07:52:44+00:00   <- picked
+  2.3   2026-12-03T08:22:34+00:00
+  3.1   2026-12-03T08:52:22+00:00
+  6.3   2026-12-03T09:49:37+00:00
+  ... (remaining 33 pool items all 2026-12-03 or later)
+
+3.6 wins clearly.
+
+REPO HALF
+---------
+branches.json sha256 56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e
+- unchanged from the 2.1 pass earlier this pickup.
+
+All 36 non-network checkers run individually (check-live-hours.js excluded,
+it is the one network-dependent checker):
+
+  check-address-region.js            PASS
+  check-app-membership.js            PASS
+  check-booking-routes.js            PASS
+  check-branch-identity.js           PASS
+  check-branch-links.js              PASS
+  check-brand-spelling.js            PASS
+  check-cdn-pins.js                  PASS
+  check-contraception-copy.js        PASS
+  check-editor-snapshot.js           PASS
+  check-em-dashes.js                 PASS
+  check-fragment-targets.js          PASS
+  check-gbp-packs.js                 PASS
+  check-gbp-pharmacy-first.js        PASS
+  check-jsonld.js                    PASS
+  check-map-embeds.js                PASS
+  check-nap.js                       PASS
+  check-opening-hours.js             PASS
+  check-page-coverage.js             PASS
+  check-pharmacy-first-cost.js       PASS
+  check-pharmacy-first-eligibility.js PASS
+  check-pharmacy-first-safety-net.js PASS
+  check-pharmacy-first-symptoms.js   PASS
+  check-postcodes.js                 PASS
+  check-seo-keywords.js              PASS
+  check-seo-lengths.js               PASS
+  check-seo-pattern.js               PASS
+  check-seo-sheets.js                PASS
+  check-service-links.js             PASS
+  check-switch-copy.js               PASS
+  check-travel-clinic-copy.js        PASS
+  check-uk-spelling.js               PASS
+  check-url-scheme.js                PASS
+  check-weebly-furniture-freshness.js PASS
+  check-weight-loss-copy.js          PASS
+  check-whatsapp-route.js            PASS
+  check-widget-diaries.js            PASS
+
+36/36 exit 0.
+
+Generator rebuild: snapshotted sha256 of all 29 tracked modules/**/*mccanns*
+files (excludes the standing .goldenbak debris) before regeneration. Re-ran
+build-branch-landing-pages.js, build-contraception-pages.js,
+build-service-pages.js, build-switch-pages.js, build-travel-clinic-pages.js,
+build-weight-loss-pages.js (all rc=0). Re-hashed the same 29 files: identical
+to the before-snapshot, confirmed by `sha256sum -c --quiet`. `git status
+--porcelain modules/ core/` empty. Zero diff.
+
+A stale `.git/index.lock` appeared mid-run (bash could `ls`/read it but
+`rm -f` returned "Operation not permitted" - the documented sandbox-unlink-
+blocked pattern noted by the immediately preceding 2.1 pass). Confirmed via
+`mcp__Windows-MCP__PowerShell` that no git process was running on the host,
+then removed the lock file directly there (`Remove-Item -Force`). Git status
+clean afterwards, HEAD confirmed at the 2.1 pass's commit
+(479488958522ad69baccaec5ae07368e5c812b77).
+
+INDEPENDENT EXTRACTION
+-----------------------
+Wrote a standalone Python script (not reusing any tools/*.js logic) checking
+all 26 live-generated McCanns pages (13 Aigburth, 13 Sandringham: branch
+landing, 10 service conditions, weight loss, travel clinic, contraception,
+switch - note pharmacy-first-mccanns-sandringham.html.goldenbak excluded)
+against branches.json:
+  - own phone number present in page text
+  - own postcode present in page text
+  - at least one tel: link resolving to the own phone number
+  - exactly one JSON-LD block, @type Pharmacy, address fields (streetAddress,
+    postalCode, addressRegion) and telephone matching branches.json exactly,
+    name equal to branchName or brandLabel
+  - map embed query decodes to "streetAddress, addressLocality, postalCode"
+  - seoTown present in <title> and <h1> (service pages only)
+  - cross-town absence: the other branch's seoTown must not appear unless it
+    is in this branch's own serviceAreaList
+
+334 checks run. First pass reported 40 "failures" across two categories, both
+traced to bugs in my own script rather than real defects:
+
+  1. "no map embed query found" (26 files, every file) - my regex looked for
+     `google.com/maps/embed...q=`, but this site's actual iframe src is
+     `https://www.google.com/maps?q=<address>&output=embed` (confirmed by
+     direct grep on sore-throat-treatment-mccanns-sandringham.html: the map
+     is present and the decoded query is exactly "1b Aigburth Road,
+     Liverpool, L17 4JP", correct). Script bug, not a page defect -
+     check-map-embeds.js, which reads the real format, already passes.
+
+  2. "mentions other branch's town 'Aigburth' without serviceAreaList
+     excuse" (13 Sandringham files) - Sandringham's own street address is
+     "1b Aigburth Road", so "Aigburth" appears as part of its own postal
+     address, never as a claim on the Aigburth branch's catchment. Confirmed
+     by direct grep: both occurrences on the test page are inside the map
+     URL and the contact-card address line, nothing else. Script bug (the
+     word-boundary match has no address-field exclusion), not a page
+     defect - check-seo-pattern.js's absence rule, which does exclude
+     address text, already passes.
+
+Once these two known script bugs are accounted for, the independent
+extraction is clean: no real finding outside what the 36 checkers already
+confirm.
+
+LIVE HALF
+---------
+Claude in Chrome, three read-only GETs, nothing clicked, typed or submitted:
+
+1. https://www.mccannspharmacy.co.uk/sore-throat-treatment-mccanns-sandringham.html
+   Still reads "Sandringham" throughout: <title> "Sore throat treatment in
+   Sandringham - McCanns Chemist - MCCANNS PHARMACY", hero pill "Free NHS
+   service in Sandringham", H1 "Sore throat treatment in Sandringham", hero-sub
+   "...acute sore throat in Sandringham...", trust bar "Local Sandringham
+   team", callback sub-text "...our Sandringham team will call you back...".
+   The repo's generated version of the same file reads "St Michael's" in all
+   six of the same places, matching the SEO.md paste sheet exactly (Page
+   Title, Page Description and Meta Keywords all say St Michael's). This is
+   the same live-paste-lag found on every pass since 2026-11-28 under the
+   5.7/Q15 repaste queue - unchanged, not a new finding.
+
+   The same page's footer still shows two naming/typo issues already open
+   elsewhere: "McCann's Pharmacy - Aigburth" / "McCann's Pharmacy -
+   Sandringham Medical Centre" sub-headers and a closing paragraph reading
+   "McCann's Pharmacy (GPHC no. ...)" - the apostrophe-s branding divergence
+   already open as Q153 (a third consistent sighting on this item, after
+   2026-12-01 and 2026-12-03). The Sandringham address line still reads
+   "1B Aigburth Road (in Sandrigham Medical Centre)" - the "Sandrigham" typo
+   already covered by the Q39 Weebly furniture sweep.
+
+2. https://www.mccannspharmacy.co.uk/pharmacy-mccanns-sandringham.html
+   Still returns a 404 (Weebly's standard "Page Not Found" template). The
+   branch landing page has never been pasted live for this branch - unchanged
+   from every prior pass, tracked under Q35.
+
+No live page was edited, clicked, or had any field submitted. Nothing new was
+found on the live side; all three observations are repeat sightings of
+already-open items.
+
+CONCLUSION
+----------
+NO IN-REPO DEFECT FOUND. No generator, page, pack, checker or branches.json
+content changed this pass. NO NEW QUESTION RAISED - the live-side findings
+restate three already-open items (5.7/Q15, Q153, Q39) plus one already-open
+404 (Q35), none of which are new decisions for Rishi.

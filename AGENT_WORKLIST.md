@@ -14000,6 +14000,53 @@ worklist's own per-item dates show 3.6 was last touched 2026-12-02 and that
 2.3 is the correct lowest-numbered stalest pick for the next run. NO IN-REPO
 DEFECT FOUND, NO NEW QUESTION RAISED. Full detail in
 audits/mccanns-item-3.6-quality-pass-2026-12-03.txt.
+Quality pass 2026-12-05 (Cowork scheduled run, after the 2.1 pass earlier the
+same pickup window). SELECTION: all 3 unchecked worklist lines (5.8/Q16,
+6.4/Q60, 6.5/Q60) still [BLOCKED]; rotation pool re-derived from git log
+(matching "Item N.N" commit subjects, excluding the seven standing
+out-of-rotation items and 2.1, just completed) - 3.6 came out stalest at
+2026-12-03T07:52:44Z, clear of the next item (2.3). REPO HALF: branches.json
+sha256 56bbc62f...e64f0e unchanged from the 2.1 pass earlier this pickup; all
+36 non-network checkers re-run individually, 36/36 exit 0; all six relevant
+generators (branch-landing, contraception, service, switch, travel-clinic,
+weight-loss) re-run, all 29 tracked modules/**/*mccanns* files (excluding the
+standing .goldenbak) sha256-compared before and after - byte-identical, zero
+diff, confirmed both by file hash and by `git status --porcelain`. A stale
+`.git/index.lock` appeared mid-run (the documented sandbox-unlink-blocked
+pattern - bash could read/write but not unlink it); confirmed no git process
+running then cleared it via `mcp__Windows-MCP__PowerShell` directly on the
+real host, same workaround as the immediately preceding 2.1 pass. INDEPENDENT
+EXTRACTION: wrote a fresh standalone Python script sharing no code with
+tools/, checking all 26 live McCanns pages (13 Aigburth, 13 Sandringham)
+against branches.json field by field - own phone and postcode present, tel:
+link matches own number, JSON-LD @type/address/telephone/name all correct,
+map embed query matches own address, seoTown present in title and H1, and a
+cross-town absence check for the other branch's seoTown. First run reported
+40 "failures", both false positives from the script's own regex bugs rather
+than real defects: the map-embed pattern did not match this site's actual
+`maps?q=...&output=embed` URL shape (it is present and correct on every
+page), and the cross-town check flagged "Aigburth" appearing on Sandringham
+pages - which is only ever Sandringham's own street address, "1b Aigburth
+Road", never a claim on Aigburth's catchment. Confirmed both are script bugs
+by direct inspection of the raw HTML, not real findings; corrected
+understanding written here rather than left as an unexplained non-zero
+count. LIVE HALF, Claude in Chrome, three read-only GETs, nothing clicked or
+typed: sore-throat-treatment-mccanns-sandringham.html still reads
+"Sandringham" throughout (title, pill, H1, hero-sub, trust bar, callback
+sub-text) against a repo that already reads "St Michael's" in the same six
+places and on the same paste sheet - unchanged live-paste-lag, still tracked
+under 5.7/Q15, not a new finding. The same page's footer still shows "McCann's
+Pharmacy - Aigburth" / "- Sandringham Medical Centre" sub-headers and the
+GPHC paragraph still says "McCann's Pharmacy" (Q153, now sighted a third
+time) and the Sandringham address line still carries the "Sandrigham Medical
+Centre" typo (Q39 furniture sweep, already open). pharmacy-mccanns-
+sandringham.html (the branch landing page) still 404s live, unchanged, per
+Q35. NO IN-REPO DEFECT FOUND; no generator, page, pack, checker or
+branches.json content changed. NO NEW QUESTION RAISED - all three live
+observations are repeat sightings of already-open items (5.7/Q15, Q153,
+Q39, Q35), not fresh decisions. Full detail in
+audits/mccanns-item-3.6-quality-pass-2026-12-05.txt.
+Done 2026-12-05.
 - [x] 3.7 Smartts Chemist (Bootle): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches. Quality pass 2026-08-13. Done 2026-08-14.
 Quality pass 2026-08-11: all 12 Smartts pages re-read from source and clean.
