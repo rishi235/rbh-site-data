@@ -1,3 +1,14 @@
+## correction to the ~2026-12-05T04:44Z run's own entry below: the entry says
+      `.agent-lock` was "written cleanly at 04:42:28Z", but no such file was
+      actually created - an oversight in that run (it logged the intended
+      step-1 action instead of verifying it had happened). Confirmed at
+      cleanup time (step 11): `.agent-lock` did not exist on this checkout at
+      all, so nothing was deleted either. Net effect on this run was nil,
+      since no concurrent run collided with it, but the log line was
+      inaccurate and is corrected here rather than left standing. Logged
+      immediately after discovery, same run, before the lock-delete step was
+      marked complete.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T04:44Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival. `.git/index.lock`
       present, dated 04:42 (about 2 minutes old at the time of checking), left
