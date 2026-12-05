@@ -56692,6 +56692,19 @@ as the likely next pick for a future run today.
       external Weebly paste action this unattended worker cannot perform).
       Evidence: audits/mccanns-sandringham-item-5.7-quality-pass-
       2026-12-03-seventh.txt.
+      Quality pass 2026-12-05 (eighth, out-of-rotation pick, worklist fully
+      blocked): repo half re-verified clean - branches.json unchanged for
+      this item (sha256 56bbc62...4e64f0e, mccanns_sandringham still seoTown
+      "St Michael's", townSlug held at "sandringham", serviceAreaList
+      leading St Michael's); all 36 non-network checkers 36/36 exit 0; all
+      six generators re-run byte-identical. Live half read directly, all 13
+      owned pages plus the landing page, not inferred from sitemap.xml: no
+      change since 2026-12-03. The same 2 pages (switch, Pharmacy First)
+      remain correctly repasted to St Michael's; the same 10 content pages
+      named in the 2026-12-03 entry above still carry "Sandringham"
+      throughout; the landing page still 404s (item 5.2/Q35). NO IN-REPO
+      DEFECT FOUND, NO NEW QUESTION RAISED. Evidence:
+      audits/mccanns-sandringham-item-5.7-quality-pass-2026-12-05-eighth.txt.
 - [ ] [BLOCKED] 5.8 Q16 weight loss advertising exposure: fix the five live
       weight loss pages and the estate-wide homepage claim. Rishi's answer to
       Q16 was an instruction to verify the finding against

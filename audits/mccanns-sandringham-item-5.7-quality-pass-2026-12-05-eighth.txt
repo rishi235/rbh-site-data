@@ -1,0 +1,68 @@
+Item 5.7 (McCanns Sandringham seoTown move, Sandringham -> St Michael's) - quality pass
+2026-12-05 (eighth), unattended scheduled run (audit-backlog-worker, ~11:42Z pickup)
+
+PURPOSE
+Rotation pick for this run: worklist had 0 pickable unblocked items (5.8/Q16,
+6.4/Q60 and 6.5/Q60 remain the only unchecked lines, all still [BLOCKED]), so
+per CLAUDE.md step 5 this run did a quality-pass instead. Among items last
+touched on the oldest date in AGENT_WORKLIST.md (2026-12-03, a 32-item tie),
+5.7 had the fewest "quality pass" mentions (8) of that tied group, so it was
+the pick, independent of and consistent with how the immediately preceding
+run (11:12Z, item 6.7) picked its own item.
+
+REPO HALF - re-verified clean
+- branches.json: sha256 56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e,
+  lastUpdated 2026-12-05 (bumped by an earlier run today for an unrelated
+  bankHolidays edit, item 6.7 - not touched by this pass). mccanns_sandringham
+  unchanged: seoTown "St Michael's", townSlug held at "sandringham" on
+  purpose, serviceAreaList still leading ["St Michael's", "Lark Lane",
+  "Dingle"], website https://www.mccannspharmacy.co.uk.
+- All 36 non-network tools/check-*.js checkers run individually: 36/36 exit 0
+  (check-live-hours.js excluded, needs a live fetch and is covered separately
+  below for context only, not as part of this item).
+- All six page generators (build-service-pages, build-switch-pages,
+  build-branch-landing-pages, build-weight-loss-pages,
+  build-travel-clinic-pages, build-contraception-pages) re-run: git status
+  --porcelain showed zero change afterward (only the standing untracked
+  debris: .debris-untracked-test-file-safe-to-delete-2026-12-05.txt,
+  .q153_patch_tmp.debris, .q153_patch_tmp2.debris, "Weight Loss Sales Plan
+  One Page.md", audits/wl-restore-2026-12/), confirming byte-identical
+  output, same as every prior pass on this item.
+
+LIVE HALF - read directly, all 13 pages the branch owns plus the still-404
+landing page, Claude in Chrome, read-only, one tab, closed after use. No
+inference from sitemap.xml this time (the 2026-12-02 pass's own documented
+mistake); every page named below was opened and its visible text read.
+
+Still correctly repasted (St Michael's throughout - title, hero, trust bar,
+body copy), unchanged since 2026-12-02:
+  - switch-prescriptions-mccanns-sandringham.html
+  - pharmacy-first-mccanns-sandringham.html
+
+Still carrying the old word "Sandringham" throughout (title, H1, trust-bar
+"Local Sandringham team" line, callback-form "our Sandringham team will call
+you back" line), unchanged since every pass before 2026-12-02 and reconfirmed
+by the 2026-12-03 pass - this pass read all ten directly, not sampled:
+  - contraception-mccanns-sandringham.html
+  - earache-treatment-mccanns-sandringham.html
+  - impetigo-treatment-mccanns-sandringham.html
+  - insect-bite-treatment-mccanns-sandringham.html
+  - shingles-treatment-mccanns-sandringham.html
+  - sinusitis-treatment-mccanns-sandringham.html
+  - sore-throat-treatment-mccanns-sandringham.html
+  - travel-clinic-mccanns-sandringham.html
+  - uti-treatment-mccanns-sandringham.html
+  - weight-loss-clinic-mccanns-sandringham.html
+
+Landing page (pharmacy-mccanns-sandringham.html): still 404, unchanged. This
+remains item 5.2/Q35's separate backlog, not counted among the ten above.
+
+RESULT
+No change of any kind since the 2026-12-03 (seventh) pass. The repo-side fix
+is unchanged and correct. The outstanding Weebly repaste first flagged
+2026-08-10, reinstated with its corrected ten-page scope on 2026-12-03, is
+still exactly that same ten-page list, still open, still an external Weebly
+paste action this unattended worker cannot perform.
+
+NO IN-REPO DEFECT FOUND. NO NEW QUESTION RAISED. No generator, page, pack,
+checker or branches.json content changed by this pass.
