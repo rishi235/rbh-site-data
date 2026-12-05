@@ -1,3 +1,57 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T05:12Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival (confirmed by `ls`,
+      not just assumed); wrote it cleanly at 05:12:44Z. No `.git/index.lock`
+      present either. GIT (step 2): fetch and ff-only pull both clean,
+      already up to date with origin/agents/audit-backlog, nothing new on
+      the remote.
+
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare
+      Access sign-in page, same as every recent pickup. `get_page_text`
+      confirmed no readable content (canvas/image-only), consistent with an
+      Access login screen rather than JSON. Nothing clicked or typed; tab
+      closed immediately. Logged as unavailable, not retried.
+
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading at the
+      top of this file - proceeded normally, no autonomous decisions taken.
+
+      WORKLIST (step 5): independently confirmed by direct grep (not taken
+      on trust from the prior run's log entry): 50 checkbox items, 47 [x],
+      exactly 3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60)
+      - nothing pickable, unchanged.
+
+      Per Q115's standing instruction, spent this run's slot on answer-pickup
+      (above) plus the next live-page recheck in the Q149-Q151-Q153-Q156
+      rotation: the ~04:44Z run did Q156 (item 4.7/4.6), so this run opens a
+      new lap with Q149 (item 2.2, Fishlocks Pharmacy First NHS
+      prescription-charge caveat).
+
+      LIVE RECHECK (Q149, item 2.2): re-read
+      https://www.fishlockpharmacy.co.uk/pharmacy-first-service-eccleston-ainsdale.html
+      live, read-only (Claude in Chrome, one tab, get_page_text, nothing
+      clicked or typed, tab closed after use). Unchanged: "NHS-Funded
+      Treatment: Receive treatment at no cost for seven common conditions"
+      still appears with no prescription-charge caveat anywhere on the
+      page. The seven Pharmacy First conditions, both branches' NAP and
+      opening hours, and the incidental dual-email pattern (nhs.net
+      addresses in the body vs rbhealth.co.uk addresses in the footer,
+      already covered by Q41/Q56) all still match every prior finding
+      exactly. No in-repo defect, no page clicked, typed or submitted.
+      Addendum appended to Q149's own `note` field in QUESTIONS.json only
+      (confirmed by `git diff --stat`: one entry, one line changed).
+
+      SANITY CHECK: no file under modules/, core/, tools/, compliance/,
+      gbp-packs/ or branches.json touched this run. AGENT_WORKLIST.md not
+      touched (deliberate, per Q115 - not a rotation-pool pass).
+
+      Untracked debris on the shared checkout ("Weight Loss Sales Plan One
+      Page.md" and audits/wl-restore-2026-12/, per Q154's note on the
+      separate "C:" phantom-path bundle) left exactly as found, not this
+      run's scope - not committed, not deleted, not inspected further.
+
+      COMMIT (step 9): this run's own QUESTIONS.json addendum and this log
+      entry only; nothing else changed.
+
 ## correction to the ~2026-12-05T04:44Z run's own entry below: the entry says
       `.agent-lock` was "written cleanly at 04:42:28Z", but no such file was
       actually created - an oversight in that run (it logged the intended
