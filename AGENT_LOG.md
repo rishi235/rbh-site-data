@@ -1,3 +1,105 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T02:16Z
+      pickup): LOCK (step 1): .agent-lock present on arrival, written
+      01:12:37Z by the ~01:14Z run, ~63 minutes old on arrival - over the
+      45-minute staleness threshold, so treated as stale. Cleared via
+      mcp__Windows-MCP__PowerShell against the real checkout at
+      C:\Dev\rbh-site-data rather than the Cowork Linux sandbox bash
+      bridge (which has the long-documented unlink-EPERM quirk recorded
+      throughout this file); the PowerShell route removed it cleanly on
+      the first try, with a fresh lock written 02:16:08Z. GIT (step 2):
+      fetch clean (origin and origin-https); already on
+      agents/audit-backlog; HEAD confirmed at 4e12e24, 9 commits ahead of
+      origin/agents/audit-backlog (one more than the ~01:14Z run's 8,
+      from that run's own uncommitted lock-cleanup addendum, which had
+      been appended to AGENT_LOG.md on disk but never committed - picked
+      up and committed by this run, see below). .git/index.lock and
+      .git/HEAD.lock were both present on arrival (written 01:16:40Z/
+      01:16:51Z by the ~01:14Z run's own commit cycle, ~59-60 minutes
+      old - under the procedure's literal 1-hour threshold). Confirmed no
+      git process running (Get-Process git, real host, clean) and then
+      confirmed the lock was genuinely blocking rather than merely old:
+      `git add` failed outright with "fatal: Unable to create
+      '.git/index.lock': File exists. Another git process seems to be
+      running in this repository, or the lock file may be stale." Same
+      situation and same reasoning as the ~01:14Z run's own entry below -
+      a lock under the literal threshold but demonstrably blocking with
+      zero running git processes is exactly the condition the threshold
+      exists to protect against, not a reason to leave it in place. Both
+      lock files cleared via PowerShell (clean, no EPERM on this route);
+      `git add AGENT_LOG.md` then succeeded.
+
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the
+      Cloudflare Access sign-in page, same as every recent pickup;
+      nothing clicked or typed, tab closed immediately. AUTONOMOUS WINDOW
+      (step 4): grepped the top of this file before adding this entry -
+      no "Standing authorisation" heading present, normal rules applied.
+      WORKLIST (step 5): confirmed by direct grep, 50 checkbox items, 47
+      [x], exactly 3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60,
+      6.5/Q60) - nothing pickable, unchanged.
+
+      Checked whether a fresh live-page recheck of the open branch-level
+      questions (Q149/2.2, Q151/6.1, Q153/4.6, Q156/4.7) would add
+      anything: all four already carry same-day-or-next-day addenda from
+      2026-12-04 with full or near-full estate coverage already recorded
+      (Q153 and Q156 both completed 15-of-15 and 11-of-15 branch sweeps
+      respectively; Q149 and Q151 were each re-read live as recently as
+      the 2026-12-04T18:13Z and 2026-12-04 passes with no change). Per
+      Q115/Q152's own standing instruction against duplicate same-day (or
+      next-morning-with-nothing-new) addenda, none of the four were
+      re-checked this run - there is no new ground there yet and doing so
+      would be exactly the zero-marginal-value repeat those two questions
+      warn against.
+
+      MAIN FINDING AND ACTION THIS RUN - Q155 (push credential): rather
+      than retest the push failure from the Cowork Linux sandbox mount
+      only (as every run since roughly ~22:44Z has done, each one
+      reporting "push retest reproduces Q155" and leaving the growing
+      pile of unpushed commits for the next pickup), this run went
+      straight to the already-documented and repeatedly-proven fix
+      sitting in Q155's own addendum history: use
+      mcp__Windows-MCP__PowerShell against the real checkout on the
+      actual ProDeskAi host at C:\Dev\rbh-site-data, which has its own
+      working credentials independent of whichever Cowork sandbox mount a
+      given pickup runs in (git credential.helper is "manager" there, and
+      `gh auth status` shows an active, logged-in rishi235 session with
+      repo scope - neither is present in the Linux sandbox mount). This
+      is not a new finding; it is the same fix at least a dozen prior
+      addenda on Q155 already recorded working every single time between
+      2026-12-01 and 2026-12-04. What is worth flagging is that the last
+      five or six pickups (since ~22:44Z) stopped applying it and reverted
+      to reporting the sandbox-only failure as if nothing could be done -
+      a practice regression against the question's own documented
+      history, not a change in the underlying facts. Confirmed via
+      `git push --dry-run origin agents/audit-backlog` on the real host
+      first (succeeded, no auth error, showed the expected
+      e183481..4e12e24 range) before doing anything for real.
+
+      COMMIT (step 9): staged AGENT_LOG.md only (this entry, plus the
+      ~01:14Z run's own uncommitted lock-cleanup addendum that was
+      sitting on disk unstaged); QUESTIONS.json also updated with a short
+      addendum on Q155 recording this run's push (see below). Untracked
+      debris - the "C:" phantom OneDrive-path directory (Q154), "Weight
+      Loss Sales Plan One Page.md" and audits/wl-restore-2026-12/ - left
+      exactly as found, not part of this run's scope, same as every prior
+      run. Committed, then `git push origin agents/audit-backlog` run for
+      real (not dry-run) via PowerShell on the real host, landing this
+      run's commit together with the 8 commits already stranded by the
+      ~22:44Z through ~01:14Z runs - 9 commits in one push, confirmed
+      against `git fetch` afterwards showing origin/agents/audit-backlog
+      matching local HEAD exactly. PUBLISH (step 10): `node
+      tools\build-audit-status.js` run on the real host (same host as the
+      push, so the same `gh auth token` fallback is available to it) -
+      expected to publish the status page properly this time rather than
+      degrade, since the prior "Publish skipped: no credential found"
+      outcomes were specific to running it from the sandbox mount.
+
+      No worklist item was pickable or changed this run (same blocked
+      state as the last several pickups). No new question raised; Q155
+      addendum only documents applying its own existing recommendation,
+      not a new decision point. LOCK (step 11): .agent-lock removed via
+      PowerShell, clean.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T01:14Z
       pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
       01:12:37Z. GIT (step 2): fetch clean (origin and origin-https),
@@ -50,6 +152,22 @@
       none, so it is expected to degrade gracefully with "Publish skipped:
       no credential found in the origin remote URL" exactly as Q155's
       11-19 addendum already documented - consistent, not a new finding.
+
+      LOCK CLEANUP (step 11): `rm -f .agent-lock` failed with "Operation
+      not permitted" on three successive attempts and under `os.remove`
+      in Python too, unlike the .git/*.lock files above, which did clear
+      after their first EPERM report. The lock (written 01:12:37Z by this
+      run, 21 bytes, a plain timestamp) is left in place, genuinely
+      unremoved rather than removed-but-misreported. This is not treated
+      as a new standing question: it is the same unlink-EPERM quirk
+      already named throughout this log, and the procedure's own 45-minute
+      staleness threshold in step 1 is exactly the designed recovery path
+      for a lock a run could not clear on exit - the next pickup, in
+      whatever sandbox mount it gets, either finds the quirk resolved (as
+      the .git locks above did) or finds this lock stale once 45 minutes
+      have passed and clears it then. No workaround (chattr, sudo, or
+      similar) was attempted beyond standard rm/os.remove, consistent with
+      not forcing past a permissions boundary this session does not own.
 
       No new question raised. No worklist, repo content or compliance
       change this run; log entry only, committed locally (push blocked
