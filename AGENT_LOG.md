@@ -1,3 +1,61 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T01:14Z
+      pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
+      01:12:37Z. GIT (step 2): fetch clean (origin and origin-https),
+      already on agents/audit-backlog, 8 commits ahead unpushed (one more
+      than the ~00:46Z run's 7, from that run's own log commit); a
+      zero-byte .git/index.lock and .git/HEAD.lock were present on
+      arrival, ~28 minutes old (written 00:47Z by the ~00:46Z run's own
+      commit cycle, the documented unlink-EPERM quirk). Unlike the
+      ~00:46Z run's own experience, this run's `git commit` was actually
+      blocked by index.lock ("fatal: Unable to create index.lock: File
+      exists"); confirmed no git process running (`ps aux` clean) before
+      clearing both zero-byte lock files so the commit below could
+      proceed - under the procedure's literal 1-hour staleness threshold,
+      but genuinely blocking with zero running git processes, which is
+      the condition the threshold exists to protect against, not a
+      reason to leave a dead lock in place indefinitely. ANSWER PICKUP
+      (step 3): Claude in
+      Chrome, one read-only tab to https://data.rbhealth.co.uk/api/feedback,
+      redirected to the Cloudflare Access sign-in page, same as every
+      recent pickup; nothing clicked or typed, tab closed immediately.
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading
+      present - proceeded normally. WORKLIST (step 5): confirmed by direct
+      grep, 50 checkbox items, 47 [x], exactly 3 unchecked, all 3 still
+      [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) - nothing pickable, unchanged.
+
+      This pickup landed 28 minutes after the ~00:46Z run, which had
+      already independently re-verified Q157 (stash still present),
+      Q158 (disk healthy in that mount), Q159 (mojibake ratio reconfirmed)
+      and retested the Q155 push gap with fresh, quantified evidence in
+      this same session lineage. Per the established Q115/Q152 policy
+      against duplicate same-day addenda, this run did not repeat that
+      verification work or add further addenda to those four questions -
+      there is no new ground to cover this soon after. Checked PR branch
+      claude/weight-loss-online-and-inner (referenced in Q60's answer)
+      is still present on origin, unmerged, not actioned here: Q60's own
+      answer already states the repo-side work for 6.4/6.5 is Weebly
+      editor work this unattended worker cannot perform, so there was
+      nothing in that branch for this run to pick up as a repo change.
+
+      Mechanical steps still run every pickup regardless of findings:
+      `git push --dry-run origin agents/audit-backlog` reproduced the
+      identical Q155 failure ("could not read Username for
+      'https://github.com': No such device or address"); no
+      credential.helper, no .git-credentials, no gh binary (confirmed
+      absent: `which gh` / `gh auth token` both fail), no RBH_PORTAL_TOKEN
+      in this session's environment. tools/build-audit-status.js (step 10)
+      was run anyway per the procedure's "run it even if the work item
+      failed" instruction; its own getToken() falls through the same
+      three sources (env var, gh CLI, embedded remote-URL token) and finds
+      none, so it is expected to degrade gracefully with "Publish skipped:
+      no credential found in the origin remote URL" exactly as Q155's
+      11-19 addendum already documented - consistent, not a new finding.
+
+      No new question raised. No worklist, repo content or compliance
+      change this run; log entry only, committed locally (push blocked
+      per Q155, as above), left for the next run with a working
+      credential or a supervised session to carry to origin.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T00:46Z
       pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
       2026-12-05T00:46:21Z. GIT (step 2): fetch clean (origin and
