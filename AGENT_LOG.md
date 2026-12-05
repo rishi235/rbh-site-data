@@ -1,3 +1,21 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T07:12Z pickup): LOCK (step 1): no .agent-lock on arrival; wrote one at 07:12:32Z. No stale .git/index.lock older than 1 hour found.
+
+      GIT (step 2): fetch, already on branch agents/audit-backlog, ff-only pull reported already up to date with origin/agents/audit-backlog at commit 5f24a60 before this run touched anything.
+
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare Access sign-in page (rbhealth.cloudflareaccess.com), same as every recent pickup. Nothing clicked or typed; tab closed immediately. Logged as unavailable, not retried. 11 open questions on arrival (Q149, Q151-Q160).
+
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading at the top of this file; proceeded normally, no autonomous decisions taken.
+
+      WORKLIST (step 5): confirmed via grep of AGENT_WORKLIST.md's checkbox lines: 47 items total, 44 ticked [x], exactly 3 unchecked and all still [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60), unchanged. Nothing pickable. Per Q115's answered instruction (stop rotation-pool quality passes once the worklist is exhausted; spend the slot on answer-pickup plus a live-page recheck of an already-open question instead), continued the Q149-Q151-Q153-Q156 rotation. The ~06:44Z run did Q153, so this run continues with Q156 (items 4.7/4.6, the two McCanns Patient Access listings).
+
+      LIVE RECHECK (Q156, items 4.7/4.6): re-read both Patient Access listings live, read-only (Claude in Chrome, one tab reused for both pages, get_page_text only, nothing clicked or typed beyond navigation, tab closed after use) - https://www.patientaccess.com/provider/mccanns-pharmacy-aigburth/1b504b8d-d2f7-4e2f-a54d-daa9981ea05f and https://www.patientaccess.com/provider/mccanns-pharmacy-sandringham/4045a30d-e1a8-44f1-982e-655c21ddd947. No change: all five medicine-named weight-loss entries (Orlistat capsules GBP39.99, Wegovy tablets Free, Mounjaro Injection Free, Saxenda injections Free, Wegovy injection Free) still individually bookable on both sister listings. Address, phone and email checked field for field against branches.json this pass: Aigburth 112 Aigburth Road, Liverpool, L17 7BP, 0151 727 3185 matches exactly (case-only difference on the email local part, not material); Sandringham 1B Aigburth Road, Liverpool, L17 4JP, 0151 727 3076 matches exactly. Opening hours on both pages also match branches.json exactly (Aigburth Saturday split 09:00-13:00 and 14:00-17:00, Sandringham Saturday/Sunday closure). No change since the finding was first raised (2026-12-01) or any recheck since. Addendum appended to Q156 in QUESTIONS.json; no gbp-pack or any other file edited, since the finding is unchanged. Still open, still Rishi's call between the three original options.
+
+      No in-repo defect found this run; no file under modules/, core/, tools/, compliance/, gbp-packs/ or branches.json changed. No worklist item re-ticked (all 44 already [x]; the 3 blocked items are unchanged and still need a supervised Weebly or GBP session this worker cannot run).
+
+      Note on Q159 (AGENT_LOG.md corruption, ~20MB of mojibake, status open): this run did not read AGENT_LOG.md's full history before writing, consistent with the recommendation not to add further passes through the corrupted region. This entry was prepended as plain ASCII text (no pound-sign or other non-ASCII characters) directly ahead of the existing file content without altering any existing byte, so as not to compound the encoding issue that question already describes. Q159 itself remains open and unactioned this run - it is correctly scoped to a supervised session (recommended option 1), not an unattended pickup.
+
+      Files changed this run: QUESTIONS.json (Q156 addendum only), AGENT_LOG.md (this entry prepended).
+
 ﻿## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T06:44Z
       pickup): LOCK (step 1): no .agent-lock on arrival; wrote one at 06:42:30Z.
       No stale .git/index.lock older than 1 hour found (a fresh one appeared
