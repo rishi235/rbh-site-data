@@ -4708,6 +4708,45 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       (Q149, Q151-Q158). Full detail in
       audits/cherry-lane-walton-item-2.3-fragment-targets-quality-pass-
       2026-12-03-thirtyninth.txt. Done 2026-12-03.]
+      [Sixth quality pass 2026-12-05 (fortieth, Cowork scheduled run): FRESH
+      ANGLE: check-service-links.js, one of the four checkers the 39th pass
+      recorded as never proven by injection against this item specifically
+      (three now remain: check-editor-snapshot.js,
+      check-gbp-pharmacy-first.js, check-widget-diaries.js). REPO BASELINE:
+      branches.json sha256 56bbc62f...e64f0e unchanged from today's earlier
+      item 1.3 and item 3.6 passes; full 35-checker non-network suite run
+      individually against the tracked repo, 35/35 exit 0. METHOD: scratch
+      copy via `git archive HEAD`, tracked repo never opened for writing.
+      TWO INJECTIONS on Cherry Lane's own pages, each restored and
+      sha256-confirmed before the next: (1) RULE 1 cross-host target -
+      pharmacy-first-cherry-lane-walton.html's UTI condition-card href
+      repointed at uti-treatment-fishlocks-ainsdale.html, a page generated
+      for a different host - caught first attempt, exit 1, naming both the
+      broken link and the host it actually belongs to; (2) RULE 2 claim -
+      "Our Cherry Lane clinic consistently delivers excellent results for
+      patients." appended to the hero-sub paragraph of
+      weight-loss-clinic-cherry-lane-walton.html - caught first attempt,
+      exit 1, naming the file and line. NEGATIVE CONTROL: reworded the same
+      page's step-1 sentence with no link, claim or POM name touched - ran
+      clean, exit 0, same six standing KNOWN entries (all against Smartts
+      Bootle, none against Cherry Lane), confirming the catches were
+      selective. VERIFICATION: tracked repo untouched throughout (sha256 of
+      both target pages and branches.json unchanged before and after); full
+      35-checker suite re-run on the scratch copy, 34/35 clean - the one
+      exception, check-cdn-pins.js, failed only because the `git archive`
+      scratch copy has no .git directory for its ref-resolution calls to run
+      against, an artefact of the test method already cleared by the
+      tracked-repo baseline above, not a defect. NO IN-REPO DEFECT FOUND -
+      a proof gap closed, not a live breach. Guard coverage for item 2.3
+      now extends to check-service-links.js. LIVE HALF (Claude in Chrome,
+      read-only, one tab, closed after): weight-loss-clinic-cherry-lane-
+      walton.html re-read live - matches the compliant tracked page exactly,
+      no claim present, footer NHS mailbox still correctly
+      pharmacy.FA226@nhs.net (Q36 stays resolved on this page), no
+      live-paste lag found. NO NEW QUESTION RAISED. QUESTIONS.json
+      unchanged, 160 total, 11 open (Q149, Q151-Q160). Full detail in
+      audits/cherry-lane-walton-item-2.3-service-links-quality-pass-2026-12-
+      05-fortieth.txt. Done 2026-12-05.]
 
 ## Phase 3 - Town and service words in titles and headings (all pages)
 The core position fix from the audit. Work brand by brand, one item per run.

@@ -1,0 +1,100 @@
+Item 2.3 (Cherry Lane Pharmacy, Walton) - quality pass, fortieth, 2026-12-05
+Cowork scheduled run (audit-backlog-worker), ~2026-12-05T18:13Z pickup
+
+FRESH ANGLE: tools/check-service-links.js, one of the four checkers the
+thirty-ninth pass (2026-12-03) recorded as never proven by direct injection
+against this item specifically (the other three: check-editor-snapshot.js,
+check-gbp-pharmacy-first.js, check-widget-diaries.js; plus the two
+network-dependent checkers, check-live-hours.js and
+check-weebly-furniture-freshness.js, out of scope for an unattended run).
+
+REPO BASELINE (tracked working copy, before any test):
+  branches.json sha256 56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e
+  (matches every pass recorded today - item 1.3, item 3.6 and item 2.1 all
+  anchored on the same hash, so no drift since this pickup window began).
+  Full 35-checker non-network suite (all tools/check-*.js bar
+  check-live-hours.js and check-weebly-furniture-freshness.js) run
+  individually against the tracked repo: 35/35 exit 0.
+
+METHOD: scratch copy via `git archive HEAD | tar -x` into an isolated /tmp
+directory; the tracked repo was never opened for writing at any point during
+injection testing. Both target pages' sha256 confirmed identical to the
+tracked repo before the first injection and after every restore.
+
+TWO INJECTIONS on Cherry Lane's own pages, each restored and sha256-confirmed
+before the next:
+
+(1) RULE 1, cross-host target. modules/service/pages/pharmacy-first-cherry-
+    lane-walton.html: the UTI condition-card href changed from
+    "uti-treatment-cherry-lane-walton.html" (relative, same host) to
+    "uti-treatment-fishlocks-ainsdale.html" (relative, but that page is
+    generated for www.fishlockpharmacy.co.uk, a different host entirely).
+    CAUGHT, first attempt: "FAIL [cross-host target]
+    modules/service/pages/pharmacy-first-cherry-lane-walton.html: links to
+    www.cherrylanepharmacy.co.uk/uti-treatment-fishlocks-ainsdale.html, but
+    that page is generated for www.fishlockpharmacy.co.uk, so it 404s on
+    www.cherrylanepharmacy.co.uk", exit 1. Restored by byte copy; sha256
+    15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20
+    confirmed identical to the tracked repo's own copy of the file.
+
+(2) RULE 2, claim. modules/service/pages/weight-loss-clinic-cherry-lane-
+    walton.html: appended "Our Cherry Lane clinic consistently delivers
+    excellent results for patients." to the end of the hero-sub paragraph
+    (visible copy, the same paragraph item 2.3's own page already carries).
+    CAUGHT, first attempt: "FAIL [claim]
+    modules/service/pages/weight-loss-clinic-cherry-lane-walton.html: line 24
+    (promises results): ...", exit 1. Restored by byte copy; sha256
+    3f48698279688beee882c149c7ea67629bc1fde323803545ac6c36614d213e3a
+    confirmed identical to the tracked repo's own copy of the file.
+
+NEGATIVE CONTROL: reworded the same weight-loss page's step-1 sentence
+("Book online or call us..." -> "Book online or give us a call... with one of
+our pharmacists or clinicians...") - no link, claim phrase or POM name
+touched. Ran clean, exit 0, same six standing KNOWN entries as the
+unmodified baseline (all against Smartts Bootle, none against Cherry Lane),
+confirming the two catches above were specific to the injected link target
+and claim wording, not an artefact of touching the file at all. Restored by
+byte copy; sha256 matched the tracked original again.
+
+VERIFICATION: tracked repo confirmed untouched throughout - `git status
+--porcelain` on the real working copy shows only the five pre-existing
+standing untracked debris paths (unrelated to this pass, not this run's to
+resolve), and sha256 of both target pages plus branches.json in the tracked
+repo match the values recorded above both before and after the scratch
+testing. Full 35-checker suite re-run on the scratch copy after all three
+rounds: 34/35 clean; the one exception, check-cdn-pins.js, failed only
+because `git archive` extraction has no .git directory, so its git-ref
+resolution calls (rev-parse against 'main', 'service-module-phase1', etc.)
+cannot run outside a real git checkout - an artefact of the scratch-copy
+test method, not a repo defect; the earlier run against the actual tracked
+repo (with its real .git present) already confirmed check-cdn-pins.js passes
+clean, 0 failures, as part of the 35/35 baseline above.
+
+NO IN-REPO DEFECT FOUND - a proof gap closed (check-service-links.js now
+proven by direct injection against this item specifically), not a live
+breach. Guard coverage for item 2.3 now extends to check-service-links.js;
+three checkers remain never proven by injection against this item
+specifically: check-editor-snapshot.js, check-gbp-pharmacy-first.js,
+check-widget-diaries.js.
+
+LIVE HALF (Claude in Chrome, read-only, one tab, nothing clicked or typed,
+closed after use): weight-loss-clinic-cherry-lane-walton.html re-read in
+full on cherrylanepharmacy.co.uk. Live copy matches the compliant tracked
+page exactly - no efficacy or results claim present anywhere on the page
+(the injected sentence above was a scratch-copy test only, never pushed
+live), all seven "when this service is not right for you" exclusions
+present, the £39.99 consultation fee unchanged, and the footer NHS mailbox
+reads "pharmacy.FA226@nhs.net" correctly (the Q36 typo stays resolved on
+this page). No live-paste lag found on this page. Condition-card links on
+pharmacy-first-cherry-lane-walton.html were not re-read live this pass (the
+injection above was scratch-only and never reached the live site); no
+reason to suspect drift there given the repo-side proof just closed.
+
+ANSWER PICKUP (step 3, same run): Claude in Chrome navigated read-only (one
+tab) to https://data.rbhealth.co.uk/api/feedback - redirected to the
+Cloudflare Access sign-in page, same as every recent run. Nothing clicked or
+typed, tab closed straight after. QUESTIONS.json unchanged: 160 total, 11
+open (Q149, Q151-Q160). No answers applied.
+
+NO NEW QUESTION RAISED. Item 2.3 stays [x] (quality pass, not a state
+change).
