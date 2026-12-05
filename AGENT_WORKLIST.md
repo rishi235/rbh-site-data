@@ -6287,6 +6287,77 @@ Quality pass 2026-11-30 (thirty-fifth, unattended scheduled run,
       check-whatsapp-route.js across its 38 passes. Evidence in
       audits/item-3.1-quality-pass-check-whatsapp-route-2026-12-03-thirtyeighth.txt.
       Done 2026-12-03.
+      2026-12-05 (39th pass, Cowork scheduled run, audit-backlog-worker):
+      worklist fully [x]/[BLOCKED] bar the three permanent [BLOCKED] lines;
+      rotation pool re-derived fresh from git log "item N.N" commit-subject
+      mentions (standing exclusions applied): 41 items in the pool, item 3.1
+      stalest at 2026-12-03T08:52:22Z with a clear margin over next-oldest
+      item 6.3 (09:49:37Z) - no tie, no tiebreak needed. Baseline:
+      branches.json sha256
+      56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e
+      unchanged; full 34-checker non-network suite 34/34 exit 0 on the
+      tracked repo at the start. FRESH ANGLE: tools/check-page-coverage.js,
+      confirmed never previously named against item 3.1 across 38 prior
+      passes. Disposable `git archive HEAD` scratch copy, confirmed
+      byte-identical first. INJECTION: removed "fishlocks_ainsdale" from the
+      BUILD array in tools/build-service-pages.js on the scratch copy only -
+      CAUGHT by check-page-coverage.js (exit 1, "NOT_BUILT: branch
+      fishlocks_ainsdale earns pages but is not in the BUILD list ... no
+      other checker will notice"), while check-seo-pattern.js (already
+      proven against this item) stayed clean on the identical scratch state
+      (exit 0, still 177 pages/0 failures), because the pages already on
+      disk are untouched and that checker has no view of the generator's
+      driving list - proving check-page-coverage.js catches a class of
+      silent fault (a branch dropped from a BUILD list) invisible to every
+      one of the twelve checkers already proven for this item. NEGATIVE
+      CONTROL: a benign reorder of two adjacent BUILD entries, removing
+      neither, left check-page-coverage.js clean. BUILD array restored by
+      byte copy from the scratch copy's own untouched git-archive original;
+      sha256 reconfirmed identical to tracked HEAD in both the scratch copy
+      and the tracked repo. Full 34-checker suite re-run clean on the
+      restored scratch copy (34/34).
+      PROCESS INCIDENT (own mistake, logged plainly): this pass's scratch
+      copy was made at the repo root rather than under the established,
+      gitignored .scratch_tmp/ convention, so running the full suite against
+      the tracked repo while it still sat in the tree caused
+      check-postcodes.js - the one checker that scans the whole repo rather
+      than fixed page directories - to misread the scratch copy's own
+      tools/check-postcodes.js source as live page content, producing 1,095
+      false MISATTRIB failures. Caught immediately (failing paths were
+      plainly inside the scratch directory, not modules/ or gbp-packs/) and
+      re-verified two ways: a second git archive extraction made entirely
+      outside the mounted repo (under /tmp) ran check-postcodes.js clean (0
+      failures, 3 pre-existing unrelated UNOWNED warnings) and its full
+      34-checker suite clean (34/34), with branches.json sha256 matching
+      baseline exactly - confirming the tracked content is genuinely clean
+      and the failure was self-inflicted. The misplaced scratch directory
+      (.scratch_item31_1796496386.discarded-debris/, 53MB, 1,731 files,
+      untracked, not covered by any .gitignore pattern) could not be deleted
+      afterwards (`rm -rf`, `find -delete`, `chmod`+`rm -rf`, and a `mv` to
+      /tmp all tried; the mv copied successfully but could not remove the
+      original, "Operation not permitted" on every file) - the same
+      FUSE-mount unlink-blocked behaviour INCIDENT-2026-11-16 already
+      documents. Folded into the already-open Q158 (scratch-copy
+      accumulation) rather than raised as a new question; noted for future
+      passes to use .scratch_tmp/ specifically, both because it is
+      gitignored and because it is the path check-postcodes.js's own
+      exclusions already expect. `git status --porcelain -- modules core
+      branches.json gbp-packs tools compliance` empty throughout (no tracked
+      file touched); branches.json sha256 unchanged. NO IN-REPO DEFECT
+      FOUND, NO NEW QUESTION RAISED about the pattern itself. Item 3.1 stays
+      `[x]` (quality pass, not a state change). QUESTIONS.json unchanged:
+      160 total, 11 open (Q149, Q151-Q160; portal answer pickup via Claude
+      in Chrome redirected to the Cloudflare Access login wall with no
+      stored session, as on every recent run - logged, not retried, nothing
+      clicked or typed). Guard coverage for item 3.1 now spans
+      check-seo-pattern.js, check-seo-lengths.js, check-seo-keywords.js,
+      check-address-region.js, check-brand-spelling.js,
+      check-branch-identity.js, check-uk-spelling.js, check-em-dashes.js,
+      check-pharmacy-first-cost.js, check-jsonld.js, check-nap.js,
+      check-whatsapp-route.js and check-page-coverage.js across its 39
+      passes. Evidence in
+      audits/item-3.1-quality-pass-check-page-coverage-2026-12-05-thirtyninth.txt.
+      Done 2026-12-05.
 - [x] 3.2 Scorah Chemists (Bramhall and Hazel Grove): put the town and
       service words into every page title, description and heading,
       regenerate, check the result. Done 2026-08-04. check-seo-pattern:

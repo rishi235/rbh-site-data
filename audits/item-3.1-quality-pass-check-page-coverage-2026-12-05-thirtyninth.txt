@@ -1,0 +1,186 @@
+item 3.1 quality pass (39th), 2026-12-05 (Cowork scheduled run, audit-backlog-worker)
+======================================================================
+
+PICKUP
+------
+Worklist fully [x]/[BLOCKED] bar the three permanent [BLOCKED] lines
+(5.8/Q16, 6.4/Q60, 6.5/Q60). Quality-pass fallback applied. Rotation pool
+re-derived fresh from `git log --pretty=format:"%ad||%s" --date=iso-strict`,
+matching every "item N.N" commit-subject mention case-insensitively,
+excluding the seven standing out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7,
+6.7, 6.8) and the three permanently [BLOCKED] lines: 41 items in the pool.
+Item 3.1 stalest at 2026-12-03T08:52:22Z, next-oldest item 6.3 at
+2026-12-03T09:49:37Z - not a tie, no tiebreak needed. (Item 2.3, stalest on
+the immediately preceding run earlier today, moved to the freshest slot
+after that run's own commit, as expected.)
+
+ANSWER PICKUP (step 3)
+-----------------------
+Claude in Chrome navigated read-only (one tab) to
+https://data.rbhealth.co.uk/api/feedback - redirected to the Cloudflare
+Access sign-in page, same as every recent run. Nothing clicked or typed,
+tab closed immediately after. QUESTIONS.json unchanged: 160 total, 11 open
+(Q149, Q151-Q160). No answers applied.
+
+AUTONOMOUS WINDOW (step 4)
+----------------------------
+Checked the top of AGENT_LOG.md directly: no "Standing authorisation -
+autonomous window" heading present. No autonomous decisions taken.
+
+BASELINE
+--------
+branches.json sha256:
+  56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e
+(unchanged from today's earlier item 1.3, item 3.6 and item 2.3 passes).
+Full 34-checker non-network suite (every tools/check-*.js except
+check-live-hours.js, check-cdn-pins.js and check-weebly-furniture-
+freshness.js) run directly against the tracked repo: 34/34 exit 0.
+`git status --porcelain -- modules core branches.json gbp-packs tools
+compliance` empty at baseline.
+
+FRESH ANGLE
+-----------
+tools/check-page-coverage.js, confirmed never previously named against
+item 3.1 across 38 prior passes (grep of the item's full worklist entry
+for every tools/check-*.js basename showed it absent; 18 checkers remained
+unused before this pass, check-page-coverage.js chosen because it answers
+the one question none of item 3.1's twelve previously-proven checkers can:
+whether a branch earning a page family is actually IN the generator's own
+driving list, as opposed to whether an already-generated page's title/H1
+match the pattern).
+
+METHOD
+------
+Disposable copy via `git archive HEAD | tar -x` into a fresh,
+uniquely-timestamped directory. Confirmed byte-identical to the tracked
+repo before any edit (branches.json and tools/build-service-pages.js
+sha256-matched). Unmodified copy run first to establish both checkers
+start clean:
+  - check-page-coverage.js: "clean, 177 pages accounted for", exit 0
+  - check-seo-pattern.js: "177 pages checked, 0 untyped, 0 failures",
+    exit 0
+
+INJECTION (independence test)
+------------------------------
+Removed the line `"fishlocks_ainsdale",` from the BUILD array in
+tools/build-service-pages.js on the scratch copy only (fishlocks_ainsdale
+is one of item 3.1's own branches: it earns a Pharmacy First page set
+under branches.json's widgets.pharmacyFirst, and its earache page is the
+one item 3.1's 33rd/34th/35th/37th/38th passes have already used as their
+live sample).
+
+Result:
+  - check-page-coverage.js: FAILED, exit 1 -
+    "NOT_BUILT: Pharmacy First: branch fishlocks_ainsdale earns pages
+    (widgets.pharmacyFirst is set) but is not in the BUILD list of
+    tools/build-service-pages.js. No page will ever be generated for it
+    and no other checker will notice."
+  - check-seo-pattern.js (identical scratch state, same edit): STAYED
+    CLEAN, exit 0, still "177 pages checked, 0 untyped, 0 failures" -
+    because the pages already on disk (never regenerated in this
+    read-only test) are untouched, and check-seo-pattern.js only ever
+    reads pages that exist; it has no view of the generator's driving
+    list at all.
+
+This proves check-page-coverage.js's protection of item 3.1 is
+independent of, and catches a class of fault entirely outside, the
+dedicated pattern checker: a branch silently dropped from a generator's
+BUILD list produces no page for the pattern checker to ever disagree
+with, so without check-page-coverage.js such a drop would be invisible
+to every one of the twelve checkers item 3.1's prior 38 passes had
+already proven.
+
+NEGATIVE CONTROL
+-----------------
+Restored the BUILD array, then made a benign edit (reordered the
+adjacent fishlocks_ainsdale/fishlocks_eccleston lines, removing neither):
+check-page-coverage.js stayed clean, exit 0, "clean, 177 pages accounted
+for" - confirming the FAIL above is specific to an actual branch going
+missing from the list, not merely to the file being touched.
+
+RESTORE AND VERIFY
+-------------------
+tools/build-service-pages.js restored by byte copy from the scratch
+copy's own untouched git-archive original; sha256 reconfirmed identical
+to tracked HEAD (298472257e69ebad1b7410fcccd9a8c9df0cf0d91e33a2dbf901
+809cbabe9076) both in the scratch copy and in the tracked repo. Full
+34-checker suite re-run on the restored scratch copy: 34/34 exit 0.
+
+PROCESS INCIDENT THIS PASS CAUSED (own mistake, logged plainly)
+------------------------------------------------------------------
+This pass's own scratch copy was made at
+.scratch_item31_1796496386/ directly under the repo root rather than
+under the established .scratch_tmp/ convention (confirmed in .gitignore,
+line 100, "/.scratch_tmp/" - the working directory every prior quality
+pass's own scratch copies are documented as using). Consequence: running
+the full checker suite against the TRACKED repo while that directory
+still sat in the tree caused check-postcodes.js - the one checker that
+deliberately scans the whole repo rather than a fixed page-directory list
+- to read the scratch copy's own tools/check-postcodes.js source as if
+it were live page content, producing 1,095 false MISATTRIB failures
+against postcodes that are in fact just example/test strings inside the
+checker's own code, not any page's claim. Caught immediately because the
+failing paths were plainly inside .scratch_item31_.../tools/, not
+modules/ or gbp-packs/. Re-verified cleanly two ways: (1) a second,
+completely separate `git archive HEAD` extraction made OUTSIDE the
+mounted repo (under the sandbox's own /tmp, never visible to any
+in-repo whole-repo scan) ran check-postcodes.js with 0 failures, 3
+pre-existing UNOWNED warnings (gbp-packs/TEMPLATE.md,
+modules/branch/pages/INDEX.md, modules/branch/pages/SEO.md - all
+unrelated to this pass); (2) the same clean extraction's full
+34-checker suite also ran 34/34 exit 0. branches.json sha256 on that
+clean extraction: 56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a
+7ec84e64f0e, matching baseline exactly. So the tracked repo content is
+genuinely clean; the only failure was self-inflicted by this pass's own
+misplaced scratch directory, not a live defect.
+
+Attempted to delete the misplaced directory afterwards (`rm -rf`, `find
+-delete`, `chmod -R u+w` then `rm -rf`, and a `mv` to /tmp): the `mv`
+succeeded in COPYING the full 1,731-file, 53MB tree to /tmp but could
+not remove the original (`Operation not permitted` on every file),
+confirming the same FUSE-mount unlink-blocked behaviour already
+documented in INCIDENT-2026-11-16-sandbox-unlink-blocked.md and in Q158
+(open, "Cowork sandbox mount at 100% disk" / scratch-copy accumulation).
+The directory therefore remains, undeleted, at:
+  .scratch_item31_1796496386.discarded-debris/  (53MB, 1,731 files,
+  untracked, NOT covered by any existing .gitignore pattern - unlike
+  the established .scratch_tmp/ convention, this name will show up in
+  every future `git status` until a human with real delete access on
+  the ProDeskAi host removes it)
+This is folded into the already-open Q158 rather than raised as a new
+question: Q158 already states "every quality pass that touches a
+scratch copy adds to the total" and this is one more instance of
+exactly that, with the added wrinkle that it used a non-conventional,
+non-gitignored name. NOTE FOR FUTURE PASSES: always use .scratch_tmp/
+for scratch copies, both because it is gitignored and because it is the
+one path check-postcodes.js's own exclusion the checker already expects.
+No action taken to retrofit a .gitignore pattern for this one-off name,
+since that is a judgement call for whoever resolves Q158 holistically
+rather than something to patch piecemeal mid-pass.
+
+TRACKED REPO FINAL STATE
+--------------------------
+git status --porcelain -- modules core branches.json gbp-packs tools
+compliance: empty (no tracked file touched). branches.json sha256
+unchanged throughout: 56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885
+417a7ec84e64f0e. The only untracked additions from this pass are this
+evidence file (being added deliberately) and the undeletable scratch
+directory documented above (left in place, not git-added).
+
+CONCLUSION
+----------
+NO IN-REPO DEFECT FOUND in item 3.1's pattern, generators or checkers.
+A genuine proof-coverage gap closed: check-page-coverage.js is now
+confirmed, by direct fault injection and negative control, to protect
+this item's branches against a class of silent fault
+(branch-dropped-from-BUILD-list) that none of the twelve previously-
+proven checkers for this item can see. NO NEW QUESTION RAISED about the
+pattern itself; the scratch-debris incident is folded into the existing
+open Q158. Item 3.1 stays [x] (quality pass, not a state change).
+
+Guard coverage for item 3.1 now spans: check-seo-pattern.js,
+check-seo-lengths.js, check-seo-keywords.js, check-address-region.js,
+check-brand-spelling.js, check-branch-identity.js, check-uk-spelling.js,
+check-em-dashes.js, check-pharmacy-first-cost.js, check-jsonld.js,
+check-nap.js, check-whatsapp-route.js and check-page-coverage.js across
+its 39 passes.
