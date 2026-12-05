@@ -61815,6 +61815,95 @@ as the likely next pick for a future run today.
       twenty-ninth pass) remain the nearest candidates but every completed item
       in the full pool should be re-measured rather than assumed. Done
       2026-12-03 (eighth quality pass on this item).
+
+      Quality pass 2026-12-05 (ninth dated entry; Cowork scheduled run,
+      ~15:42Z pickup). SELECTION: the three unchecked worklist lines
+      (5.8/Q16, 6.4/Q60, 6.5/Q60) are all [BLOCKED], no pickable item.
+      Re-derived the rotation pool from scratch by each item's own
+      last-mentioned date in git log (grepping "item N.N" across all
+      commit subjects, excluding the seven standing out-of-rotation items
+      - 1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8 - and the three permanently
+      [BLOCKED] lines): 6.6's own last mention was 2026-12-03T01:28:25Z,
+      genuinely the oldest in the pool by a wide margin (the next-oldest,
+      2.1, was 2026-12-03T07:20:33Z; every other item had moved to
+      2026-12-04 or 2026-12-05). Picked 6.6, no tiebreak needed this time.
+      REPO HALF: branches.json sha256
+      56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e
+      (changed from the 2026-12-03 anchor only by the intervening item 6.7
+      bank-holiday work - bankHolidays.dates2028/dates2029 and lastUpdated -
+      confirmed via `git log -- branches.json`, nothing touching this item's
+      own fields); GBP_MANUAL.md sha256
+      8c8639dec3109c9d271bf41d392d7d54ece48aed7f88a6eaa555df88eb465398
+      unchanged against the standing anchor. Full 34-checker non-network
+      suite (excl. check-live-hours.js) run individually: 34/34 exit 0.
+      `git status --porcelain` on branches.json/modules/core/tools/gbp-
+      packs/compliance/GBP_MANUAL.md clean throughout (the five pre-existing
+      untracked debris paths at repo root - a test file, two Q153 patch
+      scratch files, a stray "Weight Loss Sales Plan One Page.md" and
+      audits/wl-restore-2026-12/ - were present on arrival, are unrelated to
+      this item, and were not touched). FRESH ANGLE: of check-url-scheme.js's
+      rule 1 (INSECURE), every prior injection test on this item put the
+      insecure URL in a PUBLISHED_DIRS entry (modules/switch/pages/... on
+      2026-11-23/24) or in gbp-packs/ (the casing fix, raised on item 4.11's
+      own pass); PUBLISHED_FILES - the single shared-template entry,
+      modules/switch/weebly.html - had never been injection-tested in this
+      item's own history despite being a distinct code path in isPublished()
+      (an exact-match list lookup, not the directory-prefix scan the other
+      rule uses). Separately, NAMESPACE_PREFIXES (the w3.org/purl.org/ogp.me/
+      schemas.microsoft.com/opengis.net exemption) had never been exercised
+      by injection at all, in either direction. METHOD: pre-mutation copies
+      taken into .scratch_tmp/item6.6-quality-pass-2026-12-05/ (gitignored)
+      with sha256 recorded before each edit. INJECTION 1 (PUBLISHED_FILES):
+      appended an HTML comment carrying http://insecure.example.com/injected
+      to modules/switch/weebly.html - CAUGHT first attempt, naming the file
+      and URL, exit 1. INJECTION 2 (namespace exemption, true positive):
+      appended a genuine w3.org namespace URI
+      (http://www.w3.org/1999/xhtml) as a comment to a published service
+      page (modules/service/pages/contraception-cherry-lane-walton.html) -
+      correctly NOT flagged, 0 failures, and the URL was not even added to
+      the narrative-quote count (161 before and after), confirming the
+      exemption short-circuits before either bucket rather than silently
+      reclassifying it. INJECTION 3 (namespace exemption, lookalike
+      negative control): same file, same line removed and replaced with a
+      lookalike domain that shares the w3.org prefix up to but not including
+      the required trailing slash
+      (http://www.w3.org.evil-example.com/phish) - CORRECTLY CAUGHT as
+      insecure, exit 1, proving the exemption's indexOf(prefix)===0 match
+      cannot be spoofed by a domain that merely starts with the same
+      characters as a trusted namespace host. All three edits restored by
+      binary copy from the pre-mutation backups and reconfirmed sha256-
+      identical to the originals (weebly.html:
+      a5b0479807c36a58fbdb64cbb664905dfb67d3db269cde49e127e9bbb4326376;
+      contraception-cherry-lane-walton.html:
+      e88dc8e5691ddaea45016f6fb3dc269a3c562f8c62d1b50ecbe55d7e086be84a).
+      Full 34-checker suite re-run after the round: 34/34 exit 0.
+      `git status --porcelain` on the touched paths clean after restore.
+      NO IN-REPO DEFECT FOUND - a proof gap closed (PUBLISHED_FILES rule-1
+      coverage and both directions of the NAMESPACE_PREFIXES exemption),
+      not a live breach; check-url-scheme.js itself was not changed. LIVE
+      HALF: not re-tested this pass (canonical-tag absence and the
+      http-to-https redirect confirmed estate-wide on 2026-12-01; HTTP
+      response headers and sitemap scheme confirmed clean on 2026-12-02;
+      the nine Q66 GBP website fields confirmed correct in the 2026-11-17
+      supervised session; nothing on the repo side suggests any of the four
+      has regressed, and re-testing all four every pass adds no new
+      information per the standing practice on this item). ANSWER PICKUP:
+      Claude in Chrome navigated read-only (one tab) to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the
+      Cloudflare Access sign-in page - logged as unavailable per the task's
+      own instruction, not retried, nothing clicked or typed, tab closed.
+      QUESTIONS.json unchanged: 160 total, 11 open (Q149, Q151, Q152, Q153,
+      Q154, Q155, Q156, Q157, Q158, Q159, Q160) - not re-read individually
+      this pass beyond the open/closed count, since none of the six
+      infrastructure questions (Q152/Q154/Q155/Q157/Q158/Q159) or four
+      rotation-pool questions (Q149/Q151/Q153/Q156) concern this item, and
+      Q160 (scheduled-task digest channel) was independently reconfirmed by
+      the immediately preceding ~15:12Z run via a direct tool call rather
+      than by re-reading the question text. NO NEW QUESTION RAISED. Files
+      changed this run: AGENT_WORKLIST.md (this paragraph), AGENT_LOG.md
+      (the matching entry). No generator, page, pack, checker or
+      branches.json content changed, so no regeneration was needed. Done
+      2026-12-05 (ninth quality pass on this item).
 - [x] 6.7 Bank holiday awareness in the hours checkers: branches.json now
       carries a bankHolidays block (added 2026-08-27, Q79 answered) with
       gov.uk's 2026 England and Wales dates and tradingPolicy: "closed",
