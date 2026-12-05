@@ -48735,6 +48735,62 @@ appended to the line. Do not move them; the status page reads them in place.
       Standing forward note repeated again: thirty-six passes since
       2026-08-04, still worth a human decision on this item's place in the
       rotation (Q152). Done 2026-12-03.
+      Quality pass 2026-12-05 (thirty-seventh pass, ~17:42Z pickup):
+      REAL FINDING, fifth since 2026-08-13 in the same invisible-Unicode-
+      character family as the 33rd (ZWSP/ZWNJ/ZWJ/word-joiner/BOM), 34th
+      (soft hyphen), 35th (LRM/RLM) and 36th (ALM) passes - but a new corner
+      of it: U+2062 (INVISIBLE TIMES), one of the four invisible math-markup
+      operators (U+2061-U+2064) Word's own Equation Editor inserts around a
+      copied formula, not another bidi control mark. BASELINE: branches.json
+      sha256 56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e,
+      unchanged from the immediately preceding 3.6 pass this pickup window.
+      Full 37-checker non-network suite (all of tools/check-*.js bar
+      check-live-hours.js, which is network-only) run individually on the
+      tracked repo before any change: 37/37 exit 0. METHOD: scratch copy via
+      `git archive -o file.tar HEAD` then `tar -xf` into a throwaway
+      directory under /tmp (tracked repo never opened for writing during the
+      test). INJECTION: McCanns Aigburth's own real postcode (L17 7BP),
+      U+2062-threaded with no space, in place of McCanns Sandringham's
+      correct L17 4JP in the live contact-line of modules/switch/pages/
+      switch-prescriptions-mccanns-sandringham.html - a page none of the six
+      prior invisible-character passes had used. CAUGHT NOTHING before the
+      fix: exit 0, the same 57-postcode/3-warning baseline as an uninjected
+      run, because stripInvisible()'s character class did not admit U+2062,
+      so the postcode was never extracted at all (PC_RE_LOOSE's separator
+      group does not include it either, and the character sits where the
+      separator between the outward and inward halves should be). NEGATIVE
+      CONTROL: the same character threaded through "Liverpool" on the same
+      page ran clean before and after, confirming the gap is specific to
+      U+2062 falling outside the stripped set, not general fragility. FIX:
+      tools/check-postcodes.js's stripInvisible() now also strips U+2062, in
+      the same character class, same place, same reasoning as the nine code
+      points already there - it already renders as nothing to a reader, so
+      stripping it cannot make a genuine postcode occurrence disappear or
+      misread. RE-TESTED: the same injection, against the fixed checker, now
+      fails correctly ("FOREIGN modules/switch/pages/switch-prescriptions-
+      mccanns-sandringham.html: owned by mccanns_sandringham (L17 4JP) but
+      carries L17 7BP (mccanns_aigburth)"), exit 1; the negative control
+      re-run against the fixed checker still passes clean, exit 0. Full
+      37-checker non-network suite re-run on the tracked, fixed repo: 37/37
+      exit 0, same 3 pre-existing UNOWNED warnings as every prior pass
+      (gbp-packs/TEMPLATE.md, modules/branch/pages/INDEX.md and SEO.md), no
+      new failures introduced anywhere else. Scratch directories deleted
+      after use; tracked-repo diff confined to tools/check-postcodes.js (one
+      character added to the stripped set plus its documenting comment);
+      branches.json, every generator, every page and every pack
+      byte-identical throughout (`git status --porcelain` on
+      modules/core/tools/branches.json/gbp-packs/compliance shows only
+      tools/check-postcodes.js). LIVE HALF NOT ATTEMPTED - this finding is
+      an in-repo checker blind spot proved entirely by injection, not a live
+      question. NO NEW QUESTION raised - the finding is fixed, not merely
+      flagged. QUESTIONS.json unchanged by this item's own work: 160 total,
+      11 open (Q149, Q151-Q160). Guard coverage for check-postcodes.js's
+      invisible-character handling now proven against ten distinct code
+      points, across two families (bidi/formatting controls and, as of this
+      pass, invisible math-markup operators). Standing forward note repeated
+      again: thirty-seven passes since 2026-08-04, still worth a human
+      decision on this item's place in the rotation (Q152). Done
+      2026-12-05.
 - [x] 1.2 Verify Hirshmans address reads "56-62 Sherwood House, Station Road,
       Ainsdale" everywhere on the site. Done 2026-08-04. Repo and live site
       both verified correct; no changes needed. One cosmetic note logged

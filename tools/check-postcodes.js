@@ -569,8 +569,27 @@ Object.keys(NARRATIVE_POSTCODES).forEach(function (pc) { INTEREST[norm(pc)] = 1;
 // confirming the checker does not choke on U+061C generally - the gap is
 // specific to it falling outside the stripped set. Fix: add U+061C to the
 // same stripped set, in the same place, for the same reason.
+// Quality pass 2026-12-05 (thirty-seventh pass): U+2062 (INVISIBLE TIMES),
+// one of the four invisible math-markup operators (U+2061-U+2064) that
+// Word's own Equation Editor inserts around copied formulae - a different
+// corner of the same "copy-paste from Word, a PDF or a rich-text source"
+// family already named above, not another bidi mark. Scratch-copy
+// injection (McCanns Aigburth's own L17 7BP, U+2062-threaded with no space,
+// in place of McCanns Sandringham's correct L17 4JP in the live
+// contact-line of modules/switch/pages/switch-prescriptions-mccanns-
+// sandringham.html - a page not used by any of the six prior invisible-
+// character passes) caught nothing before this fix: exit 0, same
+// 57-postcode/3-warning baseline as an uninjected run. Identical blind spot
+// to every code point already stripped - one more character, a new corner
+// of the family. NEGATIVE CONTROL: the same character threaded through
+// "Liverpool" on the same page stayed clean both before and after,
+// confirming the gap is specific to U+2062 falling outside the stripped
+// set, not general fragility. Fix: add U+2062 to the same stripped set, in
+// the same place, for the same reason - it already renders as nothing to a
+// reader, so stripping it cannot make a genuine postcode occurrence
+// disappear or misread.
 function stripInvisible(s) {
-  return String(s).replace(/[​‌‍⁠­﻿‎‏؜]/g, "");
+  return String(s).replace(/[​‌‍⁠­﻿‎‏؜⁢]/g, "");
 }
 
 function extract(text) {
