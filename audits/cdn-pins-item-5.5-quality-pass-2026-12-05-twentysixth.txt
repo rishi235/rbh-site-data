@@ -1,0 +1,139 @@
+Item 5.5 (Q13/Q129 CDN pin fast-forward) - quality pass, 2026-12-05 (26th pass
+since the 2026-11-17 fix; continues the numbered sequence recorded from the
+19th pass, 2026-11-23, through the 25th pass, 2026-12-03).
+
+SELECTION
+Independently re-derived rather than trusted from any prior run's own forward
+note. Scanned every completed worklist item's own block for dated tokens
+("quality pass <date>" / "Done <date>"), capped at today, excluding the three
+permanently-[BLOCKED] items and the item (6.8) already touched earlier today
+by the ~12:12Z run. Item 5.5 tied oldest at last-touch 2026-12-03 with the
+fewest "quality pass" mentions (12) among the tied group (next lowest: 1.4 and
+6.6 at 14). Picked 5.5.
+
+BASELINE
+branches.json sha256:
+  56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e
+(matches the standing anchor recorded by the immediately preceding run this
+morning; unchanged).
+Full 36-checker non-network suite (tools/check-*.js, check-live-hours.js
+excluded) run individually: 36/36 exit 0.
+
+REPO-SIDE RECONFIRMATION
+origin/main and origin/service-module-phase1 both resolve to the same commit,
+5c7fa63c5c0917d728b47a1c17407e18e72494f8, 0 commits apart (confirmed via
+git rev-parse on each). git diff between origin/service-module-phase1,
+origin/main and HEAD on modules/service/service.js and modules/service/
+service.css is empty in all three pairwise comparisons - the Q13/Q129 fix
+still holds with zero drift. HEAD is 3,239 commits ahead of origin/main and
+origin/main carries 4 commits HEAD does not (the same standing Q45
+second-hop finding re the stale branches.json on main - not re-raised, not
+new).
+
+FRESH ANGLE 1: BYTE-EXACT HASH VERIFICATION (method upgrade over prior passes)
+Every prior live-verification pass on this item (20th, 25th) compared CDN
+content to tracked source by reading it as text via get_page_text and eyeball/
+grep comparison. This pass instead computed SHA-256 digests of the fetched
+bytes directly inside the browser (crypto.subtle.digest over the fetch()
+response arrayBuffer, via javascript_tool), which is immune to any
+transcription, whitespace-normalisation or text-extraction artefact - and one
+was hit and ruled out in the course of this pass (see METHOD NOTE below).
+
+Results (javascript_tool, tab opened on cdn.jsdelivr.net, read-only, closed
+after use):
+  service.css @5c7fa63 (immutable, switch-page pin):
+    58fb3ad73f4c91a30431aaffec96845acdddcead3a9179d59c5e1a2133be994a
+  service.css @service-module-phase1 (mutable ref):
+    58fb3ad73f4c91a30431aaffec96845acdddcead3a9179d59c5e1a2133be994a
+  service.js @5c7fa63 (immutable, switch-page pin):
+    eb9c47212719f7d5592b42faf4083c7ac233085303373d0da4397ba9a3930d6a
+  service.js @service-module-phase1 (mutable ref):
+    eb9c47212719f7d5592b42faf4083c7ac233085303373d0da4397ba9a3930d6a
+
+Tracked repo (sha256sum, same run):
+  modules/service/service.css:
+    58fb3ad73f4c91a30431aaffec96845acdddcead3a9179d59c5e1a2133be994a
+  modules/service/service.js:
+    eb9c47212719f7d5592b42faf4083c7ac233085303373d0da4397ba9a3930d6a
+
+All four live digests match the tracked source exactly, both files, both
+pins. This is the first genuinely byte-exact confirmation recorded for
+service.css specifically (the 25th pass, 2026-12-03, verified service.js live
+and inferred service.css only from the empty git diff, never fetching it
+live itself) and closes that pass's own forward note.
+
+METHOD NOTE (the artefact ruled out): an earlier attempt in this same pass
+tried to verify service.css by reading it with get_page_text and manually
+transcribing the result into a local file for a byte diff. That transcription
+lost the file's leading two-space indentation on every line (a get_page_text
+text-extraction effect, not a CDN content difference), which produced a false
+"DIFFERS" result and a sha256 mismatch. Recognised as a transcription
+artefact before drawing any conclusion, not reported as a finding, and
+replaced with the in-browser crypto.subtle.digest method above, which fetches
+and hashes the raw bytes without ever passing them through a text-extraction
+or copy-paste step. Recorded here so no future pass repeats the mistake or
+mistrusts get_page_text-based byte comparisons for this checker's assets
+without this caveat.
+
+FRESH ANGLE 2: LIVE DOM EXECUTION CHECK (closes the 25th pass's other forward
+note: "a live Pharmacy First overview page's rendered banner/video injection
+remain unfetched live since 2026-11-17")
+Every prior pass confirmed the CDN-served service.js file's *content* matches
+the tracked source. None had confirmed that content actually *executes*
+correctly in a real browser on a real live page - i.e. that injectPFExtras()
+(service.js lines ~173-237) successfully finds its mount point and injects
+the self-refer banner and the Pharmacy First explainer video tile.
+
+Navigated (Claude in Chrome, read-only, one tab, closed after use) to:
+  https://www.fishlockpharmacy.co.uk/pharmacy-first-fishlocks-ainsdale.html
+
+Read the live DOM via javascript_tool:
+  pathname: /pharmacy-first-fishlocks-ainsdale.html (matches the
+    location.pathname.indexOf("/pharmacy-first-") === 0 gate in service.js)
+  #rbh-selfrefer present: true
+    text: "You can refer yourself. Just book below or walk in. No GP
+    appointment or referral needed." (self-refer banner, as coded)
+  #rbh-video present: true
+    iframe src: https://www.youtube.com/embed/ec-43uOnzPY (exact match to
+    the PF_VIDEO constant in the tracked service.js)
+  #rbhsv-root present: true (module mount point)
+  data-branch: "Fishlocks Chemist" (correct branch identity for this page,
+    cross-checks clean against check-branch-identity.js's own domain)
+
+Also swept the live page's visible body text for em dashes (the original
+Q7/Q129 defect class): 0 occurrences. (Checked document.documentElement
+.outerHTML for the two DESTINATION email addresses as well: neither
+appears as static markup on this page, which is expected and not a finding -
+the switch pages carry the mailto destination in form-submission JS logic,
+not as inline HTML text; this overview page has no switch form on it.)
+
+CONCLUSION
+Both of the 25th pass's named forward angles are now closed with positive,
+rather than merely absent-of-regression, evidence: service.css is confirmed
+byte-identical on both CDN pins against tracked source, and service.js is
+confirmed not just byte-identical but functionally executing correctly on a
+live patient-facing page. NO IN-REPO DEFECT FOUND. NO LIVE DEFECT FOUND. NO
+NEW QUESTION RAISED.
+
+VERIFICATION AFTER
+Full 36-checker suite re-run after the live checks: 36/36 exit 0 (no change
+possible - no tracked file, generator, checker, page, pack or branches.json
+content was touched this pass, confirmed by `git status --porcelain`, which
+showed only the standing pre-existing untracked debris
+(.debris-untracked-test-file-safe-to-delete-2026-12-05.txt,
+.q153_patch_tmp.debris, .q153_patch_tmp2.debris, "Weight Loss Sales Plan One
+Page.md", audits/wl-restore-2026-12/), unrelated to this pass and left alone
+per the standing rule not to touch other items' scope.
+branches.json sha256 unchanged: 56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e.
+QUESTIONS.json unchanged: 160 total, 11 open (Q149, Q151-Q160), none specific
+to this item.
+
+REMAINING CANDIDATE FRESH ANGLES FOR A FUTURE PASS
+- The same live-execution DOM check has not yet been repeated on a travel
+  clinic or weight loss page (different generators, same CDN-hop risk class
+  but no PF video/banner injection to check there - a different live
+  assertion would be needed, e.g. the booking widget mount).
+- The Pharmacy First self-refer banner/video check above was done on one
+  branch only (Fishlocks Ainsdale); has not been spot-checked on a second,
+  differently-configured branch (e.g. one without hasApp) to rule out a
+  branch-specific DOM regression.

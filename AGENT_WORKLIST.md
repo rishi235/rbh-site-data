@@ -56000,6 +56000,55 @@ audits/item-5.1-seo-lengths-rule4-injection-2026-12-02.txt.
       twentyfifth.txt. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
       Q151-Q158), none specific to this item. NO NEW QUESTION RAISED.
       Done 2026-12-03.
+      QUALITY PASS 2026-12-05 (Cowork scheduled run, 26th pass on this item,
+      continuing the numbered sequence from the 19th pass, 2026-11-23).
+      SELECTION: independently re-scanned every completed item's own block
+      for dated tokens, excluding the three permanently-[BLOCKED] items and
+      item 6.8 (already touched earlier today by the ~12:12Z run); 5.5 tied
+      oldest at 2026-12-03 with the fewest "quality pass" mentions (12)
+      among the tied group. BASELINE: branches.json sha256
+      56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e
+      (standing anchor, unchanged); full 36-checker non-network suite run
+      individually: 36/36 exit 0. REPO-SIDE RECONFIRMATION: origin/main and
+      origin/service-module-phase1 both 5c7fa63, 0 commits apart; git diff
+      on service.js/service.css between HEAD, main and phase1 all empty -
+      Q13/Q129 fix holds with zero drift.
+      FRESH ANGLE 1 (method upgrade): every prior live check on this item
+      compared CDN content to tracked source via get_page_text text
+      extraction. This pass instead hashed the fetched bytes directly in
+      the browser (crypto.subtle.digest over fetch() via javascript_tool),
+      immune to any text-extraction artefact. service.css and service.js
+      both hashed live from @5c7fa63 (immutable) and @service-module-phase1
+      (mutable): service.css = 58fb3ad7...e994a on both refs, service.js =
+      eb9c4721...3930d6a on both refs, both matching the tracked repo copies
+      sha256-for-sha256 exactly. This is the first byte-exact confirmation
+      of service.css specifically (the 25th pass inferred it only from the
+      empty git diff, never fetching it live) - closes that pass's forward
+      note. METHOD NOTE: an initial attempt using get_page_text plus manual
+      transcription lost leading indentation on every line (a text-
+      extraction effect, not a CDN difference), producing a false sha256
+      mismatch; recognised as a transcription artefact before being reported
+      as a finding, and replaced with the crypto.subtle.digest method above.
+      FRESH ANGLE 2 (closes the 25th pass's other forward note - "a live
+      Pharmacy First overview page's rendered banner/video injection remain
+      unfetched live since 2026-11-17"): navigated to
+      https://www.fishlockpharmacy.co.uk/pharmacy-first-fishlocks-ainsdale.html
+      (Claude in Chrome, read-only, one tab, closed after use) and read the
+      live DOM. injectPFExtras() (service.js ~173-237) is confirmed actually
+      EXECUTING on a live page, not just byte-matching source: #rbh-selfrefer
+      banner present with the coded self-refer text, #rbh-video tile present
+      with iframe src exactly https://www.youtube.com/embed/ec-43uOnzPY
+      (matches the tracked PF_VIDEO constant), data-branch correctly
+      "Fishlocks Chemist". Live body text swept for em dashes: 0 occurrences.
+      CONCLUSION: both of the 25th pass's named forward angles now closed
+      with positive execution/content evidence, not merely absence of
+      regression. NO IN-REPO OR LIVE DEFECT FOUND. VERIFICATION AFTER: full
+      36-checker suite re-run clean (36/36); git status --porcelain showed
+      only the standing pre-existing untracked debris, unchanged; branches.json
+      sha256 unchanged. QUESTIONS.json unchanged: 160 total, 11 open (Q149,
+      Q151-Q160), none specific to this item. NO NEW QUESTION RAISED.
+      Full detail: audits/cdn-pins-item-5.5-quality-pass-2026-12-05-
+      twentysixth.txt. Done 2026-12-05.
 - [x] 5.6 Q14 shorten the one over-length page title in the estate: the
       Coleman and Leighs infected insect bite title ran to 70 characters
       against Google's 65, so the brand was the part being truncated away.
