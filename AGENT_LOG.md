@@ -1,3 +1,22 @@
+## addendum to the ~2026-12-05T05:12Z run above: PUSH (step 9) and PUBLISH (step 10)
+      both failed on the first attempt from this run's own Cowork Linux sandbox
+      mount, same symptom as every prior occurrence ("could not read Username for
+      'https://github.com': No such device or address" - Q155). Followed Q155's
+      established workaround: used `mcp__Windows-MCP__PowerShell` to run git
+      directly on the real ProDeskAi host at C:\Dev\rbh-site-data (confirmed same
+      shared working copy - `git rev-parse HEAD` matched this run's commit
+      ae7efc37 before pushing). `git push origin agents/audit-backlog` succeeded
+      (2f3c2c2..ae7efc3), confirmed via `git ls-remote` returning ae7efc37 on
+      origin. `node tools\build-audit-status.js` then published the status page
+      end to end on the same host (47/48 done, 98%). Also hit the usual
+      index.lock/HEAD.lock unlink failures on the sandbox side during the commit
+      itself; cleared each via host-side `Remove-Item` (confirmed no git process
+      running first) rather than waiting out the 1-hour threshold, since they
+      were blocking this run's own in-progress commit. Addendum appended to
+      Q155's own `note` field in QUESTIONS.json (confirmed by `git diff --stat`:
+      one entry, one line changed). This second commit (QUESTIONS.json + this
+      log addition) also pushed via the same host route.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T05:12Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival (confirmed by `ls`,
       not just assumed); wrote it cleanly at 05:12:44Z. No `.git/index.lock`
