@@ -1,3 +1,74 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T04:44Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival. `.git/index.lock`
+      present, dated 04:42 (about 2 minutes old at the time of checking), left
+      by this run's own earlier `git fetch` - git completed that fetch
+      successfully (exit 0, "already up to date") but, as documented by every
+      recent run, failed to unlink its own lock file from this Cowork
+      sandbox's FUSE-mounted view ("Operation not permitted" on the first
+      attempt). Per the step-1 rule it is only deleted once older than 1 hour
+      with no git process running, so at 2 minutes old it was left in place;
+      it did not block any subsequent git or file operation this run. Wrote
+      `.agent-lock` cleanly at 04:42:28Z.
+
+      GIT (step 2): fetch, checkout (already on branch) and status all clean;
+      already up to date with origin/agents/audit-backlog at 8ee8235 (the
+      ~04:17Z run's own commit) before this run touched anything. No
+      ff-only pull needed since nothing new on the remote.
+
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare
+      Access sign-in page, same as every recent pickup. Nothing clicked or
+      typed; tab closed immediately. Logged as unavailable, not retried.
+
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading at the
+      top of this file - proceeded normally, no autonomous decisions taken.
+
+      WORKLIST (step 5): confirmed by direct grep, 50 checkbox items, 47
+      [x], exactly 3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60,
+      6.5/Q60) - nothing pickable, unchanged.
+
+      Per Q115's standing instruction, spent this run's slot on answer-pickup
+      (above) plus the next live-page recheck in the Q149-Q151-Q153-Q156
+      rotation: the ~04:17Z run did Q153 (item 4.6), so this run continues
+      with Q156 (items 4.7/4.6, the Patient Access third-party booking
+      platform finding for both McCanns branches).
+
+      LIVE RECHECK (Q156, items 4.7/4.6): re-read both Patient Access
+      listings live, read-only (Claude in Chrome, one tab, get_page_text per
+      branch, nothing clicked or typed beyond navigation, tab closed after
+      use) -
+      https://www.patientaccess.com/provider/mccanns-pharmacy-aigburth/1b504b8d-d2f7-4e2f-a54d-daa9981ea05f
+      and
+      https://www.patientaccess.com/provider/mccanns-pharmacy-sandringham/4045a30d-e1a8-44f1-982e-655c21ddd947.
+      Both unchanged: all five medicine-named weight-loss entries still
+      listed and still individually bookable (Weight loss - Orlistat
+      capsules GBP39.99, Weight loss: Wegovy tablets (Semaglutide) Free,
+      Weight loss: Mounjaro Injection (Tirzepatide) Free, Weight loss:
+      Saxenda injections (Liraglutide) Free, Weight loss: Wegovy injection
+      (Semaglutide) Free), identical on both pages. Checked address, phone
+      and email against branches.json field for field this pass (not done
+      explicitly on every prior recheck): Aigburth 112 Aigburth Road,
+      Liverpool, L17 7BP, 0151 727 3185, matches exactly (case-only
+      difference on the email local part, not material); Sandringham 1B
+      Aigburth Road, Liverpool, L17 4JP, 0151 727 3076, matches exactly.
+      Opening hours on both pages also match branches.json (Aigburth's
+      Saturday split hours, Sandringham's weekend closure). No change since
+      the finding was first raised or since the 2026-12-01/2026-12-04
+      rechecks. Addendum appended to Q156's own `note` field in
+      QUESTIONS.json only (confirmed by `git diff --stat`: one entry, one
+      line changed).
+
+      SANITY CHECK: no file under modules/, core/, tools/, compliance/,
+      gbp-packs/ or branches.json touched this run. AGENT_WORKLIST.md not
+      touched (deliberate, per Q115 - not a rotation-pool pass).
+
+      Untracked debris on the shared checkout ("Weight Loss Sales Plan One
+      Page.md" and audits/wl-restore-2026-12/) left exactly as found, not
+      this run's scope.
+
+      COMMIT (step 9): this run's own QUESTIONS.json addendum and this log
+      entry only; nothing else changed.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T04:17Z
       pickup): LOCK (step 1): no `.agent-lock` on arrival. Found `.git/index.lock`
       (dated 03:17:23) and `.git/HEAD.lock` (dated 03:17:20) both present on
