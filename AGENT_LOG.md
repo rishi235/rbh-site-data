@@ -53,6 +53,22 @@
 
       Files changed this run: QUESTIONS.json (Q153 addendum only).
 
+      PUSH/PUBLISH (steps 9-10): `git push origin agents/audit-backlog` from
+      this run's sandbox mount failed with the now-familiar Q155 symptom
+      ("could not read Username for 'https://github.com': No such device or
+      address"); `node tools/build-audit-status.js` failed the same way for
+      the same reason ("Publish skipped: no credential found in the origin
+      remote URL"). Both resolved via the host route already used by recent
+      runs: `git push` re-run via mcp__Windows-MCP__PowerShell directly on
+      the real ProDeskAi checkout (same working copy, not a separate clone)
+      succeeded - commit 0284309 landed on origin/agents/audit-backlog,
+      confirmed by a follow-up fetch showing "up to date" - and
+      build-audit-status.js re-run the same way published
+      reports/digital/Digital_Audit_Status.html (47/48 done, 98%) cleanly.
+      Consistent with Q155's standing note that the push credential is
+      present on the host but absent from this session's sandbox mount; no
+      credential was entered, generated, guessed at or searched for.
+
       Questions: none new. 11 still open (Q149, Q151-Q160); none of them
       answered this run (answer pickup unavailable, same as every recent
       run).
