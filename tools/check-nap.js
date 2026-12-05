@@ -153,7 +153,16 @@ const digits = (s) => String(s || "").replace(/\D/g, "");
 // Three is enough for every spaced single-separator style a human types;
 // the 10-to-12-digit shape still does the real narrowing, and the whole
 // estate exits 0 under the wider run, so it does not cry wolf today.
-const PHONE_RE = /(?:\+\s?44[\s.()-]*|\b0)\d(?:[\s.()-]{0,3}\d){8,10}\b/g;
+// WIDENED AGAIN on the item 1.4 quality pass, 2026-12-05 (gordonshorts_crosby's
+// own phone used as the injected foreign fact). The separator class still did
+// not include a forward slash, so "0151/924/3449" - a shape nobody had tried
+// before, but not an unreasonable one for a hand-typed number - passed every
+// rule in this file with 0 mismatches. Added "/" to the allowed separator set.
+// The 10-to-12-digit shape (phoneDigits().length, checked at the call sites,
+// not here) still does the real narrowing, so this cannot start flagging an
+// ordinary short numeric string such as a date or reference number that
+// happens to use slashes.
+const PHONE_RE = /(?:\+\s?44[\s.()/-]*|\b0)\d(?:[\s.()/-]{0,3}\d){8,10}\b/g;
 
 // Reduce a written number to its national form: drop every separator, and
 // turn a +44 international prefix into the leading 0 it stands in for, so

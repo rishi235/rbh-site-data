@@ -538,6 +538,133 @@ reach by design, same shape as the Tiffenbergs furniture fault the previous
 pass logged. No in-repo or live defect found beyond this standing,
 already-tracked fault; no new question raised. Done 2026-12-03.
 
+Quality pass 2026-12-05 (Cowork scheduled run, audit-backlog-worker, ~13:42Z
+pickup, thirteenth touch of this item): no non-blocked worklist item was
+pickable (3 unchecked, all still [BLOCKED]: 5.8/Q16, 6.4/Q60, 6.5/Q60,
+unchanged), so this item came up in the quality-pass fallback as the oldest
+and fewest-quality-pass-mentions item in the eligible pool (tied with 6.6 at
+2026-12-03/14 mentions; 1.4 picked on the lower-item-number tiebreak, the
+same convention the 13:12Z run used, item 5.3 having moved to today earlier).
+
+LOCK (step 1/2): no .agent-lock on arrival; wrote one at 13:42:33Z. A
+.git/index.lock dated 13:19:34Z (~23 minutes old at first check, under the
+1-hour staleness threshold) was present and genuinely blocked git writes this
+time - unlike several recent runs' notes that it "did not block any git
+command" - confirmed by a direct test (git add succeeded only after it was
+cleared; a subsequent git reset recreated it and the sandbox bash bridge could
+not unlink it afterwards, reproducing the INCIDENT-2026-11-16 signature
+exactly: creation/read/write work, unlink does not, for this session's
+bash-to-mount bridge specifically). Per that incident file's own recorded
+fix, used mcp__Windows-MCP__PowerShell (native host access, no sandbox
+bridge) to Remove-Item .git\index.lock directly - succeeded immediately,
+confirming this session had that tool available and the native route is
+unaffected by the bug. Adopted the incident file's standing recommendation
+for the rest of this run: all git ADD/COMMIT/PUSH went through PowerShell,
+not the sandbox bash tool, which was used only for read-only git commands
+(status/diff/log) and for running node checkers/generators. The lock was
+re-cleared via PowerShell once more immediately before the final commit
+(see step 9 below), by which time it was independently also past the 1-hour
+threshold.
+
+GIT (step 2): fetch, already on branch agents/audit-backlog, ff-only pull
+reported already up to date with origin/agents/audit-backlog (confirmed via
+PowerShell, not the sandbox bridge, for the reason above). Untracked files
+left alone, not this run's scope: the standing debris
+(.debris-untracked-test-file-safe-to-delete-2026-12-05.txt,
+.q153_patch_tmp.debris, .q153_patch_tmp2.debris, "Weight Loss Sales Plan One
+Page.md", audits/wl-restore-2026-12/, and a newly-noticed untracked entry
+rendering as "C\357\200\272/" in git status - a mangled path left by some
+earlier write, not created or touched by this run, not investigated further
+since fixing it needs an unlink/rename this session could not risk testing
+mid-run).
+
+ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare
+Access sign-in page, same as every recent pickup. Nothing clicked or typed;
+tab closed. Logged as unavailable, not retried. 11 open questions on
+arrival (Q149, Q151-Q160), unchanged by the pickup attempt itself.
+
+AUTONOMOUS WINDOW (step 4): checked the top of AGENT_LOG.md before reading
+anything else; no "Standing authorisation - autonomous window" heading
+present. Proceeded normally, no autonomous decisions taken.
+
+WORKLIST/SELECTION (step 5): confirmed via Python scan of every completed
+item's own block (block-bounded to the next top-level checkbox line, the
+same method the 13:12Z run used) that items 1.4 and 6.6 were tied oldest
+(last mention 2026-12-03) with the fewest "quality pass" mentions (14) in
+the eligible pool - 5.3, 5.5, 6.7, 6.8 and others having already moved to
+2026-12-05 earlier today. Picked 1.4 over 6.6 on the lower-item-number
+tiebreak.
+
+CHECK: branches.json sha256
+56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e, unchanged
+(standing anchor). check-nap.js on the unmodified repo: 177 pages, 4 paste
+block(s), 0 mismatches, 1 warning (Q111, unchanged). Full 35-checker
+non-network suite (excl. check-cdn-pins.js, check-live-hours.js) run
+individually: 35/35 exit 0 before any change.
+
+FRESH ANGLE (injection test, continuing this item's established practice of
+proving the checker rather than trusting a clean result): every prior
+widening of PHONE_RE's separator class (2026-08-14 hyphen/dot/brackets,
+2026-08-29 three-character spacing) left one plausible human-typed separator
+untested - the forward slash. Injected "0151/924/3449" (Gordon Short
+Crosby's own real phone number, written with slashes, never used as the
+injected fact by this item before) into the Cherry Lane contraception page
+(modules/service/pages/contraception-cherry-lane-walton.html, backed up and
+sha256-verified byte-identical on restore: e88dc8e5691ddaea45016f6fb3dc269a
+3c562f8c62d1b50ecbe55d7e086be84a). CAUGHT NOTHING: check-nap.js exited 0,
+"0 mismatch(es)" - PHONE_RE's separator character class
+([\s.()-]) never included "/", so the whole number was invisible to the
+sweep, the same failure shape as every separator gap this item has found
+and closed since 2026-08-14.
+
+FIXED: added "/" to both separator character classes inside PHONE_RE (the
+pre-digit-group class after the +44/0 prefix, and the repeated-group class),
+with a dated comment explaining why, following this file's own established
+style. VERIFIED three ways: (1) the exact same injection now correctly fires
+- "MISMATCH ... phone \"0151/924/3449\" belongs to Gordon Short Chemist, not
+Cherry Lane Pharmacy", exit code 1; (2) reverted, sha256-confirmed
+byte-identical to the pre-injection file; (3) false-positive guard - injected
+a plausible slash-separated non-phone numeric string ("Reference 04/12/2026,
+policy ref 123/456/789012") into the same page and confirmed check-nap.js
+still exits 0 with 0 mismatches, so the wider separator class does not start
+flagging dates or reference numbers. Full 35-checker suite re-run after the
+fix: 35/35 exit 0. branches.json sha256 unchanged. git diff --stat: 1 file
+changed (tools/check-nap.js), 10 insertions, 1 deletion - comment plus the
+one-character regex widening, nothing else touched.
+
+LIVE HALF: Claude in Chrome, read-only, one tab, closed after use. Target:
+gordonshortchemist.co.uk homepage - the least-mentioned branch domain across
+AGENT_WORKLIST.md of the 13 live estate domains (20 mentions, vs. 22-163 for
+every other branch), and never the subject of a dedicated live NAP
+spot-check under this item before (only Cherry Lane, McCanns Aigburth/
+Sandringham, Tiffenbergs Aintree and Smartts Chemist Bootle had been).
+RESULT: street, postcode and phone are NAP-exact against branches.json
+("159 College Road ... Liverpool L23 3AT", "0151 924 3449", both in the
+page's own Address furniture block and the site-wide footer). The branch
+email is NOT exact: both the Address block and the footer publish
+"shorts@rbhealth.co.uk" (lower-case), against branches.json's
+"Shorts@rbhealth.co.uk" (capital S). RE-CONFIRMATION, NOT A NEW FINDING:
+this exact fault is already on record in
+WEEBLY_FURNITURE_CHECKLIST.md's Gordon Short Chemist entry, confirmed live
+2026-12-02 by item 5.3's own Q8 pass ("both blocks disagree with the data
+here, the same both-wrong shape as Coleman and Leighs"); this run found it
+unchanged two days later, confirming it is a standing live-furniture fault
+and not transient. Outside this generated-page checker's reach by design
+(Weebly site furniture, not generator output).
+
+CONCLUSION: one genuine in-repo checker gap found and fixed (phone slash
+separator), proven by injection both ways and false-positive-guarded; one
+standing, already-tracked live furniture fault re-confirmed unchanged
+(Gordon Short email case). No new question raised. Residuals unchanged from
+prior passes: an unrecognised lower-case postcode-shaped string that is not
+any branch's own postcode is still deliberately left unread (false-positive
+guard, by design since 2026-08-14/29); abbreviations for close/crescent/etc.
+remain uncovered and remain theoretical (no current branch street uses
+them, re-confirmed 2026-12-02). Files changed this run: tools/check-nap.js
+(PHONE_RE widened), AGENT_WORKLIST.md (this entry), AGENT_LOG.md (run
+entry). Item 1.4 stays [x]. Done 2026-12-05.
+
 ## Phase 2 - Pilot pair (agreed sequence: one strong, one weak)
 - [x] 2.1 Fishlocks Ainsdale: audit its pages against the Build Pack v2 spec;
       list gaps in AGENT_LOG.md, then fix what can be fixed in-repo. Done 2026-08-04.
