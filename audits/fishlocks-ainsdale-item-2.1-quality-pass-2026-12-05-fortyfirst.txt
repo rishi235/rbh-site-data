@@ -1,0 +1,103 @@
+Item 2.1 quality pass (forty-first), 2026-12-05T16:48Z pickup
+Scheduled run: audit-backlog-worker
+
+PURPOSE
+Fallback quality pass under step 5 of the scheduled-task procedure: all three
+remaining unchecked AGENT_WORKLIST.md lines (5.8/Q16, 6.4/Q60, 6.5/Q60) are
+permanently [BLOCKED], so no pickable item. Rotation pool re-derived fresh
+from git log (excluding the seven standing out-of-rotation items 1.1, 1.4,
+2.2, 5.6, 5.7, 6.7, 6.8, and the three blocked lines), matching each item's
+most recent "Item N.N" commit-subject mention:
+
+  2.1   2026-12-03T07:20:33+00:00   <- stalest, picked
+  3.6   2026-12-03T07:52:44+00:00
+  2.3   2026-12-03T08:22:34+00:00
+  ... (37 further items, all 2026-12-03 or later)
+
+Item 2.1 (Fishlocks Ainsdale) came out stalest by a clear margin at the time
+of the previous commit's pickup; this pass is its forty-first.
+
+REPO HALF
+branches.json sha256: 56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e
+  (unchanged since the preceding item 1.1 pass earlier today; no field this
+  item depends on has moved)
+
+Full 35-checker non-network suite (excludes check-live-hours.js, which needs
+network): 35/35 exit 0, no failures, no new warnings.
+
+All eight generators (build-branch-landing-pages, build-contraception-pages,
+build-service-pages, build-switch-pages, build-travel-clinic-pages,
+build-weight-loss-pages, build-weebly-furniture-checklist,
+build-audit-status) re-run: git status --porcelain on modules/ and core/
+empty afterwards, i.e. byte-identical regeneration. (build-audit-status.js's
+own publish step reported "Publish skipped: no credential found in the
+origin remote URL" when run mid-pass from the sandbox bridge, consistent
+with the standing Q155 gap; the real publish for this run happens at step 10
+via the Windows-host PowerShell route, as in every recent run.)
+
+Guard coverage for this item remains complete per the fortieth pass
+(2026-12-03): every checker ever named against item 2.1
+(check-uk-spelling.js, check-pharmacy-first-safety-net.js, and the full set
+proven across passes 1-38) has been proven by injection, not merely run
+clean. No further injection-proof gap identified this pass, so none
+attempted; nothing in the repo half has moved since the fortieth pass to
+warrant repeating a proof already closed.
+
+LIVE HALF (overdue - the thirty-ninth pass read it on 2026-12-02; the
+fortieth pass explicitly deferred it; three days had elapsed, the longest
+gap on this item's live half since the standing cadence began)
+
+Claude in Chrome, read-only, three pages:
+
+1. https://www.fishlockpharmacy.co.uk/ (homepage)
+   - Weebly-native contact block still prints "Fishlock Pharmacy, Eccleston,
+     Chorley" and "Fishlock Pharmacy, Ainsdale, Southport" (singular,
+     non-trading name) - Q37 stands exactly as before, unfixed, awaiting the
+     supervised Weebly session.
+   - Footer still carries "Fishlock Chemist (GPHC no. 1121085 and 1034673)"
+     - same wrong-name pattern, separate line from Q37's contact block but
+       already covered by the same standing finding.
+   - A second, separately-added footer block (below the GPHC line) is
+     correctly named "Fishlocks Chemist" throughout and gives both branch
+     addresses and phones byte-exact against branches.json - unchanged from
+     the thirty-ninth pass's description.
+   - Ainsdale contact-block address still abbreviates "17 Station Rd"
+     against branches.json's "17 Station Road" - unchanged.
+   - Both contact-block emails still print lowercase
+     ("eccleston@rbhealth.co.uk", "ainsdale@rbhealth.co.uk") against
+     branches.json's capitalised local part for both
+     ("Eccleston@rbhealth.co.uk", "Ainsdale@rbhealth.co.uk") - cosmetic,
+     case-insensitive in practice, same pattern already recorded elsewhere
+     (Gordon Short Chemist) and not escalated. Unchanged.
+
+2. https://www.fishlockpharmacy.co.uk/contact-us.html
+   - Still 404s. Q35 stands, unchanged.
+
+3. https://www.fishlockpharmacy.co.uk/pharmacy-first-fishlocks-ainsdale.html
+   (fresh spot-check this pass, not one of the three pages read every prior
+   pass - chosen because this is the page the original item 2.1 pfLink
+   ownership fix of 2026-08-12 protects)
+   - Live, 200, correctly named "Fishlocks Chemist" throughout the body copy
+     and the contact card.
+   - NAP matches branches.json exactly: 17 Station Road, Ainsdale, PR8 3HN,
+     01704 575478.
+   - All seven Pharmacy First conditions present (UTI, sore throat,
+     sinusitis, earache, impetigo, shingles, infected insect bite) with the
+     correct NHS age ranges.
+   - pfLink in branches.json
+     (https://www.fishlockpharmacy.co.uk/pharmacy-first-fishlocks-ainsdale.html)
+     resolves to this exact page, confirming the ownership fix from the
+     fourth pass (2026-08-12) still holds over three months later.
+   - Same Weebly furniture (header/footer) findings as the homepage, already
+     covered above - not double-counted as new.
+
+NO IN-REPO OR LIVE DEFECT FOUND. All standing live findings (Q37, Q35,
+abbreviated street, lowercase emails) reconfirmed unchanged; nothing new.
+NO NEW QUESTION RAISED.
+
+QUESTIONS.json: 160 total, 11 open (Q149, Q151, Q152, Q153, Q154, Q155,
+Q156, Q157, Q158, Q159, Q160) - unchanged by this pass; not re-read in full
+this pass since none of the eleven open questions concern item 2.1's own
+scope and all were read for context during this run's earlier steps.
+
+Item 2.1 stays [x] (quality pass, not a state change).

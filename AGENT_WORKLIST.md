@@ -2638,6 +2638,38 @@ audits/verify-2.1-2026-09-07-fourteenth-output.txt.
       every checker named against this item has been proven, not just run.
       Evidence: audits/fishlocks-ainsdale-item-2.1-safety-net-injection-2026-12-03.txt.
       Item 2.1 stays [x] (quality pass, not a state change). Done 2026-12-03.
+      Quality pass 2026-12-05 (forty-first, fallback rotation pick - all
+      worklist items either checked or [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60,
+      confirmed by direct grep), so step 5's quality-pass fallback applied.
+      Rotation pool re-derived fresh from git log (excluding the standing
+      out-of-rotation set 1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8, and the three
+      blocked lines), matching each item's most recent "Item N.N" commit
+      subject: 2.1 came out stalest at 2026-12-03T07:20:33Z, clear of the
+      next item (3.6, 2026-12-03T07:52:44Z). REPO HALF: branches.json sha256
+      56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e
+      unchanged; full 35-checker non-network suite clean, 35/35; all eight
+      generators rebuilt to a byte-identical zero diff. Guard coverage
+      remains complete (every checker ever named against this item already
+      proven by injection as of the fortieth pass); nothing moved since then
+      to warrant repeating a closed proof. LIVE HALF (overdue three days -
+      the thirty-ninth pass read it 2026-12-02, the fortieth explicitly
+      deferred it): homepage and contact-us.html re-read, both standing
+      findings unchanged (Q37 wrong-name Weebly furniture "Fishlock
+      Pharmacy"/"Fishlock Chemist" on both the contact block and the GPHC
+      footer line, awaiting the supervised Weebly session; Q35 contact-us.html
+      still 404s); the Ainsdale contact-block street abbreviation "17 Station
+      Rd" and the lowercase contact emails are also unchanged, both already
+      recorded as cosmetic. Fresh spot-check (not one of the three pages read
+      every prior pass): pharmacy-first-fishlocks-ainsdale.html, live, 200,
+      correctly named "Fishlocks Chemist" throughout, NAP byte-exact against
+      branches.json, all seven Pharmacy First conditions present with correct
+      NHS age ranges - confirms the pfLink ownership fix from the fourth pass
+      (2026-08-12) still holds over three months on. NO IN-REPO OR LIVE
+      DEFECT FOUND. NO NEW QUESTION RAISED. QUESTIONS.json unchanged, 160
+      total, 11 open (Q149, Q151-Q160). Item 2.1 stays [x] (quality pass, not
+      a state change). Evidence:
+      audits/fishlocks-ainsdale-item-2.1-quality-pass-2026-12-05-fortyfirst.txt.
+      Done 2026-12-05.
 - [x] 2.2 Fishlocks shared-domain split: branch-specific landing pages so
       Ainsdale and Eccleston each have their own local target page. Done 2026-08-04.
       New tools/build-branch-landing-pages.js generates modules/branch/pages/
