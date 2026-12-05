@@ -61900,6 +61900,101 @@ as the likely next pick for a future run today.
       for the next run: every item but today's four picks (6.1, 5.4, 6.6,
       6.7) is still dated 2026-12-02 or earlier and so remains in rotation.
 
+      Quality pass 2026-12-05 (Cowork scheduled run, audit-backlog-worker,
+      ~11:12Z pickup; selected via the standing fewest-"quality pass"-mentions
+      tie-break since every completed item in the 47-item pool was tied on
+      last-touched date 2026-12-03, this item being the one with fewest prior
+      mentions among that tied group). PROCESS GAP FOUND FIRST, not a page or
+      checker defect: an earlier run today (~09:12Z pickup) added dates2029 to
+      branches.json's bankHolidays block and wrote a full account of it into
+      bankHolidays.note (visible in branches.json itself, quoted in full
+      there), and a later run that same morning (~10:42Z) regenerated the two
+      derived files that edit touched stale (tools/branches-editor.html's
+      embedded snapshot and WEEBLY_FURNITURE_CHECKLIST.md) - but neither run
+      added a dated paragraph to this item's own block here, so
+      AGENT_WORKLIST.md's own record of item 6.7 silently fell a full data
+      addition behind branches.json's own note field. This is the same class
+      of self-inconsistency this file's own 2026-12-04 entry (on a different
+      item) found and fixed: a worklist item's history is only as good as
+      whether every run that touches its subject actually writes here. Fixed
+      by adding this paragraph, which also serves as this run's own pass.
+
+      INDEPENDENT VERIFICATION (not a re-assertion of the 09:12Z run's own
+      claim): re-fetched https://www.gov.uk/bank-holidays live via Claude in
+      Chrome (read-only, one tab, closed after, nothing clicked or typed).
+      Confirmed dates2026 (1 Jan, 3 Apr, 6 Apr, 4 May, 25 May, 31 Aug, 25 Dec,
+      28 Dec), dates2027 (1 Jan, 26 Mar, 29 Mar, 3 May, 31 May, 30 Aug,
+      27 Dec, 28 Dec), dates2028 (3 Jan, 14 Apr, 17 Apr, 1 May, 29 May,
+      28 Aug, 25 Dec, 26 Dec) and dates2029 (1 Jan, 30 Mar, 2 Apr, 7 May,
+      28 May, 27 Aug, 25 Dec, 26 Dec) all match branches.json exactly, field
+      for field - no drift in any of the four years. gov.uk still publishes
+      no 2030 table as at this pass, so there is no fifth year to add yet.
+
+      REPO HALF: full 36-checker non-network suite run clean, 36/36 exit 0
+      (tools/check-live-hours.js excluded by standing convention, run
+      separately below). branches.json unchanged by this pass (sha256
+      56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e,
+      lastUpdated 2026-12-05 from the earlier 09:12Z edit, not touched again
+      here).
+
+      LIVE HALF: check-live-hours.js run live against all 14 trading-domain
+      branches (audits/live-hours-check-2026-12-05.json). bankHolidays
+      section reports nearThisRun: [] correctly - today (5 Dec) sits 20 days
+      before the next listed date (25 Dec), outside the 14-day window, and
+      the 2027-2029 dates are all far future, so no false "near" flag.
+      Hand-swept all 58 "closed"-shaped snippets across the 14 branches'
+      28 pages: every one is the standing weekly Saturday/Sunday pattern or a
+      lunch-hour split (e.g. "Closed 1pm-2pm", "Saturday / Closed"), none a
+      one-off weekday closure near a bank holiday, so there was nothing this
+      run to mislabel either way.
+
+      NEGATIVE TESTS re-run on a disposable scratch copy (git-tracked files
+      copied into .scratch_tmp/item6.7-2026-12-05/, tracked repo never opened
+      for writing during the injections): a bad ISO date in dates2029
+      ("2029-13-99") FAILed by name; a date duplicated across year arrays
+      FAILed by name; an invalid tradingPolicy ("sometimes") FAILed by name;
+      all four dates<YYYY> arrays emptied at once (genuinely vacuous)
+      correctly FAILed ("no dates<YYYY> array is present or non-empty");
+      and a genuine Tuesday hours mismatch injected into
+      modules/branch/pages/pharmacy-mccanns-aigburth.html (9am-1pm/2pm-6pm
+      changed to 2pm-7pm) still FAILed with the exact mismatch quoted,
+      proving the bank-holiday exemption cannot swallow a real defect -
+      restored byte-identical immediately after via a direct copy-back (not
+      git checkout, which hits this sandbox's standing unlink-blocked
+      restriction), confirmed by diff. ONE REFINEMENT TO THE STANDING TEST
+      SET: emptying only ONE year's array (dates2029 alone, leaving
+      2026-2028 populated) was tried first and correctly passed rather than
+      failing, because the rule concatenates every dates<YYYY> array before
+      checking for emptiness (tools/check-opening-hours.js line 346) - with
+      four years now live, "one year emptied" and "the whole block vacuous"
+      are no longer the same test, and only the latter is the defect this
+      rule exists to catch. Not a checker bug: confirmed by reading the rule
+      directly before concluding anything, then re-ran with all four arrays
+      emptied to get the genuine vacuous-block case, which did fail. Worth
+      carrying for whoever next extends this item's negative-test list: a
+      negative test written when only one year's array existed does not
+      automatically still mean the same thing once more years exist.
+
+      Scratch directory .scratch_tmp/item6.7-2026-12-05/ could not be removed
+      after use (`rm -rf` failed file-by-file with "Operation not permitted"
+      on every entry) - the same sandbox unlink-blocked restriction
+      INCIDENT-2026-11-16-sandbox-unlink-blocked.md already documents; left in
+      place as debris rather than retried, consistent with that incident
+      file's standing recommendation. git status --porcelain confirms zero
+      tracked-file changes from this pass's own verification work (the
+      scratch directory is untracked).
+
+      NO IN-REPO DEFECT FOUND beyond the documentation gap fixed above. NO
+      NEW QUESTION RAISED. QUESTIONS.json not reached by this pass's own
+      work (answer pickup already attempted once this run, see AGENT_LOG.md).
+      Files changed this pass: AGENT_WORKLIST.md (this paragraph),
+      AGENT_LOG.md. No branches.json, generator, checker, page or
+      patient-facing copy changed. Item 6.7 stays [x] (quality pass with a
+      documentation fix, not a state change). Rotation pool for the next run:
+      every item but today's five touches (6.1 at ~08:15Z, 4.6 at ~09:43Z,
+      4.7 at ~10:12Z, 2.2 at ~07:42Z, 6.7 this pass) is still dated 2026-12-03
+      or earlier.
+
 - [x] 6.8 Plain-English decision line on the rest of the open backlog: Done 2026-08-29
       QUESTIONS.json holds 55 open items (Q17 to Q78, excluding answered
       ones). Rishi flagged that the "question" field buries the actual
