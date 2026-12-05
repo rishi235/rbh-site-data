@@ -8788,6 +8788,114 @@ Quality pass 2026-09-16 (nineteenth): no in-repo defect. All unchecked
       audits/scorah-item-3.2-gbp-pharmacy-first-quality-pass-2026-12-02.txt.
       Done 2026-12-02.
 
+      QUALITY PASS 2026-12-05 (Cowork scheduled run, audit-backlog-worker):
+      SELECTION. All 47 unblocked items checked (3 permanently [BLOCKED] on a
+      live Weebly session: 5.8/Q16, 6.4/Q60, 6.5/Q60), quality-pass fallback
+      applied. Re-derived staleness from git log directly rather than the
+      worklist's day-level dates (which no longer separate the pool), keyed
+      on commit messages naming "item <N.N>" literally. Item 3.2 (Scorah)
+      itself last named in a commit message 2026-12-02T01:48:54Z - by a wide
+      margin the oldest of the 44 completed, in-rotation items, every other
+      one named in a commit since 2026-12-03. Confirmed this gap is real, not
+      a counting artefact: every entry appended to this block between the
+      2026-12-02 pass above and this one is the item 3.3 (Fishlocks) content
+      the 2026-12-02 housekeeping note already flagged as misfiled into this
+      block, so item 3.2 (Scorah) specifically has had no genuine pass since
+      2026-12-02. FRESH ANGLE: the 2026-12-02 pass's own forward note named
+      rules 1, 2, 4, 7, 8, 9 and 10 of tools/check-gbp-pharmacy-first.js as
+      untried against Scorah's own files (rules 3 and 6 already proven that
+      day). Picked rules 7 (the "where appropriate" hedge) and 8 (free
+      service, no price), both bounded, Post-A-local and realistic
+      editor-drift fault classes.
+      BASELINE: branches.json sha256
+      56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e;
+      gbp-packs/scorah-bramhall.md sha256
+      30fffe70152591867070da7019acc7f859754622717e5e6c98a200db80207e37;
+      gbp-packs/scorah-hazel-grove.md sha256
+      328499a144d2d711d4b6118fde47200bd7f2053313e43e4536f3e78f5cbb9964. Full
+      36-checker non-network suite (excl. check-live-hours.js, which needs a
+      live network fetch) run individually against the tracked repo: 36/36
+      exit 0.
+      METHOD: scratch copy via `git archive HEAD | tar -x` into
+      .scratch_tmp/item3.2-quality-pass-2026-12-05/ (gitignored), tracked
+      working tree never opened for writing while building or exercising it.
+      All three sha256s above reconfirmed identical in the scratch copy
+      before any mutation; baseline run of check-gbp-pharmacy-first.js on the
+      untouched scratch copy clean (28 Pharmacy First blocks across 14
+      packs, 0 problems).
+      INJECTION 1 (RULE 7, hedge): gbp-packs/scorah-bramhall.md Post A -
+      "Our pharmacists can assess and, where appropriate, treat seven common
+      conditions" had ", where appropriate" removed, leaving "assess and
+      treat seven common conditions" (the word "treat" still present, the
+      qualifier gone) - CAUGHT first attempt, exit 1, naming the file, "Post
+      A" and the exact rule-7 wording about promising treatment without the
+      qualifier. RESTORED by copy from the pre-mutation backup, sha256
+      reconfirmed 30fffe70...0207e37, re-run clean (exit 0). NEGATIVE
+      CONTROL: the same Post A's condition list reordered ("sinusitis, sore
+      throat" to "sore throat, sinusitis"), touching neither "treat" nor
+      "where appropriate" - ran clean, exit 0, confirming rule 7 is not
+      triggered by an unrelated edit to the same sentence. Restored a second
+      time, sha256 reconfirmed identical.
+      INJECTION 2 (RULE 8, price): gbp-packs/scorah-hazel-grove.md Post A -
+      "needed - book or just walk in" changed to "needed - from £25, book or
+      just walk in", a realistic editor slip (pricing text pasted in from
+      the weight loss clinic copy a few lines below in the same pack) -
+      CAUGHT first attempt, exit 1, naming the file, "Post A" and the price
+      "from £". RESTORED by copy from the pre-mutation backup, sha256
+      reconfirmed 328499a1...cbb9964, re-run clean. NEGATIVE CONTROL: the
+      same Post A's closing sentence reworded ("Age ranges set by the NHS
+      apply to each condition." to "The NHS sets the age range for each
+      condition."), touching neither "free" nor any price pattern - ran
+      clean, exit 0, confirming rule 8 is not over-broad. Restored a second
+      time, sha256 reconfirmed identical.
+      VERIFICATION: full 36-checker non-network suite re-run individually on
+      the restored scratch copy: 36/36 exit 0 (check-cdn-pins.js included
+      and clean - this scratch copy was built by `git archive` from the
+      tracked repo's own real .git history via this run's own working
+      directory, not a bare extraction, so the pinned-ref resolution some
+      other items' scratch copies lack was present here; no warning beyond
+      the standing 2 WARN/6 KNOWN baseline). Tracked repo confirmed
+      untouched throughout: all three sha256s unchanged against the tracked
+      files, `git status --porcelain -- branches.json tools modules core
+      gbp-packs compliance status` empty. NO IN-REPO DEFECT FOUND - a proof
+      gap closed (this item's own GBP packs had rules 7 and 8 measured clean
+      but never injection-tested), not a live breach; check-gbp-pharmacy-
+      first.js itself was not changed.
+      Guard coverage for item 3.2 against check-gbp-pharmacy-first.js: rules
+      3, 6, 7 and 8 of its nine failure-producing rules now proven against
+      Scorah's own files by direct injection. Remaining untried against
+      Scorah specifically: rule 1 (global canon pin, not branch-specific -
+      may not be a meaningful target for this item), rule 2 (coverage both
+      directions, needs a branches.json pharmacyFirst-widget mutation rather
+      than a pack-text one), rule 4 (condition named outside NHS scope),
+      rule 9 (condition word outside the Pharmacy First blocks) and rule 10
+      (stale KNOWN_NON_PF exceptions) - candidates for a future pass.
+      LIVE HALF: not attempted this pass, consistent with the 2026-12-02
+      pass's own note that this item's live-read coverage is already
+      extensive from well over twenty prior passes; time went to closing the
+      repo-side proof gap instead.
+      ANSWER PICKUP (step 3, run-level, not item-specific): Claude in Chrome
+      navigated read-only to https://data.rbhealth.co.uk/api/feedback,
+      redirected to the Cloudflare Access sign-in page - logged as
+      unavailable per the task's own instruction, not retried, nothing
+      clicked or typed, tab closed straight after.
+      AUTONOMOUS WINDOW: no "Standing authorisation" heading present at the
+      top of AGENT_LOG.md; proceeded normally, no autonomous decisions taken
+      on the 11 open infrastructure/rotation questions (Q149, Q151-Q160).
+      INFRASTRUCTURE NOTE (not this item's scope): a stray `.git/index.lock`
+      (0 bytes) was present on arrival and reappeared after this run's own
+      `git status`/`git archive` calls via the sandbox bash channel, per the
+      standing INCIDENT-2026-11-16-sandbox-unlink-blocked.md pattern; it did
+      not block any read operation this run. The scratch directory under
+      .scratch_tmp/item3.2-quality-pass-2026-12-05/ could not be removed via
+      the sandbox bash channel after use (every file inside it returned
+      "Operation not permitted" on rm, the same chronic write/delete
+      restriction prior runs have recorded) and is left as gitignored
+      debris, consistent with prior passes' practice.
+      NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 160 total, 11 open
+      (Q149, Q151-Q160). Full detail in audits/scorah-item-3.2-gbp-pharmacy-
+      first-quality-pass-2026-12-05.txt. Done 2026-12-05.
+
       ITEM 3.3 (Fishlocks Chemist, Ainsdale and Eccleston) quality pass (33rd),
       2026-12-03 (Cowork scheduled run, audit-backlog-worker). Labelled
       explicitly because item 3.3 has no checklist line of its own in this
