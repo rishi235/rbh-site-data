@@ -62445,3 +62445,90 @@ as the likely next pick for a future run today.
       scratch files, scratch.tar - is pre-existing and not touched by this
       pass). Files changed this run: AGENT_WORKLIST.md (this entry),
       AGENT_LOG.md (run entry). Item 6.8 stays [x].
+
+      Quality pass 2026-12-05 (Cowork scheduled run, audit-backlog-worker,
+      ~12:12Z pickup, twelfth touch of this item): no non-blocked worklist
+      item was pickable (3 unchecked, all still [BLOCKED]: 5.8/Q16, 6.4/Q60,
+      6.5/Q60, unchanged), so this item came up in the quality-pass
+      fallback. SELECTION: independently scanned every completed item's own
+      dated entries rather than trusting a prior run's forward note; two
+      items were tied oldest in the eligible pool at 12 "quality pass"
+      mentions each (5.5 and 6.8, both last genuinely exercised before
+      today, 5.7 and 6.7 having moved to 2026-12-05 earlier today and 5.4/
+      6.1 to 2026-12-04). Picked 6.8: its own check is a quick, fully
+      mechanical structural read of QUESTIONS.json that this item's own
+      history shows drifts out of compliance every time new questions are
+      added without anyone re-checking (seventeen-plus prior confirmations
+      on record), so it was the more useful re-check of the two, whereas
+      5.5's own checker (check-cdn-pins.js) has had every distinct code
+      branch already injection-proven across 25 prior passes.
+      ANSWER PICKUP (step 3, done once for the whole run, not duplicated
+      per item): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the
+      Cloudflare Access sign-in page again, same as every recent pickup.
+      Nothing clicked or typed; tab closed. Logged as unavailable, not
+      retried. 11 open questions on arrival (Q149, Q151-Q160), unchanged by
+      the pickup attempt itself.
+      CHECK: re-ran this item's own standing structural rules
+      programmatically against the live state of QUESTIONS.json (160
+      entries) rather than trusting the 2026-12-03 pass's clean result -
+      no duplicate ids, every required field present on all 160 entries,
+      every options array within the 2-4 bound, every recommended index
+      valid against its own options array, every status value valid
+      (open/answered), no answered entry with an empty answer, and every
+      currently open question's "question" field opens with "Decision
+      needed:". FOUND ONE VIOLATION: Q159 (added 2026-12-04, item
+      "infrastructure (AGENT_LOG.md corruption, ~20MB of mojibake)") did
+      not open with "Decision needed:" - it opened directly with "This run
+      read AGENT_LOG.md byte-for-byte...", the same recurring drift shape
+      already on record for Q83, Q104, Q116 and the later multi-question
+      batches. The other 10 open questions (Q149, Q151-Q158, Q160) were all
+      already compliant.
+      FIXED: read Q159 in full, including its three options, its
+      recommended index (1) and its note, and prepended one plain-English
+      sentence stating the choice (truncate the corrupted working copy, or
+      first run a supervised pass to recover any findings trapped in it)
+      and the recommendation (option 2: recover first, then truncate),
+      with the complete original question text preserved verbatim straight
+      after - same convention as every prior retrofit on this item. No
+      option, note, answer or other field was touched, shortened, softened
+      or dropped. Applied as a single surgical substring edit (prepend only,
+      not a full-file JSON re-dump), because QUESTIONS.json's raw bytes
+      carry several already-mangled mojibake fragments inside historical
+      answered entries (e.g. Q16, Q51) preserved verbatim as evidence of
+      past corruption, and json.dumps(ensure_ascii=False) on the parsed
+      object reproduces those strings' MEANING correctly but not their
+      original byte-for-byte escaping style (confirmed: a full round-trip
+      dump differs from the tracked file by 222 diff lines across ~40
+      entries, all encoding-style-only, zero content change) - so a
+      whole-file rewrite would have produced a large, noisy, and
+      misleading diff touching dozens of unrelated entries. The targeted
+      edit avoided that entirely: git diff --stat confirms a 1-line change
+      to QUESTIONS.json alone.
+      VERIFIED after the edit: JSON.parse succeeds; 160 entries (no count
+      change, only Q159's "question" field edited); 0 duplicate ids; all 11
+      open questions now open with "Decision needed:"; the other six
+      structural rules (required fields, option count, recommended index,
+      status value, no empty answer, as above) all still clean across every
+      entry. check-em-dashes.js, check-postcodes.js and check-url-scheme.js
+      (the three checkers that read QUESTIONS.json) all re-run clean: 0
+      failures each, the same 3 pre-existing UNOWNED postcode warnings on
+      gbp-packs/TEMPLATE.md and modules/branch/pages/{INDEX,SEO}.md as
+      every recent pass, no change. Full 36-checker non-network suite
+      (check-live-hours.js excluded) run individually afterwards: 36/36
+      exit 0. branches.json sha256
+      56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e
+      unchanged (standing anchor, matches the 2026-12-05 11:42Z run's
+      baseline). git status --porcelain confirms only QUESTIONS.json
+      (tracked) changed, plus the standing pre-existing untracked debris
+      (.debris-untracked-test-file-safe-to-delete-2026-12-05.txt,
+      .q153_patch_tmp.debris, .q153_patch_tmp2.debris, "Weight Loss Sales
+      Plan One Page.md", audits/wl-restore-2026-12/), none of it touched by
+      this run. No page, generator, pack or branches.json content changed.
+      Eighteenth confirmation this item's "genuinely complete" state drifts
+      out of date on its own as new questions arrive - this time one
+      question out of eleven open, caught and fixed the same run it was
+      found. NO NEW QUESTION RAISED (Q159 itself is unchanged in substance,
+      only its opening sentence was added). Files changed this run:
+      QUESTIONS.json (Q159 question field), AGENT_WORKLIST.md (this entry),
+      AGENT_LOG.md (run entry). Item 6.8 stays [x]. Done 2026-12-05.
