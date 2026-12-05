@@ -1,4 +1,63 @@
-﻿## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T06:13Z
+﻿## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T06:44Z
+      pickup): LOCK (step 1): no .agent-lock on arrival; wrote one at 06:42:30Z.
+      No stale .git/index.lock older than 1 hour found (a fresh one appeared
+      during this run's own git status call, same unlink-EPERM pattern as
+      every recent run, not a stale lock under the rule).
+
+      GIT (step 2): fetch, checkout (already on branch), ff-only pull all
+      clean; already up to date with origin/agents/audit-backlog at 8378873
+      before this run touched anything.
+
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare
+      Access sign-in page (rbhealth.cloudflareaccess.com), same as every
+      recent pickup. Nothing clicked or typed; tab closed immediately. Logged
+      as unavailable, not retried.
+
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading at the
+      top of this file; proceeded normally, no autonomous decisions taken.
+
+      WORKLIST (step 5): confirmed via direct grep of AGENT_WORKLIST.md's
+      checkbox lines: 47 items total, 44 ticked [x], exactly 3 unchecked and
+      all still [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60), unchanged. Nothing
+      pickable. Per Q115's answered redirection (step-5 fallback once every
+      unchecked line is blocked is answer-pickup plus a live-page recheck of
+      an already-open question, not a rotation-pool quality pass), this run
+      did NOT repeat the ~06:13Z run's full 36-checker quality pass. Instead
+      continued the Q149-Q151-Q153-Q156 live-page rotation: the ~05:44Z run
+      did Q151, so this run continues with Q153 (item 4.6, McCanns Aigburth
+      and Sandringham GBP listing names).
+
+      LIVE RECHECK (Q153): re-read both McCanns listings on public Google
+      Maps, read-only (Claude in Chrome, one search covering both branches,
+      nothing clicked or typed beyond the search itself, tab closed after
+      use). No change on either listing. McCanns Chemist Aigburth still
+      publishes as "McCann's Pharmacy - Travel Vaccination and Simple Weight
+      Loss Clinic" at 112 Aigburth Rd, phone 0151 727 3185, matching
+      branches.json's streetAddress and phone for mccanns_aigburth exactly.
+      McCanns Chemist Sandringham still publishes as "McCanns Pharmacy -
+      Sandringham - Travel Vaccination and Simple Weight Loss Clinic" at 1B
+      Aigburth Rd, phone 0151 727 3076, matching branches.json's
+      streetAddress and phone for mccanns_sandringham exactly. Coverage
+      remains complete across all 15 trading branches (established in the
+      2026-12-04 addenda); this pass did not re-extend scope. Addendum
+      appended to Q153 in QUESTIONS.json; no gbp-pack file edited, since the
+      finding is unchanged from the last recheck. Still open, still Rishi's
+      call between the three original options.
+
+      No in-repo defect found this run; no file under modules/, core/,
+      tools/, compliance/, gbp-packs/ or branches.json changed. No worklist
+      item re-ticked (all 44 already [x]; the 3 blocked items are unchanged
+      and still need a supervised Weebly or GBP session this worker cannot
+      run).
+
+      Files changed this run: QUESTIONS.json (Q153 addendum only).
+
+      Questions: none new. 11 still open (Q149, Q151-Q160); none of them
+      answered this run (answer pickup unavailable, same as every recent
+      run).
+
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T06:13Z
       pickup): LOCK (step 1): no .agent-lock on arrival; wrote one at 06:13:01Z.
       No .git/index.lock or HEAD.lock found at start. Note: this run's own
       `git pull` created a transient .git/index.lock at 06:13:12Z which the
