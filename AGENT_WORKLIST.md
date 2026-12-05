@@ -50843,6 +50843,78 @@ appended to the line. Do not move them; the status page reads them in place.
       RAISED. Item 1.1 stays [x] (quality pass, not a state change). Done
       2026-12-03.
 
+      Quality pass 2026-12-05T16:18Z (fourteenth, Cowork scheduled run,
+      audit-backlog-worker, ~16:12Z pickup): picked as the genuinely
+      stalest completed item, re-derived independently from git log
+      rather than trusting any prior run's handoff note - a full scan of
+      every item's own first "Item N.N quality pass" commit subject found
+      1.1 last genuinely touched 2026-12-03T04:19:40Z, ahead of every
+      other item in the pool by a wide margin (the next oldest, 2.2, was
+      2026-12-03T05:23:08Z). The out-of-rotation grouping prior runs have
+      used ({1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8} treated as a separate,
+      lower-priority pool) is a convention invented by past runs, not
+      anything in this skill's own text, so this pick did not apply it -
+      1.1 was simply the oldest by direct measurement.
+      REPO HALF: branches.json sha256
+      56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e,
+      matching today's standing anchor (confirmed against the item 6.6
+      pass ~40 minutes earlier), unchanged. All 35 non-network checkers
+      (excl. check-cdn-pins.js/check-live-hours.js) run individually,
+      35/35 exit 0, check-brand-spelling.js included (0 near-miss
+      spellings across 203 generated pages/sheets, 31 quoted live-page
+      readings correctly read as evidence not claims, 1 hardcoded
+      FALLBACK record in core/site-data.js checked, 0 hardcoded brand
+      strings in build-switch-pages.js CONFIG). All six generators
+      (build-branch-landing-pages, build-contraception-pages,
+      build-service-pages, build-switch-pages, build-travel-clinic-pages,
+      build-weight-loss-pages) re-run; `git status --porcelain` on
+      modules/, core/, branches.json, gbp-packs/, tools/ showed nothing,
+      confirming byte-identical regeneration. No injection test run this
+      pass (the 2026-12-03 pass refreshed the standing proof 11 days
+      after it had gone 88 days stale; not yet due again).
+      LIVE HALF (Claude in Chrome, read-only, one tab, javascript_tool
+      reading document.title/true h1/contact heading via querySelector,
+      closed after use): re-read the same three pages every pass since
+      2026-08-29 has read, plus a fresh angle - the Hirshmans Ainsdale
+      Google Business Profile listing behind Q70, last read 2026-09-28
+      (68 days). (1) gordonshortchemist.co.uk's travel clinic page:
+      UNCHANGED - title "Travel Clinic at Gordon Shorts Chemist, Crosby",
+      H1 "Travel Clinic at Gordon Shorts Chemist in Crosby", contact
+      heading "Contact Gordon Shorts Chemist" - still the pre-1.1
+      spelling, still waiting on the Q32/item 5.3 repaste (itself
+      [BLOCKED]). (2) The same site's Pharmacy First page: UNCHANGED -
+      title "Pharmacy First at Gordon Short Chemist, Crosby", H1
+      "Pharmacy First at Gordon Short Chemist in Crosby", contact heading
+      "Contact Gordon Short Chemist" - correctly spelled, holding since
+      the 2026-11-24 repaste (now 11 days). (3)
+      colemanandleighspharmacy.co.uk's insect-bite page: UNCHANGED - title
+      "Infected insect bite treatment in Walton - Coleman & Leigh
+      Pharmacy" (ampersand, singular Leigh), H1 still carries no brand at
+      all ("Infected insect bite treatment in Walton"), footer correctly
+      "Coleman and Leighs Pharmacy - Walton" (twice) - same standing
+      paste-lag fault on record since 4.12/2026-09-16 onward. (4) FRESH
+      ANGLE: a plain Google search for "Hirshmans Pharmacy Ainsdale PR8"
+      (no sign-in) still renders the Business Profile knowledge panel
+      titled "Hirshmans Pharmacy - Travel Vaccination and Simple Weight
+      Loss Clinic" - unchanged from the 2026-09-28 and 2026-08-14
+      findings, consistent with Q70's answered decision (leave the
+      listing alone until the Simple Weight Loss parked-brand decision
+      lands). Noted but out of this item's scope and not actioned: one
+      organic result on the same search page, a nextdoor.co.uk listing
+      for "Hirshman Chemist", marks the business "permanently closed" -
+      this is third-party directory data about a different branch's
+      shop-type-word variant, unconnected to item 1.1's own spelling
+      remit over RBH's own data and pages, and not something this repo or
+      an unattended browser session can act on; recorded here for
+      visibility only, not raised as a new question.
+      NET RESULT: zero new in-repo defect, zero drift in the checker
+      suite, zero live movement on any of the four reads. NO IN-REPO OR
+      LIVE DEFECT FOUND. NO NEW QUESTION RAISED. Item 1.1 stays [x]
+      (quality pass, not a state change). QUESTIONS.json: 160 total, 11
+      open (Q149, Q151-Q160), unchanged - none of this item's findings
+      touch any open question beyond reconfirming Q70 (already answered,
+      not reopened). Done 2026-12-05T16:18Z.
+
 ## Phase 5 - Work authorised by Rishi's answers
 Not part of the original audit backlog. These are the four decisions Rishi
 answered that carried real work, tracked here so the status page shows what is
