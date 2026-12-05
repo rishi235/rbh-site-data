@@ -1,3 +1,213 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T04:17Z
+      pickup): LOCK (step 1): no `.agent-lock` on arrival. Found `.git/index.lock`
+      (dated 03:17:23) and `.git/HEAD.lock` (dated 03:17:20) both present on
+      arrival, both debris from the same crashed git operation the ~03:43Z run
+      already flagged (it found the index.lock at 25 minutes old and correctly
+      left it per the step-1 rule, since it was then under the 1-hour
+      threshold). By 04:12Z this run found the index.lock at 55 minutes old,
+      still just under the threshold, so it did not delete it immediately;
+      instead it used the intervening time productively (answer pickup, the
+      live recheck below) and re-checked the clock until the lock passed 60
+      minutes old at 04:17:24Z, confirmed no git process running throughout
+      (checked repeatedly via `ps aux` in this sandbox and, for certainty,
+      via `mcp__Windows-MCP__PowerShell` against the real ProDeskAi host at
+      C:\Dev\rbh-site-data - `Get-Process` matched nothing named git, and
+      `Get-Item` on both lock files returned the identical timestamps from
+      both environments, confirming the same shared file). Deleted both lock
+      files once past the 1-hour mark.
+
+      INFRASTRUCTURE FINDING (housekeeping, not a question, logged per the
+      2026-11-16 rule): deleting a git lock file from this Cowork sandbox's
+      FUSE-mounted view of the repo fails outright - `rm` and Python's
+      `os.remove` both return "Operation not permitted" (errno 1) on a lock
+      file that is otherwise a perfectly ordinary 0-byte file owned by this
+      sandbox's own uid. The same delete succeeds immediately when run via
+      `mcp__Windows-MCP__PowerShell`'s `Remove-Item` against the real path on
+      the host. This run hit it twice more immediately afterwards: a plain
+      `git checkout` plus `git pull --ff-only` (no conflict, nothing to
+      merge, "Already up to date") still left behind a fresh `index.lock`
+      and `ORIG_HEAD.lock`, with git itself printing "warning: unable to
+      unlink ... Operation not permitted" as it tried and failed to clean up
+      its own lock on completion - the git operation itself succeeds, only
+      the final unlink of its own lock file fails, every time, from this
+      side of the bridge. Both were removed via the same PowerShell
+      workaround. This matches the shape already on record as Q155/Q157/Q158
+      (the shared-checkout / sandbox-bridge class of finding) rather than
+      being a new pattern, but is worth naming precisely for whoever next
+      hits a "File exists" git lock error on this checkout: the fix is not
+      to wait longer or to avoid the operation, it is to delete the lock
+      file via the Windows host directly (PowerShell `Remove-Item`, or any
+      other host-side tool), never via a Linux-sandbox `rm`/`os.remove`
+      against the FUSE-mounted path, which will reliably fail with errno 1
+      regardless of file age or ownership. Recommend this line be added to
+      CLAUDE.md or the top of this file as standing guidance, since it has
+      now cost part of two separate runs' time (this one and the ~03:43Z
+      run) and the workaround is simple and reliable once known.
+
+      GIT (step 2): fetch, checkout (already on branch) and ff-only pull all
+      clean once the locks were cleared; already up to date with
+      origin/agents/audit-backlog, nothing new on the remote.
+
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare
+      Access sign-in page, same as every recent pickup. Nothing clicked or
+      typed; tab closed immediately. Logged as unavailable, not retried.
+
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading at the
+      top of this file - proceeded normally, no autonomous decisions taken.
+
+      WORKLIST (step 5): confirmed by direct grep, 50 checkbox items, 47
+      [x], exactly 3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60,
+      6.5/Q60) - nothing pickable, unchanged from the ~03:43Z run.
+
+      Per Q115's standing instruction, spent this run's slot on answer-pickup
+      (above) plus the next live-page recheck in the Q149-Q151-Q153-Q156
+      rotation: the ~03:43Z run did Q151 (item 6.1), so this run continues
+      with Q153 (item 4.6, the McCanns GBP trading-name/keyword-stuffing
+      finding).
+
+      LIVE RECHECK (Q153, item 4.6): re-read both McCanns listings via
+      public Google Maps search, read-only (Claude in Chrome, one search
+      per branch, nothing clicked or typed beyond the search itself, tab
+      closed after use). No change on either listing. McCanns Chemist
+      Aigburth still publishes as "McCann's Pharmacy - Travel Vaccination
+      and Simple Weight Loss Clinic" at 112 Aigburth Rd, phone 0151 727
+      3185, matching branches.json exactly. McCanns Chemist Sandringham
+      still publishes as "McCanns Pharmacy - Sandringham - Travel
+      Vaccination and Simple Weight Loss Clinic" at 1B Aigburth Rd, phone
+      0151 727 3076, matching branches.json exactly. Coverage was already
+      complete across all 15 trading branches per the 2026-12-04 addenda, so
+      this pass did not extend scope further; it is a straight
+      reconfirmation, same convention as Q156's repeated no-change
+      rechecks. No gbp-pack file edited this pass (the finding is unchanged
+      from when first documented in mccanns-aigburth.md). Addendum appended
+      to Q153's own `note` field in QUESTIONS.json only (confirmed by `git
+      diff --stat`: one entry, two lines changed).
+
+      SANITY CHECK: no file under modules/, core/, tools/, compliance/,
+      gbp-packs/ or branches.json touched this run. AGENT_WORKLIST.md not
+      touched (deliberate, per Q115 - not a rotation-pool pass).
+
+      Untracked debris on the shared checkout (the garbled "C:" phantom
+      directory per Q154, "Weight Loss Sales Plan One Page.md" and
+      audits/wl-restore-2026-12/) left exactly as found, not this run's
+      scope.
+
+      COMMIT (step 9): the ~03:43Z run's own edits to AGENT_LOG.md (its own
+      entry, now below this one) and QUESTIONS.json (its Q151 addendum) had
+      been left uncommitted on the shared working copy because the index
+      lock was then still under an hour old; that run's note said a future
+      run finding the lock legitimately past an hour old should delete it
+      and fold those edits into its own commit. This run is that run: both
+      files already carried the ~03:43Z run's changes on arrival, and this
+      run's own Q153 addendum and this entry are added on top of them in
+      the same commit, pushed to origin/agents/audit-backlog.
+
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T03:43Z
+      pickup, sandbox session eager-sweet-faraday904994): LOCK (step 1): no
+      `.agent-lock` on arrival; wrote it cleanly at 03:43:24Z. A `.git/index.lock`
+      was present, dated 03:17 (about 25 minutes old at the time of checking,
+      left behind by the ~03:14Z run despite that run's own log saying it
+      completed cleanly - git normally removes its own lock on completion, so
+      this looks like debris from an interrupted git step in that run rather
+      than an active operation). Per the step-1 rule it is only deleted when
+      older than 1 hour and no git process is running, so at 25 minutes old it
+      was left in place rather than deleted. It did not block `git status`,
+      `git fetch` or `git pull --ff-only` (all three ran clean with it
+      present), so no git operation this run needed to touch it. Confirmed no
+      git process running (`pgrep -af git` matched only this run's own shell
+      command text, not a real git process). GIT (step 2): fetch and ff-only pull
+      clean, already on agents/audit-backlog, already up to date with origin
+      at 02fce62 (the ~03:14Z run's own commit) before this run touched
+      anything. ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare
+      Access sign-in page, same as every recent pickup; nothing clicked or
+      typed, tab closed immediately. AUTONOMOUS WINDOW (step 4): no "Standing
+      authorisation" heading at the top of this file - proceeded normally.
+      WORKLIST (step 5): confirmed by direct grep, 50 checkbox items, 47 [x],
+      exactly 3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) -
+      nothing pickable, unchanged.
+
+      Per Q115's standing instruction (recorded at the top of
+      AGENT_WORKLIST.md), spent this run's slot on answer-pickup (above) plus
+      the next live-page recheck in the Q149-Q151-Q153-Q156 rotation: the
+      ~03:14Z run opened this lap with Q149, so this run continues the same
+      lap with Q151 (item 6.1, Clear Chemist sitemap duplication), the next
+      item in sequence, rather than re-checking Q149 again half an hour later.
+
+      LIVE RECHECK (Q151, item 6.1): re-fetched
+      https://www.clearchemist.co.uk/sitemap-1-2.xml live, read-only (Claude
+      in Chrome, one tab, in-page JavaScript `fetch`, nothing clicked or
+      typed, tab closed after use). Defect unchanged: exactly 14 distinct
+      duplicate URLs, counts 373x, 368x, 367x, 365x, 282x, 280x, 277x, 274x,
+      184x, 93x, 93x, 85x, 85x and 2x (the three jellyfish-sting articles
+      still at 368x/367x/365x, the brain-injury article still worst at
+      373x), 13 of the 14 still truncated to exactly 131 characters and 1 to
+      46 - the identical fault signature as every prior pass. Totals this
+      time: 9,063 `<loc>` entries, 5,949 unique URLs (down slightly from
+      9,109 and 5,995 on 2026-12-04, which is ordinary content churn, not a
+      fix - the 14 duplicate counts and truncation lengths themselves did not
+      move). Spot-checked one duplicate truncated URL (the jellyfish-stings
+      'treating' article): still 200 OK. No in-repo defect, no page clicked,
+      typed or submitted. Addendum appended to Q151's own `note` field in
+      QUESTIONS.json (diff: one line, that field only, confirmed by `git diff
+      --stat`).
+
+      SANITY CHECK: ran all 34 non-network checkers individually against the
+      tracked repo (cdn-pins, live-hours and weebly-furniture-freshness
+      excluded as network-dependent) - 34/34 exit 0, no regression.
+      branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e
+      11376b4c4c4045, matching the standing anchor and `lastUpdated` still
+      2026-12-03, confirmed unchanged. No file under modules/, core/, tools/,
+      compliance/, gbp-packs/ or branches.json touched this run.
+
+      No worklist item was pickable or changed this run; AGENT_WORKLIST.md
+      not touched (deliberate, per Q115 - not a rotation-pool pass). No new
+      question raised - this is an addendum to an existing open question.
+      Untracked debris on the shared checkout (the garbled "C:" phantom
+      directory per Q154, "Weight Loss Sales Plan One Page.md" and
+      audits/wl-restore-2026-12/) left exactly as found, not this run's
+      scope.
+
+      COMMIT (step 9) - BLOCKED, not a credential gap: `git add AGENT_LOG.md
+      QUESTIONS.json` failed outright with "fatal: Unable to create
+      '.../.git/index.lock': File exists." This is the same stale
+      `.git/index.lock` flagged under step 1 above (dated 03:17, ~30 minutes
+      old by the time of this attempt, still under the 1-hour deletion
+      threshold). Checked whether this was the familiar sandbox-only
+      credential gap (Q155) rather than a real lock: used
+      `mcp__Windows-MCP__PowerShell` to inspect and then try the identical
+      `git add` on the real ProDeskAi host at C:\Dev\rbh-site-data (same
+      shared working copy, confirmed by `Get-Item .git\index.lock` returning
+      the identical `05/12/2026 03:17:23`, 0-byte file from both
+      environments). The add failed there too, byte-for-byte the same error,
+      which rules out a sandbox-specific cause and confirms this is a
+      genuine shared-lock blocker, not Q155's missing-credential pattern -
+      so the established Windows-host workaround for Q155 does not apply
+      here. Per step 1's own rule (delete only once older than 1 hour, no
+      git process running), the lock stays in place and this run did not
+      delete it. Consequence: this run's edits to AGENT_LOG.md (this entry)
+      and QUESTIONS.json (the Q151 addendum above) are left as uncommitted
+      modifications on the shared working copy, on top of HEAD 02fce62,
+      same branch, nothing pushed. They are not lost - any future pickup
+      that finds the lock legitimately past 1 hour old (first possible from
+      roughly 04:17) can delete it per step 1, then `git add` these two
+      files along with its own run's work in one commit. Until then, a
+      future run's own `git status` will show these two files already
+      modified before it starts; that is this run's doing, not corruption,
+      and it should fold them into its own commit rather than discard them.
+      This is a housekeeping/infrastructure finding (repeat of the shape
+      already covered by Q155/Q157/Q158), not a question for Rishi.
+
+      PUBLISH (step 10): `node tools/build-audit-status.js` in the sandbox
+      printed "Publish skipped: no credential found in the origin remote
+      URL" (the separate, already-tracked Q155 gap - unrelated to the lock
+      above, since this script only runs read-only git commands). Re-ran it
+      via `mcp__Windows-MCP__PowerShell` on the real ProDeskAi host instead,
+      per Q155's own recommended practice; it reads AGENT_WORKLIST.md and
+      QUESTIONS.json straight off disk (not via git), so it picked up the
+      uncommitted Q151 addendum too. LOCK (step 11): `.agent-lock` removed.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T03:14Z
       pickup, sandbox session intelligent-modest-planck48487e): LOCK (step 1):
       no `.agent-lock` on arrival; wrote it cleanly at 03:14:10Z via the Cowork
