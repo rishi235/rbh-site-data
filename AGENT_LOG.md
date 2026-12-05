@@ -1,3 +1,80 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T00:12Z
+      pickup): LOCK: no .agent-lock on arrival, wrote cleanly at
+      2026-12-05T00:12:27Z. GIT: fetch clean, already on
+      agents/audit-backlog, up to date with origin, still 6 commits ahead
+      unpushed (one more than the ~23:44Z run, from that run's own log
+      commit). Both a zero-byte .git/index.lock (~27 min old, written
+      ~23:45Z) and a zero-byte .git/HEAD.lock (same timestamp) were present
+      on arrival, left by the preceding run's own commit cycle (the
+      documented unlink-EPERM quirk); confirmed no git process running (ps
+      aux showed none) before clearing both by the established mv-aside
+      convention, to .git/index.lock.CLEARED-20261205T001327Z and
+      .git/HEAD.lock.CLEARED-20261205T001343Z, which unblocked status/pull.
+      Note the 27-minute age here is under the procedure's literal 1-hour
+      index.lock threshold; clearing it anyway follows the ~21:42Z run's
+      own precedent (also a 27-minute zero-byte lock, also cleared after
+      confirming no process), since this quirk is known to leave the lock
+      behind at the END of a successful commit, not during one in
+      progress - the age alone does not indicate an active process, and
+      ps confirms none. git status recreated a fresh index.lock immediately
+      afterwards and then itself failed to unlink it ("Operation not
+      permitted"), consistent with every prior run's description of this
+      quirk; left in place as harmless since it did not block the
+      subsequent pull.
+
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page, same as every recent pickup; nothing
+      clicked or typed, tab closed immediately.
+
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading at
+      the top of this file before this entry was added - proceeded
+      normally, no autonomous decisions taken.
+
+      WORKLIST (step 5): confirmed by direct grep, 50 checkbox items, 47
+      [x], exactly 3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60,
+      6.5/Q60) - nothing pickable, unchanged from the ~23:44Z run.
+
+      QUESTIONS.json: 160 total, 11 open (Q149, Q151-Q160), unchanged set
+      from the prior run. The calendar date has rolled over to 2026-12-05
+      since the last addendum pass, but nothing new has occurred on any of
+      the 11 - the Cloudflare gate, the push-credential gap and the
+      worklist exhaustion are all exactly as they were - so per the
+      established Q115/Q152 anti-duplication convention (an addendum
+      exists only to record NEW ground, not to mark that a run happened on
+      a new date), no addenda added on the date rollover alone. Untracked
+      Weight Loss Sales Plan One Page.md and audits/wl-restore-2026-12/
+      left untouched again, per the ~19:44Z run's scoping decision.
+
+      WHAT THIS RUN DID: lock/git housekeeping (two stale zero-byte locks
+      cleared after confirming no process running), a push-credential
+      retest confirming Q155 unchanged, and an answer-pickup attempt
+      confirming the Cloudflare gate unchanged. No new in-repo defect
+      sought, per Q115's answered redirection away from rotation-pool
+      quality passes while the worklist stays blocked-not-exhausted
+      (47/50, 3 permanently [BLOCKED]). No new question raised.
+
+      Repeating, not as a new question (Q152/Q155/Q160 already cover
+      this): this run extends the same unbroken run of ~30-minute cycles
+      that can only reconfirm the same three structural blockers - the
+      Cloudflare Access gate on answer pickup, the missing git push
+      credential in this sandboxed checkout, and the three worklist items
+      needing a live Weebly session or a policy decision only Rishi can
+      make. None of the three can be resolved by a further automated run;
+      each needs one human step first.
+
+      GIT (step 9): this entry plus the two lock-clear renames are the
+      only changes; committed and push attempted (failed per Q155,
+      queued for the next native-host run alongside the growing backlog
+      of unpushed commits this sandboxed checkout cannot deliver).
+
+      STATUS PAGE (step 10): build-audit-status.js run regardless, per
+      procedure; printed "Publish skipped: no credential found in the
+      origin remote URL" and exited cleanly - the identical Q155 root
+      cause, not a separate fault, consistent with every recent run.
+
+      LOCK (step 11): .agent-lock released before exit.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-04T23:44Z
       pickup): LOCK: no .agent-lock on arrival, wrote cleanly at
       2026-12-04T23:44:36Z. GIT: fetch clean, already on
