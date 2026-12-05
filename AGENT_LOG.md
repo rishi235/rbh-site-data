@@ -1,3 +1,65 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T03:14Z
+      pickup, sandbox session intelligent-modest-planck48487e): LOCK (step 1):
+      no `.agent-lock` on arrival; wrote it cleanly at 03:14:10Z via the Cowork
+      sandbox bash tool. No stale `.git` lock files present. GIT (step 2):
+      fetch and ff-only pull clean, already on agents/audit-backlog, already
+      up to date with origin at 5d0a9f9 (the immediately preceding ~02:42Z
+      run's own commit) before this run touched anything. ANSWER PICKUP
+      (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare
+      Access sign-in page, same as every recent pickup; nothing clicked or
+      typed, tab closed immediately. AUTONOMOUS WINDOW (step 4): no "Standing
+      authorisation" heading at the top of this file - proceeded normally.
+      WORKLIST (step 5): confirmed by direct grep, 50 checkbox items, 47 [x],
+      exactly 3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60, 6.5/Q60) -
+      nothing pickable, unchanged.
+
+      Per Q115's standing instruction (recorded at the top of
+      AGENT_WORKLIST.md), spent this run's slot on answer-pickup (above) plus
+      a live-page recheck of an already-open question, rather than redoing
+      the ~02:42Z run's fresh infrastructure rechecks (Q157/Q158/Q155) a
+      second time 32 minutes later in another freshly provisioned sandbox -
+      that would be exactly the zero-marginal-value repeat Q152 exists to
+      flag, since nothing about those three facts turns on which sandbox asks
+      the question twice in half an hour. Instead picked up the
+      Q149-Q151-Q153-Q156 live-page rotation, which the ~02:42Z run had
+      deliberately left untouched: all four were last rechecked on
+      2026-12-04, so this starts a new lap, and Q149 (2026-11-24) is the
+      oldest, picked by the same least-recently-checked/oldest-first
+      principle prior laps have used (e.g. the 2026-12-04T06:29Z run).
+
+      LIVE RECHECK (Q149, item 2.2): re-read
+      https://www.fishlockpharmacy.co.uk/pharmacy-first-service-eccleston-ainsdale.html
+      live, read-only (Claude in Chrome, one tab, get_page_text, nothing
+      clicked or typed, tab closed after use). Unchanged: "NHS-Funded
+      Treatment: Receive treatment at no cost for seven common conditions"
+      still appears with no prescription-charge caveat anywhere on the page.
+      The seven Pharmacy First conditions, both branches' NAP and opening
+      hours, and the incidental dual-email pattern (nhs.net addresses in the
+      body vs rbhealth.co.uk addresses in the footer, already covered by
+      Q41/Q56) all still match the 2026-11-24 and 2026-12-04 findings
+      exactly. No in-repo defect, no page clicked, typed or submitted.
+      Addendum appended to Q149's own `note` field in QUESTIONS.json (diff:
+      one line, that field only, confirmed by `git diff --stat`).
+
+      SANITY CHECK: ran all 34 non-network checkers individually against the
+      tracked repo (cdn-pins, live-hours and weebly-furniture-freshness
+      excluded as network-dependent) - 34/34 exit 0, no regression.
+      branches.json sha256 5fb451e8495c821a2c96df8f4218e4cb2ee74484ba4946df0e
+      11376b4c4c4045, matching the standing anchor and `lastUpdated` still
+      2026-12-03, confirmed unchanged. No file under modules/, core/, tools/,
+      compliance/, gbp-packs/ or branches.json touched this run.
+
+      No worklist item was pickable or changed this run; AGENT_WORKLIST.md
+      not touched (deliberate, per Q115 - not a rotation-pool pass). No new
+      question raised - this is an addendum to an existing open question.
+      Untracked debris on the shared checkout (the garbled "C:" phantom
+      directory per Q154, "Weight Loss Sales Plan One Page.md" and
+      audits/wl-restore-2026-12/) left exactly as found, not this run's
+      scope. COMMIT (step 9): staged and committed QUESTIONS.json and this
+      log entry. PUBLISH (step 10): `node tools/build-audit-status.js` run
+      regardless, per instruction. LOCK (step 11): `.agent-lock` removed.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T02:42Z
       pickup, sandbox session amazing-sharp-gaussba3bfe): LOCK (step 1): no
       .agent-lock on arrival, wrote cleanly at 02:42:51Z. GIT (step 2): fetch
