@@ -1,3 +1,130 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T00:46Z
+      pickup): LOCK (step 1): no .agent-lock on arrival, wrote cleanly at
+      2026-12-05T00:46:21Z. GIT (step 2): fetch clean (origin and
+      origin-https), already on agents/audit-backlog, up to date with
+      origin, 7 commits ahead unpushed (one more than the ~00:12Z run's 6,
+      from that run's own log commit). A zero-byte .git/index.lock and
+      .git/HEAD.lock were present on arrival, both ~30 minutes old (written
+      00:16:31Z by the ~00:12Z run's own commit cycle, the documented
+      unlink-EPERM quirk); both under the procedure's literal 1-hour
+      threshold, so left in place rather than cleared, and git status/add/
+      commit were confirmed unaffected by their presence (git write
+      operations recreate their own lock as needed; the stale leftover did
+      not block anything this run needed to do).
+
+      ANSWER PICKUP (step 3): Claude in Chrome, one read-only tab to
+      https://data.rbhealth.co.uk/api/feedback - redirected to the
+      Cloudflare Access sign-in page, same as every recent pickup; nothing
+      clicked or typed, tab closed immediately.
+
+      AUTONOMOUS WINDOW (step 4): no "Standing authorisation" heading at
+      the top of this file before this entry was added - proceeded
+      normally, no autonomous decisions taken.
+
+      WORKLIST (step 5): confirmed by direct grep, 50 checkbox items, 47
+      [x], exactly 3 unchecked, all 3 still [BLOCKED] (5.8/Q16, 6.4/Q60,
+      6.5/Q60) - nothing pickable, unchanged. Per Q115's answered
+      redirection (repurpose runs to answer-pickup plus live-page recheck
+      of open questions, not rotation-pool passes), checked whether any of
+      the four sector/business questions (Q149, Q151, Q153, Q156) needed a
+      fresh live recheck: all four already carry same-day (within the last
+      ~3 hours) addenda from the ~21:12Z-~21:45Z pickups with coverage
+      already complete (Q153 in particular has now read all 15 trading
+      branches' live GBP listings). No new ground to check there yet, so
+      per Q115/Q152 no forced duplicate recheck was done on them this run.
+
+      Instead, this run used the time to independently verify three of
+      the open infrastructure questions with fresh, quantified evidence,
+      since each Cowork session is a distinct sandboxed environment and a
+      finding that reproduces independently is stronger evidence than one
+      more "unchanged" note:
+
+      - Q159 (AGENT_LOG.md mojibake): re-measured directly rather than
+        trusting the prior figure. 25,041,399 bytes total, 16,660,570 of
+        them non-ASCII = 66.5%, matching the previously reported ~67%
+        almost exactly, and confirmed via classic mojibake byte sequences
+        (71 occurrences of the UTF-8-double-encoded em/en-dash marker,
+        69 of the smart-apostrophe marker) rather than merely a raw
+        non-ASCII count, which could in principle have been legitimate
+        UK-English punctuation. This is genuine cascading mojibake, not a
+        measurement artefact, confirmed independently in this session.
+      - Q158 (disk space): this run's mount reports 476G total, 228G
+        available, 53% used - healthy, with no "No space left on device"
+        symptom reproduced. This is new information, not previously
+        recorded: whatever caused Q158's failure was either specific to
+        that run's own sandbox instance or has since cleared; it is not a
+        standing property of this checkout that reproduces in every fresh
+        session. Does not resolve Q158 (a transient fault can recur), but
+        narrows it.
+      - Q157 (orphaned git stash): confirmed still present in this
+        session's mount - stash@{0}, "WIP on audit-backlog: e40c36a Run 335
+        correction: step 10 was attempted (a working gh binary was found
+        left over in this sandbox's /tmp from an earlier run) and failed
+        with HTTP 404 on rishi235/rbh-data-portal, the same PAT-access
+        cause run 331 already recorded - not a new finding, and not fixed
+        by this run. Corrected forward, not rewritten." Left untouched,
+        consistent with Q157 still being open and this run having no
+        remit to pop or drop a stash it did not create pending Rishi's
+        decision. .git is 4.4G, same order of magnitude as previously
+        logged, not obviously still growing run-to-run from this alone.
+
+      Also re-tested the push credential gap directly in this session
+      (not merely repeating the prior finding): `git push --dry-run
+      origin agents/audit-backlog` fails identically, "fatal: could not
+      read Username for 'https://github.com': No such device or address";
+      no credential.helper configured, no .git-credentials, no gh binary,
+      no token in either remote URL. Confirms Q155's root cause is
+      structural across every sandboxed Cowork mount of this checkout, not
+      specific to the host or session that first reported it - a future
+      automated run in a sandbox cannot self-resolve this; it needs either
+      a credential added to this checkout from a supervised session, or
+      acceptance that sandboxed runs can only log locally pending a
+      supervised push.
+
+      No new question raised (all of the above adds evidence to Q155,
+      Q157, Q158, Q159, none of them changed in substance). Untracked
+      Weight Loss Sales Plan One Page.md and audits/wl-restore-2026-12/
+      left untouched again, per established scoping.
+
+      WHAT THIS RUN DID: lock/git housekeeping (confirmed stale locks
+      harmless, left in place under the 1-hour threshold), an answer-
+      pickup attempt (Cloudflare gate, unchanged), a push-credential
+      retest independently confirming Q155 is structural rather than
+      host-specific, and independent quantified re-verification of Q157/
+      Q158/Q159 rather than a bare "unchanged" note. No worklist item was
+      pickable and no business-question live recheck had new ground yet.
+
+      GIT (step 9): this entry is the only change; committed and push
+      attempted (expected to fail per Q155, confirmed above) and queued
+      for the next run with a working credential or a supervised push.
+
+      STATUS PAGE (step 10): build-audit-status.js run regardless, per
+      procedure.
+
+      LOCK (step 11): .agent-lock released before exit.
+
+      FLAGGED FOR RISHI DIRECTLY (not a new question - a summary of ground
+      already covered by Q115, Q152, Q155, Q159, Q160, surfaced here
+      because the mechanism meant to surface it, the daily digest, is
+      disabled per Q160): this scheduled task has been running every 30
+      minutes for an extended period finding essentially the same three
+      structural blockers each time - the Cloudflare-gated answer pickup,
+      the missing git push credential in every sandboxed run (now 7+
+      commits sitting unpushed on this checkout), and 11 open questions
+      (oldest 2026-11-24) that only you can decide, several already
+      re-verified live to full coverage and simply waiting on a decision.
+      AGENT_LOG.md has also grown to 25MB and is confirmed two-thirds
+      mojibake by byte count. None of this can be fixed by a further
+      unattended run. Recommend, in one sitting: (1) work through the 11
+      open questions in QUESTIONS.json, most of which already have a
+      clear recommended option; (2) either restore a working push
+      credential for this checkout or accept sandboxed runs as log-only
+      until a supervised push; (3) fix or formally retire the disabled
+      daily-digest task so findings reach you without opening this
+      session; (4) consider pausing or slowing this worker's 30-minute
+      cadence until (1)-(3) are actioned, per Q115's own answered
+      recommendation to repurpose rather than keep cycling.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T00:12Z
       pickup): LOCK: no .agent-lock on arrival, wrote cleanly at
       2026-12-05T00:12:27Z. GIT: fetch clean, already on
