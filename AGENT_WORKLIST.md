@@ -55178,6 +55178,54 @@ audits/item-5.1-seo-lengths-rule4-injection-2026-12-02.txt.
       NO IN-REPO OR LIVE DEFECT FOUND BEYOND STANDING FAULTS. NO NEW
       QUESTION RAISED. Item 5.3 stays [x] (quality pass, not a state
       change). Done 2026-12-03.
+      Quality pass 2026-12-05 (eighteenth): BASELINE unchanged -
+      branches.json sha256 56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e;
+      full 36-checker non-network suite (check-live-hours.js excluded) run
+      individually, 36/36 exit 0; all 6 page generators
+      (build-branch-landing-pages, build-contraception-pages,
+      build-service-pages, build-switch-pages, build-travel-clinic-pages,
+      build-weight-loss-pages) re-run, git status --porcelain showed zero
+      change afterward beyond the standing untracked debris, confirming
+      byte-identical output.
+      LIVE HALF (Claude in Chrome, read-only, two tabs, each closed after
+      use): re-read both of this item's two headline standing faults
+      directly rather than trusting the 2026-12-03 pass's record. (1)
+      smarttschemist.co.uk/pharmacy-first-service-bootle.html: hours block
+      still reads "Monday 9:00am - 6:00pm" etc (no lunch closure) and the
+      footer strip still reads "Open Mon-Fri 9am-6pm, Sat & Sun closed",
+      while branches.json's smartts_bootle.openingHours.specification still
+      holds the split 09:00-13:00/14:00-18:00 session confirmed from the
+      NHS pharmacy profile on 2026-06-24 - unchanged, live-only, not
+      fixable in this repo. Cross-checked the email case mismatch
+      precisely this time: branches.json's smartts_bootle.email is
+      "Smartts@rbhealth.co.uk" (capital S), which matches the page's footer
+      line exactly; it is the page BODY's address block, "
+      smartts@rbhealth.co.uk" (lowercase s), that disagrees with
+      branches.json - confirmed unchanged, and stated the correct direction
+      of the mismatch for the first time (prior entries noted the two forms
+      differ without saying which one matches the data). (2)
+      colemanandleighspharmacy.co.uk homepage: the hand-pasted "flu banner"
+      switch-prompt widget still reads "Change to Coleman & Leigh Pharmacy
+      in 30 seconds", and the SEO footer span still reads "Coleman & Leigh
+      Pharmacy ... colemans@rbhealth.co.uk ... 0151 525 3522", both the
+      stale ampersand form - unchanged since the 2026-12-01 finding,
+      live-paste-lag, not a repo defect. Also read the page's own JSON-LD
+      via javascript_tool (document.querySelectorAll('script[type=
+      "application/ld+json"]')): the homepage carries exactly one block,
+      the Weebly site-wide "Block B", still "Coleman & Leigh Pharmacy" -
+      consistent with Finding 2 of the 2026-12-01 pass. Did not re-locate
+      the separate generated page carrying "Block A" (confirmed fixed to
+      "Coleman and Leighs Pharmacy" in that same 2026-12-01 pass) to
+      re-check it, since Block A is this repo's own generated JSON-LD,
+      already covered on every run by check-jsonld.js (36/36 clean above)
+      and not a live-only risk the way Block A/B on a hand-pasted page is.
+      NO IN-REPO OR LIVE DEFECT FOUND BEYOND THE STANDING, ALREADY-LOGGED
+      FAULTS. NO NEW QUESTION RAISED. QUESTIONS.json unchanged: 160 total,
+      11 open (Q149, Q151-Q160), none specific to this item. Item 5.3 stays
+      [x] (quality pass, not a state change; the repo-side fix remains
+      genuinely complete, the three live-only sub-states are tracked
+      separately via Q8/Q99 and the dated findings above, not by this
+      item's own checkbox). Done 2026-12-05.
 - [x] 5.4 Q9 add a signpost paragraph and a button to the new
       Pharmacy First page at the top of the old Cherry Lane Pharmacy First
       page, keeping the existing video and booking widget underneath.
