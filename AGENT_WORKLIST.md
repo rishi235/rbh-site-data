@@ -28663,6 +28663,71 @@ QUESTION RAISED. QUESTIONS.json unchanged: 158 total, 9 open (Q149,
 Q151-Q158), none specific to item 4.2. Evidence:
 audits/cherry-lane-item-4.2-seo-pattern-injection-2026-12-03-thirtythird.txt.
 Done 2026-12-03.
+Quality pass 2026-12-05 (thirty-fourth, Cowork scheduled run,
+audit-backlog-worker, ~14:16Z pickup): all 47 unblocked items [x], 3
+permanently blocked (5.8/Q16, 6.4/Q60, 6.5/Q60), quality-pass fallback
+applied per step 5. LOCK: no .agent-lock on arrival, wrote one at 14:16:50Z.
+Reproduced the documented sandbox-bash-to-mount unlink bug
+(INCIDENT-2026-11-16-sandbox-unlink-blocked.md) on .git/ORIG_HEAD.lock and
+then .git/index.lock; cleared both via mcp__Windows-MCP__PowerShell
+Remove-Item directly on the real host, per the standing fix. ANSWER PICKUP
+(step 3): Claude in Chrome navigated read-only to
+https://data.rbhealth.co.uk/api/feedback, redirected to the Cloudflare
+Access sign-in page as every prior attempt - logged unavailable, not
+retried, nothing clicked or typed, tab closed immediately after.
+AUTONOMOUS WINDOW (step 4): no "Standing authorisation - autonomous
+window" heading present at the top of AGENT_LOG.md; proceeded normally, no
+autonomous decisions taken. SELECTION: most of the rotation pool is tied
+oldest at 2026-12-03; rather than default to the lowest-item-number
+tiebreak (which currently resolves to 1.3, already on its 33rd pass per
+Q152's own diminishing-returns finding), picked item 4.2 instead - tied at
+the same oldest date, but with a concretely named, bounded fresh angle
+still open (check-seo-keywords.js, one of 9 checkers the 33rd pass
+recorded as never exercised against this item), so the pass adds real
+guard-coverage rather than a Nth re-confirmation of an already
+33-times-proven item. Noting this deliberately for whoever next reviews
+Q152: the tiebreak convention itself is part of what that question is
+asking Rishi to decide. FRESH ANGLE: tools/check-seo-keywords.js. METHOD:
+disposable `git archive HEAD` scratch copy in /tmp, tracked repo never
+opened for writing. Six injections on modules/service/pages/SEO.md's
+Cherry Lane Overview block, each restored and sha256-reconfirmed identical
+before the next: Rule 1 (pairing, blanked keywords) CAUGHT; Rule 3
+(presence, removed "Walton") CAUGHT; Rule 4 (absence, added "Bootle",
+seoTown of smartts_bootle/skchemists_bootle, not in Cherry Lane's
+serviceAreaList) CAUGHT; Rule 5 (brand, added "Smartts Chemist") CAUGHT;
+Rule 6 (postcode, added "L20" against Cherry Lane's own "L4") CAUGHT; Rule
+7 (claim, added "delivers results") CAUGHT. INDEPENDENCE: check-seo-
+sheets.js, check-seo-lengths.js, check-seo-pattern.js and check-em-
+dashes.js all stayed clean on the Rule 4 injection, confirming none of the
+other SEO checkers also reads Meta Keywords content. NEGATIVE CONTROL: a
+Page Description reword on the UTI block (touching neither permalink nor
+keywords) left check-seo-keywords.js clean. Rules 2 (resolution) and 8
+(retired town word) not independently injected this pass - rule 2 is
+exercised by every one of the 177 lines the checker already resolves
+correctly, and rule 8 does not apply to Cherry Lane (townSlug already
+equals seoTown; the estate's only live case is McCanns Sandringham/St
+Michael's per item 5.7) - left as a forward note rather than invented
+scope. Full 37-checker sweep on the scratch copy before and after: 36/37
+clean both times, only the already-documented check-cdn-pins.js
+git-archive artifact. Tracked repo confirmed untouched throughout:
+modules/service/pages/SEO.md sha256 unchanged
+(2d04b0440e976254070085325703e1a1928d9f5a0320e379fd332905b4628ee5) and
+`git diff --stat` / `git status --porcelain` on modules, core,
+branches.json, gbp-packs, tools and compliance both empty. NO IN-REPO
+DEFECT FOUND - check-seo-keywords.js already protects Cherry Lane's Meta
+Keywords correctly on 6 of its 8 rules, now proven by direct injection for
+the first time against this specific branch/pack. Guard coverage for item
+4.2: 8 of the 9 checkers named never-named by the 33rd pass remain so
+(check-contraception-copy.js, check-editor-snapshot.js, check-fragment-
+targets.js, check-pharmacy-first-safety-net.js, check-pharmacy-first-
+symptoms.js, check-seo-lengths.js, check-seo-sheets.js,
+check-widget-diaries.js). No checker logic, generator, page, pack or
+branches.json content changed. QUESTIONS.json unchanged: 160 total, 11
+open (Q149, Q151-Q160); no answers were available to apply. NO NEW
+QUESTION RAISED. Evidence:
+audits/cherry-lane-item-4.2-seo-keywords-injection-2026-12-05-thirtyfourth.txt.
+Item 4.2 stays [x] (quality pass, not a worklist state change). Done
+2026-12-05.
 - [x] 4.3 Hirshmans pack. Done 2026-08-04 (Cowork session). gbp-packs/
       hirshmans-ainsdale.md. Includes note to check the live Hirshmans GBP
       description for POM medicine names when pasting (see Q4).
