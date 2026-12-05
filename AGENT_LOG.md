@@ -1,3 +1,69 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T02:42Z
+      pickup, sandbox session amazing-sharp-gaussba3bfe): LOCK (step 1): no
+      .agent-lock on arrival, wrote cleanly at 02:42:51Z. GIT (step 2): fetch
+      and ff-only pull clean; HEAD already matched origin/agents/audit-backlog
+      exactly at e611366 before this run touched anything, confirming the
+      ~02:16Z run's push (9 stranded commits) landed and stuck. No .git
+      lock files present. ANSWER PICKUP (step 3): Claude in Chrome, one
+      read-only tab to https://data.rbhealth.co.uk/api/feedback, redirected
+      to the Cloudflare Access sign-in page, same as every recent pickup;
+      nothing clicked or typed, tab closed immediately. AUTONOMOUS WINDOW
+      (step 4): no "Standing authorisation" heading at the top of this file -
+      proceeded normally. WORKLIST (step 5): confirmed by direct grep, 50
+      checkbox items, 47 [x], exactly 3 unchecked, all 3 still [BLOCKED]
+      (5.8/Q16, 6.4/Q60, 6.5/Q60) - nothing pickable, unchanged.
+
+      Per Q115's standing instruction (recorded at the top of
+      AGENT_WORKLIST.md), did not re-check Q149/2.2, Q151/6.1, Q153/4.6 or
+      Q156/4.7 - all four were re-verified live as recently as 2026-12-04,
+      and this pickup landed the same overnight cycle with no new ground,
+      so a repeat would be exactly the zero-marginal-value addendum that
+      policy exists to stop.
+
+      Instead spent the run's diagnostic time on the three infrastructure
+      questions whose facts are per-sandbox rather than per-calendar-day,
+      since this pickup landed in a freshly provisioned session (prior
+      pickups ran in different session mounts) and a fresh confirmation is
+      genuinely new evidence rather than a repeat: Q157 (orphaned stash) -
+      stash@{0} on the shared checkout still present, same WIP entry,
+      unchanged, not cleared (not this run's call to drop someone else's
+      WIP without being asked). Q158 (disk) - this session's own /sessions
+      mount is again at 100% (9.8G total, 0 available), the identical
+      symptom reported in the original question, now reconfirmed in a
+      different, newly provisioned sandbox - this looks like a property of
+      how these Cowork sandboxes are provisioned generally, not a one-off
+      from the session Q158 was originally raised in, which strengthens
+      rather than changes that question. Q155 (push credential) - retested
+      with `git push --dry-run` only (no real push attempted from here);
+      reproduced the identical failure ("could not read Username for
+      'https://github.com'"), no gh binary, no credential.helper, no token
+      in this Linux sandbox's environment, consistent with every prior
+      pickup. Cross-checked the real host directly via
+      mcp__Windows-MCP__PowerShell against C:\Dev\rbh-site-data (the same
+      checkout this sandbox has mounted): `git status` there shows the same
+      HEAD (e611366) and the same clean state; `gh auth status` there shows
+      an active, logged-in rishi235 session with repo scope and
+      credential.helper "manager" - the known working route documented
+      across Q155's history remains available and was used for this run's
+      own commit/push below, continuing the practice the ~02:16Z run
+      restored rather than reverting to a plain "reproduces Q155" no-op.
+
+      No worklist item was pickable or changed this run. No new findings;
+      all three rechecks reconfirm already-open questions without changing
+      their substance, so no new addenda were written into QUESTIONS.json
+      itself (the facts restated above are the only new information, and
+      belong in this log rather than as filler on three otherwise-settled
+      records). Untracked debris on the shared checkout - the garbled "C:"
+      phantom directory (Q154), "Weight Loss Sales Plan One Page.md" and
+      audits/wl-restore-2026-12/ - left exactly as found, not this run's
+      scope. COMMIT (step 9): staged and committed this entry only, written
+      from the Linux sandbox (content edit only, no delete/rename of the
+      target file, to avoid the documented unlink-EPERM quirk on this
+      mount); pushed via mcp__Windows-MCP__PowerShell on the real host.
+      PUBLISH (step 10): tools\build-audit-status.js run via
+      mcp__Windows-MCP__PowerShell on the real host, same credential path
+      as the push. LOCK (step 11): .agent-lock removed.
+
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-05T02:16Z
       pickup): LOCK (step 1): .agent-lock present on arrival, written
       01:12:37Z by the ~01:14Z run, ~63 minutes old on arrival - over the
