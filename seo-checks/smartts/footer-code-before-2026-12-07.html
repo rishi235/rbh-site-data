@@ -1,0 +1,218 @@
+<!-- Global sticky CTA with page-specific labels/links -->
+<style>
+  .rb-global-sticky-cta{
+    position:fixed;
+    left:12px;
+    right:12px;
+    bottom:calc(12px + env(safe-area-inset-bottom));
+    text-align:center;
+    text-decoration:none;
+    color:#fff;
+    font-weight:700;
+    padding:14px 16px;
+    border-radius:999px;
+    box-shadow:0 10px 24px rgba(0,0,0,.15);
+    background:#ED8B00;
+    z-index:9999;
+    font-family:inherit;
+  }
+
+  .rb-global-sticky-cta:hover{
+    background:#c97400;
+    color:#fff;
+  }
+
+  @media (min-width:992px){
+    .rb-global-sticky-cta{
+      right:24px;
+      left:auto;
+      bottom:24px;
+      padding-bottom:14px;
+    }
+  }
+
+  body > .sticky-cta{
+    background:#ED8B00 !important;
+    color:#fff !important;
+  }
+
+  body > .sticky-cta:hover{
+    background:#c97400 !important;
+  }
+
+  body.has-global-sticky-cta{
+    padding-bottom:72px;
+  }
+
+  @media (min-width:992px){
+    body.has-global-sticky-cta{
+      padding-bottom:0;
+    }
+  }
+
+  body.rb-lift-cta .rb-global-sticky-cta{
+    bottom:72px;
+  }
+</style>
+
+<script>
+(function () {
+
+  var path = (location.pathname || "").toLowerCase();
+
+  var WHATSAPP_NUMBER = "447521775631";
+
+  function pageMatches(list) {
+    return list.some(function (item) {
+      return path.indexOf(item) !== -1;
+    });
+  }
+
+  function getCTAConfig() {
+
+    /* Prescription switching pages */
+    if (pageMatches([
+      "/switch",
+      "switch-to-smartts",
+      "switch-your-prescriptions",
+      "transfer-prescription",
+      "transfer-your-prescription",
+      "prescription-switch",
+      "nominate-smartts"
+    ])) {
+      return {
+        href: "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Hi Smartts Chemist, I want to switch my prescriptions to Smartts. Please can you help me get started?"),
+        label: "Switch by WhatsApp",
+        aria: "Switch by WhatsApp"
+      };
+    }
+
+    /* Weight loss pages */
+    if (pageMatches([
+      "weight-loss",
+      "simple-weight-loss",
+      "mounjaro",
+      "wegovy",
+      "ozempic"
+    ])) {
+      return {
+        href: "/book-now.html",
+        label: "Book Weight Loss Consultation",
+        aria: "Book Weight Loss Consultation"
+      };
+    }
+
+    /* Flu / vaccination pages */
+    if (pageMatches([
+      "flu",
+      "covid",
+      "vaccination",
+      "vaccine",
+      "travel-clinic",
+      "travel-vaccination"
+    ])) {
+      return {
+        href: "/book-now.html",
+        label: "Book Vaccination",
+        aria: "Book Vaccination"
+      };
+    }
+
+    /* Default CTA */
+    return {
+      href: "/book-now.html",
+      label: "Book an Appointment",
+      aria: "Book an Appointment"
+    };
+  }
+
+  function hasNativeCTA() {
+    return !!document.querySelector(".sticky-cta:not(.rb-global-sticky-cta)");
+  }
+
+  function inject() {
+
+    if (hasNativeCTA()) return;
+    if (document.querySelector(".rb-global-sticky-cta")) return;
+    if (document.querySelector('meta[name="rb:no-global-cta"][content="true"]')) return;
+
+    var cta = getCTAConfig();
+
+    var a = document.createElement("a");
+    a.className = "rb-global-sticky-cta";
+    a.href = cta.href;
+    a.setAttribute("aria-label", cta.aria);
+    a.textContent = cta.label;
+
+    if (cta.href.indexOf("wa.me/") !== -1) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+
+    document.body.appendChild(a);
+    document.body.classList.add("has-global-sticky-cta");
+
+    var killTimer = setTimeout(function(){
+      if(obs) obs.disconnect();
+    },3000);
+
+    var obs = new MutationObserver(function(){
+      if (hasNativeCTA()){
+        var ours = document.querySelector(".rb-global-sticky-cta");
+        if (ours) ours.remove();
+        document.body.classList.remove("has-global-sticky-cta");
+        obs.disconnect();
+        clearTimeout(killTimer);
+      }
+    });
+
+    obs.observe(document.body,{childList:true,subtree:true});
+
+    if (document.querySelector(".gdpr-cookie-message, .cookie-banner, .tidio-chat, .intercom-launcher, .chat-widget")){
+      document.body.classList.add("rb-lift-cta");
+    }
+  }
+
+  function start(){
+
+    if (hasNativeCTA()) return;
+
+    var mo = new MutationObserver(function(){
+      if (hasNativeCTA()){
+        clearTimeout(t);
+        mo.disconnect();
+      }
+    });
+
+    mo.observe(document.body,{childList:true,subtree:true});
+
+    var t = setTimeout(function(){
+      mo.disconnect();
+      inject();
+    },1200);
+  }
+
+  if (document.readyState === "complete"){
+    start();
+  } else {
+    window.addEventListener("load", start);
+  }
+
+})();
+</script>
+
+<!-- RBH SEO footer (Smartts) -->
+<style>
+.rbh-seo-footer{background:#0b2e4f;color:#dfe8f1;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:13px;line-height:1.7;text-align:center;padding:18px 16px;box-sizing:border-box;}
+.rbh-seo-footer a{color:#9ec9ff;text-decoration:none;}
+.rbh-seo-footer a:hover{text-decoration:underline;}
+.rbh-seo-footer .rbh-name{font-weight:600;color:#fff;}
+.rbh-seo-footer .rbh-line2{display:block;margin-top:6px;opacity:.85;}
+</style>
+<div class="rbh-seo-footer">
+  <span class="rbh-name">Smartts Chemist</span> &middot; 42 Fernhill Road, Bootle, L20 9HH &middot; <a href="tel:01519224984">0151 922 4984</a> &middot; <a href="mailto:Smartts@rbhealth.co.uk">Smartts@rbhealth.co.uk</a> &middot; <a href="/switch-prescriptions-smartts-bootle.html">Switch your prescriptions</a>
+  <span class="rbh-line2">Open Mon&ndash;Fri 9am&ndash;6pm, Sat &amp; Sun closed &middot; Superintendent Pharmacist: Dr S K Kochhar (GPhC <a href="https://www.pharmacyregulation.org/registers/pharmacist/2039034" rel="nofollow">2039034</a>) &middot; Owned and operated by RB Healthcare Ltd &middot; Company No 06223421</span>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Pharmacy","name":"Smartts Chemist","url":"https://www.smarttschemist.co.uk/","telephone":"0151 922 4984","email":"Smartts@rbhealth.co.uk","address":{"@type":"PostalAddress","streetAddress":"42 Fernhill Road","addressLocality":"Bootle","postalCode":"L20 9HH","addressCountry":"GB"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}]}
+</script>

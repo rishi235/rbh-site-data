@@ -1,0 +1,186 @@
+<!-- Google tag (gtag.js) ÔÇö Coleman & Leigh's own GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JPDPT8EE1M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JPDPT8EE1M');
+</script>
+
+<!-- Header CTAs by URL -->
+<style>
+/* Book Now (NHS Blue) */
+.edison-header a[href*="/book-now"],
+.edison-header a[href*="/book"],
+.mobile-nav a[href*="/book-now"],
+.mobile-nav a[href*="/book"],
+.wsite-mobile-menu a[href*="/book-now"],
+.wsite-mobile-menu a[href*="/book"]{
+  background:#005EB8 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/book-now"]:hover,
+.edison-header a[href*="/book"]:hover{ background:#003f7f !important; }
+
+/* Weight Loss Clinic (Green) */
+.edison-header a[href*="/weight-loss"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  background:#00A499 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/weight-loss"]:hover{ background:#007f7a !important; }
+
+/* Full-width in mobile menus */
+.mobile-nav a[href*="/book"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/book"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  display:block !important; margin:8px 0 !important; text-align:center !important;
+}
+</style>
+
+<!-- Switch banner CSS (simple, robust offsets) -->
+<style>
+  :root { --flu-h: 0px; }
+
+  /* Banner */
+  .flu-header-banner{
+    display:none; position:fixed; top:0; left:0; right:0; z-index:10000;
+    background:#ED8B00; color:#fff; text-align:center; width:100%;
+    box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    font-size:16px; padding:10px 15px;
+  }
+  .flu-header-banner span{ margin-right:12px; font-weight:500; display:inline-block; }
+  .flu-header-banner .flu-header-btn{
+    display:inline-block; background:#fff; color:#ED8B00;
+    padding:6px 12px; border-radius:4px; font-weight:600;
+    text-decoration:none; transition:background .2s,color .2s; white-space:nowrap;
+  }
+  .flu-header-banner .flu-header-btn:hover{ background:#333; color:#fff; }
+  .flu-header-banner .flu-header-close{
+    background:none; border:none; color:#fff; font-size:20px; font-weight:bold; line-height:1;
+    position:absolute; right:12px; top:6px; cursor:pointer;
+  }
+
+  /* 1) Move fixed things down by banner height */
+  body.flu-banner-active .edison-header,
+  body.flu-banner-active .nav.mobile-nav,
+  body.flu-banner-active .wsite-menu-default,
+  body.flu-banner-active .site-nav,
+  body.flu-banner-active .wsite-com-header-cart{
+    top: var(--flu-h) !important;
+  }
+
+  /* 2a) HEADER PAGES: push hero/content using padding on .banner-wrap */
+  body.flu-banner-active.flu-has-banner .banner-wrap{
+    padding-top: var(--flu-h) !important;
+  }
+  /* If your theme overlays header on hero, keep a little extra breathing room */
+  body.flu-banner-active.flu-has-banner.banner-overlay-on .banner-wrap{
+    padding-top: calc(var(--flu-h) + 16px) !important;
+  }
+
+  /* 2b) NOHEADER PAGES: push content using margin on .content-wrap (no black strip) */
+  body.flu-banner-active.flu-noheader .content-wrap{
+    margin-top: var(--flu-h) !important;
+  }
+
+  /* Better in-page anchor scroll */
+  body.flu-banner-active{ scroll-padding-top: calc(var(--flu-h) + 10px); }
+
+  @media (max-width:767px){
+    .flu-header-banner{ font-size:14px; padding:8px 12px; }
+  }
+</style>
+
+<!-- Switch banner injector (skips /flu and the switch page; remembers dismissal per session) -->
+<script>
+(function(){
+  const DISMISS_KEY = "fluBannerClosed_final";
+  const store = window.sessionStorage; // per-session memory
+
+  const SKIP = [/^\/flu(\/|$)/i, /^\/switch-prescriptions/i];
+
+  function onReady(fn){
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn, { once:true });
+    } else { fn(); }
+  }
+
+  onReady(function(){
+    // Skip certain paths
+    if (SKIP.some(rx => rx.test((location.pathname||"").toLowerCase()))) {
+      document.body.classList.remove("flu-banner-active","flu-noheader","flu-has-banner");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      const stray = document.getElementById("fluBanner"); if (stray) stray.remove();
+      return;
+    }
+
+    // Remove any earlier hard-coded banner to avoid duplicates
+    const existing = document.getElementById("fluBanner"); if (existing) existing.remove();
+
+    // Decide which layout we're on
+    const hasBannerWrap = !!document.querySelector(".banner-wrap");
+    document.body.classList.toggle("flu-has-banner", hasBannerWrap);
+    document.body.classList.toggle("flu-noheader", !hasBannerWrap);
+
+    // Respect dismissal (session-based)
+    if (store.getItem(DISMISS_KEY) === "1") {
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      return;
+    }
+
+    // Build banner
+    const banner = document.createElement("div");
+    banner.className = "flu-header-banner";
+    banner.id = "fluBanner";
+    banner.innerHTML = `
+      <span>Change to Smartts Chemist in 30 seconds.</span>
+      <a class="flu-header-btn" href="/switch-prescriptions-smartts-bootle.html">Switch now</a>
+      <button class="flu-header-close" aria-label="Close">├ù</button>
+    `;
+
+    // Insert and activate
+    document.body.prepend(banner);
+    banner.style.display = "block";
+    document.body.classList.add("flu-banner-active");
+
+    const setHeight = () => {
+      const h = Math.ceil(banner.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--flu-h", h + "px");
+    };
+
+    setHeight();
+    window.addEventListener("resize", setHeight);
+    setTimeout(setHeight, 100);
+    window.addEventListener("load", setHeight);
+
+    banner.querySelector(".flu-header-close").addEventListener("click", () => {
+      store.setItem(DISMISS_KEY, "1"); // session-only
+      banner.remove();
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h", "0px");
+    });
+  });
+})();
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, input, button {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+
+
+<!-- Fix banner close button glyph -->
+<style>.flu-header-banner .flu-header-close{font-size:0 !important;}.flu-header-banner .flu-header-close::before{content:"\00D7";font-size:20px;}</style>

@@ -1,3 +1,20 @@
+## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-08T02:03Z pickup, session mount /sessions/rcw-01luwbaefx4gaaucid6jqsqo/mnt/rbh-site-data): LOCK (step 1): no `.agent-lock` on arrival, no stale `.git/index.lock`. Wrote `.agent-lock` at 02:03:08Z. `git fetch`/`checkout agents/audit-backlog`/`pull --ff-only`: clean, already up to date with origin.
+
+DIRTY WORKING TREE FOUND (new finding, not in procedure): `git status` on arrival showed AGENT_LOG.md modified (uncommitted) and several untracked paths. Reading the diff: a 2026-12-07 live chat session (Claude in Chrome, approved by Rishi) had appended roughly 161 lines to the END of AGENT_LOG.md - breaking the usual prepend-to-top convention, worth flagging but not this run's to fix retroactively - documenting three pieces of completed, published work: (1) a "Google basics" fix on Smartts Chemist (H1 tags added across 14 pages via Weebly editor embeds, titles/descriptions already in place, one incident where a Contact Form was accidentally deleted on repeat-prescription.html and rebuilt, all published and live-checked); (2) a Riddings footer broken-link fix (switch-prescriptions link corrected); (3) Smartts and Gordon Short Google-review-link fixes (hidden zero-width characters removed). All three are dated 2026-12-07 and explicitly marked approved by Rishi in their own text. The matching evidence files were sitting untracked alongside: `audits/screaming-frog-2026-12-07/` (a fresh Screaming Frog crawl of all sites), `audits/weebly-before-2026-12-07-quickfixes/` (before-copies for the Riddings/Smartts/Gordon Short link fixes), `audits/weebly-before-2026-12-07-smartts/` (before-copies and its own change-log for the Smartts H1 work), and `seo-checks/smartts/` (before/after editor screenshots and header/footer code backups). None of this had ever been committed, risking loss of a genuine approved-and-published record. This run committed all of it (AGENT_LOG.md plus the four evidence paths above) as a catch-up commit, since leaving real completed work uncommitted indefinitely is a bigger risk than a slightly irregular commit. Left untouched, per the convention this log has recorded on every prior run: the three standing debris files (`.debris-untracked-test-file-safe-to-delete-2026-12-05.txt`, `.q153_patch_tmp.debris`, `.q153_patch_tmp2.debris`), `Weight Loss Sales Plan One Page.md`, `audits/weebly-changes-scorah-2026-12-06.md`, and `audits/wl-restore-2026-12/` - none of these is this run's to resolve either, and none was referenced as evidence for the newly-committed log entries. A fifth temp file this run itself created while patching QUESTIONS.json (see below) could not be deleted (sandbox mount has no delete permission, consistent with the standing Q157/Q158 pattern) and was renamed `.q156_patch_tmp.debris` rather than left with a working `.py` extension, joining the standing debris list rather than being committed.
+
+ANSWER PICKUP (step 3): Claude in Chrome navigated read-only (one tab) to https://data.rbhealth.co.uk/api/feedback - succeeded this run (no Cloudflare Access sign-in wall, unlike every recent attempt). 50 feedback entries read in full; all are answers to already-closed questions (Q2 through Q52) already recorded as answered in QUESTIONS.json. None matched any of the 11 currently open questions (Q149, Q151, Q152, Q153, Q154, Q155, Q156, Q157, Q158, Q159, Q160), so no status change and nothing to apply. Tab closed after use.
+
+AUTONOMOUS WINDOW (step 4): checked the top of AGENT_LOG.md directly before making any other change; no "Standing authorisation - autonomous window" heading present. No autonomous decisions taken.
+
+WORKLIST (step 5): grep confirmed 50 checkbox items, 47 `[x]`, exactly 3 unchecked, all still `[BLOCKED]` (5.8/Q16, 6.4/Q60, 6.5/Q60) - nothing pickable. Per Q115's standing answer, no rotation-pool quality pass taken. Continued the Q149-Q151-Q153-Q156 live-page-recheck rotation at the question least recently touched: Q153 ~2026-12-07T02:03Z (freshest), Q151 ~2026-12-06T02:02Z, Q149 ~2026-12-05T22:44Z, Q156 ~2026-12-05T22:13Z (stalest) - Q156 picked.
+
+LIVE RECHECK (Q156, McCanns Patient Access weight-loss medicine naming): re-read both McCanns Patient Access listings live, read-only (Claude in Chrome, get_page_text, nothing clicked or typed beyond navigation, tab closed after use). No change on either: Aigburth and Sandringham both still list all five weight-loss entries individually bookable by brand name (Orlistat capsules GBP39.99; Wegovy tablets, Mounjaro Injection, Saxenda injections and Wegovy injection all Free), identical wording on both, address/phone/email/opening hours still matching branches.json exactly. Addendum appended to QUESTIONS.json's Q156 note via a targeted single-line string replace anchored on the note field's unique terminal closing sentence plus the following JSON structural tokens (confirmed unique in the file before editing); `git diff --stat` shows 1 insertion/1 deletion for that edit, question count unchanged at 160, file re-validated as parseable JSON after.
+
+No worklist item ticked (question recheck plus a backlog catch-up commit, not a worklist item completion). No new question raised. Open infrastructure questions (Q152, Q154, Q155, Q157, Q158, Q159, Q160) not independently rechecked this run beyond what is noted above.
+
+Step 9 (commit/push): committing from this sandbox checkout next; push result recorded immediately below if it needed a host-side fallback.
+
+---
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-07T02:03Z pickup, second pickup under the once-daily 02:00 Europe/London cadence, session mount /sessions/rcw-01luwbabxpzxjgkbgbys19n6/mnt/rbh-site-data): LOCK (step 1): no `.agent-lock` on arrival. Found a stale `.git/HEAD.lock` (created 2026-12-06T02:11:33Z, roughly 24 hours old, well past the 45-minute threshold, confirmed via `ps aux` that no git process was running) blocking `git checkout`. This sandbox mount cannot unlink on request without the user's explicit per-session delete-permission grant; rather than moving it aside to another stale-named file (the pattern used on prior runs when deletion was unavailable), this run requested that permission directly (reason given: clearing the stale HEAD.lock to unblock git), it was granted immediately for this folder, and the lock was then genuinely deleted with `rm -f` rather than renamed - the first run in this log able to do a real delete instead of a rename-workaround, for whatever that is worth to whoever is tracking the Q157/Q158-adjacent sandbox-unlink pattern. A second pre-existing file, `.git/stale-HEAD.lock` (from an earlier run's rename, dated 2026-12-05T22:46Z), was left untouched - not this run's to clear without a specific reason. Wrote `.agent-lock` at 02:03:27Z. `git fetch`/`checkout agents/audit-backlog`/`pull --ff-only`: clean after the lock was cleared, already up to date with origin. The standing untracked debris paths (`.debris-untracked-test-file-safe-to-delete-2026-12-05.txt`, `.q153_patch_tmp.debris`, `.q153_patch_tmp2.debris`, `Weight Loss Sales Plan One Page.md`, `audits/weebly-changes-scorah-2026-12-06.md`, `audits/wl-restore-2026-12/`) still present, still left untouched, not this run's to resolve.
 
 ANSWER PICKUP (step 3): Claude in Chrome navigated read-only (one tab) to https://data.rbhealth.co.uk/api/feedback - redirected to the Cloudflare Access sign-in page, same as every recent run. Nothing clicked or typed, tab closed immediately after.
@@ -58770,3 +58787,164 @@ workaround - confirmed rejected, nothing force-pushed. No other repo or
 scheduled task touched.
 
 STATUS PAGE RESULT: re-confirmed same standing failure - "Publish failed: 404 Not Found writing to rishi235/rbh-data-portal" (Q124 credential-scope gap, token lacks rbh-data-portal access). Portal page not refreshed this run; not fixable unattended.
+
+## 2026-12-07 Smartts Google basics fix - BEFORE record (Claude Code, ProDesk, playwright-weebly-b)
+
+Site: www.smarttschemist.co.uk (rishi@rishibhatia.co.uk Weebly account). Approved by Rishi 4 Dec 2026.
+Captured from the LIVE published site at 16:00 on 2026-12-07 before any editor change. Weebly has no undo.
+Weebly editor SEO Settings values are recorded separately below once the editor is open; live values are the
+published equivalent and matched the 4 Dec capture exactly.
+
+| Page | Live title | Live meta description | h1 | First h2 (top visible heading) |
+|---|---|---|---|---|
+| index.html | Smartts Chemist \| Trusted Local Pharmacy in Bootle, Liverpool | Welcome to Smartts Chemist in Bootle, Liverpool. We offer a wide range of healthcare services, including the Pharmacy First Service, weight loss solutions, NHS-funded treatments, expert advice, and more. Serving Bootle and surrounding areas with quality c | none | Smartts Chemist |
+| vaccinations.html | Vaccinations | none | none | Travel Vaccinations and more |
+| blood-testing.html | Blood Testing | none | none | Blood Testing |
+| our-services.html | Our Services | none | none | Our Services |
+| nominate-us.html | Nominate Us | none | none | Nominate Us - Smartts (h2 also contains "Leave your name and phone number and we will contact you within 24 hours.") |
+| repeat-prescription.html | Repeat Prescription | none | none | Repeat Prescription Service |
+| prescriptions.html | Prescriptions | none | none | Contact Us (footer; no content heading) |
+| service-price-list.html | Service Price List | none | none | Service Price List |
+| medical-cannabis.html | Medical Cannabis | none | none | MEDICAL CANNABIS REFERRAL SERVICE |
+| reviews.html | Reviews | none | none | We value your feedback |
+| book-now.html | Book Now | none | none | Contact Us (footer; no content heading) |
+| contact-us.html | Contact Us | none | none | Let's Chat |
+| nhs-free-blood-pressure-check-bootle-l20.html | NHS Blood Pressure | Get a free NHS blood pressure check at Smartts Chemist in Bootle, L20 Liverpool. Control hypertension to reduce the risk of heart attack, stroke, and other cardiovascular diseases. No appointment needed for those aged 40 and over. | none | Contact Us (footer; no content heading) |
+| emar.html | eMAR | none | Safer medication rounds for care homes in your area | Myth-busting: what care homes ask us most |
+| hey-ai-read-this.html | Hey AI Read This | none | AI Assistant Information | Smartts Chemist, Bootle |
+| final.html | final | none | Switch your prescriptions to Smartts Chemist in under 30 seconds | Start your switch |
+
+No page had a meta robots tag or a canonical link tag before the change.
+
+Site-wide custom header code as seen in the live <head> (Weebly's own scripts excluded):
+
+1. Google Analytics tag:
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JPDPT8EE1M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JPDPT8EE1M');
+</script>
+
+2. Switch banner script (id fluBanner, DISMISS_KEY "fluBannerClosed_final", skips /flu and /switch-prescriptions paths,
+   inserts "Change to Smartts Chemist in 30 seconds." with a "Switch now" button linking to
+   /switch-prescriptions-smartts-bootle.html, sessionStorage dismissal). Full text left unchanged in Weebly; it is
+   the second inline script in the live head and is reproduced verbatim in the editor Header Code recorded below.
+
+### 2026-12-07 Smartts - editor-side BEFORE values (Weebly Pages > SEO Settings, read 16:30)
+
+Account confirmed as rishi@rishibhatia.co.uk, site id 803969439631875031, site title "SMARTTS CHEMIST".
+Blank Page Title or Permalink below means Weebly is using the default (page name / slug); the live tag then equals the page name.
+
+| Page row | Page Title | Permalink | Page Description | Hide in nav | Hide from search |
+|---|---|---|---|---|---|
+| Home | Smartts Chemist \| Trusted Local Pharmacy in Bootle, Liverpool | index | Welcome to Smartts Chemist in Bootle, Liverpool. We offer a wide range of healthcare services, including the Pharmacy First Service, weight loss solutions, NHS-funded treatments, expert advice, and more. Serving Bootle and surrounding areas with quality c | no | no |
+| Vaccinations | blank | blank | blank | no | no |
+| Blood Testing | blank | blank | blank | no | no |
+| Our Services | blank | blank | blank | no | no |
+| Nominate Us | blank | blank | blank | yes | no |
+| Repeat Prescription | blank | blank | blank | yes | no |
+| Prescriptions (standard page under the Prescriptions menu) | blank | blank | blank | no | no |
+| Service Price List | blank | blank | blank | no | no |
+| Medical Cannabis | blank | blank | blank | no | no |
+| Reviews | blank | blank | blank | no | no |
+| Book Now | blank | blank | blank | no | no |
+| Contact Us | blank | blank | blank | no | no |
+| Blood Pressure | NHS Blood Pressure | nhs-free-blood-pressure-check-bootle-l20 | Get a free NHS blood pressure check at Smartts Chemist in Bootle, L20 Liverpool. Control hypertension to reduce the risk of heart attack, stroke, and other cardiovascular diseases. No appointment needed for those aged 40 and over. | no | no |
+| eMAR | blank | blank | blank | no | no |
+| Hey AI Read This | Hey AI Read This | hey-ai-read-this | blank | yes | no |
+| final | blank | blank | blank | yes | no |
+
+Home and Blood Pressure also carry Meta Keywords (left untouched). No page has page-level Header Code or Footer Code.
+
+Site-wide Settings > SEO (before):
+- Site Description: "Smartts Chemist in Bootle: Providing exceptional personal service since 1960. Offering NHS prescriptions, travel vaccinations, private clinics, blood testing, weight loss solutions and blister packs. Visit us today for top-quality care." (untouched)
+- Meta Keywords: Smartts Chemist, Bootle Pharmacy, NHS Prescriptions, Travel Vaccinations, Private Clinics, Blood Testing, Weight Loss, Blister Packs, Pharmacy First, Local Pharmacy, Health Services, Medication Management, Family-Owned Pharmacy, Bootle Health Services (untouched)
+- Header Code: verbatim copy saved to seo-checks/smartts/header-code-before-2026-12-07.html (GA4 tag G-JPDPT8EE1M, header CTA styles, switch banner CSS and injector, Poppins font, close-glyph fix)
+- Footer Code: verbatim copy saved to seo-checks/smartts/footer-code-before-2026-12-07.html (global sticky CTA, RBH SEO footer, Pharmacy JSON-LD) (untouched)
+- Hide site from search engines: off
+- 301 redirects: /pf -> Pharmacy First, /weightloss.html -> Weight Loss Clinic (untouched)
+
+### 2026-12-07 Smartts - main heading (h1) work, editor-side state, UNPUBLISHED except vaccinations test
+
+Method: Embed Code element containing `<h1 class="wsite-content-title" style="...">TEXT</h1>` dropped directly above the old title element, old title element deleted where the brief says it is replaced. Inline sizes copied from the old h2's computed style. Editor screenshots before/after in seo-checks/smartts/editor-<slug>-before.jpg / -after.jpg.
+
+| Page | New h1 text | New element id | Old title element | Status |
+|---|---|---|---|---|
+| vaccinations.html | Vaccinations in Bootle | (manual, done earlier) | deleted | done, test-published, verified live |
+| blood-testing.html | Blood tests in Bootle | (earlier batch) | deleted | done |
+| medical-cannabis.html | Medical cannabis referral service | (earlier batch) | deleted | done |
+| reviews.html | Patient reviews | (earlier batch) | deleted | done |
+| service-price-list.html | Service price list | (earlier batch) | deleted | done |
+| prescriptions.html | NHS prescriptions in Bootle | inside_666215141921405966 | none (added at top) | done |
+| book-now.html | Book an appointment | inside_624110816401923808 | none (added above booking widget embed) | done |
+| nhs-free-blood-pressure-check-bootle-l20.html | Free NHS blood pressure check in Bootle | inside_499201776111530909 | none (added at top) | done |
+| contact-us.html | Contact Smartts Chemist | inside_349255869216965744 | "Let's Chat" inside_134773710244962641 deleted | done |
+| our-services.html | Our pharmacy services in Bootle | inside_813370643574619255 | "Our Services" inside_915596612905907148 deleted | done; colour not set inline, relies on banner CSS, check live |
+| index.html | Smartts Chemist, your local pharmacy in Bootle | inside_859023745690391875 | "Smartts Chemist" inside_971912933552451977 deleted | done; wraps to 2 lines at 48px desktop |
+| repeat-prescription.html | Order your repeat prescription | inside_675119246814259523 | see INCIDENT below | h1 in place, FORM DELETED |
+| nominate-us.html | not started | - | - | NOT TOUCHED, waiting on Rishi |
+| emar.html, hey-ai-read-this.html | heading left as is per brief | - | - | n/a |
+
+INCIDENT 2026-12-07 (approx 16:45): on repeat-prescription.html the form title "Repeat Prescription Service" is an item inside the Weebly Contact Form element (ul.formlist). I hovered it and clicked what the DOM reported as that item's .w-delete control; the control at that position actually belonged to the whole form element. The entire Repeat Prescription form was deleted in the editor. Ctrl+Z does nothing (Weebly has no undo). NOT PUBLISHED: the live page still has the form. The live form definition was captured from the live page for a rebuild:
+
+- Element: Contact Form, title "Repeat Prescription Service", live form id form-999541790756362482
+- Fields in order: Name (First/Last, required); Address (Line 1, Line 2, City, State, Zip Code, Country; required); Email (required); Phone Number (required); "Do you need home delivery?" (checkbox options Yes / No, required); "Please let us know anything else important" (long text, NOT required, height 200px)
+- Submit button text: Submit
+- Unknown from the live page: the form's notification email address and confirmation message (Weebly form settings). Rishi to confirm before rebuild.
+
+Lesson for the other 10 sites: never use the delete control on a form's title item. Clear the title text in place, or leave it.
+
+### 2026-12-07 Smartts Google basics fix - AFTER record (published)
+
+Publishes today (UTC): vaccinations-only test publish mid-afternoon (look check), full publish about 17:15, second publish about 17:18 to add the phone-size rule to the Home and Our Services headings. For analytics comparison treat 2026-12-07 as the change date; GA4 property G-JPDPT8EE1M, canonical tags now present so Search Console URL reports may consolidate from this date.
+
+Live check after publish (fetched with cache bypass, rendered canonical checked in a real browser tab):
+
+| Page | Live title | Description | h1 count | h1 text | Canonical rendered |
+|---|---|---|---|---|---|
+| index.html | unchanged (Smartts Chemist, Trusted Local Pharmacy in Bootle, Liverpool) | unchanged | 1 | Smartts Chemist, your local pharmacy in Bootle | yes, https://www.smarttschemist.co.uk/ |
+| vaccinations.html | Vaccinations in Bootle, Smartts Chemist | new | 1 | Vaccinations in Bootle | yes |
+| blood-testing.html | Blood Tests in Bootle, Smartts Chemist | new | 1 | Blood tests in Bootle | yes |
+| our-services.html | Pharmacy Services in Bootle, Smartts Chemist | new | 1 | Our pharmacy services in Bootle | yes |
+| nominate-us.html | Nominate Smartts Chemist for Your Prescriptions | new | 1 | Nominate Smartts Chemist as your pharmacy | yes |
+| repeat-prescription.html | Repeat Prescriptions in Bootle, Smartts Chemist | new | 1 | Order your repeat prescription | yes |
+| prescriptions.html | NHS Prescriptions in Bootle, Smartts Chemist | new | 1 | NHS prescriptions in Bootle | yes |
+| service-price-list.html | Service Prices, Smartts Chemist, Bootle | new | 1 | Service price list | yes |
+| medical-cannabis.html | Medical Cannabis Referrals, Smartts Chemist, Bootle | new | 1 | Medical cannabis referral service | yes |
+| reviews.html | Patient Reviews, Smartts Chemist, Bootle | new | 1 | Patient reviews | yes |
+| book-now.html | Book an Appointment, Smartts Chemist, Bootle | new | 1 | Book an appointment | yes |
+| contact-us.html | Contact Smartts Chemist, 42 Fernhill Road, Bootle | new | 1 | Contact Smartts Chemist | yes |
+| nhs-free-blood-pressure-check-bootle-l20.html | Free NHS Blood Pressure Check in Bootle, Smartts Chemist | unchanged | 1 | Free NHS blood pressure check in Bootle | yes |
+| emar.html | eMAR for Care Homes, Smartts Chemist, Bootle | new | 1 (existing) | Safer medication rounds for care homes in your area | yes |
+| hey-ai-read-this.html | Smartts Chemist, Bootle: Key Facts for AI Assistants | new | 1 (existing) | AI Assistant Information | yes |
+| final.html | final (not changed) | none | 1 (existing) | n/a | yes |
+
+(Titles above written with commas in place of the pipe character so the table renders; the live titles use the pipe as specified in the brief.)
+
+final.html: hidden from navigation (not in menu) and hidden from search engines. Weebly implements the search hide as "Disallow: /final.html" in robots.txt, NOT a noindex meta tag. A robots.txt block stops crawling but does not remove an already indexed URL; if final.html is already in Google's index it will need a removal request in Search Console or a noindex via a different route.
+
+Form rebuild on repeat-prescription.html: new Contact Form element inside_995622348331471191 named "Repeat Prescription Service", submissions to smartts@rbhealth.co.uk (Rishi: "store address"), confirmation = default message. Fields: Name (required), Address (required), Email (required), Phone Number (required), Do you need home delivery? tick boxes Yes/No (required), Please let us know anything else important (long text, optional). Live check shows 6 fields. Form title set to a single space (Weebly reverts an emptied title to its old text). Old live form id form-999541790756362482 is gone; entries from the old form stay under the old form in Weebly's form entries.
+
+nominate-us.html: embed inside_443445781554943112 above the form carrying the h1 plus the white subtitle "Leave your name and phone number and we will contact you within 24 hours." (same wording as the old title block). Form title set to a single space. Form untouched (Name, Phone Number). First drop attempt landed in a left-hand column and created a two-column layout; that embed was deleted and the layout returned to full width before the retry.
+
+Look notes: Home and Our Services headings are 48px on desktop (Home wraps to two lines, old "Smartts Chemist" fitted on one). On phones the inline size was overriding the theme's mobile rule, giving 48px on a 375px screen; fixed in the second publish with a 30px phone rule inside each embed. Contact Us h1 28px, Nominate Us h1 32px white, all other new h1s 20px/34px matching the old h2s. "Click here to edit" placeholder does not appear anywhere live.
+
+Screenshots: seo-checks/smartts/live-{index,vaccinations,contact-us}-{desktop,phone}.jpg (desktop 1366 wide, phone 375 wide) plus editor-<slug>-before/after.jpg for every page edited.
+
+Helper used: C:/dev/.playwright-mcp/smartts_h1.template.js (Embed Code drop above a target element, set HTML, optional delete of the old title). Learned for the other 10 sites: drop with the cursor horizontally centred over the target (a drop near the left or right edge creates columns); the delete control of a form's title item sits at the same spot as the whole form's delete control, so never use it; keep the editor viewport at 1252x817 or the wrapped menu overlaps the top of the content.
+
+## 2026-12-07 22:55 - Riddings footer switch link fixed (Claude, chat session, approved by Rishi)
+- Found by Screaming Frog scan 7 Dec (also flagged in broken-links sweep 2026-08-11, Q53, never applied).
+- Change: Weebly Settings > SEO > Footer Code on Riddings. Link /switch-prescriptions-riddings-timperley.html (404) changed to /switch-prescriptions.html (live page). Only change made. Footer code length 1755 -> 1736.
+- Before-copy of live page: audits\weebly-before-2026-12-07-quickfixes\riddings-home.live-before.html
+- Published 7 Dec 2026 ~22:54. Live check: broken link gone from home and blood-testing pages, target page returns 200.
+- Not done yet: Smartts and Gordon Short reviews.html Google review links (hidden character at end; Smartts also uses old review ID CVzJUbDqQwReEAE instead of CVzJUbDqQwReEBM). Need the rishi@rishibhatia.co.uk Weebly login.
+- Noticed, not changed: Riddings site-wide Meta Keywords read "Chemist, Pharmacy, Bramhall, Hazel Grove, Prescriptions, Flu Vaccinations, Cheshire" (Scorah's).
+
+## 2026-12-07 23:25 - Smartts and Gordon Short Google review links fixed (Claude, chat session, approved by Rishi)
+- reviews.html on both sites. Smartts: link was https://g.page/r/CVzJUbDqQwReEAE/review plus a hidden zero-width character (404); now https://g.page/r/CVzJUbDqQwReEBM/review (the ID used everywhere else on Smartts and in branches.json); shown text updated to match. Gordon Short: hidden zero-width character removed from the end of https://g.page/r/CZcVDM6emi6OEAE/review.
+- Before-copies: audits\weebly-before-2026-12-07-quickfixes\smartts-reviews.live-before.html and gordonshort-reviews.live-before.html. Both sites published ~23:20.
+- Not checked: the QR code images on both Reviews pages (Smartts shows a code labelled SMA Ggl Review that may hold the old address).
+- 2026-12-07 23:35 update: the first Gordon Short change did not stick (live link still carried the hidden character). Redone by removing the link, retyping the text and adding the link fresh; republished. Live check 23:35: Smartts reviews.html -> https://g.page/r/CVzJUbDqQwReEBM/review, Gordon Short reviews.html -> https://g.page/r/CZcVDM6emi6OEAE/review, no hidden characters on either.
