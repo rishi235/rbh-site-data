@@ -189,14 +189,16 @@ const BUILD = (buildBlock[1].match(/"([^"]+)"/g) || []).map(function (s) {
   return s.replace(/"/g, "");
 });
 
-// The fee is declared once in the generator. Read it from there too, so the
-// price rule tests the pages against the source of the number rather than
-// against a second copy of it typed in here.
-const feeDecl = genSrc.match(/const\s+CONSULT_FEE\s*=\s*"([^"]+)"/);
-const CONSULT_FEE = feeDecl ? feeDecl[1] : null;
-if (!CONSULT_FEE) {
+// December 2026 (marketing plan blocker B12): the first consultation is free
+// and the landing pages no longer quote a fee. The free-consultation sentence
+// is declared once in the generator as FIRST_CONSULT. Read it from there, so
+// the rule tests the pages against the source of the words rather than a
+// second copy typed in here.
+const feeDecl = genSrc.match(/const\s+FIRST_CONSULT\s*=\s*"([^"]+)"/);
+const FIRST_CONSULT = feeDecl ? feeDecl[1] : null;
+if (!FIRST_CONSULT) {
   console.log("check-weight-loss-copy");
-  console.log("FAIL - cannot find CONSULT_FEE in " + rel(GENERATOR) + ".");
+  console.log("FAIL - cannot find FIRST_CONSULT in " + rel(GENERATOR) + ".");
   process.exit(1);
 }
 
@@ -264,21 +266,24 @@ const pages = onDisk.filter(function (f) {
 const COPY = [
   "Private Weight Loss Clinic",
   "Medically-supported weight loss, assessed and supervised by a pharmacist.",
-  "A qualified pharmacist or clinician will review your health history and, where it is clinically appropriate, prescription-only weight-loss medication can be supplied as part of a supervised plan alongside diet and lifestyle changes.",
-  "This is a paid private service, not an NHS treatment, and it is not right for everyone.",
-  "Private, paid consultation with a qualified pharmacist or clinician",
-  "A full health and eligibility check before anything is prescribed",
-  "Prescription-only weight-loss medication supplied only where clinically appropriate",
+  "A qualified pharmacist or clinician will review your health history and, where it is clinically appropriate, treatment can be supplied as part of a supervised plan alongside diet and lifestyle changes.",
+  "The first consultation is free. Any treatment is a paid private service, not NHS-funded, and it is not right for everyone.",
+  "Free first consultation with a qualified pharmacist or clinician, in store or online",
+  "A full health and eligibility check before anything is decided",
+  "Treatment supplied only where clinically appropriate, and only after a consultation",
   "Ongoing monitoring and follow-up built into your plan",
-  "Paid consultation, not funded by the NHS",
-  "Full clinical assessment before any prescription",
+  "First consultation free; any treatment is paid for privately, not NHS-funded",
+  "Full clinical assessment before any treatment",
+  "What happens at your free consultation",
+  "Nothing is rushed and nothing is decided for you.",
+  "Many people start with a conversation and nothing more.",
   "Follow-up reviews built into your plan",
   "Is this service right for you?",
   "This is a clinical service. A pharmacist or clinician will assess your suitability at consultation.",
   "Who this service may suit",
   "When this service is not right for you",
   "Ready to combine any treatment with diet and lifestyle changes, not use it as a stand-alone fix",
-  "No known medical reason that would make prescription-only weight-loss medication unsuitable, confirmed at your assessment",
+  "No known medical reason that would make treatment unsuitable, confirmed at your assessment",
   "How the Weight Loss Clinic works",
   "Full clinical assessment",
   "Your ongoing plan",
@@ -306,14 +311,20 @@ pages.forEach(function (p) {
 // sentence that keeps those two apart.
 // ---------------------------------------------------------------------------
 const FAQ = [
-  ["Will I definitely be prescribed weight-loss medication?",
-    "No. This is a clinical assessment, not an automatic prescription."],
+  ["Is the first consultation free?",
+    "There is nothing to pay unless treatment is suitable and you choose to go ahead."],
+  ["Can I do it online?",
+    "or as an online consultation from home"],
+  ["What happens at the consultation?",
+    "You decide what, if anything, you want to do next."],
+  ["Will I definitely be offered treatment?",
+    "No. This is a clinical assessment, not an automatic decision."],
   ["Is this an NHS service?",
     "No. The Weight Loss Clinic is a private service."],
   ["What does it cost?",
-    "If medication is prescribed, its cost is separate and will be explained clearly before you agree to anything"],
-  ["Which medication will I be offered?",
-    "We cannot guarantee that any particular product will be available or right for you"],
+    "If treatment is suitable and you choose to go ahead, its cost is explained clearly before you agree to anything"],
+  ["Which treatment will I be offered?",
+    "We cannot guarantee that any particular treatment will be available or right for you"],
   ["Is it safe?",
     "there can be side effects, and it is not suitable for everyone"],
   ["Do I need a GP referral?",
@@ -346,19 +357,23 @@ pages.forEach(function (p) {
 // been misled about what they are about to pay for, and an NHS claim on a
 // private service is a different and worse problem than a marketing one.
 //
-// The free rule is the reverse of the same thing, and the repo has been here:
-// the item 4.1 pass swept "free assessment" wording out of two GBP packs.
+// The free rule is narrower than it was. Since December 2026 the first
+// consultation IS free (the "Discuss Your Options" diary service), and the
+// house reference permits a consultation fee of any size, including free
+// (Blue Guide Appendix 6, Prices: a consultation price may be shown; the ban
+// is "Free offers are not permitted for any medicine"). So "free consultation"
+// is now required wording, and what stays barred is anything that makes the
+// MEDICINE or the treatment free.
 // ---------------------------------------------------------------------------
 const PRIVATE_MARKS = [
   "Private service",
   "not funded by the NHS",
-  "This is a paid private service, not an NHS treatment",
+  "Any treatment is a paid private service, not NHS-funded",
   "No. The Weight Loss Clinic is a private service."
 ];
 const FREE_OFFERS = [
-  /\bfree consultation\b/i,
-  /\bfree assessment\b/i,
-  /\bfree treatment\b/i,
+  /\bfree (?:treatment|medication|medicine|medicines|trial|pen|injection|jab|supply|prescription)\b/i,
+  /\b(?:treatment|medication|medicine|medicines) (?:is|are|for) free\b/i,
   /\bfree of charge\b/i,
   /\bno charge\b/i,
   /\bfor free\b/i
@@ -372,19 +387,19 @@ pages.forEach(function (p) {
         "paid private service and every page has to say so plainly.");
     }
   });
-  if (p.text.indexOf("this is not free or NHS-funded") === -1) {
+  if (p.text.indexOf("The first consultation is free; any treatment supplied is paid for privately and is not NHS-funded.") === -1) {
     fail("private", p.name + "::not-free",
-      rel(p.file) + ' has lost the sentence that says consultations and medication ' +
-      'are "paid for privately; this is not free or NHS-funded".');
+      rel(p.file) + ' has lost the sentence that says the first consultation is free and ' +
+      'any treatment supplied is "paid for privately and is not NHS-funded".');
   }
   FREE_OFFERS.forEach(function (re) {
     const m = p.text.match(re);
     if (m) {
       fail("private", p.name + "::free::" + m[0].toLowerCase(),
-        rel(p.file) + ' offers something "' + m[0] + '" on a paid private service ' +
-        "page. Free offers on a page that leads to a prescription-only medicine are " +
-        "a ruled breach in the house reference; see compliance/" +
-        "WEIGHT_LOSS_LIVE_PAGE_ASSESSMENT.md.");
+        rel(p.file) + ' offers something "' + m[0] + '" on a page that can lead to a ' +
+        "prescription-only medicine. A free offer on the medicine or treatment is a " +
+        "ruled breach in the house reference (Appendix 6, Prices); only the " +
+        "consultation may be free. See compliance/WEIGHT_LOSS_LIVE_PAGE_ASSESSMENT.md.");
     }
   });
 });
@@ -473,17 +488,14 @@ pages.forEach(function (p) {
 // ---------------------------------------------------------------------------
 // RULE 7, price discipline.
 //
-// The fee is the one number on these pages, it is declared once in the
-// generator as CONSULT_FEE, and it is RBH's own publicly quoted starting
-// price rather than an invented figure. Three things can go wrong with it and
-// nothing read any of them: it can drift between branches, it can lose the
-// "from" that makes it a starting price rather than the price, and it can
-// acquire the offer wording the house reference names as a ruled breach
-// ("POM only special offers or discounted prices", "treatments start from").
-//
-// The fourth is the one that would be worst and is the easiest to write by
-// accident: a price against the MEDICINE rather than the consultation. The
-// page's own FAQ keeps those apart deliberately.
+// December 2026: the first consultation is free and these Regime 1 landing
+// pages carry no price at all. The free-consultation sentence is declared
+// once in the generator as FIRST_CONSULT. What can go wrong: a "from £" price
+// creeping back (the line ChatGPT and Google quoted as proof the consultation
+// was not free, research 02b, 2 Dec 2026), the free line drifting or losing
+// its "subject to a clinical assessment" qualifier (Q51), the offer wording
+// the house reference names as a ruled breach, and the worst of all, a price
+// against the MEDICINE rather than the consultation.
 // ---------------------------------------------------------------------------
 const FEE_RE = /from £\d+(?:\.\d{2})?/g;
 const PRICE_LED = [
@@ -497,20 +509,20 @@ pages.forEach(function (p) {
   const hits = p.text.match(FEE_RE) || [];
   hits.forEach(function (h) { (feeSeen[h] = feeSeen[h] || []).push(p.name); });
 
-  if (hits.length !== 3) {
+  if (hits.length !== 0) {
     fail("price", p.name + "::count",
-      rel(p.file) + " states the consultation fee " + hits.length + " time(s). The " +
-      "generator writes it in exactly three places: the booking card, step 1 of " +
-      "how it works, and the cost FAQ.");
+      rel(p.file) + ' states a "from £" price ' + hits.length + " time(s). Since December " +
+      "2026 the landing page carries no price: the first consultation is free and " +
+      "treatment prices belong on the named inner page as a factual list (B12).");
   }
-  if (p.text.indexOf(CONSULT_FEE) === -1) {
-    fail("price", p.name + "::fee",
-      rel(p.file) + ' does not carry the fee declared in ' + rel(GENERATOR) +
-      ' (CONSULT_FEE = "' + CONSULT_FEE + '").');
+  if (p.text.indexOf(FIRST_CONSULT) === -1) {
+    fail("price", p.name + "::free-line",
+      rel(p.file) + ' does not carry the free-consultation sentence declared in ' + rel(GENERATOR) +
+      ' (FIRST_CONSULT = "' + FIRST_CONSULT + '").');
   }
-  if (p.text.indexOf("Prices shown are indicative and may change; your clinician will confirm current pricing at consultation.") === -1) {
+  if (p.text.indexOf("Any prices quoted are indicative and may change; your clinician will confirm current pricing at consultation.") === -1) {
     fail("price", p.name + "::indicative",
-      rel(p.file) + " states a price without the indicative-pricing sentence beside it.");
+      rel(p.file) + " has lost the indicative-pricing sentence.");
   }
 
   // Q51 (answered by Rishi 2026-09-01): the booking-card fee sentence, the
@@ -519,12 +531,11 @@ pages.forEach(function (p) {
   // the price never stands there unqualified. Composed from branches.json's
   // own brandLabel, the same source the generator itself reads, rather than
   // hardcoded, so a brand rename still resolves correctly.
-  const expectedBookingSub = "Private consultation at " + p.branch.brandLabel +
-    ", " + CONSULT_FEE + ", subject to a clinical assessment. Choose a time that suits you.";
+  const expectedBookingSub = FIRST_CONSULT + " Choose a time that suits you at " + p.branch.brandLabel + ".";
   if (p.text.indexOf(expectedBookingSub) === -1) {
     fail("price", p.name + "::booking-qualifier",
-      rel(p.file) + ' booking-card fee sentence does not read "' + expectedBookingSub +
-      '" (Q51).');
+      rel(p.file) + ' booking-card sentence does not read "' + expectedBookingSub +
+      '" (Q51 qualifier kept beside the free line).');
   }
   PRICE_LED.forEach(function (re) {
     const m = p.text.match(re);
@@ -1197,7 +1208,7 @@ console.log("  " + COPY.length + " line(s) of service copy pinned, " + FAQ.lengt
 console.log("  " + pom.WEIGHT_LOSS.length + " medicine name(s) barred from " +
   "tools/pom-names.js, " + claims.CLAIM_PATTERNS.length + " claim pattern(s) from " +
   "tools/claim-patterns.js");
-console.log('  consultation fee: "' + CONSULT_FEE + '", the same on all ' +
+console.log('  first consultation free, no price on any landing page, free line the same on all ' +
   pages.length + " page(s)");
 console.log("  " + landings.length + " branch landing page(s) read as Regime 1, " +
   landingsWithWeightLoss + " of them advertising the clinic and held to no " +
