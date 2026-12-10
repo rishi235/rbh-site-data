@@ -370,14 +370,41 @@
     document.head.appendChild(s);
   }
 
+  // GA4 (weight loss marketing plan, blocker B2, Dec 2026): the booking frame
+  // is a cross-site iframe, so the page sees nothing unless the SDK tells it.
+  // BOOKING_CREATED is Appointedd's documented event for embedded widgets
+  // (support.appointedd.com, "Tracking events from your Appointedd booking
+  // tools on your website with JavaScript"). Only the service name, which
+  // diary, the branch and the page path are sent: never a customer's name,
+  // phone or email, which the event payload also carries.
+  function attachBookingEvents(tool, mount) {
+    if (!tool || typeof tool.on !== "function") return;
+    try {
+      tool.on("BOOKING_CREATED", function (ev) {
+        var bk = (ev && (ev.booking || ev.data)) || ev || {};
+        var root = byId("rbhsv-root");
+        var detail = {
+          service: bk.service_name || (bk.service && bk.service.name) || "",
+          diary: mount.id === "rbhsv-booking-online" ? "online" : "in_store",
+          branch: root ? (root.getAttribute("data-branch") || "") : "",
+          page_path: location.pathname
+        };
+        if (typeof window.gtag === "function") window.gtag("event", "booking_created", detail);
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "booking_created", booking_service: detail.service, booking_diary: detail.diary, booking_branch: detail.branch, page_path: detail.page_path });
+      });
+    } catch (e) { /* tracking must never break booking */ }
+  }
+
   function renderBookingWidget(mount, widgetId) {
     withAppointedd(function () {
       try {
         mount.innerHTML = "";
-        window.Appointedd.renderWidget(mount.id, {
+        var tool = window.Appointedd.renderWidget(mount.id, {
           widgetId: widgetId,
           enableLanguageSelector: false
         });
+        attachBookingEvents(tool, mount);
       } catch (e) { /* leave whatever the page rendered */ }
     });
   }
