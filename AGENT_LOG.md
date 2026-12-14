@@ -14,7 +14,9 @@ No worklist item ticked (none available to tick; this run's work was answer-pick
 
 OBSERVATION FOR RISHI (not a new question, flagging for visibility): this run makes roughly the ninth live recheck of the same Q149/Q151/Q153/Q156 rotation since late November with no answer yet on any of the four, and the file carries nine other open infrastructure questions (Q152, Q154, Q155, Q157, Q158, Q159, Q160) that have mostly been re-addended rather than resolved. AGENT_LOG.md itself (Q159) remains at roughly 25MB with the ~20MB mojibake corruption untouched, since fixing it needs a decision this worker cannot make unattended. Recommend a supervised session to work through the backlog of open questions in QUESTIONS.json, particularly the two with real patient/business consequence (Q149 weight loss NHS caveat, Q153 McCanns Aigburth GBP trading name).
 
-STATUS PAGE (step 10): `build-audit-status.js` run regardless, per standing practice, after push.
+PUSH (step 9): `git push origin agents/audit-backlog` failed with the standing Q155 symptom ("could not read Username for 'https://github.com'"), recurred again this run. Did not search for or guess at a credential, per standing rule. Commits 24710d1 (Q151 recheck) and 91c32c6 (this Q155 addendum) sit on the shared local checkout, one and two ahead of origin respectively, for a later credentialed pickup or supervised session to push. Logged as an addendum to Q155 in QUESTIONS.json.
+
+STATUS PAGE (step 10): `build-audit-status.js` run regardless, per standing practice, after the failed push.
 
 ## run (Sonnet 5, Cowork scheduled run, audit-backlog-worker, ~2026-12-13T02:03Z pickup, session mount /sessions/rcw-01luwbadeuf4kbnoxj6nmgxn/mnt/rbh-site-data): LOCK (step 1): no `.agent-lock` on arrival, no stale `.git/index.lock`. Wrote `.agent-lock` at 02:03:05Z.
 
