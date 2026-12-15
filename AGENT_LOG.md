@@ -2638,3 +2638,10 @@ repasted. One for Rishi or Dane when convenient.
 Branch agents/audit-backlog created from main. Worklist seeded from
 Master Plan v2, Build Pack v2 and the June audit context pack. Hourly
 scheduled task created on the ProDesk. No site changes made in this run.
+
+## 2026-12-15 - Booking widget sync on sites still pinned to service.js@76221ba (Claude, chat session)
+- Added modules/service/widget-sync.js (commit 652c22c). Same logic as injectBookingWidget() in service.js; acts only on generated service pages that load the old pinned service.js.
+- Fishlocks (Weebly site 420221960200401109, rbhealth.co.uk login): Settings > SEO > Header Code. BEFORE: 21326 chars, sha256 prefix c3bef595a7276ce5, no widget-sync line. AFTER: the same text plus two lines at the end (an HTML comment "RBH booking widget sync (15 Dec 2026)" and <script src=".../rbh-site-data@652c22c/modules/service/widget-sync.js" defer>). Published. To undo, delete those two lines and republish.
+- Checked live: fishlockpharmacy.co.uk/sore-throat-treatment-fishlocks-eccleston.html now renders 6b201c793f1dace794cfa568 (Fishlocks Eccleston - Pharmacy First - Sore Throat).
+- Still to do: Smartts and Tiffenbergs (rishibhatia.co.uk Weebly login) - same two lines in their Header Code.
+- Also 15 Dec: widgets.weightLossAppointment added for 15 branches (commit 3a8585d).
