@@ -1,5 +1,5 @@
 {
- "lastUpdated": "2026-12-14",
+ "lastUpdated": "2026-12-15",
  "brandGroups": {
   "scorahs": [
    "scorah_bramhall",
@@ -117,7 +117,8 @@
     "shingles": "6b201d02fe134bd58cd29ad6",
     "sinusitis": "6b201cc63f1dace794cfa590",
     "soreThroat": "6b201c905727393bbe54e74b",
-    "uti": "6b201ddefe134bd58cd29b03"
+    "uti": "6b201ddefe134bd58cd29b03",
+    "weightLossAppointment": "6b211e5f41b835d1e72b1620"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -200,7 +201,8 @@
     "shingles": "6b201cfefe134bd58cd29ad1",
     "sinusitis": "6b201cc2854a54e8581a7651",
     "soreThroat": "6b201c8d3f1dace794cfa57c",
-    "uti": "6b201dd9d7857b67e0aec65e"
+    "uti": "6b201dd9d7857b67e0aec65e",
+    "weightLossAppointment": "6b211e5f41b835d1e72b1620"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -277,7 +279,8 @@
     "shingles": "6b201ce7b2b5e0dce49e0147",
     "sinusitis": "6b201caa3f1dace794cfa58b",
     "soreThroat": "6b201c755727393bbe54e746",
-    "uti": "6b201dbe854a54e8581a7660"
+    "uti": "6b201dbe854a54e8581a7660",
+    "weightLossAppointment": "6b211e6541b835d1e72b1625"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -377,7 +380,8 @@
     "shingles": "6b201ce2ea995c8c085f60e2",
     "sinusitis": "6b201ca6854a54e8581a7647",
     "soreThroat": "6b201c715727393bbe54e741",
-    "uti": "6b201dbafe134bd58cd29afe"
+    "uti": "6b201dbafe134bd58cd29afe",
+    "weightLossAppointment": "6b211e6541b835d1e72b1625"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -463,7 +467,8 @@
     "shingles": "6b201cf2d7857b67e0aec64a",
     "sinusitis": "6b201cb65727393bbe54e75a",
     "soreThroat": "6b201c81b2b5e0dce49e0133",
-    "uti": "6b201dcb3f1dace794cfa5ce"
+    "uti": "6b201dcb3f1dace794cfa5ce",
+    "weightLossAppointment": "6b211e6a38a77266de0de894"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -540,7 +545,8 @@
     "shingles": "6b201ceab2b5e0dce49e014c",
     "sinusitis": "6b201cae5727393bbe54e750",
     "soreThroat": "6b201c793f1dace794cfa568",
-    "uti": "6b201dc3b2b5e0dce49e017e"
+    "uti": "6b201dc3b2b5e0dce49e017e",
+    "weightLossAppointment": "6b211e6a38a77266de0de894"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -645,7 +651,8 @@
    "brandSlug": "clear",
    "widgets": {
     "weightLoss": "691451f1f9b8831e135baacb",
-    "travelClinic": "6a5bf020900e97b9c7d8aa46"
+    "travelClinic": "6a5bf020900e97b9c7d8aa46",
+    "weightLossAppointment": "6b211e93251b915288b0e52d"
    }
   },
   {
@@ -698,7 +705,8 @@
     "shingles": "6b201ccd854a54e8581a7656",
     "sinusitis": "6b201c9a3f1dace794cfa581",
     "soreThroat": "6b201c0a5727393bbe54e737",
-    "uti": "6b201dad17e93594813fae9c"
+    "uti": "6b201dad17e93594813fae9c",
+    "weightLossAppointment": "6b211e6e41b835d1e72b162a"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -784,7 +792,8 @@
     "shingles": "6b201cee17e93594813fae65",
     "sinusitis": "6b201cb25727393bbe54e755",
     "soreThroat": "6b201c7d3f1dace794cfa56d",
-    "uti": "6b201dc7b2b5e0dce49e0183"
+    "uti": "6b201dc7b2b5e0dce49e0183",
+    "weightLossAppointment": "6b211e7338a77266de0de89a"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -883,7 +892,8 @@
     "shingles": "6b201cfa17e93594813fae6f",
     "sinusitis": "6b201cbe854a54e8581a764c",
     "soreThroat": "6b201c893f1dace794cfa577",
-    "uti": "6b201dd53f1dace794cfa5d3"
+    "uti": "6b201dd53f1dace794cfa5d3",
+    "weightLossAppointment": "6b211e78123277f7f28b57fd"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -958,7 +968,8 @@
     "shingles": "6b201cd55727393bbe54e75f",
     "sinusitis": "6b201ca2b2b5e0dce49e0138",
     "soreThroat": "6b201c6d5727393bbe54e73c",
-    "uti": "6b201db53f1dace794cfa5c7"
+    "uti": "6b201db53f1dace794cfa5c7",
+    "weightLossAppointment": "6b211e7e251b915288b0e528"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -1043,7 +1054,8 @@
     "shingles": "6b201cf617e93594813fae6a",
     "sinusitis": "6b201cbab2b5e0dce49e013d",
     "soreThroat": "6b201c853f1dace794cfa572",
-    "uti": "6b201dd017e93594813faea1"
+    "uti": "6b201dd017e93594813faea1",
+    "weightLossAppointment": "6b211e8341b835d1e72b162f"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -1118,7 +1130,8 @@
     "shingles": "6b201cd1854a54e8581a765b",
     "sinusitis": "6b201c9e3f1dace794cfa586",
     "soreThroat": "6b201c69b2b5e0dce49e012e",
-    "uti": "6b201db1b2b5e0dce49e0179"
+    "uti": "6b201db1b2b5e0dce49e0179",
+    "weightLossAppointment": "6b211e8938a77266de0de89f"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -1215,7 +1228,8 @@
     "uti": "6a479ab5b4a3250ce920c0b7",
     "weightLoss": "66b20b55bd0ba991115af5e1",
     "travelClinic": "6a5bf3ac7066e1645399e678",
-    "flu": "66b20c7a1a0469a9f6b3b3a4"
+    "flu": "66b20c7a1a0469a9f6b3b3a4",
+    "weightLossAppointment": "6b211e11552f5df4f8489807"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
@@ -1294,7 +1308,8 @@
     "shingles": "6b201ccab2b5e0dce49e0142",
     "sinusitis": "6b201c473f1dace794cfa563",
     "soreThroat": "6b201c5717e93594813fae60",
-    "uti": "6b201da83f1dace794cfa5c2"
+    "uti": "6b201da83f1dace794cfa5c2",
+    "weightLossAppointment": "6b211e8e41b835d1e72b1634"
    },
    "openingHours": {
     "source": "NHS pharmacy profile",
