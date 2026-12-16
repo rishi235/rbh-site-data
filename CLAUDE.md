@@ -48,3 +48,28 @@ Notes:
 Use tools\branches-editor.html to review and edit. It loads branches.json,
 validates, and exports a replacement file. Always commit and push after an edit,
 so the GitHub copy and the local copy never drift.
+
+## Weight loss pages - two per branch (December 2026)
+
+- Landing page (Regime 1, names no medicine, the only weight loss page an
+  advert, Google post, social post or email may link to):
+  modules/service/pages/weight-loss-clinic-<brandSlug>-<townSlug>.html, from
+  tools/build-weight-loss-pages.js. It carries two diaries. service.js renders
+  widgets.weightLoss (in store) into #rbhsv-booking and widgets.weightLossOnline
+  into #rbhsv-booking-online. Both are single-service free consultations with no
+  medicine name or price; weightLossOnline is one estate-wide video diary, the
+  same id at every branch by design (tools/check-widget-diaries.js).
+  tools/check-weight-loss-copy.js rules 1 to 12 hold the wording.
+- Inner page (Regime 2, names medicines in a fair overview):
+  modules/service/inner/, from tools/build-weight-loss-inner-pages.js, pasted
+  over a branch's legacy weight loss URL so the page keeps its search rank.
+  Rule 13 of check-weight-loss-copy.js. Do not strip medicine names from it.
+  The superintendent pharmacist signs it off before any paste.
+- widgets.weightLossTreatment is each branch's older in-store diary, which
+  lists named treatments with prices. Data only: service.js does not render it.
+- The pasted copies of the landing pages also hard-code both widget ids in a
+  one-line inline script added at paste time. A widget change therefore needs
+  the Weebly embed edited as well as branches.json (AGENT_LOG, 2026-12-16).
+- The live pages were pasted from the generator output; the Call and WhatsApp
+  buttons were later moved into the booking box by hand in Weebly (16 Dec 2026)
+  and the generator does not yet do that.
