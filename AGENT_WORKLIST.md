@@ -11055,6 +11055,53 @@ DEFECT FOUND, NO NEW QUESTION RAISED. Item 3.4 stays [x] (quality pass, not
 a state change). Evidence:
 audits/cherry-lane-walton-item-3.4-gbp-pharmacy-first-quality-pass-2026-12-03-
 thirtyfifth.txt.
+Quality pass 2026-12-16 (36th, Cowork scheduled run): REPO HALF CLEAN, NO
+IN-REPO DEFECT. branches.json sha256 confirmed unchanged
+(56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e). Full
+36-checker non-network suite run individually against the tracked repo:
+36/36 exit 0. FRESH ANGLE: tools/check-fragment-targets.js, never
+injection-tested against this item (the 35th pass's own closing note left
+it on the untried list alongside check-editor-snapshot.js,
+check-page-coverage.js and check-weebly-furniture-freshness.js, the last
+network-dependent). METHOD: scratch copy via `git archive HEAD | tar -x`,
+tracked repo never opened for writing. INJECTION 1: booking card's id="book"
+renamed to id="booking" on pharmacy-first-cherry-lane-walton.html only,
+href left unchanged - CAUGHT, first attempt, exit 1, a double-fault (rule
+TARGET on the unresolved href, rule CTA on the page losing its only
+resolving fragment link). INJECTION 2: a second id="book" added to the same
+page - CAUGHT, first attempt, exit 1, rule DUPID naming the file and
+"declared 2 times". NEGATIVE CONTROL: href and id renamed together,
+consistently, to #booking/id="booking" - ran clean, exit 0 (node's own exit
+code checked directly), confirming a genuine rename does not false-fire.
+All three restored by fresh copy from the tracked repo; sha256 reconfirmed
+identical each time. Full 36-checker suite re-run on the restored scratch
+copy: 35/35 exit 0 (check-cdn-pins.js excluded from the scratch run only,
+a bare git-archive copy having no .git to resolve refs against; run
+separately against the tracked repo instead: exit 0, clean, 3 warnings, 6
+known issues, matching the standing baseline). Scratch directory deleted
+after use; tracked repo confirmed untouched throughout (git status
+--porcelain showed only the standing pre-existing untracked debris;
+branches.json sha256 unchanged). Guard coverage for item 3.4 now extends to
+check-fragment-targets.js by direct injection (TARGET/CTA and DUPID both
+proven); two checkers remain genuinely untried: check-editor-snapshot.js
+and check-page-coverage.js (check-weebly-furniture-freshness.js is
+network-dependent). LIVE HALF (Claude in Chrome, read-only, one tab,
+nothing clicked/typed/submitted, closed after use): read
+pharmacy-first-cherry-lane-walton.html and
+uti-treatment-cherry-lane-walton.html live - all seven Pharmacy First
+conditions and age ranges match the canon (UTI "Women aged 16 to 64"
+included), footer NHS mailbox still correctly reads pharmacy.FA226@nhs.net
+(no Q36 typo), phone and postcode correct; read-only DOM check confirmed
+href="#book" resolves against id="book" on both live pages. NOTEWORTHY, NOT
+A DEFECT: the UTI page's rendered DOM carries many duplicate ids
+(pg*, wsite-nav-*), all Weebly's own responsive-breakpoint template
+furniture rather than anything our generator writes, so outside this
+checker's scope (it validates the generated source, not Weebly's rendered
+chrome). QUESTIONS.json unchanged: 160 total, 11 open (Q149, Q151-Q160),
+none touched by this pass. NO IN-REPO DEFECT FOUND, NO NEW QUESTION RAISED.
+Item 3.4 stays [x] (quality pass, not a state change). Evidence:
+audits/cherry-lane-walton-item-3.4-fragment-targets-quality-pass-2026-12-16-
+36th.txt.
 - [x] 3.5 Hirshmans Chemist (Ainsdale): same treatment. Done 2026-08-04.
       12 pages, 0 mismatches. Quality pass 2026-08-14 (fifth), Done 2026-08-14.
 Quality pass 2026-08-11: all 12 Hirshmans pages re-read from source and clean.

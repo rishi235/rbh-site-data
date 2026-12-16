@@ -1,0 +1,97 @@
+Item 3.4 (Cherry Lane Pharmacy, Walton) - 36th quality pass - 2026-12-16 (Cowork scheduled run)
+
+SELECTION: AGENT_WORKLIST.md parsed programmatically (own Python script):
+50 "- [x]"/"- [ ]" header lines found (47 checked, 3 unchecked, matching
+grep -c), confirming the same 3 permanently [BLOCKED] lines as every recent
+run (5.8/Q16, 6.4/Q60, 6.5/Q60). None pickable, so the quality-pass fallback
+applied. Rotation pool re-derived from scratch: per-block maximum valid
+YYYY-MM-DD date (not exceeding today), excluding the 7 standing
+out-of-rotation items (1.1, 1.4, 2.2, 5.6, 5.7, 6.7, 6.8). 20 items tied
+oldest at 2026-12-03. Lowest-numbered: item 3.4. Spot-checked against the
+item's own last "Done"/"Quality pass" line before committing to the pick.
+
+BASELINE: branches.json sha256
+56bbc62fb9340c4a8ce8741ffc7b9e22502f03aed5f123885417a7ec84e64f0e (matches
+the standing anchor, unchanged throughout). Full 36-checker non-network
+suite (check-live-hours.js excluded) run individually against the tracked
+repo: 36/36 exit 0.
+
+FRESH ANGLE: tools/check-fragment-targets.js, one of the checkers the
+34th/35th passes' own closing notes recorded as never injection-tested
+against this item (the 35th pass used check-gbp-pharmacy-first.js, leaving
+check-editor-snapshot.js, check-fragment-targets.js, check-page-coverage.js
+and check-weebly-furniture-freshness.js, the last network-dependent). This
+checker validates that every href="#name" fragment link on a generated page
+resolves against a matching id="name" (rule TARGET), that every page with a
+booking card has at least one resolving fragment link (rule CTA), and that
+no id is declared twice (rule DUPID).
+
+METHOD: disposable scratch copy via `git archive HEAD | tar -x`, tracked
+repo never opened for writing. pharmacy-first-cherry-lane-walton.html
+sha256-confirmed identical before editing
+(15c6feca1245b97298f1121303bc714c4806b242f21809a17baeae5e0d78fb20).
+
+INJECTION 1 (rule TARGET + CTA): the booking card's id="book" renamed to
+id="booking" on the scratch copy's pharmacy-first-cherry-lane-walton.html
+only, leaving href="#book" unchanged - CAUGHT, first attempt, exit 1, two
+independent failures: TARGET (href="#book" but no element declares id="book")
+and CTA (page now carries no resolving fragment link at all), naming the
+file in both. Restored by copying the file fresh from the tracked repo;
+sha256 reconfirmed identical.
+
+INJECTION 2 (rule DUPID): a second element with id="book" added to the same
+page (so the booking card's id is declared twice) - CAUGHT, first attempt,
+exit 1, naming the file and "declared 2 times". Restored from the tracked
+repo; sha256 reconfirmed identical.
+
+NEGATIVE CONTROL: both href="#book" and id="book" renamed together on the
+same page, to #booking/id="booking" - ran clean, exit 0 (confirmed via
+node's own exit code, not just absence of FAIL lines in a grep), correctly
+proving a genuine consistent rename does not false-fire. Restored; sha256
+reconfirmed identical.
+
+Full 36-checker non-network suite re-run on the restored scratch copy
+(check-cdn-pins.js excluded from the scratch run only, since a bare
+git-archive copy has no .git history to resolve refs against): 35/35 exit 0.
+check-cdn-pins.js run separately against the tracked repo (which does have
+.git): exit 0, clean, 3 warning(s) (the two standing Q45 second-hop-fetch
+warnings plus the standing mutable-ref-behind-main warning), 6 known issues
+awaiting a decision - matching the standing baseline, no new warning.
+
+Scratch directory deleted after use. Tracked repo confirmed untouched
+throughout: git status --porcelain showed only the standing pre-existing
+untracked debris (12 entries, same as on arrival) plus the pre-existing
+uncommitted AGENT_LOG.md catch-up entry from the 15 Dec live Weebly session
+(committed separately this run, not part of this item's own work);
+branches.json sha256 unchanged.
+
+Guard coverage for item 3.4 now extends to check-fragment-targets.js by
+direct injection (both TARGET/CTA and DUPID rules proven). Two checkers
+remain genuinely untried against this item: check-editor-snapshot.js and
+check-page-coverage.js (check-weebly-furniture-freshness.js is
+network-dependent).
+
+LIVE HALF (Claude in Chrome, read-only, one tab reused for two pages,
+nothing clicked/typed/submitted, closed after use): read
+pharmacy-first-cherry-lane-walton.html and uti-treatment-cherry-lane-walton.html
+live. Both pages' content matches the repo and the gbp-pack: all seven
+Pharmacy First conditions and age ranges present (UTI "Women aged 16 to 64"
+included), footer NHS mailbox correctly reads pharmacy.FA226@nhs.net (no
+Q36 typo), phone 0151 226 2051, postcode L4 8SG. Checked via
+document.querySelectorAll/getElementById (read-only DOM inspection, no
+interaction) that href="#book" resolves against id="book" on both pages (2
+links/1 target on the Pharmacy First page, 1 link/1 target on the UTI page).
+The UTI page's rendered DOM also carries a long list of duplicate ids
+(pg*, wsite-nav-*) - these are Weebly's own responsive-breakpoint template
+furniture (desktop/tablet/mobile nav duplicated by the platform), not ids
+our generator writes, and are outside this checker's scope, which validates
+the generated source we paste in, not Weebly's own rendered chrome; noted
+as an observation, not a defect, consistent with how "repo half" and "live
+half" are treated separately throughout this item's history.
+
+ANSWER PICKUP: unavailable this run (Cloudflare Access gate), not
+worked around, nothing clicked or typed, tab closed. QUESTIONS.json
+unchanged: 160 total, 11 open (Q149, Q151-Q160), none touched by this pass.
+
+NO IN-REPO DEFECT FOUND, NO NEW QUESTION RAISED. Item 3.4 stays [x]
+(quality pass, not a state change).
