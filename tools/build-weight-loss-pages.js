@@ -9,9 +9,16 @@
   This is a PRIVATE, PAID service (not NHS Pharmacy First) — see the governance
   notes at the top of DRAFT-weight-loss-copy.html. No brand-name medicine is
   named anywhere in this generator; eligibility is always framed as "a
-  clinician will assess", never a guarantee. CONSULT_FEE below ("from £39.99")
-  is RBH's own existing publicly-quoted starting price (rbhealth.co.uk/weight.html),
-  not an invented figure.
+  clinician will assess", never a guarantee.
+
+  December 2026 (weight loss marketing plan, blocker B12): the first
+  consultation is free ("Discuss Your Options" in every branch diary), so the
+  page says so in plain words and no longer quotes "from £39.99". ChatGPT and
+  Google were reading that line and telling patients our consultation was not
+  free. Advertising wording follows the house standard v2 and the 2026 ASA
+  rulings: this is a Regime 1 page, so it names no medicine and no longer uses
+  "prescription-only" or "prescription" (ruled POM references, Bolt 29 Jul
+  2026). Treatment prices belong on the named inner page as a factual list.
 */
 const fs = require("fs");
 const path = require("path");
@@ -19,9 +26,15 @@ const pat = require("./seo-pattern"); // single source of title/H1 pattern (item
 
 const PIN = "service-module-phase1";
 const CDN = "https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@" + PIN + "/modules/service";
-const WHATSAPP = "447521775631";
 const APPOINTEDD_SDK = "https://booking-tools-sdk.appointedd.com/appointedd-booking-tools-sdk-v1.js";
-const CONSULT_FEE = "from £39.99";
+// Estate-wide WhatsApp number, used when a branch record carries no whatsapp
+// field. branches.json on main has none yet (16 Dec 2026); the older generator
+// used this constant for every branch and the live pages carry it.
+const WHATSAPP = "447521775631";
+// The first consultation is free. Q51 (2026-09-01) put ", subject to a
+// clinical assessment" beside the old fee line; the same qualifier now sits
+// beside the free line so nothing reads as a promise of treatment.
+const FIRST_CONSULT = "Your first consultation is free: a private chat with a pharmacist or clinician about your options, with no obligation and subject to a clinical assessment.";
 
 // Every active, non-disposed brand with a widgets.weightLoss id in branches.json.
 const BUILD = [
@@ -104,12 +117,66 @@ function bookingCard(store, b) {
       '            <strong>Book your private consultation</strong>\n' +
       '            <p>Call <a href="tel:' + tel(b) + '">' + esc(b.phone) + '</a> to book, or request a callback below and we will arrange a time.</p>\n' +
       '          </div>';
+  // Online consultations (Rishi, Q60 answer 2026-09-29, confirmed 2026-10-21):
+  // one estate-wide online diary run by an independent prescriber, held as
+  // widgets.weightLossOnline. If prescribed, the patient collects in store or
+  // chooses delivery. Regime 1 wording only: consultation, not product.
+  //
+  // Layout (checked live 2026-10-21): an Appointedd calendar renders about
+  // 3,000 to 3,600px tall, so two stacked in the hero card would put the
+  // online one roughly 3,600px down the page. With an online diary the hero
+  // card therefore carries the fee and two buttons, and the two calendars sit
+  // side by side in their own section below the hero (bookingSection), the
+  // same arrangement the legacy pages used.
+  var hasOnline = store.widgets && store.widgets.weightLossOnline;
+  var feeSentence = '<p class="booking-sub">' + FIRST_CONSULT + ' Choose a time that suits you at ' + esc(store.brand) + '.</p>\n';
+  if (hasWidget && hasOnline) {
+    return '' +
+      '<div class="booking-card pad" id="book-start">\n' +
+      '          <h2 class="booking-head">Book your Weight Loss Clinic consultation</h2>\n' +
+      '          ' + feeSentence +
+      '          <div class="hero-actions-stack">\n' +
+      '            <a href="#book" class="btn-pill btn-primary"><span>Book in store at ' + esc(store.brand) + '</span></a>\n' +
+      '            <a href="#book-online" class="btn-pill btn-white" style="border:2px solid #d7e3ec;"><span>Book an online consultation</span></a>\n' +
+      '          </div>\n' +
+      '          <p class="booking-sub" style="margin-top:14px;">Online consultations are with one of our prescribers, from home. If treatment is right for you, collect it from ' + esc(store.brand) + ' or choose delivery.</p>\n' +
+      '        </div>';
+  }
   return '' +
     '<div class="booking-card pad" id="book">\n' +
     '          <h2 class="booking-head">Book your Weight Loss Clinic consultation</h2>\n' +
-    '          <p class="booking-sub">Private consultation at ' + esc(store.brand) + ', ' + CONSULT_FEE + '. Choose a time that suits you.</p>\n' +
+    '          ' + feeSentence +
     '          ' + inner + '\n' +
     '        </div>';
+}
+
+// The two calendars side by side, below the hero. Only when the branch has
+// both diaries; otherwise the in-store calendar stays in the hero card.
+function bookingSection(store, b) {
+  var w = store.widgets || {};
+  if (!(w.weightLoss && w.weightLossOnline)) return "";
+  return '' +
+    '    <section class="section" id="booking">\n' +
+    '      <div class="main-grid">\n' +
+    '        <div class="booking-card pad" id="book">\n' +
+    '          <h2 class="booking-head">In store at ' + esc(store.brand) + '</h2>\n' +
+    '          <p class="booking-sub">Face to face with a pharmacist in ' + esc(store.town) + '.</p>\n' +
+    '          <div class="booking-widget">\n' +
+    '            <script src="' + APPOINTEDD_SDK + '"></script>\n' +
+    '            <div id="rbhsv-booking" style="background-color:#ffffff;"></div>\n' +
+    '            <!-- widget rendered by service.js from branches.json - do not hard-code a widgetId -->\n' +
+    '          </div>\n' +
+    '        </div>\n' +
+    '        <div class="booking-card pad" id="book-online">\n' +
+    '          <h2 class="booking-head">Online consultation</h2>\n' +
+    '          <p class="booking-sub">With one of our prescribers, from home. If treatment is right for you, collect it from ' + esc(store.brand) + ' or choose delivery.</p>\n' +
+    '          <div class="booking-widget">\n' +
+    '            <div id="rbhsv-booking-online" style="background-color:#ffffff;"></div>\n' +
+    '            <!-- online widget rendered by service.js from branches.json widgets.weightLossOnline - do not hard-code a widgetId -->\n' +
+    '          </div>\n' +
+    '        </div>\n' +
+    '      </div>\n' +
+    '    </section>\n\n';
 }
 
 function enquiryForm(store) {
@@ -144,11 +211,34 @@ function enquiryForm(store) {
     '        </div>';
 }
 
+// WhatsApp click-to-chat from the hero, prefilled with the branch so the hub
+// knows which pharmacy the person means. Group number from branches.json.
+function whatsAppButton(store, b) {
+  if (!(b.whatsapp || WHATSAPP)) return "";
+  var text = encodeURIComponent("Hello, I would like to book a free weight loss consultation at " + store.brand + ".");
+  return '            <a href="https://wa.me/' + (b.whatsapp || WHATSAPP) + '?text=' + text + '" class="btn-pill btn-white" rel="noopener" target="_blank"><span>Message us on WhatsApp</span></a>\n';
+}
+
+// What happens at the consultation, in plain words. Google\'s AI answers quote
+// other pharmacies for this because their pages carry it and ours did not
+// (research 02b, 2 Dec 2026). Regime 1 wording: no medicine, no outcome claim.
+function consultationSection(store) {
+  return '' +
+    '    <section class="section">\n' +
+    '      <h2 class="h2">What happens at your free consultation</h2>\n' +
+    '      <div class="steps">\n' +
+    '        <div class="step"><div class="step-no">1</div><h3>A private chat</h3><p>In the consultation room at ' + esc(store.brand) + ', or online from home, a pharmacist or clinician asks about your health, your weight history and what you want to achieve. Nothing is rushed and nothing is decided for you.</p></div>\n' +
+    '        <div class="step"><div class="step-no">2</div><h3>A proper check</h3><p>Your weight and height are measured in person, or verified for online consultations, and your medical history is reviewed. The options that may suit you are explained, including diet and lifestyle support.</p></div>\n' +
+    '        <div class="step"><div class="step-no">3</div><h3>Your decision</h3><p>You leave with clear information and time to decide. If treatment is suitable and you choose to go ahead, the cost is explained first and follow-up reviews are built in. Many people start with a conversation and nothing more.</p></div>\n' +
+    '      </div>\n' +
+    '    </section>\n\n';
+}
+
 function trustBar(store) {
   return '' +
     '<div class="trust-bar">\n' +
-    '      <div class="trust-item"><strong>Private service</strong><span>Paid consultation, not funded by the NHS</span></div>\n' +
-    '      <div class="trust-item"><strong>Pharmacist-led</strong><span>Full clinical assessment before any prescription</span></div>\n' +
+    '      <div class="trust-item"><strong>Private service</strong><span>First consultation free; any treatment is paid for privately, not NHS-funded</span></div>\n' +
+    '      <div class="trust-item"><strong>Pharmacist-led</strong><span>Full clinical assessment before any treatment</span></div>\n' +
     '      <div class="trust-item"><strong>Local ' + esc(store.town) + ' team</strong><span>Real people, not a call centre</span></div>\n' +
     '      <div class="trust-item"><strong>Ongoing support</strong><span>Follow-up reviews built into your plan</span></div>\n' +
     '    </div>';
@@ -171,23 +261,37 @@ function contactCard(store, b) {
     '          </div>';
 }
 
-function medicalBusinessSchema(store, b, url) {
-  return '<script type="application/ld+json">\n' +
-    JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "MedicalBusiness",
-      "name": store.brand,
-      "url": url,
-      "telephone": b.phone || "",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": b.streetAddress || "",
-        "addressLocality": b.addressLocality || "",
-        "postalCode": b.postalCode || "",
-        "addressRegion": b.addressRegion || "",
-        "addressCountry": b.addressCountry || "GB"
-      }
-    }, null, 2) + "\n</script>";
+// The business this page describes is the pharmacy itself: the name, phone and
+// address below all come from the branch record. schema.org Pharmacy is a
+// subtype of MedicalBusiness, so it says the same thing more precisely, and it
+// is what the other five generators emit for the same premises. Typing one
+// page family more vaguely than the rest splits the entity Google is trying to
+// resolve. Corrected on the item 3.10 quality pass, 2026-08-10.
+function pharmacySchema(store, b, url) {
+  var obj = {
+    "@context": "https://schema.org",
+    "@type": "Pharmacy",
+    "name": b.branchName,
+    "url": url,
+    "telephone": b.phone || "",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": b.streetAddress || "",
+      "addressLocality": b.addressLocality || "",
+      "postalCode": b.postalCode || "",
+      "addressRegion": b.addressRegion || "",
+      "addressCountry": b.addressCountry || "GB"
+    }
+  };
+  // Item 2.1 gap (Q38, answered 2026-08-30): only the six branch landing
+  // pages carried openingHoursSpecification; the 171 service-family and
+  // switch pages declared none. Built the same way as
+  // build-branch-landing-pages.js's pharmacySchema().
+  var ohSpec = ((b.openingHours || {}).specification || []).map(function (s) {
+    return { "@type": "OpeningHoursSpecification", "dayOfWeek": s.dayOfWeek, "opens": s.opens, "closes": s.closes };
+  });
+  if (ohSpec.length) obj.openingHoursSpecification = ohSpec;
+  return '<script type="application/ld+json">\n' + JSON.stringify(obj, null, 2) + "\n</script>";
 }
 
 function weightLossPage(storeId) {
@@ -200,7 +304,7 @@ function weightLossPage(storeId) {
 
   return headComment(store, title, meta, slug) + "\n" +
     headLinks() + "\n\n" +
-    '<div id="rbhsv-root" data-branch="' + esc(store.brand) + '" data-service="Weight Loss Clinic" data-wa="' + WHATSAPP + '">\n' +
+    '<div id="rbhsv-root" data-branch="' + esc(b.branchName) + '" data-service="Weight Loss Clinic" data-wa="' + (b.whatsapp || WHATSAPP) + '">\n' +
     '  <div class="wrap">\n\n' +
     '    <section class="hero">\n' +
     '      <div class="hero-grid">\n' +
@@ -209,25 +313,28 @@ function weightLossPage(storeId) {
     '          <span class="pill">Private service &middot; not funded by the NHS &middot; ' + esc(store.town) + '</span>\n' +
     '          <h1>' + esc(pat.brandH1("Weight Loss Clinic", store)) + '</h1>\n' +
     '          <p class="hero-proof">Medically-supported weight loss, assessed and supervised by a pharmacist.</p>\n' +
-    '          <p class="hero-sub">' + esc(store.brand) + ' offers a private weight loss consultation service in ' + esc(store.town) + '. A qualified pharmacist or clinician will review your health history and, where it is clinically appropriate, prescription-only weight-loss medication can be supplied as part of a supervised plan alongside diet and lifestyle changes. This is a paid private service, not an NHS treatment, and it is not right for everyone &ndash; see below.</p>\n' +
+    '          <p class="hero-sub">' + esc(store.brand) + ' offers a private weight loss consultation service in ' + esc(store.town) + '. A qualified pharmacist or clinician will review your health history and, where it is clinically appropriate, treatment can be supplied as part of a supervised plan alongside diet and lifestyle changes. The first consultation is free. Any treatment is a paid private service, not NHS-funded, and it is not right for everyone. See below.</p>\n' +
     '          <ul class="hero-points">\n' +
-    '            <li>Private, paid consultation with a qualified pharmacist or clinician</li>\n' +
-    '            <li>A full health and eligibility check before anything is prescribed</li>\n' +
-    '            <li>Prescription-only weight-loss medication supplied only where clinically appropriate</li>\n' +
+    '            <li>Free first consultation with a qualified pharmacist or clinician, in store or online</li>\n' +
+    '            <li>A full health and eligibility check before anything is decided</li>\n' +
+    '            <li>Treatment supplied only where clinically appropriate, and only after a consultation</li>\n' +
     '            <li>Ongoing monitoring and follow-up built into your plan</li>\n' +
     '          </ul>\n' +
     '          <div class="hero-actions-stack">\n' +
     '            <a href="#book" class="btn-pill btn-primary"><span>Book a consultation</span></a>\n' +
     '            <a href="tel:' + tel(b) + '" class="btn-pill btn-white"><span>Call ' + esc(b.phone) + '</span></a>\n' +
+    (store.widgets && store.widgets.weightLossOnline ? '            <a href="#book-online" class="btn-pill btn-white"><span>Book online consultation</span></a>\n' : '') +
+    whatsAppButton(store, b) +
     '          </div>\n' +
     '        </div>\n' +
     '        <div>\n          ' + bookingCard(store, b) + '\n        </div>\n' +
     '      </div>\n' +
     '    </section>\n\n' +
+    bookingSection(store, b) +
     '    ' + trustBar(store) + '\n\n' +
     '    <section class="section">\n' +
     '      <h2 class="h2">Is this service right for you?</h2>\n' +
-    '      <p class="lead">This is a clinical service. A pharmacist or clinician will assess your suitability at consultation &ndash; nothing below is a guarantee of treatment, a specific medicine, or a specific outcome. Individual results vary.</p>\n' +
+    '      <p class="lead">This is a clinical service. A pharmacist or clinician will assess your suitability at consultation. Nothing below is a guarantee of treatment, a specific medicine, or a specific outcome. Individual results vary.</p>\n' +
     '      <div class="eligibility">\n' +
     '        <div class="elig-box elig-yes">\n' +
     '          <h3>Who this service may suit</h3>\n' +
@@ -235,7 +342,7 @@ function weightLossPage(storeId) {
     '            <li>Adults aged 18 and over</li>\n' +
     '            <li>Typically a BMI in the overweight or obese range for your height (your clinician will confirm this at assessment, and may also consider your ethnicity and weight-related health conditions)</li>\n' +
     '            <li>Ready to combine any treatment with diet and lifestyle changes, not use it as a stand-alone fix</li>\n' +
-    '            <li>No known medical reason that would make prescription-only weight-loss medication unsuitable, confirmed at your assessment</li>\n' +
+    '            <li>No known medical reason that would make treatment unsuitable, confirmed at your assessment</li>\n' +
     '          </ul>\n' +
     '        </div>\n' +
     '        <div class="elig-box elig-no">\n' +
@@ -253,26 +360,31 @@ function weightLossPage(storeId) {
     '    <section class="section">\n' +
     '      <h2 class="h2">How the Weight Loss Clinic works</h2>\n' +
     '      <div class="steps">\n' +
-    '        <div class="step"><div class="step-no">1</div><h3>Book your consultation</h3><p>Book online or call us. Your first appointment is a private, paid consultation with a pharmacist or clinician, ' + CONSULT_FEE + '.</p></div>\n' +
-    '        <div class="step"><div class="step-no">2</div><h3>Full clinical assessment</h3><p>The clinician reviews your health history, weight and any relevant checks, then decides whether prescription-only weight-loss medication is clinically appropriate for you. This is a professional judgement, not a guarantee.</p></div>\n' +
+    '        <div class="step"><div class="step-no">1</div><h3>Book your free first consultation</h3><p>Book in store or an online consultation, or call us. Your first appointment is a free, private chat with a pharmacist or clinician about your options, with no obligation.</p></div>\n' +
+    '        <div class="step"><div class="step-no">2</div><h3>Full clinical assessment</h3><p>The clinician reviews your health history, weight and any relevant checks, then decides whether treatment is clinically appropriate for you. This is a professional judgement, not a guarantee.</p></div>\n' +
     '        <div class="step"><div class="step-no">3</div><h3>Your ongoing plan</h3><p>If treatment is suitable, it is supplied privately alongside diet and lifestyle advice, with follow-up reviews to monitor how you are getting on. If it is not suitable, the clinician will explain why and advise on the best next step.</p></div>\n' +
     '      </div>\n' +
     '    </section>\n\n' +
+    consultationSection(store) +
     '    <section class="section">\n' +
     '      <div class="main-grid">\n' +
     '        <div>\n' +
     '          <div class="faq-card pad">\n' +
     '            <h2 class="h2">Questions people usually ask</h2>\n' +
-    '            <details><summary>Is this an NHS service?</summary><div class="answer">No. The Weight Loss Clinic is a private service. Consultations and any medication supplied are paid for privately; this is not free or NHS-funded.</div></details>\n' +
-    '            <details><summary>What does it cost?</summary><div class="answer">The initial consultation is ' + CONSULT_FEE + '. If medication is prescribed, its cost is separate and will be explained clearly before you agree to anything, so there are no hidden charges.</div></details>\n' +
-    '            <details><summary>Will I definitely be prescribed weight-loss medication?</summary><div class="answer">No. This is a clinical assessment, not an automatic prescription. The pharmacist or clinician only prescribes where it is clinically appropriate for you, based on your health history and the eligibility criteria above. If it is not appropriate, they will explain why and discuss other options.</div></details>\n' +
-    '            <details><summary>Which medication will I be offered?</summary><div class="answer">There are several prescription-only weight-loss medicines available in the UK, and your clinician will discuss which, if any, may be suitable for you at your assessment. We cannot guarantee that any particular product will be available or right for you, this is decided case by case.</div></details>\n' +
-    '            <details><summary>Is it safe?</summary><div class="answer">Any prescribing is carried out by a qualified pharmacist or clinician, following a full assessment, with monitoring and follow-up built into your plan. As with any medicine, there can be side effects, and it is not suitable for everyone, your clinician will talk you through this before you decide.</div></details>\n' +
+    '            <details><summary>Is the first consultation free?</summary><div class="answer">Yes. Your first consultation is a free, private chat with a pharmacist or clinician about your options, in store or online, with no obligation. There is nothing to pay unless treatment is suitable and you choose to go ahead.</div></details>\n' +
+    '            <details><summary>Can I do it online?</summary><div class="answer">Yes. You can book the consultation in store at ' + esc(store.brand) + ' or as an online consultation from home. If treatment is suitable, you can collect it from the pharmacy or choose delivery.</div></details>\n' +
+    '            <details><summary>What happens at the consultation?</summary><div class="answer">The pharmacist or clinician asks about your health, your weight history and what you want to achieve, checks your weight and height, and talks through the options that may suit you, including diet and lifestyle support. You decide what, if anything, you want to do next.</div></details>\n' +
+    '            <details><summary>Is this an NHS service?</summary><div class="answer">No. The Weight Loss Clinic is a private service. The first consultation is free; any treatment supplied is paid for privately and is not NHS-funded.</div></details>\n' +
+    '            <details><summary>What does it cost?</summary><div class="answer">The first consultation to discuss your options is free. If treatment is suitable and you choose to go ahead, its cost is explained clearly before you agree to anything, so there are no hidden charges.</div></details>\n' +
+    '            <details><summary>Will I definitely be offered treatment?</summary><div class="answer">No. This is a clinical assessment, not an automatic decision. The pharmacist or clinician only recommends treatment where it is clinically appropriate for you, based on your health history and the eligibility points above. If it is not appropriate, they will explain why and discuss other options.</div></details>\n' +
+    '            <details><summary>Which treatment will I be offered?</summary><div class="answer">There are several options, including diet and lifestyle support, and your clinician will discuss which, if any, may be suitable for you at your assessment. We cannot guarantee that any particular treatment will be available or right for you; this is decided case by case.</div></details>\n' +
+    '            <details><summary>Is it safe?</summary><div class="answer">Any treatment is recommended by a qualified pharmacist or clinician, following a full assessment, with monitoring and follow-up built into your plan. As with any medicine, there can be side effects, and it is not suitable for everyone; your clinician will talk you through this before you decide.</div></details>\n' +
     '            <details><summary>Do I need a GP referral?</summary><div class="answer">No. You can book directly with ' + esc(store.brand) + '. This service does not replace your GP, and the clinician will refer you back to your GP if that is the more appropriate route.</div></details>\n' +
-    '            <details><summary>Do I need an appointment?</summary><div class="answer">Yes, this service is by appointment. Book online for a set time, or call in, so you can be seen privately without waiting.</div></details>\n' +
+    '            <details><summary>Do I need an appointment?</summary><div class="answer">Yes, this service is by appointment. Book a set time in store, book an online consultation, or call in, so you can be seen privately without waiting.</div></details>\n' +
+    '            <details><summary>Can I collect or have it delivered?</summary><div class="answer">If treatment is prescribed, you can collect it from ' + esc(store.brand) + ' or choose delivery. Your prescriber will confirm the options at your consultation.</div></details>\n' +
     '          </div>\n' +
     '          <div class="faq-card pad" style="margin-top:18px;background:#f7fbfd;">\n' +
-    '            <p style="margin:0;font-size:13px;line-height:1.6;color:#4b5563;">This page is general information, not medical advice, and does not guarantee eligibility, treatment or results. Suitability, any prescription, and expected outcomes are decided individually by a qualified pharmacist or clinician following a full assessment. Prices shown are indicative and may change; your clinician will confirm current pricing at consultation. Individual results vary depending on factors including starting weight, diet and lifestyle.</p>\n' +
+    '            <p style="margin:0;font-size:13px;line-height:1.6;color:#4b5563;">This page is general information, not medical advice, and does not guarantee eligibility, treatment or results. Suitability, any treatment, and expected outcomes are decided individually by a qualified pharmacist or clinician following a full assessment. Any prices quoted are indicative and may change; your clinician will confirm current pricing at consultation. Individual results vary depending on factors including starting weight, diet and lifestyle.</p>\n' +
     '          </div>\n' +
     '        </div>\n' +
     '        <div>\n          ' + enquiryForm(store) + '\n          <div style="margin-top:18px;"></div>\n          ' + contactCard(store, b) + '\n        </div>\n' +
@@ -280,7 +392,7 @@ function weightLossPage(storeId) {
     '    </section>\n\n' +
     '  </div>\n' +
     '</div>\n\n' +
-    medicalBusinessSchema(store, b, url) + "\n";
+    pharmacySchema(store, b, url) + "\n";
 }
 
 // --- write ------------------------------------------------------------------
