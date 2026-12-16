@@ -88,7 +88,7 @@ Weebly > Settings > SEO > Header Code. Remove any other Google Analytics tag (an
 
 ```html
 <!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
-<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-WVVRKJKYJW" data-gtm="GTM-M2KC399"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-WVVRKJKYJW"></script>
 ```
 
 ### simpleweightloss.co.uk
@@ -100,7 +100,19 @@ Weebly > Settings > SEO > Header Code. Remove any other Google Analytics tag (an
 
 ### pharmacyfirstliverpool.co.uk
 
-No analytics, so no banner: a privacy link in Footer Code and the video on youtube-nocookie.com.
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-XC40TZQT0S"></script>
+```
+
+Home page video is embedded from youtube-nocookie.com.
+
+### rbhealth.co.uk
+
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-R3VGQ0CS8S"></script>
+```
 
 ## Changing the banner
 
