@@ -84,6 +84,24 @@ Weebly > Settings > SEO > Header Code. Remove any other Google Analytics tag (an
 <script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-87CFXQPZEW" data-mc="https://chimpstatic.com/mcjs-connected/js/users/b09ea3cbc1a0198d0c8d4f404/55203c5ba0a93ca627bcf1301.js"></script>
 ```
 
+### cheshiretravelclinic.co.uk
+
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-WVVRKJKYJW" data-gtm="GTM-M2KC399"></script>
+```
+
+### simpleweightloss.co.uk
+
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-VWNMW79YDB"></script>
+```
+
+### pharmacyfirstliverpool.co.uk
+
+No analytics, so no banner: a privacy link in Footer Code and the video on youtube-nocookie.com.
+
 ## Changing the banner
 
 Edit rbh-cookies.js, test on one site, commit to main. Then open https://purge.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js to clear the CDN copy.
