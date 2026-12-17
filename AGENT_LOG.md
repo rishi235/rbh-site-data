@@ -59128,3 +59128,359 @@ Before-state read in the editor before any change (menu = top-level pages in ord
 - 15 Dec 2026 DONE and published with the tall Canva banner: Hirshmans (was Weebly trees video, switched to Image), Fishlocks (was stock Doctor.jpg), Cherry Lane (was Google 5-star graphic). Header section dragged to about 350-370 px each. Checked live (Fishlocks, Hirshmans). Still to do: Coleman and Leighs, Smartts (account B).
 - 15 Dec 2026 ALL DONE, published and checked live: blog page header on 9 sites is the Canva "Health advice" banner (tall 1600x740, banners/health-advice-banner-tall.png): McCanns, Hirshmans (were Weebly trees video), Fishlocks (stock stethoscope), Cherry Lane (Google 5-star graphic), Coleman and Leighs, Smartts (same uploaded island photo; scrolling effect Reveal changed to None), SK (stock plant photo, background type had been Image), Riddings (blank white colour header). Scorah keeps its own light blue "Scorah health blog" band; Tiffenbergs and Gordon Short have no header. Header section set to about 330-370 px on each. Author box present on all 11 pages; "Reviewed by Rishi Bhatia" line is on every post except the two oldest Scorah posts (left as they were).
 - 15 Dec 2026 (evening) BANNER MADE THIN after Rishi said the first one was too big (it filled half the page). Replaced on McCanns, Hirshmans, Fishlocks, Cherry Lane, SK, Riddings, Coleman and Leighs, Smartts with banners/health-advice-banner-thin-centred.png (1600x240, text centred so mobile crop keeps the words). Header height set to auto, which renders at 95px on live pages (was 467-640px). Published and checked live on all 8. Scorah, Tiffenbergs and Gordon Short unchanged.
+
+## 2026-12-16 Weebly fixes (Claude Code, brief code-brief-weebly-fixes-2026-12-16)
+### Scorah, weight loss page (id 424071995332772334) Meta Keywords - BEFORE
+Weight Loss Clinic, Scorah Chemists Pharmacy, Hazel Grove pharmacy, Bramhall pharmacy, weight loss services, Wegovy injections, Mounjaro injections, weight loss tablets, appetite control, metabolism boost, weight loss consultation, Hazel Grove healthcare,
+- AFTER: Wegovy injections and Mounjaro injections removed (13:0x), published Scorah, confirmed by reading the editor back after reload.
+
+### McCanns, Blood Pressure page (id 406483187825280728) - BEFORE
+Subheading element 879667562926885831: "Book your free appointment below"
+Body element 744863345212222352 starts: "Why Get Your Blood Pressure Checked?" and contains: "...offering free NHS blood pressure checks for individuals aged 40 and over, with no appointment necessary. Here's what you can expect:"
+(No question heading before the body.)
+- AFTER: both phrases replaced with 'Walk in, or book ahead to guarantee a time.'; new Title block and answer added under the intro strip; published and checked live 16 Dec.
+
+### Cheshire Travel Clinic (site 100929258768998541) - BEFORE
+/rabies.html, /malaria-tablets.html, /malaria.html, /diphtheriatetanuspolio-combined.html: no question headings; new Embed Code block to be added after the first paragraph, nothing existing replaced.
+/hepatitis-a--b-combined-vaccination.html, "Why It Is Used": "This combination vaccine can prevent both hepatitis A virus (HAV) and hepatitis B virus (HBV) infection with only one series of injections. People get the vaccines together rather than separately. The Public Health Agency of Canada has approved its use only for people who are at risk for infection with HAV and HBV. These include people who:" (bulleted list follows)
+- AFTER (published and checked live 16 Dec): new Embed Code blocks with h2 question headings after the first paragraph on /rabies.html (element 937159110183051180), /malaria-tablets.html (706479756843299185), /malaria.html (570286193345184469), /diphtheriatetanuspolio-combined.html (586995485907002997).
+- AFTER hepatitis A & B: Canada sentence replaced with "The combined hepatitis A and B vaccine is licensed for use in the UK." Following lead-in "These include people who:" changed to "People at risk of infection include those who:" so it still reads correctly.
+- Not done, per brief: /yellow-fever-replacement-certificate.html (waiting on Dane).
+
+### McCanns footer address (element 778752672839034378) - BEFORE
+'1B Aigburth Road (in Sandrigham Medical Centre)' - appears once on each of 50 pages in the sitemap.
+- AFTER: corrected to 'Sandringham', Save Footer, published, confirmed on all 50 sitemap pages 16 Dec. Malaria tablets wording and Scorah keywords left as they are (Rishi's decision).
+- 16 Dec: Search Console indexing requested for all 7 changed URLs (McCanns 1, Cheshire Travel Clinic 5, Scorah 1); each returned 'Indexing requested'.
+
+## 2026-12-16 Tracking clean-up and privacy banner (Claude Code, brief code-brief-tracking-cleanup-2026-12-16)
+### cheshiretravelclinic.co.uk Header Code - BEFORE
+```
+<meta name="google-site-verification" content="Od3_5W2GrC8E1YACBKse6RTzxTbFHBv6a7hMm5rPSK4" />
+
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-WVVRKJKYJW" data-gtm="GTM-M2KC399"></script>
+
+<!-- ===== Complete Header CTAs + Weight Loss Banner (no wrap, final version) ===== -->
+
+<!-- 1) Header CTAs by URL -->
+<style>
+/* Book Now (NHS Blue) */
+.edison-header a[href*="/book-now"],
+.edison-header a[href*="/book"],
+.site-nav a[href*="/book-now"],
+.site-nav a[href*="/book"],
+.wsite-menu-default a[href*="/book-now"],
+.wsite-menu-default a[href*="/book"],
+.mobile-nav a[href*="/book-now"],
+.mobile-nav a[href*="/book"],
+.wsite-mobile-menu a[href*="/book-now"],
+.wsite-mobile-menu a[href*="/book"]{
+  background:#005EB8 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/book-now"]:hover,
+.edison-header a[href*="/book"]:hover,
+.site-nav a[href*="/book-now"]:hover,
+.site-nav a[href*="/book"]:hover,
+.wsite-menu-default a[href*="/book-now"]:hover,
+.wsite-menu-default a[href*="/book"]:hover{ background:#003f7f !important; }
+
+/* Weight Loss Clinic (Green) – supports /weight-loss and /weight-loss-clinic */
+.edison-header a[href*="/weight-loss"],
+.edison-header a[href*="/weight-loss-clinic"],
+.site-nav a[href*="/weight-loss"],
+.site-nav a[href*="/weight-loss-clinic"],
+.wsite-menu-default a[href*="/weight-loss"],
+.wsite-menu-default a[href*="/weight-loss-clinic"],
+.mobile-nav a[href*="/weight-loss"],
+.mobile-nav a[href*="/weight-loss-clinic"],
+.wsite-mobile-menu a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/weight-loss-clinic"]{
+  background:#00A499 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/weight-loss"]:hover,
+.edison-header a[href*="/weight-loss-clinic"]:hover,
+.site-nav a[href*="/weight-loss"]:hover,
+.site-nav a[href*="/weight-loss-clinic"]:hover,
+.wsite-menu-default a[href*="/weight-loss"]:hover,
+.wsite-menu-default a[href*="/weight-loss-clinic"]:hover{ background:#007f7a !important; }
+
+/* Full-width in mobile menus */
+.mobile-nav a[href*="/book"],
+.mobile-nav a[href*="/weight-loss"],
+.mobile-nav a[href*="/weight-loss-clinic"],
+.wsite-mobile-menu a[href*="/book"],
+.wsite-mobile-menu a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/weight-loss-clinic"]{
+  display:block !important; margin:8px 0 !important; text-align:center !important;
+}
+
+/* ===== Desktop adjustments to prevent wrapping ===== */
+@media (min-width: 992px){
+  /* Tighter CTAs on desktop */
+  .edison-header a[href*="/book"],
+  .edison-header a[href*="/weight-loss"],
+  .edison-header a[href*="/weight-loss-clinic"],
+  .site-nav a[href*="/book"],
+  .site-nav a[href*="/weight-loss"],
+  .site-nav a[href*="/weight-loss-clinic"],
+  .wsite-menu-default a[href*="/book"],
+  .wsite-menu-default a[href*="/weight-loss"],
+  .wsite-menu-default a[href*="/weight-loss-clinic"]{
+    padding:6px 10px !important;
+    font-size:14px !important;
+    margin-left:8px !important;
+    line-height:1.1 !important;
+  }
+
+  /* Keep menu in one row with gentle horizontal scroll if tight */
+  .edison-header .wsite-menu-default{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    overflow-x:auto !important;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+  }
+  .edison-header .wsite-menu-default::-webkit-scrollbar{ display:none; }
+
+  /* Slightly tighter menu items */
+  .edison-header .wsite-menu-default > li > a{
+    padding:8px 10px !important;
+    font-size:15px !important;
+    white-space:nowrap !important;
+  }
+
+  /* Adjust logo/search slightly */
+  .edison-header .wsite-logo{ max-width:165px !important; }
+  .edison-header .wsite-search{ margin-left:10px !important; }
+}
+
+/* Extra squeeze between 1100–1360px */
+@media (min-width:1100px) and (max-width:1360px){
+  .edison-header .wsite-menu-default > li > a{ font-size:14px !important; padding:7px 9px !important; }
+  .edison-header a[href*="/book"],
+  .edison-header a[href*="/weight-loss"],
+  .edison-header a[href*="/weight-loss-clinic"]{ font-size:13.5px !important; padding:5px 9px !important; margin-left:6px !important; }
+}
+</style>
+
+<!-- 2) Weight Loss Banner -->
+<style>
+:root { --wl-h: 0px; }
+.wl-header-banner{
+  display:none; position:fixed; top:0; left:0; right:0; z-index:10000;
+  background:#00A499; color:#fff; text-align:center; width:100%;
+  box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  font-size:16px; padding:10px 15px;
+}
+.wl-header-banner span{ margin-right:12px; font-weight:500; display:inline-block; }
+.wl-header-banner .wl-header-btn{
+  display:inline-block; background:#fff; color:#00A499;
+  padding:6px 12px; border-radius:4px; font-weight:600;
+  text-decoration:none; transition:background .2s,color .2s; white-space:nowrap;
+}
+.wl-header-banner .wl-header-btn:hover{ background:#333; color:#fff; }
+.wl-header-banner .wl-header-close{
+  background:none; border:none; color:#fff; font-size:20px; font-weight:bold; line-height:1;
+  position:absolute; right:12px; top:6px; cursor:pointer;
+}
+body.wl-banner-active .edison-header,
+body.wl-banner-active .nav.mobile-nav,
+body.wl-banner-active .wsite-menu-default,
+body.wl-banner-active .site-nav,
+body.wl-banner-active .wsite-com-header-cart{ top: var(--wl-h) !important; }
+body.wl-banner-active.wl-has-banner .banner-wrap{ padding-top: var(--wl-h) !important; }
+body.wl-banner-active.wl-has-banner.banner-overlay-on .banner-wrap{ padding-top: calc(var(--wl-h) + 16px) !important; }
+body.wl-banner-active.wl-noheader .content-wrap{ margin-top: var(--wl-h) !important; }
+body.wl-banner-active{ scroll-padding-top: calc(var(--wl-h) + 10px); }
+@media (max-width:767px){
+  .wl-header-banner{ font-size:14px; padding:8px 12px; }
+}
+</style>
+
+<!-- 3) Weight Loss Banner Script -->
+<script>
+(function(){
+  const DISMISS_KEY = "wlBannerClosed_final";
+  const store = window.sessionStorage;
+  const SKIP = [/^\/weight-loss(\/|$)/i, /^\/weight-loss-clinic(\/|$)/i];
+
+  function onReady(fn){
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn, { once:true });
+    } else { fn(); }
+  }
+
+  onReady(function(){
+    if (SKIP.some(rx => rx.test((location.pathname||"").toLowerCase()))) {
+      document.body.classList.remove("wl-banner-active","wl-noheader","wl-has-banner");
+      document.documentElement.style.setProperty("--wl-h","0px");
+      const stray = document.getElementById("wlBanner"); if (stray) stray.remove();
+      return;
+    }
+
+    const existing = document.getElementById("wlBanner"); if (existing) existing.remove();
+
+    const hasBannerWrap = !!document.querySelector(".banner-wrap");
+    document.body.classList.toggle("wl-has-banner", hasBannerWrap);
+    document.body.classList.toggle("wl-noheader", !hasBannerWrap);
+
+    if (store.getItem(DISMISS_KEY) === "1") {
+      document.body.classList.remove("wl-banner-active");
+      document.documentElement.style.setProperty("--wl-h","0px");
+      return;
+    }
+
+    const banner = document.createElement("div");
+    banner.className = "wl-header-banner";
+    banner.id = "wlBanner";
+    banner.innerHTML = `
+      <span>Ready to start your weight loss journey?</span>
+      <a class="wl-header-btn" href="/weight-loss">Book your free consultation</a>
+      <button class="wl-header-close" aria-label="Close">×</button>
+    `;
+
+    document.body.prepend(banner);
+    banner.style.display = "block";
+    document.body.classList.add("wl-banner-active");
+
+    const setHeight = () => {
+      const h = Math.ceil(banner.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--wl-h", h + "px");
+    };
+    setHeight();
+    window.addEventListener("resize", setHeight);
+    setTimeout(setHeight, 100);
+    window.addEventListener("load", setHeight);
+
+    banner.querySelector(".wl-header-close").addEventListener("click", () => {
+      store.setItem(DISMISS_KEY, "1");
+      banner.remove();
+      document.body.classList.remove("wl-banner-active");
+      document.documentElement.style.setProperty("--wl-h", "0px");
+    });
+  });
+})();
+</script>
+
+```
+Footer Code: (empty)
+### rbhealth.co.uk Header Code - BEFORE
+```
+<meta name="msvalidate.01" content="5656736C6C93AFAF0834E6CAD0775801" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body, p, div, li, a, span, input, textarea, button, .paragraph,
+  h1, h2, h3, h4, h5, h6, .wsite-content-title {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+```
+Footer Code: 
+```
+<script>
+(function () {
+  var DATA_URL = "https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/branches.json";
+  var TIMEOUT_MS = 7000;
+
+  // Conservative fallback: RB Healthcare Head Office only
+  window.RBH_FALLBACK = {
+    lastUpdated: "2026-03-23",
+    branches: [
+      {
+        id: "rbh_head_office_aintree",
+        brandKey: "rbhealth",
+        brandLabel: "RB Healthcare Ltd",
+        branchName: "RB Healthcare Ltd Head Office",
+        streetAddress: "Unit 20 Brookfield Trade Centre, Brookfield Drive, Aintree",
+        addressLocality: "Liverpool",
+        postalCode: "L9 7AS",
+        addressRegion: "Merseyside",
+        addressCountry: "GB",
+        keywords: ["rbhealth", "rb-health", "aintree", "brookfield", "l9 7as", "l9"],
+        serviceAreaList: ["Aintree", "Fazakerley", "Maghull", "Walton", "Bootle", "North Liverpool"]
+      }
+    ],
+    brandGroups: {
+      rbhealth: ["rbh_head_office_aintree"]
+    }
+  };
+
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error("Timeout")); }, ms);
+      })
+    ]);
+  }
+
+  function normalize(data) {
+    if (!data || !Array.isArray(data.branches)) {
+      throw new Error("Invalid schema: branches[] missing");
+    }
+    return {
+      lastUpdated: data.lastUpdated || "",
+      branches: data.branches,
+      brandGroups: data.brandGroups || {}
+    };
+  }
+
+  function publish(data, source) {
+    window.RBH_DATA = data;
+    window.RBH_DATA_SOURCE = source;
+    document.dispatchEvent(new CustomEvent("RBH_DataReady", {
+      detail: { source: source, data: data }
+    }));
+  }
+
+  withTimeout(fetch(DATA_URL, { cache: "no-cache" }), TIMEOUT_MS)
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (json) {
+      publish(normalize(json), "cdn");
+    })
+    .catch(function (err) {
+      console.warn("RBH data load failed:", err.message);
+      publish(normalize(window.RBH_FALLBACK), "fallback");
+      document.dispatchEvent(new CustomEvent("RBH_DataError", {
+        detail: { message: err.message }
+      }));
+    });
+})();
+</script>
+```
+### pharmacyfirstliverpool.co.uk Header Code - BEFORE
+```
+
+```
+Footer Code: (empty)
+### pharmacyfirstliverpool.co.uk home embed 270197141105344410 - BEFORE
+```
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ec-43uOnzPY?si=98zpwKHr-B7qoovd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+```
+- AFTER (published and checked live 16 Dec): banner line at top of Header Code on cheshiretravelclinic.co.uk (G-WVVRKJKYJW), rbhealth.co.uk (G-R3VGQ0CS8S), simpleweightloss.co.uk (G-VWNMW79YDB) and pharmacyfirstliverpool.co.uk (G-XC40TZQT0S, new GA4 property 570423477).
+- Removed: Cheshire GTM-M2KC399 snippet (also held Google Ads call conversion 997100522) and UA-39345655-1; Simple Weight Loss raw gtag snippet. Before copies in C:\dev\privacy-rollout\before\.
+- Pharmacy First Liverpool home video embed 270197141105344410 switched to youtube-nocookie.com. Privacy notice now names rbhealth.co.uk and the three other sites. Clear Chemist skipped.
+- 16 Dec: Rishi confirmed sign-off of the Cheshire Travel Clinic travel answers published today.
+
+## 2026-12-16 - Cheshire Travel Clinic new menu and Poppins (Claude Code, asked by Rishi)
+Appended the shared menu block (weebly-menu/sites/cheshire.json), a banner offset and the Poppins override to site-wide Settings > SEO > Header Code, then published. Before-state: weebly-menu/backup/cheshire_header_before.html (8,635 characters). To undo: delete from RBH SHARED MENU START to RBH POPPINS FONT END. Live check: home, weight-loss, prices, book-now, vaccinations, blog show the new menu in Poppins; 27 menu links all 200. rbhealth, Simple Weight Loss and Pharmacy First Liverpool not changed.
+
+## 2026-12-16 - rbhealth.co.uk new menu and Poppins
+- Site 560376524447032316 (account a). Published.
+- Before: header code 735 characters (cookie script, Bing tag, Poppins rule). Saved in weebly-menu/backup/rbhealth_header_before.html.
+- Added: shared menu block (sites/rbhealth.json, Unite theme) and poppins.html. After: 15478 characters.
+- Checked live: 9 pages at desktop and phone width, 20 menu links return 200.
