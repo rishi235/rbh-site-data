@@ -1,5 +1,5 @@
 {
- "lastUpdated": "2026-12-16",
+ "lastUpdated": "2026-12-18",
  "brandGroups": {
   "scorahs": [
    "scorah_bramhall",
@@ -505,7 +505,7 @@
    "streetAddress": "Unit 3 The Carrington Centre, New Mill Street",
    "addressLocality": "Eccleston",
    "postalCode": "PR7 5SZ",
-   "addressRegion": "Chorley",
+   "addressRegion": "Lancashire",
    "addressCountry": "GB",
    "phone": "01257 451251",
    "email": "Eccleston@rbhealth.co.uk",
@@ -627,7 +627,7 @@
    "postalCode": "L9 7AS",
    "addressRegion": "Merseyside",
    "addressCountry": "GB",
-   "phone": "0151 203 8365",
+   "phone": "0151 203 6535",
    "email": "admin@clearchemist.co.uk",
    "googleReviewUrl": "https://g.page/r/CYTJCk0EpvxFEAE/review",
    "hasApp": true,
@@ -660,6 +660,27 @@
     "weightLossOnline": "6b22bd585351d20038ecd776",
     "weightLossTreatment": "691451f1f9b8831e135baacb",
     "travelClinic": "6a5bf020900e97b9c7d8aa46"
+   },
+   "openingHours": {
+    "source": "Google Business Profile",
+    "confirmed": "2026-12-18",
+    "closedDays": [
+     "Saturday",
+     "Sunday"
+    ],
+    "specification": [
+     {
+      "dayOfWeek": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "16:30"
+     }
+    ]
    }
   },
   {
@@ -1302,7 +1323,7 @@
    "branchNumber": 12,
    "odsCode": "FAX36",
    "nhsEmail": "pharmacy.FAX36@nhs.net",
-   "pfLink": "https://www.tiffenbergschemist.co.uk/pharmacy-first-service-aintree",
+   "pfLink": "https://www.tiffenbergschemist.co.uk/pharmacy-first-service-aintree.html",
    "pfBooking": true,
    "nhsReviewUrl": "https://www.nhs.uk/services/pharmacy/tiffenbergs-chemist/XFAX36/leave-a-review",
    "website": "https://www.tiffenbergschemist.co.uk",
