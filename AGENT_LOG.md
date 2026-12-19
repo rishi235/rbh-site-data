@@ -59519,3 +59519,2203 @@ Appended the shared menu block (weebly-menu/sites/cheshire.json), a banner offse
 - Before: header code 735 characters (cookie script, Bing tag, Poppins rule). Saved in weebly-menu/backup/rbhealth_header_before.html.
 - Added: shared menu block (sites/rbhealth.json, Unite theme) and poppins.html. After: 15478 characters.
 - Checked live: 9 pages at desktop and phone width, 20 menu links return 200.
+
+
+## 2026-12-18 - rbhealth.co.uk Our pharmacies page and menu: BEFORE state (Weebly has no undo)
+
+Site: RB Healthcare Ltd (Weebly account rishi@rbhealth.co.uk, site 560376524447032316). Page: Our Pharmacies (id 206737202391126517).
+Page SEO before: Page Title = (blank), Page Description = (blank), Permalink field showed blank, Hide in navigation = off.
+Page content before: old text list of 14 pharmacies (name, address, e/t/w/m lines) plus a Location map block, then testimonial (Valerie Egan, Borough Care Group), Contact Us and Subscribe sections. Page heading "Our Pharmacies" and strapline "Your Health is Our Priority, Your Local Community Pharmacy".
+
+### Header Code before (15478 chars)
+```
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-R3VGQ0CS8S"></script>
+
+<meta name="msvalidate.01" content="5656736C6C93AFAF0834E6CAD0775801" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body, p, div, li, a, span, input, textarea, button, .paragraph,
+  h1, h2, h3, h4, h5, h6, .wsite-content-title {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+
+<!-- ===== RBH SHARED MENU START - RB Healthcare ===== -->
+<!-- Built from weebly-menu/menu-core.html. To remove: delete from START to END; the old Weebly menu returns. -->
+<style>
+html.rbhm-on .unite-header,html.rbhm-on .nav.mobile-nav,html.rbhm-on .hamburger{display:none!important}
+html.rbhm-on body{padding-top:0!important}
+html.rbhm-on body .banner-wrap.banner-wrap.banner-wrap.banner-wrap{padding-top:0!important}
+html.rbhm-on body.flu-banner-active .content-wrap{margin-top:0!important}
+#rbhm,#rbhm *{box-sizing:border-box;letter-spacing:normal}
+#rbhm{position:sticky;top:var(--flu-h,0px);z-index:9998;background:#fff;box-shadow:0 2px 10px rgba(11,46,79,.10);text-align:left;line-height:1.4;color:#1d2b3a}
+body.flu-banner-active #rbhm{margin-top:var(--flu-h,0px)}
+#rbhm a,#rbhm a:visited{text-decoration:none;color:#1d2b3a;border:0}
+#rbhm button{font:inherit;color:#1d2b3a;background:none;border:0;cursor:pointer;margin:0;box-shadow:none;text-transform:none}
+#rbhm ul{list-style:none;margin:0;padding:0}
+#rbhm li{margin:0;padding:0;list-style:none}
+#rbhm .rbhm-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+#rbhm .rbhm-strip{background:#0b2e4f;font-size:13px}
+#rbhm .rbhm-strip a,#rbhm .rbhm-strip a:visited{color:#fff}
+#rbhm .rbhm-strip .rbhm-wrap{display:flex;gap:22px;justify-content:flex-end;align-items:center;min-height:42px}
+#rbhm .rbhm-phones{margin-right:auto;display:flex;gap:18px}
+#rbhm .rbhm-strip a:hover{text-decoration:underline}
+#rbhm .rbhm-btn{border-radius:6px;padding:6px 16px;font-weight:600;white-space:nowrap;font-size:13px}
+#rbhm .rbhm-strip .rbhm-switch{background:#f08a00;color:#fff}
+#rbhm .rbhm-strip .rbhm-book{background:#00a499;color:#fff}
+#rbhm .rbhm-choose{position:relative}
+#rbhm .rbhm-choose ul{position:absolute;right:0;top:calc(100% + 6px);z-index:60;padding:6px 0;background:#fff;border-radius:8px;box-shadow:0 10px 24px rgba(11,46,79,.25);min-width:210px}
+#rbhm .rbhm-choose ul[hidden]{display:none}
+#rbhm .rbhm-choose ul a,#rbhm .rbhm-choose ul a:visited{display:block;padding:9px 16px;font-size:14px;color:#1d2b3a}
+#rbhm .rbhm-main .rbhm-wrap{display:flex;align-items:center;gap:28px;min-height:74px}
+#rbhm .rbhm-logo img{height:46px;width:auto;display:block}
+#rbhm .rbhm-nav{display:flex;margin-left:auto;align-self:stretch}
+#rbhm .rbhm-nav>li{display:flex}
+#rbhm .rbhm-top{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+#rbhm .rbhm-top:hover,#rbhm .rbhm-top[aria-expanded="true"]{color:#005eb8;border-bottom-color:#005eb8}
+#rbhm .rbhm-panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #e3e9ef;box-shadow:0 18px 30px rgba(11,46,79,.14);max-height:70vh;overflow:auto}
+#rbhm .rbhm-panel[hidden]{display:none}
+#rbhm .rbhm-inner{max-width:1180px;margin:0 auto;padding:22px 20px 28px}
+#rbhm .rbhm-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;font-weight:600}
+#rbhm .rbhm-branch button{border:2px solid #005eb8;border-radius:20px;padding:4px 16px;color:#005eb8;font-weight:600;font-size:14px}
+#rbhm .rbhm-branch button[aria-pressed="true"]{background:#005eb8;color:#fff}
+#rbhm .rbhm-cols{display:flex;gap:56px;flex-wrap:wrap}
+#rbhm .rbhm-col{min-width:220px}
+#rbhm .rbhm-col h3{margin:0 0 8px;padding:0;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#007f7a;text-align:left}
+#rbhm .rbhm-col a{display:block;padding:6px 0;font-size:15px}
+#rbhm .rbhm-col a:hover{color:#005eb8;text-decoration:underline}
+#rbhm .rbhm-col small{display:block;color:#66788a;font-size:12px}
+#rbhm .rbhm-burger{display:none;margin-left:auto;font-weight:600;border:2px solid #0b2e4f;border-radius:6px;padding:6px 12px}
+#rbhm :focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+@media (max-width:1020px){
+ #rbhm{position:relative;top:0}
+ #rbhm .rbhm-strip .rbhm-wrap{flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px}
+ #rbhm .rbhm-phones{margin:0;width:100%;justify-content:center;flex-wrap:wrap}
+ #rbhm .rbhm-main .rbhm-wrap{flex-wrap:wrap;gap:0;padding:0 16px}
+ #rbhm .rbhm-logo{padding:12px 0}
+ #rbhm .rbhm-burger{display:block}
+ #rbhm .rbhm-nav{display:none;width:100%;flex-direction:column;margin:0}
+ #rbhm .rbhm-nav.open{display:flex}
+ #rbhm .rbhm-nav>li{flex-direction:column;border-top:1px solid #e3e9ef}
+ #rbhm .rbhm-top{justify-content:space-between;width:100%;padding:14px 0;border-bottom:0}
+ #rbhm .rbhm-panel{position:static;box-shadow:none;border-top:0;max-height:none}
+ #rbhm .rbhm-inner{padding:4px 0 16px}
+ #rbhm .rbhm-cols{gap:14px;flex-direction:column}
+}
+</style>
+<script>
+(function () {
+  // Never run inside the Weebly editor frame, so the real pages stay editable there.
+  if (window.self !== window.top) { return; }
+  var SITE = {"name":"RB Healthcare","header":".unite-header","findLabel":"Find a pharmacy","branches":[{"key":"all","name":"RB Healthcare","tel":""}],"bookUrl":"/clinic-appointments.html","contactUrl":"/our-pharmacies.html","footer":[["Contact us","/contact-us.html"],["Privacy and cookies","/privacy.html"]],"menu":[{"label":"Our pharmacies","cols":[{"title":"Liverpool and Bootle","links":[["Cherry Lane","https://www.cherrylanepharmacy.co.uk/"],["Coleman and Leighs","https://www.colemanandleighspharmacy.co.uk/"],["Gordon Short","https://www.gordonshortchemist.co.uk/"],["McCanns (Aigburth and Sandringham)","https://www.mccannspharmacy.co.uk/"],["SK Chemists","https://www.skchemist.co.uk/"],["Smartts","https://www.smarttschemist.co.uk/"],["Tiffenbergs","https://www.tiffenbergschemist.co.uk/"]]},{"title":"Southport and Lancashire","links":[["Fishlocks (Ainsdale and Eccleston)","https://www.fishlockpharmacy.co.uk/"],["Hirshmans","https://www.hirshmanspharmacy.co.uk/"]]},{"title":"Cheshire and Greater Manchester","links":[["Riddings","https://www.riddingspharmacy.co.uk/"],["Scorah (Bramhall and Hazel Grove)","https://www.scorah-chemists.co.uk/"],["Addresses and phone numbers","/our-pharmacies.html"]]}]},{"label":"Flu vaccination","url":"/flu-vaccination.html"},{"label":"eMAR","url":"/emar.html"},{"label":"Jobs","url":"/jobs.html"},{"label":"Locums","url":"/locums.html"},{"label":"Contact","url":"/contact-us.html"}],"poppins":true};
+  var html = document.documentElement;
+  html.className += " rbhm-on"; // hides the old menu before it paints
+
+  function build() {
+    var old = document.querySelector(".unite-header");
+    if (!old) { throw new Error("theme header not found"); }
+    var logo = old.querySelector(".wsite-logo img");
+    var many = SITE.branches.length > 1;
+    var branch = SITE.branches[0].key;
+    var path = location.pathname.toLowerCase();
+    try {
+      var saved = localStorage.getItem("rbhm-branch");
+      SITE.branches.forEach(function (b) { if (b.key === saved) { branch = saved; } });
+    } catch (e) {}
+    // A patient already on a branch page is shown that branch.
+    SITE.branches.forEach(function (b) { if (path.indexOf("-" + b.key + ".html") > -1) { branch = b.key; } });
+
+    function url(p) { return p.replace("{b}", branch); }
+    function branchName() { return SITE.branches.filter(function (b) { return b.key === branch; })[0].name; }
+    function link(text, p, cls) {
+      return '<a class="' + (cls || "") + '" href="' + url(p) + '"' + (p.indexOf("{b}") > -1 ? ' data-path="' + p + '"' : "") + ">" + text + "</a>";
+    }
+    function panel(item, i) {
+      var perBranch = many && JSON.stringify(item.cols).indexOf("{b}") > -1;
+      var pick = !perBranch ? "" : '<div class="rbhm-branch">Choose your branch: ' + SITE.branches.map(function (b) {
+        return '<button type="button" data-branch="' + b.key + '">' + b.name + "</button>";
+      }).join("") + "</div>";
+      var cols = item.cols.map(function (c) {
+        return '<div class="rbhm-col"><h3>' + c.title + "</h3><ul>" + c.links.map(function (l) {
+          var tag = many && l[1].indexOf("{b}") > -1 ? "<small data-tag></small>" : "";
+          return "<li>" + link(l[0] + tag, l[1]) + "</li>";
+        }).join("") + "</ul></div>";
+      }).join("");
+      return '<div class="rbhm-panel" id="rbhm-p' + i + '" hidden><div class="rbhm-inner">' + pick + '<div class="rbhm-cols">' + cols + "</div></div></div>";
+    }
+
+    // With more than one branch the patient must say which one; never assume it.
+    var switcher = !SITE.switchUrl ? "" : !many ? link("Switch prescriptions", url(SITE.switchUrl), "rbhm-btn rbhm-switch") :
+      '<span class="rbhm-choose"><button type="button" class="rbhm-btn rbhm-switch" aria-expanded="false">Switch prescriptions &#9662;</button><ul hidden>' +
+      SITE.branches.map(function (b) {
+        return '<li><a href="' + SITE.switchUrl.replace("{b}", b.key) + '">Switch to ' + b.name + "</a></li>";
+      }).join("") + "</ul></span>";
+
+    var root = document.createElement("header");
+    root.id = "rbhm";
+    root.innerHTML =
+      '<div class="rbhm-strip"><div class="rbhm-wrap"><span class="rbhm-phones">' +
+      SITE.branches.filter(function (b) { return b.tel; }).map(function (b) { return '<a href="tel:' + b.tel.replace(/ /g, "") + '">' + b.name + " " + b.tel + "</a>"; }).join("") +
+      "</span>" + link(SITE.findLabel || "Find us", SITE.contactUrl) + switcher + link("Book now", SITE.bookUrl, "rbhm-btn rbhm-book") +
+      '</div></div><nav class="rbhm-main" aria-label="Main"><div class="rbhm-wrap">' +
+      '<a class="rbhm-logo" href="/">' + (logo ? '<img src="' + logo.getAttribute("src") + '" alt="' + SITE.name + '">' : SITE.name) + "</a>" +
+      '<button type="button" class="rbhm-burger" aria-expanded="false">Menu</button><ul class="rbhm-nav">' +
+      SITE.menu.map(function (item, i) {
+        if (item.url) { return "<li>" + link(item.label, item.url, "rbhm-top") + "</li>"; }
+        return '<li><button type="button" class="rbhm-top" aria-expanded="false" aria-controls="rbhm-p' + i + '">' + item.label + "</button>" + panel(item, i) + "</li>";
+      }).join("") + "</ul></div></nav>";
+    old.parentNode.insertBefore(root, old);
+
+    // Links that do not belong in the top menu go with the other footer details.
+    var foot = document.createElement("div");
+    foot.className = "rbhm-foot";
+    foot.style.cssText = "text-align:center;padding:10px 16px;font-size:13px";
+    foot.innerHTML = SITE.footer.map(function (f) { return '<a style="margin:0 10px;text-decoration:underline" href="' + f[1] + '">' + f[0] + "</a>"; }).join("");
+    var seo = document.querySelector(".rbh-seo-footer");
+    (seo || document.body).appendChild(foot);
+
+    var tops = root.querySelectorAll("button.rbhm-top");
+    var nav = root.querySelector(".rbhm-nav");
+    var burger = root.querySelector(".rbhm-burger");
+    var choose = root.querySelector(".rbhm-choose button");
+    var wide = window.matchMedia("(min-width:1021px)");
+    var openTimer, closeTimer;
+
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+    function show(button) {
+      each(tops, function (t) {
+        var on = t === button;
+        t.setAttribute("aria-expanded", on);
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    function setChooser(open) {
+      if (!choose) { return; }
+      choose.setAttribute("aria-expanded", open);
+      choose.nextSibling.hidden = !open;
+    }
+    function paintBranch() {
+      each(root.querySelectorAll("[data-branch]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-branch") === branch); });
+      each(root.querySelectorAll("a[data-path]"), function (a) { a.setAttribute("href", url(a.getAttribute("data-path"))); });
+      each(root.querySelectorAll("[data-tag]"), function (s) { s.textContent = branchName(); });
+    }
+
+    each(tops, function (button) {
+      var li = button.parentNode;
+      button.addEventListener("click", function (e) {
+        // With a mouse, hover has already opened the panel, so a click must not close it again.
+        var open = button.getAttribute("aria-expanded") === "true";
+        show(open && (!wide.matches || e.detail === 0) ? null : button);
+      });
+      li.addEventListener("mouseenter", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(closeTimer);
+        openTimer = setTimeout(function () { show(button); }, 120);
+      });
+      li.addEventListener("mouseleave", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(function () { show(null); }, 250);
+      });
+    });
+    root.addEventListener("click", function (e) {
+      var key = e.target.getAttribute && e.target.getAttribute("data-branch");
+      if (!key) { return; }
+      branch = key;
+      try { localStorage.setItem("rbhm-branch", key); } catch (err) {}
+      paintBranch();
+    });
+    if (choose) {
+      choose.addEventListener("click", function () { setChooser(choose.getAttribute("aria-expanded") !== "true"); });
+    }
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+      if (!open) { show(null); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { show(null); setChooser(false); } });
+    document.addEventListener("click", function (e) {
+      if (!root.contains(e.target)) { show(null); }
+      if (choose && !choose.parentNode.contains(e.target)) { setChooser(false); }
+    });
+    root.addEventListener("focusout", function (e) {
+      if (wide.matches && e.relatedTarget && !root.contains(e.relatedTarget)) { show(null); }
+    });
+    paintBranch();
+  }
+
+  function start() {
+    try { build(); }
+    catch (err) {
+      // Anything goes wrong: put the old Weebly menu back.
+      html.className = html.className.replace(" rbhm-on", "");
+      if (window.console) { console.error("RBH menu not loaded:", err); }
+    }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
+})();
+</script>
+<!-- ===== RBH SHARED MENU END ===== -->
+
+<!-- ===== RBH POPPINS FONT START - same as the pharmacy sites ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, input, button {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+<!-- ===== RBH POPPINS FONT END ===== -->
+<!-- ===== RBH POPPINS THEME OVERRIDE START - beats the theme's own font rules ===== -->
+<style>
+  html body:not(#a):not(#b):not(#c) .wrapper *:not(i):not([class*="icon"]), html body:not(#a):not(#b):not(#c) .rbh-job * {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+<!-- ===== RBH POPPINS THEME OVERRIDE END ===== -->
+
+```
+
+### Footer Code before (2202 chars)
+```
+<script>
+(function () {
+  var DATA_URL = "https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/branches.json";
+  var TIMEOUT_MS = 7000;
+
+  // Conservative fallback: RB Healthcare Head Office only
+  window.RBH_FALLBACK = {
+    lastUpdated: "2026-03-23",
+    branches: [
+      {
+        id: "rbh_head_office_aintree",
+        brandKey: "rbhealth",
+        brandLabel: "RB Healthcare Ltd",
+        branchName: "RB Healthcare Ltd Head Office",
+        streetAddress: "Unit 20 Brookfield Trade Centre, Brookfield Drive, Aintree",
+        addressLocality: "Liverpool",
+        postalCode: "L9 7AS",
+        addressRegion: "Merseyside",
+        addressCountry: "GB",
+        keywords: ["rbhealth", "rb-health", "aintree", "brookfield", "l9 7as", "l9"],
+        serviceAreaList: ["Aintree", "Fazakerley", "Maghull", "Walton", "Bootle", "North Liverpool"]
+      }
+    ],
+    brandGroups: {
+      rbhealth: ["rbh_head_office_aintree"]
+    }
+  };
+
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error("Timeout")); }, ms);
+      })
+    ]);
+  }
+
+  function normalize(data) {
+    if (!data || !Array.isArray(data.branches)) {
+      throw new Error("Invalid schema: branches[] missing");
+    }
+    return {
+      lastUpdated: data.lastUpdated || "",
+      branches: data.branches,
+      brandGroups: data.brandGroups || {}
+    };
+  }
+
+  function publish(data, source) {
+    window.RBH_DATA = data;
+    window.RBH_DATA_SOURCE = source;
+    document.dispatchEvent(new CustomEvent("RBH_DataReady", {
+      detail: { source: source, data: data }
+    }));
+  }
+
+  withTimeout(fetch(DATA_URL, { cache: "no-cache" }), TIMEOUT_MS)
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (json) {
+      publish(normalize(json), "cdn");
+    })
+    .catch(function (err) {
+      console.warn("RBH data load failed:", err.message);
+      publish(normalize(window.RBH_FALLBACK), "fallback");
+      document.dispatchEvent(new CustomEvent("RBH_DataError", {
+        detail: { message: err.message }
+      }));
+    });
+})();
+</script>
+```
+
+
+### 2026-12-18 AFTER: rbhealth.co.uk Our pharmacies page and menu - published and checked live
+Header Code now 15,583 chars (was 15,478): "All our pharmacies" column added, "Addresses and phone numbers" link removed. Page: old list and title deleted, one Embed Code block (40,977 chars) added. Page Title and Description set (were blank). Location map left alone: it is in the site-wide footer. Live checks passed (14 cards, search, filters, menu, mobile, no console errors). Master entry in cowork CHANGELOG.md.
+
+### 2026-12-18 13:50 RECHECK: rbhealth.co.uk Our pharmacies page and menu
+Second session re-ran the 17 Dec brief and found it already done and published by the morning session (see AFTER entry above). No edits made. Live recheck passed: menu has 'All our pharmacies' column, 'See all 14, with opening hours' goes to /our-pharmacies.html, 'Addresses and phone numbers' gone; 14 cards each with open or closed label, Call, Directions, Website; 'bootle' search shows SK Chemists and Smartts Chemist only; area buttons give 5/3/3/3/14; 14 cards at 390px width with no sideways scroll; no console errors. Header Code 15,583 chars, copy at Code\.playwright-mcp\rbh-header_before-2026-12-18.txt (this is the post-change state).
+
+
+## 2026-12-18 - Scorah Pharmacy First menu page: BEFORE state (Weebly has no undo)
+
+Brief: briefs/2026-12-17-scorah-old-pharmacy-first.md. Page: https://www.scorah-chemists.co.uk/pharmacy-first-service-hazel-grove-bramhall.html
+Source: public live page fetched 2026-12-18 about 14:00, before any edit. Full page saved at audits/scorah-pf-2026-12-18/before.html (local copy).
+
+### Published title, description and keywords before
+```
+<title>Pharmacy First, Bramhall &amp; Hazel Grove - Scorah Chemists</title>
+<meta name="description" content="NHS Pharmacy First at Scorah Chemists in Bramhall and Hazel Grove. A pharmacist can help with seven common conditions, with no GP appointment needed." />
+<meta name="keywords" content="Pharmacy First Service, Scorah Chemists Pharmacy, Hazel Grove pharmacy, Bramhall pharmacy, NHS-funded treatment, healthcare advice, ear infection treatment, impetigo treatment, infected insect bites, shingles treatment, sinusitis relief, sore throat remed" />
+```
+
+### Full page content before (13393 chars, published HTML)
+```
+<div id="wsite-content" class="wsite-elements wsite-not-footer">
+	<div class="wsite-section-wrap">
+	<div class="wsite-section wsite-body-section wsite-background-50"  >
+		<div class="wsite-section-content">
+        <div class="container">
+			<div class="wsite-section-elements">
+				<div><div class="wsite-multicol"><div class="wsite-multicol-table-wrap" style="margin:0 -15px;">
+	<table class="wsite-multicol-table">
+		<tbody class="wsite-multicol-tbody">
+			<tr class="wsite-multicol-tr">
+				<td class="wsite-multicol-col" style="width:50%; padding:0 15px;">
+					
+						
+
+<div class="wsite-spacer" style="height:50px;"></div>
+
+<h2 class="wsite-content-title" style="text-align:center;">Scorah Chemists: Pharmacy First Service in Bramhall and Hazel Grove</h2>
+
+<div id="693221205145522851"><div><style type="text/css">
+	#element-96d94e98-d368-449e-80a3-202c28697ccb .content-color-box-wrapper {
+  padding: 20px;
+  border-radius: 0px;
+  background-color: #0072ce;
+  border-style: None;
+  border-color: #555555;
+  border-width: 3px;
+}
+
+</style><div id="element-96d94e98-d368-449e-80a3-202c28697ccb" data-platform-element-id="698263678581730663-1.1.0" class="platform-element-contents">
+<div class="content-color-box-wrapper">
+<div style="width: 100%"><div></div><div class="paragraph" style="text-align:center;"><strong><font color="#d5d5d5" size="5">You can self refer into Pharmacy First - you do not need a Dr's referral -book below.</font></strong></div></div>
+</div>
+</div>
+<div style="clear:both;"></div><script type="text/javascript" class="element-script">function setupElement693221205145522851() {
+	var requireFunc = window.platformElementRequire || window.require;
+
+	// Relies on a global require, specific to platform elements
+	requireFunc([
+		'w-global',
+		'underscore',
+		'jquery',
+		'backbone',
+		'util/platform/elements/PlatformElement',
+		'util/platform/elements/PlatformElementSettings'
+	], function(
+		_W,
+		_,
+		$,
+		Backbone,
+		PlatformElement,
+		PlatformElementSettings
+	) {
+		var dependencies = null || [];
+		var platform_element_id = "698263678581730663-1.1.0";
+
+		if (typeof _W.loadedPlatformDependencies === 'undefined') {
+			_W.loadedPlatformDependencies = [];
+		}
+
+		if (typeof _W.platformElements === 'undefined') {
+			_W.platformElements = [];
+		}
+
+		if (typeof _W.platformElements[platform_element_id] === 'undefined') {
+			_W.platformElements[platform_element_id] = {};
+			_W.platformElements[platform_element_id].deferredObject = new $.Deferred();
+			_W.platformElements[platform_element_id].deferredPromise = _W.platformElements[platform_element_id].deferredObject.promise();
+		}
+
+		if(_.intersection(_W.loadedPlatformDependencies, dependencies).length !== dependencies.length){
+			_.reduce(dependencies, function(promise, nextScript){
+				_W.loadedPlatformDependencies.push(nextScript);
+				return promise.then(function(){
+					return $.getScript(nextScript);
+				});
+			}, $().promise()).then(function(){
+				_W.platformElements[platform_element_id].deferredObject.resolve();
+			});
+		}
+
+		if (dependencies.length === 0){
+			_W.platformElements[platform_element_id].deferredObject.resolve();
+		}
+
+		_W.platformElements[platform_element_id].deferredPromise.done(function(){
+			var _ElementDefinition = PlatformElement.extend({initialize:function(options){},events:{}});;
+
+			if (typeof _ElementDefinition == 'undefined' || typeof _ElementDefinition == 'null') {
+				var _ElementDefinition = PlatformElement.extend({});
+			}
+
+			var _Element = _ElementDefinition.extend({
+				initialize: function() {
+					// we still want to call the initialize function defined by the developer
+					// however, we don't want to call it until placeholders have been replaced
+					this.placeholderInterval = setInterval(function() {
+						// so use setInterval to check for placeholders.
+						if (this.$('.platform-element-child-placeholder').length == 0) {
+							clearInterval(this.placeholderInterval);
+							this.constructor.__super__.initialize.apply(this);
+						}
+					}.bind(this), 100);
+				}
+			});
+
+			_Element.prototype.settings = new PlatformElementSettings({"spacingSize_each":[{"spacingSize_index":0},{"spacingSize_index":1},{"spacingSize_index":2},{"spacingSize_index":3},{"spacingSize_index":4},{"spacingSize_index":5},{"spacingSize_index":6},{"spacingSize_index":7},{"spacingSize_index":8},{"spacingSize_index":9},{"spacingSize_index":10},{"spacingSize_index":11},{"spacingSize_index":12},{"spacingSize_index":13},{"spacingSize_index":14},{"spacingSize_index":15},{"spacingSize_index":16},{"spacingSize_index":17},{"spacingSize_index":18},{"spacingSize_index":19}],"borderWidth_each":[{"borderWidth_index":0},{"borderWidth_index":1},{"borderWidth_index":2}],"backgroundColor":"#0072CE","backgroundTransparency":100,"spacingSize":20,"cornerRadius":0,"borderStyle":"None","borderColor":"#555","borderWidth":3,"borderTransparency":100});
+			_Element.prototype.settings.page_element_id = "693221205145522851";
+
+			_Element.prototype.element_id = "96d94e98-d368-449e-80a3-202c28697ccb";
+			_Element.prototype.user_id = "15284818";
+			_Element.prototype.site_id = "191220310104407128";
+			_Element.prototype.assets_path = "//marketplace.editmysite.com/uploads/b/marketplace-elements-698263678581730663-1.1.0/assets/";
+			new _Element({
+				el: '#element-96d94e98-d368-449e-80a3-202c28697ccb'
+			});
+		});
+	});
+
+}
+
+if (typeof document.documentElement.appReady == 'undefined') {
+	document.documentElement.appReady = 0;
+}
+
+if (document.documentElement.appReady || (window.inEditor && window.inEditor())) {
+	setupElement693221205145522851();
+} else if (document.createEvent && document.addEventListener) {
+	document.addEventListener('appReady', setupElement693221205145522851, false);
+} else {
+	document.documentElement.attachEvent('onpropertychange', function(event){
+		if (event.propertyName == 'appReady') {
+			setupElement693221205145522851();
+		}
+	});
+}
+
+</script></div></div>
+
+
+					
+				</td>				<td class="wsite-multicol-col" style="width:50%; padding:0 15px;">
+					
+						
+
+<div class="wsite-spacer" style="height:35px;"></div>
+
+<div><div id="953067315353793673" align="left" style="width: 100%; overflow-y: hidden;" class="wcustomhtml"><iframe width="560" height="315" src="https://www.youtube.com/embed/ec-43uOnzPY?si=98zpwKHr-B7qoovd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+
+
+</div>
+
+
+					
+				</td>			</tr>
+		</tbody>
+	</table>
+</div></div></div>
+
+<div><div id="559842905244897615" align="left" style="width: 100%; overflow-y: hidden;" class="wcustomhtml"><div style='max-width:900px;margin:18px auto;padding:22px 24px;background:#eaf6ff;border:1px solid #cfe8fb;border-radius:14px;font-family:Poppins,Arial,sans-serif;text-align:center;box-sizing:border-box;'><div style='font-size:20px;font-weight:700;color:#0b5b8a;margin-bottom:6px;'>Choose your branch</div><div style='font-size:15px;color:#334155;margin-bottom:16px;'>See full Pharmacy First details and book at your local Scorah Chemists branch.</div><div style='display:flex;gap:14px;justify-content:center;flex-wrap:wrap;'><a href='/pharmacy-first-scorah-bramhall.html' style='display:inline-block;padding:13px 26px;background:#0b7bc1;color:#ffffff;font-weight:600;font-size:15px;text-decoration:none;border-radius:10px;'>Bramhall branch &rarr;</a><a href='/pharmacy-first-scorah-hazel-grove.html' style='display:inline-block;padding:13px 26px;background:#0b7bc1;color:#ffffff;font-weight:600;font-size:15px;text-decoration:none;border-radius:10px;'>Hazel Grove branch &rarr;</a></div></div></div>
+
+
+
+</div>
+
+<div class="paragraph">Welcome to Scorah Chemists, your trusted local pharmacy offering the newly launched Pharmacy First Service. This service is designed to enhance your access to healthcare advice and NHS-funded treatments for common conditions, making us your first port of call for health concerns in Bramhall and Hazel Grove.<br /><br /><strong><font size="4">What is the Pharmacy First Service?</font></strong><br /><br />The Pharmacy First Service is a significant advancement in community healthcare, aimed at recognizing and funding the vital healthcare advice provided by community pharmacies daily. This service allows our pharmacists to offer professional advice and NHS-funded treatment for seven common conditions, ensuring quick and effective care.<br /><br /><strong><font size="4">Key Features of the Pharmacy First Service</font></strong><ul><li><strong>NHS-Funded Treatment</strong>: Receive treatment at no cost for seven common conditions.</li><li><strong>Expert Pharmacists</strong>: Consultations provided by trained pharmacists.</li><li><strong>Electronic Referrals</strong>: Seamless integration with NHS 111, GP practices, and other healthcare providers.</li></ul><br /><strong><font size="4">Conditions Covered</font></strong><br /><br />Our Pharmacy First Service includes consultations and treatments for the following conditions:<ol><li><strong><font size="4">Acute Otitis Media (1 to 17 years)</font></strong> Acute otitis media is a middle ear infection common in children and teenagers, characterized by ear pain and possible fever. Our pharmacists provide effective treatment to relieve symptoms and prevent complications.</li><li><font size="4"><strong>Impetigo (1 year and over)</strong> </font>Impetigo is a highly contagious skin infection that causes red sores, primarily in young children. We offer targeted treatments to manage and clear the infection quickly.</li><li><strong><font size="4">Infected Insect Bites (1 year and over)</font></strong> Infected insect bites can cause redness, swelling, and pain. Our pharmacy provides advice and treatment to reduce inflammation and prevent further infection.</li><li><font size="4"><strong>Shingles (18 years and over)</strong> </font>Shingles is a viral infection that causes a painful rash and can have long-lasting effects. Our pharmacists can offer antiviral treatments to manage symptoms and speed up recovery.</li><li><strong><font size="4">Sinusitis (12 years and over)</font></strong> Sinusitis, characterized by sinus inflammation and pain, often follows a cold or allergy. We provide treatments to relieve congestion and alleviate discomfort.</li><li><strong><font size="4">Sore Throat (5 years and over) </font></strong>Sore throats are commonly caused by infections and can be quite painful. Our pharmacy offers effective remedies to ease throat pain and speed up recovery.</li><li><strong><font size="4">Uncomplicated Urinary Tract Infections (Women 16-64 years)</font></strong> Urinary tract infections can cause discomfort and frequent urination. We provide appropriate antibiotic treatments to resolve the infection quickly and effectively.</li></ol><br />These consultations can be provided to patients visiting our pharmacy directly or those referred electronically by NHS 111, GP practices, and other authorized healthcare providers.<br /><br /><strong><font size="4">How the Service Works: Step-by-Step Process</font></strong><ol><li><strong>Visit or Referral</strong>: Come to our pharmacy&nbsp; ie <strong>Self Refer </strong>or be referred electronically by your GP practice.</li><li><strong>Consultation</strong>: Speak with our pharmacist about your symptoms.</li><li><strong>Treatment</strong>: Receive advice and, if necessary, NHS-funded medication.</li></ol><br />Book Your Appointment Online: GP&nbsp;electronic referrals are not required, you can&nbsp; book a consultation for convenience.</div>
+
+<div><div id="408855508980401206" align="left" style="width: 100%; overflow-y: hidden;" class="wcustomhtml"><script src="https://booking-tools-sdk.appointedd.com/appointedd-booking-tools-sdk-v1.js"></script>
+<div id="iFrameContainer" style="padding:32px; background-color: #FFFFFF;"></div>
+<script language="javascript" type="text/javascript">
+  Appointedd.renderWidget("iFrameContainer", {
+    widgetId: "66b9d4095781154cd1315e07" ,
+    enableLanguageSelector: false,
+  });
+</script>
+</div>
+
+
+
+</div>
+
+<div class="paragraph"><font color="#2a2a2a"><span><strong><font size="4">Contact Us</font></strong><br /><br />For more information, please contact our friendly staff at either of our locations:</span><br /><br /><font size="4">Bramhall Branch</font><br /><span>Address: 61-63 North Park Road, Bramhall, Stockport SK7 3LQ</span><br /><span>Phone: 01614393744</span><br /><span>Email:&nbsp;</span><a href="/cdn-cgi/l/email-protection#0a7a626b78676b6973244c463e333f4a64627924646f7e"><span class="__cf_email__" data-cfemail="4c3c242d3e212d2f35620a007875790c22243f62222938">[email&#160;protected]</span></a><br /><br /><font size="4">Hazel Grove Branch</font><br /><span>Address: 87 Macclesfield Road, Hazel Grove, Stockport SK7 6BG</span><br /><span>Phone:01625872267</span><br /><span>Email:pharmacy.</span><a href="/cdn-cgi/l/email-protection#cf89848bfffb8fa1a7bce1a1aabb"><span class="__cf_email__" data-cfemail="d5939e91e5e195bbbda6fbbbb0a1">[email&#160;protected]</span></a><br /><br /><span>Visit Us Today -&nbsp;Don&rsquo;t let minor ailments disrupt your day. Visit Scorah Chemists in Bramhall and Hazel Grove for professional, quick, and convenient healthcare solutions.</span></font></div>
+			</div>
+		</div>
+      </div>
+
+	</div>
+</div>
+
+</div>
+
+    </div>
+```
+
+### SEO Settings before, read from the Weebly editor (site 191220310104407128, page 985808818937972851, menu name "Pharmacy First")
+- Page Title: Pharmacy First, Bramhall & Hazel Grove
+- Page Permalink: pharmacy-first-service-hazel-grove-bramhall
+- Page Description: NHS Pharmacy First at Scorah Chemists in Bramhall and Hazel Grove. A pharmacist can help with seven common conditions, with no GP appointment needed.
+- Meta Keywords: Pharmacy First Service, Scorah Chemists Pharmacy, Hazel Grove pharmacy, Bramhall pharmacy, NHS-funded treatment, healthcare advice, ear infection treatment, impetigo treatment, infected insect bites, shingles treatment, sinusitis relief, sore throat remed
+- Header Code: blank. Footer Code: blank. Hide from search engines: off. Hide in navigation: off.
+- Text block to be edited: element 362149319577048680 (its text in the editor matches the published HTML above).
+
+### 2026-12-18 AFTER: Scorah Pharmacy First menu page - published and checked live
+- "the newly launched Pharmacy First Service" is now "the NHS Pharmacy First Service" (1 place).
+- "Receive treatment at no cost for seven common conditions" is now "Free NHS consultation for seven common conditions. If the pharmacist supplies a medicine, the usual NHS prescription charge applies unless you are exempt." (1 place).
+- "no cost", "free treatment", "newly launched", "new service": no other instances on the page. No buttons added: the Bramhall and Hazel Grove branch buttons were already there. SEO settings not changed.
+- Live checks passed: before/after comparison shows only those two wording changes; both buttons open the right branch page; booking widget loads; page still in the menu and in sitemap.xml.
+
+### 2026-12-18 BEFORE: Coleman and Leighs - SEO Header Code before adding RBH booking and phone tracking
+Account rishi@rishibhatia.co.uk (playwright-weebly-b). Full header code as it was:
+
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-WQ2G2GJ1RW"></script>
+
+<!-- Header CTAs by URL -->
+<style>
+/* Book Now (NHS Blue) */
+.edison-header a[href*="/book-now"],
+.edison-header a[href*="/book"],
+.mobile-nav a[href*="/book-now"],
+.mobile-nav a[href*="/book"],
+.wsite-mobile-menu a[href*="/book-now"],
+.wsite-mobile-menu a[href*="/book"]{
+  background:#005EB8 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/book-now"]:hover,
+.edison-header a[href*="/book"]:hover{ background:#003f7f !important; }
+
+/* Weight Loss Clinic (Green) */
+.edison-header a[href*="/weight-loss"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  background:#00A499 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/weight-loss"]:hover{ background:#007f7a !important; }
+
+/* Full-width in mobile menus */
+.mobile-nav a[href*="/book"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/book"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  display:block !important; margin:8px 0 !important; text-align:center !important;
+}
+</style>
+
+<!-- Switch banner CSS (simple, robust offsets) -->
+<style>
+  :root { --flu-h: 0px; }
+
+  /* Banner */
+  .flu-header-banner{
+    display:none; position:fixed; top:0; left:0; right:0; z-index:10000;
+    background:#ED8B00; color:#fff; text-align:center; width:100%;
+    box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    font-size:16px; padding:10px 15px;
+  }
+  .flu-header-banner span{ margin-right:12px; font-weight:500; display:inline-block; }
+  .flu-header-banner .flu-header-btn{
+    display:inline-block; background:#fff; color:#ED8B00;
+    padding:6px 12px; border-radius:4px; font-weight:600;
+    text-decoration:none; transition:background .2s,color .2s; white-space:nowrap;
+  }
+  .flu-header-banner .flu-header-btn:hover{ background:#333; color:#fff; }
+  .flu-header-banner .flu-header-close{
+    background:none; border:none; color:#fff; font-size:20px; font-weight:bold; line-height:1;
+    position:absolute; right:12px; top:6px; cursor:pointer;
+  }
+
+  /* 1) Move fixed things down by banner height */
+  body.flu-banner-active .edison-header,
+  body.flu-banner-active .nav.mobile-nav,
+  body.flu-banner-active .wsite-menu-default,
+  body.flu-banner-active .site-nav,
+  body.flu-banner-active .wsite-com-header-cart{
+    top: var(--flu-h) !important;
+  }
+
+  /* 2a) HEADER PAGES: push hero/content using padding on .banner-wrap */
+  body.flu-banner-active.flu-has-banner .banner-wrap{
+    padding-top: var(--flu-h) !important;
+  }
+  /* If your theme overlays header on hero, keep a little extra breathing room */
+  body.flu-banner-active.flu-has-banner.banner-overlay-on .banner-wrap{
+    padding-top: calc(var(--flu-h) + 16px) !important;
+  }
+
+  /* 2b) NOHEADER PAGES: push content using margin on .content-wrap (no black strip) */
+  body.flu-banner-active.flu-noheader .content-wrap{
+    margin-top: var(--flu-h) !important;
+  }
+
+  /* Better in-page anchor scroll */
+  body.flu-banner-active{ scroll-padding-top: calc(var(--flu-h) + 10px); }
+
+  @media (max-width:767px){
+    .flu-header-banner{ font-size:14px; padding:8px 12px; }
+  }
+</style>
+
+<!-- Switch banner injector (skips /flu and the switch page; remembers dismissal per session) -->
+<script>
+(function(){
+  const DISMISS_KEY = "fluBannerClosed_final";
+  const store = window.sessionStorage; // per-session memory
+
+  const SKIP = [/^\/flu(\/|$)/i, /^\/switch-prescriptions/i];
+
+  function onReady(fn){
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn, { once:true });
+    } else { fn(); }
+  }
+
+  onReady(function(){
+    // Skip certain paths
+    if (SKIP.some(rx => rx.test((location.pathname||"").toLowerCase()))) {
+      document.body.classList.remove("flu-banner-active","flu-noheader","flu-has-banner");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      const stray = document.getElementById("fluBanner"); if (stray) stray.remove();
+      return;
+    }
+
+    // Remove any earlier hard-coded banner to avoid duplicates
+    const existing = document.getElementById("fluBanner"); if (existing) existing.remove();
+
+    // Decide which layout we're on
+    const hasBannerWrap = !!document.querySelector(".banner-wrap");
+    document.body.classList.toggle("flu-has-banner", hasBannerWrap);
+    document.body.classList.toggle("flu-noheader", !hasBannerWrap);
+
+    // Respect dismissal (session-based)
+    if (store.getItem(DISMISS_KEY) === "1") {
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      return;
+    }
+
+    // Build banner
+    const banner = document.createElement("div");
+    banner.className = "flu-header-banner";
+    banner.id = "fluBanner";
+    banner.innerHTML = `
+      <span>Change to Coleman and Leighs Pharmacy in 30 seconds.</span>
+      <a class="flu-header-btn" href="/switch-prescriptions-coleman-leigh-walton.html">Switch now</a>
+      <button class="flu-header-close" aria-label="Close">├ù</button>
+    `;
+
+    // Insert and activate
+    document.body.prepend(banner);
+    banner.style.display = "block";
+    document.body.classList.add("flu-banner-active");
+
+    const setHeight = () => {
+      const h = Math.ceil(banner.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--flu-h", h + "px");
+    };
+
+    setHeight();
+    window.addEventListener("resize", setHeight);
+    setTimeout(setHeight, 100);
+    window.addEventListener("load", setHeight);
+
+    banner.querySelector(".flu-header-close").addEventListener("click", () => {
+      store.setItem(DISMISS_KEY, "1"); // session-only
+      banner.remove();
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h", "0px");
+    });
+  });
+})();
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, input, button {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+
+
+<!-- Fix banner close button glyph -->
+<style>.flu-header-banner .flu-header-close{font-size:0 !important;}.flu-header-banner .flu-header-close::before{content:"\00D7";font-size:20px;}</style>
+
+<!-- ===== RBH SHARED MENU START - Coleman and Leighs Pharmacy ===== -->
+<!-- Built from weebly-menu/menu-core.html. To remove: delete from START to END; the old Weebly menu returns. -->
+<style>
+html.rbhm-on .edison-header,html.rbhm-on .nav.mobile-nav,html.rbhm-on .hamburger{display:none!important}
+html.rbhm-on body{padding-top:0!important}
+html.rbhm-on body .banner-wrap.banner-wrap.banner-wrap.banner-wrap{padding-top:0!important}
+html.rbhm-on body.flu-banner-active .content-wrap{margin-top:0!important}
+#rbhm,#rbhm *{box-sizing:border-box;letter-spacing:normal}
+#rbhm{position:sticky;top:var(--flu-h,0px);z-index:9998;background:#fff;box-shadow:0 2px 10px rgba(11,46,79,.10);text-align:left;line-height:1.4;color:#1d2b3a}
+body.flu-banner-active #rbhm{margin-top:var(--flu-h,0px)}
+#rbhm a,#rbhm a:visited{text-decoration:none;color:#1d2b3a;border:0}
+#rbhm button{font:inherit;color:#1d2b3a;background:none;border:0;cursor:pointer;margin:0;box-shadow:none;text-transform:none}
+#rbhm ul{list-style:none;margin:0;padding:0}
+#rbhm li{margin:0;padding:0;list-style:none}
+#rbhm .rbhm-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+#rbhm .rbhm-strip{background:#0b2e4f;font-size:13px}
+#rbhm .rbhm-strip a,#rbhm .rbhm-strip a:visited{color:#fff}
+#rbhm .rbhm-strip .rbhm-wrap{display:flex;gap:22px;justify-content:flex-end;align-items:center;min-height:42px}
+#rbhm .rbhm-phones{margin-right:auto;display:flex;gap:18px}
+#rbhm .rbhm-strip a:hover{text-decoration:underline}
+#rbhm .rbhm-btn{border-radius:6px;padding:6px 16px;font-weight:600;white-space:nowrap;font-size:13px}
+#rbhm .rbhm-strip .rbhm-switch{background:#f08a00;color:#fff}
+#rbhm .rbhm-strip .rbhm-book{background:#00a499;color:#fff}
+#rbhm .rbhm-choose{position:relative}
+#rbhm .rbhm-choose ul{position:absolute;right:0;top:calc(100% + 6px);z-index:60;padding:6px 0;background:#fff;border-radius:8px;box-shadow:0 10px 24px rgba(11,46,79,.25);min-width:210px}
+#rbhm .rbhm-choose ul[hidden]{display:none}
+#rbhm .rbhm-choose ul a,#rbhm .rbhm-choose ul a:visited{display:block;padding:9px 16px;font-size:14px;color:#1d2b3a}
+#rbhm .rbhm-main .rbhm-wrap{display:flex;align-items:center;gap:28px;min-height:74px}
+#rbhm .rbhm-logo img{height:46px;width:auto;display:block}
+#rbhm .rbhm-nav{display:flex;margin-left:auto;align-self:stretch}
+#rbhm .rbhm-nav>li{display:flex}
+#rbhm .rbhm-top{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+#rbhm .rbhm-top:hover,#rbhm .rbhm-top[aria-expanded="true"]{color:#005eb8;border-bottom-color:#005eb8}
+#rbhm .rbhm-panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #e3e9ef;box-shadow:0 18px 30px rgba(11,46,79,.14);max-height:70vh;overflow:auto}
+#rbhm .rbhm-panel[hidden]{display:none}
+#rbhm .rbhm-inner{max-width:1180px;margin:0 auto;padding:22px 20px 28px}
+#rbhm .rbhm-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;font-weight:600}
+#rbhm .rbhm-branch button{border:2px solid #005eb8;border-radius:20px;padding:4px 16px;color:#005eb8;font-weight:600;font-size:14px}
+#rbhm .rbhm-branch button[aria-pressed="true"]{background:#005eb8;color:#fff}
+#rbhm .rbhm-cols{display:flex;gap:56px;flex-wrap:wrap}
+#rbhm .rbhm-col{min-width:220px}
+#rbhm .rbhm-col h3{margin:0 0 8px;padding:0;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#007f7a;text-align:left}
+#rbhm .rbhm-col a{display:block;padding:6px 0;font-size:15px}
+#rbhm .rbhm-col a:hover{color:#005eb8;text-decoration:underline}
+#rbhm .rbhm-col small{display:block;color:#66788a;font-size:12px}
+#rbhm .rbhm-burger{display:none;margin-left:auto;font-weight:600;border:2px solid #0b2e4f;border-radius:6px;padding:6px 12px}
+#rbhm :focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+@media (max-width:1020px){
+ #rbhm{position:relative;top:0}
+ #rbhm .rbhm-strip .rbhm-wrap{flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px}
+ #rbhm .rbhm-phones{margin:0;width:100%;justify-content:center;flex-wrap:wrap}
+ #rbhm .rbhm-main .rbhm-wrap{flex-wrap:wrap;gap:0;padding:0 16px}
+ #rbhm .rbhm-logo{padding:12px 0}
+ #rbhm .rbhm-burger{display:block}
+ #rbhm .rbhm-nav{display:none;width:100%;flex-direction:column;margin:0}
+ #rbhm .rbhm-nav.open{display:flex}
+ #rbhm .rbhm-nav>li{flex-direction:column;border-top:1px solid #e3e9ef}
+ #rbhm .rbhm-top{justify-content:space-between;width:100%;padding:14px 0;border-bottom:0}
+ #rbhm .rbhm-panel{position:static;box-shadow:none;border-top:0;max-height:none}
+ #rbhm .rbhm-inner{padding:4px 0 16px}
+ #rbhm .rbhm-cols{gap:14px;flex-direction:column}
+}
+</style>
+<script>
+(function () {
+  // Never run inside the Weebly editor frame, so the real pages stay editable there.
+  if (window.self !== window.top) { return; }
+  var SITE = {"name":"Coleman and Leighs Pharmacy","branches":[{"key":"walton","name":"Walton","tel":"0151 525 3522"}],"switchUrl":"/switch-prescriptions-coleman-leigh-{b}.html","bookUrl":"/book-now.html","contactUrl":"/contact-us.html","footer":[["For care homes (eMAR)","/emar.html"],["Reviews","/reviews.html"],["Contact us","/contact-us.html"]],"menu":[{"label":"Prescriptions","cols":[{"title":"Your prescriptions","links":[["Switch to Coleman and Leighs","/switch-prescriptions-coleman-leigh-{b}.html"],["Ordering prescriptions","/prescriptions.html"]]}]},{"label":"NHS services","cols":[{"title":"Pharmacy First","links":[["Pharmacy First overview","/pharmacy-first-coleman-leigh-{b}.html"]]},{"title":"Conditions we can help with","links":[["Urine infection (UTI)","/uti-treatment-coleman-leigh-{b}.html"],["Sore throat","/sore-throat-treatment-coleman-leigh-{b}.html"],["Sinusitis","/sinusitis-treatment-coleman-leigh-{b}.html"],["Earache","/earache-treatment-coleman-leigh-{b}.html"],["Impetigo","/impetigo-treatment-coleman-leigh-{b}.html"],["Shingles","/shingles-treatment-coleman-leigh-{b}.html"],["Infected insect bite","/insect-bite-treatment-coleman-leigh-{b}.html"]]},{"title":"Other NHS services","links":[["Contraception","/contraception-coleman-leigh-{b}.html"],["Free blood pressure check","/nhs-free-blood-pressure-check-liverpool-l9.html"]]}]},{"label":"Vaccines & travel","cols":[{"title":"Travel","links":[["Travel clinic","/travel-clinic-coleman-leigh-{b}.html"]]},{"title":"Vaccines","links":[["Flu jab","/flu.html"],["All vaccinations","/vaccinations.html"]]}]},{"label":"Private clinics","cols":[{"title":"Private services","links":[["Blood testing","/blood-testing.html"],["Medical cannabis","/medical-cannabis.html"]]},{"title":"More","links":[["All clinic services","/our-services.html"],["Price list","/service-price-list.html"]]}]},{"label":"Weight loss","url":"/weight-loss-clinic-coleman-leigh-{b}.html"},{"label":"Health advice","url":"/blog.html"},{"label":"Contact","url":"/contact-us.html"}]};
+  var html = document.documentElement;
+  html.className += " rbhm-on"; // hides the old menu before it paints
+
+  function build() {
+    var old = document.querySelector(".edison-header");
+    if (!old) { throw new Error("theme header not found"); }
+    var logo = old.querySelector(".wsite-logo img");
+    var many = SITE.branches.length > 1;
+    var branch = SITE.branches[0].key;
+    var path = location.pathname.toLowerCase();
+    try {
+      var saved = localStorage.getItem("rbhm-branch");
+      SITE.branches.forEach(function (b) { if (b.key === saved) { branch = saved; } });
+    } catch (e) {}
+    // A patient already on a branch page is shown that branch.
+    SITE.branches.forEach(function (b) { if (path.indexOf("-" + b.key + ".html") > -1) { branch = b.key; } });
+
+    function url(p) { return p.replace("{b}", branch); }
+    function branchName() { return SITE.branches.filter(function (b) { return b.key === branch; })[0].name; }
+    function link(text, p, cls) {
+      return '<a class="' + (cls || "") + '" href="' + url(p) + '"' + (p.indexOf("{b}") > -1 ? ' data-path="' + p + '"' : "") + ">" + text + "</a>";
+    }
+    function panel(item, i) {
+      var perBranch = many && JSON.stringify(item.cols).indexOf("{b}") > -1;
+      var pick = !perBranch ? "" : '<div class="rbhm-branch">Choose your branch: ' + SITE.branches.map(function (b) {
+        return '<button type="button" data-branch="' + b.key + '">' + b.name + "</button>";
+      }).join("") + "</div>";
+      var cols = item.cols.map(function (c) {
+        return '<div class="rbhm-col"><h3>' + c.title + "</h3><ul>" + c.links.map(function (l) {
+          var tag = many && l[1].indexOf("{b}") > -1 ? "<small data-tag></small>" : "";
+          return "<li>" + link(l[0] + tag, l[1]) + "</li>";
+        }).join("") + "</ul></div>";
+      }).join("");
+      return '<div class="rbhm-panel" id="rbhm-p' + i + '" hidden><div class="rbhm-inner">' + pick + '<div class="rbhm-cols">' + cols + "</div></div></div>";
+    }
+
+    // With more than one branch the patient must say which one; never assume it.
+    var switcher = !many ? link("Switch prescriptions", url(SITE.switchUrl), "rbhm-btn rbhm-switch") :
+      '<span class="rbhm-choose"><button type="button" class="rbhm-btn rbhm-switch" aria-expanded="false">Switch prescriptions &#9662;</button><ul hidden>' +
+      SITE.branches.map(function (b) {
+        return '<li><a href="' + SITE.switchUrl.replace("{b}", b.key) + '">Switch to ' + b.name + "</a></li>";
+      }).join("") + "</ul></span>";
+
+    var root = document.createElement("header");
+    root.id = "rbhm";
+    root.innerHTML =
+      '<div class="rbhm-strip"><div class="rbhm-wrap"><span class="rbhm-phones">' +
+      SITE.branches.map(function (b) { return '<a href="tel:' + b.tel.replace(/ /g, "") + '">' + b.name + " " + b.tel + "</a>"; }).join("") +
+      "</span>" + link("Find us", SITE.contactUrl) + switcher + link("Book now", SITE.bookUrl, "rbhm-btn rbhm-book") +
+      '</div></div><nav class="rbhm-main" aria-label="Main"><div class="rbhm-wrap">' +
+      '<a class="rbhm-logo" href="/">' + (logo ? '<img src="' + logo.getAttribute("src") + '" alt="' + SITE.name + '">' : SITE.name) + "</a>" +
+      '<button type="button" class="rbhm-burger" aria-expanded="false">Menu</button><ul class="rbhm-nav">' +
+      SITE.menu.map(function (item, i) {
+        if (item.url) { return "<li>" + link(item.label, item.url, "rbhm-top") + "</li>"; }
+        return '<li><button type="button" class="rbhm-top" aria-expanded="false" aria-controls="rbhm-p' + i + '">' + item.label + "</button>" + panel(item, i) + "</li>";
+      }).join("") + "</ul></div></nav>";
+    old.parentNode.insertBefore(root, old);
+
+    // Links that do not belong in the top menu go with the other footer details.
+    var foot = document.createElement("div");
+    foot.className = "rbhm-foot";
+    foot.style.cssText = "text-align:center;padding:10px 16px;font-size:13px";
+    foot.innerHTML = SITE.footer.map(function (f) { return '<a style="margin:0 10px;text-decoration:underline" href="' + f[1] + '">' + f[0] + "</a>"; }).join("");
+    var seo = document.querySelector(".rbh-seo-footer");
+    (seo || document.body).appendChild(foot);
+
+    var tops = root.querySelectorAll("button.rbhm-top");
+    var nav = root.querySelector(".rbhm-nav");
+    var burger = root.querySelector(".rbhm-burger");
+    var choose = root.querySelector(".rbhm-choose button");
+    var wide = window.matchMedia("(min-width:1021px)");
+    var openTimer, closeTimer;
+
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+    function show(button) {
+      each(tops, function (t) {
+        var on = t === button;
+        t.setAttribute("aria-expanded", on);
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    function setChooser(open) {
+      if (!choose) { return; }
+      choose.setAttribute("aria-expanded", open);
+      choose.nextSibling.hidden = !open;
+    }
+    function paintBranch() {
+      each(root.querySelectorAll("[data-branch]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-branch") === branch); });
+      each(root.querySelectorAll("a[data-path]"), function (a) { a.setAttribute("href", url(a.getAttribute("data-path"))); });
+      each(root.querySelectorAll("[data-tag]"), function (s) { s.textContent = branchName(); });
+    }
+
+    each(tops, function (button) {
+      var li = button.parentNode;
+      button.addEventListener("click", function (e) {
+        // With a mouse, hover has already opened the panel, so a click must not close it again.
+        var open = button.getAttribute("aria-expanded") === "true";
+        show(open && (!wide.matches || e.detail === 0) ? null : button);
+      });
+      li.addEventListener("mouseenter", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(closeTimer);
+        openTimer = setTimeout(function () { show(button); }, 120);
+      });
+      li.addEventListener("mouseleave", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(function () { show(null); }, 250);
+      });
+    });
+    root.addEventListener("click", function (e) {
+      var key = e.target.getAttribute && e.target.getAttribute("data-branch");
+      if (!key) { return; }
+      branch = key;
+      try { localStorage.setItem("rbhm-branch", key); } catch (err) {}
+      paintBranch();
+    });
+    if (choose) {
+      choose.addEventListener("click", function () { setChooser(choose.getAttribute("aria-expanded") !== "true"); });
+    }
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+      if (!open) { show(null); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { show(null); setChooser(false); } });
+    document.addEventListener("click", function (e) {
+      if (!root.contains(e.target)) { show(null); }
+      if (choose && !choose.parentNode.contains(e.target)) { setChooser(false); }
+    });
+    root.addEventListener("focusout", function (e) {
+      if (wide.matches && e.relatedTarget && !root.contains(e.relatedTarget)) { show(null); }
+    });
+    paintBranch();
+  }
+
+  function start() {
+    try { build(); }
+    catch (err) {
+      // Anything goes wrong: put the old Weebly menu back.
+      html.className = html.className.replace(" rbhm-on", "");
+      if (window.console) { console.error("RBH menu not loaded:", err); }
+    }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
+})();
+</script>
+<!-- ===== RBH SHARED MENU END ===== -->
+
+```
+
+### 2026-12-18 BEFORE: Tiffenbergs - SEO Header Code before adding RBH booking and phone tracking
+Account rishi@rishibhatia.co.uk (playwright-weebly-b). Full header code as it was:
+
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-6VKLNHEL6P"></script>
+
+<!-- Header CTAs by URL -->
+<style>
+/* Book Now (NHS Blue) */
+.edison-header a[href*="/book-now"],
+.edison-header a[href*="/book"],
+.mobile-nav a[href*="/book-now"],
+.mobile-nav a[href*="/book"],
+.wsite-mobile-menu a[href*="/book-now"],
+.wsite-mobile-menu a[href*="/book"]{
+  background:#005EB8 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/book-now"]:hover,
+.edison-header a[href*="/book"]:hover{ background:#003f7f !important; }
+
+/* Weight Loss Clinic (Green) */
+.edison-header a[href*="/weight-loss"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  background:#00A499 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/weight-loss"]:hover{ background:#007f7a !important; }
+
+/* Full-width in mobile menus */
+.mobile-nav a[href*="/book"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/book"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  display:block !important; margin:8px 0 !important; text-align:center !important;
+}
+</style>
+
+<!-- Switch banner CSS (simple, robust offsets) -->
+<style>
+  :root { --flu-h: 0px; }
+
+  /* Banner */
+  .flu-header-banner{
+    display:none; position:fixed; top:0; left:0; right:0; z-index:10000;
+    background:#ED8B00; color:#fff; text-align:center; width:100%;
+    box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    font-size:16px; padding:10px 15px;
+  }
+  .flu-header-banner span{ margin-right:12px; font-weight:500; display:inline-block; }
+  .flu-header-banner .flu-header-btn{
+    display:inline-block; background:#fff; color:#ED8B00;
+    padding:6px 12px; border-radius:4px; font-weight:600;
+    text-decoration:none; transition:background .2s,color .2s; white-space:nowrap;
+  }
+  .flu-header-banner .flu-header-btn:hover{ background:#333; color:#fff; }
+  .flu-header-banner .flu-header-close{
+    background:none; border:none; color:#fff; font-size:20px; font-weight:bold; line-height:1;
+    position:absolute; right:12px; top:6px; cursor:pointer;
+  }
+
+  /* 1) Move fixed things down by banner height */
+  body.flu-banner-active .edison-header,
+  body.flu-banner-active .nav.mobile-nav,
+  body.flu-banner-active .wsite-menu-default,
+  body.flu-banner-active .site-nav,
+  body.flu-banner-active .wsite-com-header-cart{
+    top: var(--flu-h) !important;
+  }
+
+  /* 2a) HEADER PAGES: push hero/content using padding on .banner-wrap */
+  body.flu-banner-active.flu-has-banner .banner-wrap{
+    padding-top: var(--flu-h) !important;
+  }
+  /* If your theme overlays header on hero, keep a little extra breathing room */
+  body.flu-banner-active.flu-has-banner.banner-overlay-on .banner-wrap{
+    padding-top: calc(var(--flu-h) + 16px) !important;
+  }
+
+  /* 2b) NOHEADER PAGES: push content using margin on .content-wrap (no black strip) */
+  body.flu-banner-active.flu-noheader .content-wrap{
+    margin-top: var(--flu-h) !important;
+  }
+
+  /* Better in-page anchor scroll */
+  body.flu-banner-active{ scroll-padding-top: calc(var(--flu-h) + 10px); }
+
+  @media (max-width:767px){
+    .flu-header-banner{ font-size:14px; padding:8px 12px; }
+  }
+</style>
+
+<!-- Switch banner injector (skips /flu and the switch page; remembers dismissal per session) -->
+<script>
+(function(){
+  const DISMISS_KEY = "fluBannerClosed_final";
+  const store = window.sessionStorage; // per-session memory
+
+  const SKIP = [/^\/flu(\/|$)/i, /^\/switch-prescriptions/i];
+
+  function onReady(fn){
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn, { once:true });
+    } else { fn(); }
+  }
+
+  onReady(function(){
+    // Skip certain paths
+    if (SKIP.some(rx => rx.test((location.pathname||"").toLowerCase()))) {
+      document.body.classList.remove("flu-banner-active","flu-noheader","flu-has-banner");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      const stray = document.getElementById("fluBanner"); if (stray) stray.remove();
+      return;
+    }
+
+    // Remove any earlier hard-coded banner to avoid duplicates
+    const existing = document.getElementById("fluBanner"); if (existing) existing.remove();
+
+    // Decide which layout we're on
+    const hasBannerWrap = !!document.querySelector(".banner-wrap");
+    document.body.classList.toggle("flu-has-banner", hasBannerWrap);
+    document.body.classList.toggle("flu-noheader", !hasBannerWrap);
+
+    // Respect dismissal (session-based)
+    if (store.getItem(DISMISS_KEY) === "1") {
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      return;
+    }
+
+    // Build banner
+    const banner = document.createElement("div");
+    banner.className = "flu-header-banner";
+    banner.id = "fluBanner";
+    banner.innerHTML = `
+      <span>Change to Tiffenbergs Chemist in 30 seconds.</span>
+      <a class="flu-header-btn" href="/switch-prescriptions-tiffenbergs-aintree.html">Switch now</a>
+      <button class="flu-header-close" aria-label="Close">├ù</button>
+    `;
+
+    // Insert and activate
+    document.body.prepend(banner);
+    banner.style.display = "block";
+    document.body.classList.add("flu-banner-active");
+
+    const setHeight = () => {
+      const h = Math.ceil(banner.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--flu-h", h + "px");
+    };
+
+    setHeight();
+    window.addEventListener("resize", setHeight);
+    setTimeout(setHeight, 100);
+    window.addEventListener("load", setHeight);
+
+    banner.querySelector(".flu-header-close").addEventListener("click", () => {
+      store.setItem(DISMISS_KEY, "1"); // session-only
+      banner.remove();
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h", "0px");
+    });
+  });
+})();
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, input, button {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+
+
+<!-- Fix banner close button glyph -->
+<style>.flu-header-banner .flu-header-close{font-size:0 !important;}.flu-header-banner .flu-header-close::before{content:"\00D7";font-size:20px;}</style>
+<!-- RBH booking widget sync (15 Dec 2026): pages on the old pinned service.js show the widget from branches.json -->
+<script src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@652c22c/modules/service/widget-sync.js" defer></script>
+
+<!-- ===== RBH SHARED MENU START - Tiffenbergs Chemist ===== -->
+<!-- Built from weebly-menu/menu-core.html. To remove: delete from START to END; the old Weebly menu returns. -->
+<style>
+html.rbhm-on .edison-header,html.rbhm-on .nav.mobile-nav,html.rbhm-on .hamburger{display:none!important}
+html.rbhm-on body{padding-top:0!important}
+html.rbhm-on body .banner-wrap.banner-wrap.banner-wrap.banner-wrap{padding-top:0!important}
+html.rbhm-on body.flu-banner-active .content-wrap{margin-top:0!important}
+#rbhm,#rbhm *{box-sizing:border-box;letter-spacing:normal}
+#rbhm{position:sticky;top:var(--flu-h,0px);z-index:9998;background:#fff;box-shadow:0 2px 10px rgba(11,46,79,.10);text-align:left;line-height:1.4;color:#1d2b3a}
+body.flu-banner-active #rbhm{margin-top:var(--flu-h,0px)}
+#rbhm a,#rbhm a:visited{text-decoration:none;color:#1d2b3a;border:0}
+#rbhm button{font:inherit;color:#1d2b3a;background:none;border:0;cursor:pointer;margin:0;box-shadow:none;text-transform:none}
+#rbhm ul{list-style:none;margin:0;padding:0}
+#rbhm li{margin:0;padding:0;list-style:none}
+#rbhm .rbhm-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+#rbhm .rbhm-strip{background:#0b2e4f;font-size:13px}
+#rbhm .rbhm-strip a,#rbhm .rbhm-strip a:visited{color:#fff}
+#rbhm .rbhm-strip .rbhm-wrap{display:flex;gap:22px;justify-content:flex-end;align-items:center;min-height:42px}
+#rbhm .rbhm-phones{margin-right:auto;display:flex;gap:18px}
+#rbhm .rbhm-strip a:hover{text-decoration:underline}
+#rbhm .rbhm-btn{border-radius:6px;padding:6px 16px;font-weight:600;white-space:nowrap;font-size:13px}
+#rbhm .rbhm-strip .rbhm-switch{background:#f08a00;color:#fff}
+#rbhm .rbhm-strip .rbhm-book{background:#00a499;color:#fff}
+#rbhm .rbhm-choose{position:relative}
+#rbhm .rbhm-choose ul{position:absolute;right:0;top:calc(100% + 6px);z-index:60;padding:6px 0;background:#fff;border-radius:8px;box-shadow:0 10px 24px rgba(11,46,79,.25);min-width:210px}
+#rbhm .rbhm-choose ul[hidden]{display:none}
+#rbhm .rbhm-choose ul a,#rbhm .rbhm-choose ul a:visited{display:block;padding:9px 16px;font-size:14px;color:#1d2b3a}
+#rbhm .rbhm-main .rbhm-wrap{display:flex;align-items:center;gap:28px;min-height:74px}
+#rbhm .rbhm-logo img{height:46px;width:auto;display:block}
+#rbhm .rbhm-nav{display:flex;margin-left:auto;align-self:stretch}
+#rbhm .rbhm-nav>li{display:flex}
+#rbhm .rbhm-top{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+#rbhm .rbhm-top:hover,#rbhm .rbhm-top[aria-expanded="true"]{color:#005eb8;border-bottom-color:#005eb8}
+#rbhm .rbhm-panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #e3e9ef;box-shadow:0 18px 30px rgba(11,46,79,.14);max-height:70vh;overflow:auto}
+#rbhm .rbhm-panel[hidden]{display:none}
+#rbhm .rbhm-inner{max-width:1180px;margin:0 auto;padding:22px 20px 28px}
+#rbhm .rbhm-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;font-weight:600}
+#rbhm .rbhm-branch button{border:2px solid #005eb8;border-radius:20px;padding:4px 16px;color:#005eb8;font-weight:600;font-size:14px}
+#rbhm .rbhm-branch button[aria-pressed="true"]{background:#005eb8;color:#fff}
+#rbhm .rbhm-cols{display:flex;gap:56px;flex-wrap:wrap}
+#rbhm .rbhm-col{min-width:220px}
+#rbhm .rbhm-col h3{margin:0 0 8px;padding:0;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#007f7a;text-align:left}
+#rbhm .rbhm-col a{display:block;padding:6px 0;font-size:15px}
+#rbhm .rbhm-col a:hover{color:#005eb8;text-decoration:underline}
+#rbhm .rbhm-col small{display:block;color:#66788a;font-size:12px}
+#rbhm .rbhm-burger{display:none;margin-left:auto;font-weight:600;border:2px solid #0b2e4f;border-radius:6px;padding:6px 12px}
+#rbhm :focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+@media (max-width:1020px){
+ #rbhm{position:relative;top:0}
+ #rbhm .rbhm-strip .rbhm-wrap{flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px}
+ #rbhm .rbhm-phones{margin:0;width:100%;justify-content:center;flex-wrap:wrap}
+ #rbhm .rbhm-main .rbhm-wrap{flex-wrap:wrap;gap:0;padding:0 16px}
+ #rbhm .rbhm-logo{padding:12px 0}
+ #rbhm .rbhm-burger{display:block}
+ #rbhm .rbhm-nav{display:none;width:100%;flex-direction:column;margin:0}
+ #rbhm .rbhm-nav.open{display:flex}
+ #rbhm .rbhm-nav>li{flex-direction:column;border-top:1px solid #e3e9ef}
+ #rbhm .rbhm-top{justify-content:space-between;width:100%;padding:14px 0;border-bottom:0}
+ #rbhm .rbhm-panel{position:static;box-shadow:none;border-top:0;max-height:none}
+ #rbhm .rbhm-inner{padding:4px 0 16px}
+ #rbhm .rbhm-cols{gap:14px;flex-direction:column}
+}
+</style>
+<script>
+(function () {
+  // Never run inside the Weebly editor frame, so the real pages stay editable there.
+  if (window.self !== window.top) { return; }
+  var SITE = {"name":"Tiffenbergs Chemist","branches":[{"key":"aintree","name":"Aintree","tel":"0151 525 3462"}],"switchUrl":"/switch-prescriptions-tiffenbergs-{b}.html","bookUrl":"/book.html","contactUrl":"/contact-us.html","footer":[["For care homes (eMAR)","/emar.html"],["Reviews","/reviews.html"],["Contact us","/contact-us.html"]],"menu":[{"label":"Prescriptions","cols":[{"title":"Your prescriptions","links":[["Switch to Tiffenbergs","/switch-prescriptions-tiffenbergs-{b}.html"],["Ordering prescriptions","/prescriptions.html"]]}]},{"label":"NHS services","cols":[{"title":"Pharmacy First","links":[["Pharmacy First overview","/pharmacy-first-tiffenbergs-{b}.html"]]},{"title":"Conditions we can help with","links":[["Urine infection (UTI)","/uti-treatment-tiffenbergs-{b}.html"],["Sore throat","/sore-throat-treatment-tiffenbergs-{b}.html"],["Sinusitis","/sinusitis-treatment-tiffenbergs-{b}.html"],["Earache","/earache-treatment-tiffenbergs-{b}.html"],["Impetigo","/impetigo-treatment-tiffenbergs-{b}.html"],["Shingles","/shingles-treatment-tiffenbergs-{b}.html"],["Infected insect bite","/insect-bite-treatment-tiffenbergs-{b}.html"]]},{"title":"Other NHS services","links":[["Contraception","/contraception-tiffenbergs-{b}.html"],["Free blood pressure check","/nhs-free-blood-pressure-check-liverpool-l9.html"]]}]},{"label":"Vaccines & travel","cols":[{"title":"Travel","links":[["Travel clinic","/travel-clinic-tiffenbergs-{b}.html"]]},{"title":"Vaccines","links":[["Flu jab","/flu.html"],["All vaccinations","/vaccinations.html"]]}]},{"label":"Private clinics","cols":[{"title":"Private services","links":[["Blood testing","/blood-testing.html"],["Medical cannabis","/medical-cannabis.html"]]},{"title":"More","links":[["All clinic services","/our-services.html"],["Price list","/service-price-list.html"]]}]},{"label":"Weight loss","url":"/weight-loss-clinic-tiffenbergs-{b}.html"},{"label":"Health advice","url":"/blog.html"},{"label":"Contact","url":"/contact-us.html"}]};
+  var html = document.documentElement;
+  html.className += " rbhm-on"; // hides the old menu before it paints
+
+  function build() {
+    var old = document.querySelector(".edison-header");
+    if (!old) { throw new Error("theme header not found"); }
+    var logo = old.querySelector(".wsite-logo img");
+    var many = SITE.branches.length > 1;
+    var branch = SITE.branches[0].key;
+    var path = location.pathname.toLowerCase();
+    try {
+      var saved = localStorage.getItem("rbhm-branch");
+      SITE.branches.forEach(function (b) { if (b.key === saved) { branch = saved; } });
+    } catch (e) {}
+    // A patient already on a branch page is shown that branch.
+    SITE.branches.forEach(function (b) { if (path.indexOf("-" + b.key + ".html") > -1) { branch = b.key; } });
+
+    function url(p) { return p.replace("{b}", branch); }
+    function branchName() { return SITE.branches.filter(function (b) { return b.key === branch; })[0].name; }
+    function link(text, p, cls) {
+      return '<a class="' + (cls || "") + '" href="' + url(p) + '"' + (p.indexOf("{b}") > -1 ? ' data-path="' + p + '"' : "") + ">" + text + "</a>";
+    }
+    function panel(item, i) {
+      var perBranch = many && JSON.stringify(item.cols).indexOf("{b}") > -1;
+      var pick = !perBranch ? "" : '<div class="rbhm-branch">Choose your branch: ' + SITE.branches.map(function (b) {
+        return '<button type="button" data-branch="' + b.key + '">' + b.name + "</button>";
+      }).join("") + "</div>";
+      var cols = item.cols.map(function (c) {
+        return '<div class="rbhm-col"><h3>' + c.title + "</h3><ul>" + c.links.map(function (l) {
+          var tag = many && l[1].indexOf("{b}") > -1 ? "<small data-tag></small>" : "";
+          return "<li>" + link(l[0] + tag, l[1]) + "</li>";
+        }).join("") + "</ul></div>";
+      }).join("");
+      return '<div class="rbhm-panel" id="rbhm-p' + i + '" hidden><div class="rbhm-inner">' + pick + '<div class="rbhm-cols">' + cols + "</div></div></div>";
+    }
+
+    // With more than one branch the patient must say which one; never assume it.
+    var switcher = !many ? link("Switch prescriptions", url(SITE.switchUrl), "rbhm-btn rbhm-switch") :
+      '<span class="rbhm-choose"><button type="button" class="rbhm-btn rbhm-switch" aria-expanded="false">Switch prescriptions &#9662;</button><ul hidden>' +
+      SITE.branches.map(function (b) {
+        return '<li><a href="' + SITE.switchUrl.replace("{b}", b.key) + '">Switch to ' + b.name + "</a></li>";
+      }).join("") + "</ul></span>";
+
+    var root = document.createElement("header");
+    root.id = "rbhm";
+    root.innerHTML =
+      '<div class="rbhm-strip"><div class="rbhm-wrap"><span class="rbhm-phones">' +
+      SITE.branches.map(function (b) { return '<a href="tel:' + b.tel.replace(/ /g, "") + '">' + b.name + " " + b.tel + "</a>"; }).join("") +
+      "</span>" + link("Find us", SITE.contactUrl) + switcher + link("Book now", SITE.bookUrl, "rbhm-btn rbhm-book") +
+      '</div></div><nav class="rbhm-main" aria-label="Main"><div class="rbhm-wrap">' +
+      '<a class="rbhm-logo" href="/">' + (logo ? '<img src="' + logo.getAttribute("src") + '" alt="' + SITE.name + '">' : SITE.name) + "</a>" +
+      '<button type="button" class="rbhm-burger" aria-expanded="false">Menu</button><ul class="rbhm-nav">' +
+      SITE.menu.map(function (item, i) {
+        if (item.url) { return "<li>" + link(item.label, item.url, "rbhm-top") + "</li>"; }
+        return '<li><button type="button" class="rbhm-top" aria-expanded="false" aria-controls="rbhm-p' + i + '">' + item.label + "</button>" + panel(item, i) + "</li>";
+      }).join("") + "</ul></div></nav>";
+    old.parentNode.insertBefore(root, old);
+
+    // Links that do not belong in the top menu go with the other footer details.
+    var foot = document.createElement("div");
+    foot.className = "rbhm-foot";
+    foot.style.cssText = "text-align:center;padding:10px 16px;font-size:13px";
+    foot.innerHTML = SITE.footer.map(function (f) { return '<a style="margin:0 10px;text-decoration:underline" href="' + f[1] + '">' + f[0] + "</a>"; }).join("");
+    var seo = document.querySelector(".rbh-seo-footer");
+    (seo || document.body).appendChild(foot);
+
+    var tops = root.querySelectorAll("button.rbhm-top");
+    var nav = root.querySelector(".rbhm-nav");
+    var burger = root.querySelector(".rbhm-burger");
+    var choose = root.querySelector(".rbhm-choose button");
+    var wide = window.matchMedia("(min-width:1021px)");
+    var openTimer, closeTimer;
+
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+    function show(button) {
+      each(tops, function (t) {
+        var on = t === button;
+        t.setAttribute("aria-expanded", on);
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    function setChooser(open) {
+      if (!choose) { return; }
+      choose.setAttribute("aria-expanded", open);
+      choose.nextSibling.hidden = !open;
+    }
+    function paintBranch() {
+      each(root.querySelectorAll("[data-branch]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-branch") === branch); });
+      each(root.querySelectorAll("a[data-path]"), function (a) { a.setAttribute("href", url(a.getAttribute("data-path"))); });
+      each(root.querySelectorAll("[data-tag]"), function (s) { s.textContent = branchName(); });
+    }
+
+    each(tops, function (button) {
+      var li = button.parentNode;
+      button.addEventListener("click", function (e) {
+        // With a mouse, hover has already opened the panel, so a click must not close it again.
+        var open = button.getAttribute("aria-expanded") === "true";
+        show(open && (!wide.matches || e.detail === 0) ? null : button);
+      });
+      li.addEventListener("mouseenter", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(closeTimer);
+        openTimer = setTimeout(function () { show(button); }, 120);
+      });
+      li.addEventListener("mouseleave", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(function () { show(null); }, 250);
+      });
+    });
+    root.addEventListener("click", function (e) {
+      var key = e.target.getAttribute && e.target.getAttribute("data-branch");
+      if (!key) { return; }
+      branch = key;
+      try { localStorage.setItem("rbhm-branch", key); } catch (err) {}
+      paintBranch();
+    });
+    if (choose) {
+      choose.addEventListener("click", function () { setChooser(choose.getAttribute("aria-expanded") !== "true"); });
+    }
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+      if (!open) { show(null); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { show(null); setChooser(false); } });
+    document.addEventListener("click", function (e) {
+      if (!root.contains(e.target)) { show(null); }
+      if (choose && !choose.parentNode.contains(e.target)) { setChooser(false); }
+    });
+    root.addEventListener("focusout", function (e) {
+      if (wide.matches && e.relatedTarget && !root.contains(e.relatedTarget)) { show(null); }
+    });
+    paintBranch();
+  }
+
+  function start() {
+    try { build(); }
+    catch (err) {
+      // Anything goes wrong: put the old Weebly menu back.
+      html.className = html.className.replace(" rbhm-on", "");
+      if (window.console) { console.error("RBH menu not loaded:", err); }
+    }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
+})();
+</script>
+<!-- ===== RBH SHARED MENU END ===== -->
+
+```
+
+### 2026-12-18 BEFORE: Gordon Short - SEO Header Code before adding RBH booking and phone tracking
+Account rishi@rishibhatia.co.uk (playwright-weebly-b). Full header code as it was:
+
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-XPVFQBPEDR"></script>
+
+<!-- Header CTAs by URL -->
+<style>
+/* Book Now (NHS Blue) */
+.edison-header a[href*="/book-now"],
+.edison-header a[href*="/book"],
+.mobile-nav a[href*="/book-now"],
+.mobile-nav a[href*="/book"],
+.wsite-mobile-menu a[href*="/book-now"],
+.wsite-mobile-menu a[href*="/book"]{
+  background:#005EB8 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/book-now"]:hover,
+.edison-header a[href*="/book"]:hover{ background:#003f7f !important; }
+
+/* Weight Loss Clinic (Green) */
+.edison-header a[href*="/weight-loss"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  background:#00A499 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/weight-loss"]:hover{ background:#007f7a !important; }
+
+/* Full-width in mobile menus */
+.mobile-nav a[href*="/book"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/book"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  display:block !important; margin:8px 0 !important; text-align:center !important;
+}
+</style>
+
+<!-- Switch banner CSS (simple, robust offsets) -->
+<style>
+  :root { --flu-h: 0px; }
+
+  /* Banner */
+  .flu-header-banner{
+    display:none; position:fixed; top:0; left:0; right:0; z-index:10000;
+    background:#ED8B00; color:#fff; text-align:center; width:100%;
+    box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    font-size:16px; padding:10px 15px;
+  }
+  .flu-header-banner span{ margin-right:12px; font-weight:500; display:inline-block; }
+  .flu-header-banner .flu-header-btn{
+    display:inline-block; background:#fff; color:#ED8B00;
+    padding:6px 12px; border-radius:4px; font-weight:600;
+    text-decoration:none; transition:background .2s,color .2s; white-space:nowrap;
+  }
+  .flu-header-banner .flu-header-btn:hover{ background:#333; color:#fff; }
+  .flu-header-banner .flu-header-close{
+    background:none; border:none; color:#fff; font-size:20px; font-weight:bold; line-height:1;
+    position:absolute; right:12px; top:6px; cursor:pointer;
+  }
+
+  /* 1) Move fixed things down by banner height */
+  body.flu-banner-active .edison-header,
+  body.flu-banner-active .nav.mobile-nav,
+  body.flu-banner-active .wsite-menu-default,
+  body.flu-banner-active .site-nav,
+  body.flu-banner-active .wsite-com-header-cart{
+    top: var(--flu-h) !important;
+  }
+
+  /* 2a) HEADER PAGES: push hero/content using padding on .banner-wrap */
+  body.flu-banner-active.flu-has-banner .banner-wrap{
+    padding-top: var(--flu-h) !important;
+  }
+  /* If your theme overlays header on hero, keep a little extra breathing room */
+  body.flu-banner-active.flu-has-banner.banner-overlay-on .banner-wrap{
+    padding-top: calc(var(--flu-h) + 16px) !important;
+  }
+
+  /* 2b) NOHEADER PAGES: push content using margin on .content-wrap (no black strip) */
+  body.flu-banner-active.flu-noheader .content-wrap{
+    margin-top: var(--flu-h) !important;
+  }
+
+  /* Better in-page anchor scroll */
+  body.flu-banner-active{ scroll-padding-top: calc(var(--flu-h) + 10px); }
+
+  @media (max-width:767px){
+    .flu-header-banner{ font-size:14px; padding:8px 12px; }
+  }
+</style>
+
+<!-- Switch banner injector (skips /flu and the switch page; remembers dismissal per session) -->
+<script>
+(function(){
+  const DISMISS_KEY = "fluBannerClosed_final";
+  const store = window.sessionStorage; // per-session memory
+
+  const SKIP = [/^\/flu(\/|$)/i, /^\/switch-prescriptions/i];
+
+  function onReady(fn){
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn, { once:true });
+    } else { fn(); }
+  }
+
+  onReady(function(){
+    // Skip certain paths
+    if (SKIP.some(rx => rx.test((location.pathname||"").toLowerCase()))) {
+      document.body.classList.remove("flu-banner-active","flu-noheader","flu-has-banner");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      const stray = document.getElementById("fluBanner"); if (stray) stray.remove();
+      return;
+    }
+
+    // Remove any earlier hard-coded banner to avoid duplicates
+    const existing = document.getElementById("fluBanner"); if (existing) existing.remove();
+
+    // Decide which layout we're on
+    const hasBannerWrap = !!document.querySelector(".banner-wrap");
+    document.body.classList.toggle("flu-has-banner", hasBannerWrap);
+    document.body.classList.toggle("flu-noheader", !hasBannerWrap);
+
+    // Respect dismissal (session-based)
+    if (store.getItem(DISMISS_KEY) === "1") {
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      return;
+    }
+
+    // Build banner
+    const banner = document.createElement("div");
+    banner.className = "flu-header-banner";
+    banner.id = "fluBanner";
+    banner.innerHTML = `
+      <span>Change to Gordon Short Chemist in 30 seconds.</span>
+      <a class="flu-header-btn" href="/switch-prescriptions-gordon-short-crosby.html">Switch now</a>
+      <button class="flu-header-close" aria-label="Close">├ù</button>
+    `;
+
+    // Insert and activate
+    document.body.prepend(banner);
+    banner.style.display = "block";
+    document.body.classList.add("flu-banner-active");
+
+    const setHeight = () => {
+      const h = Math.ceil(banner.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--flu-h", h + "px");
+    };
+
+    setHeight();
+    window.addEventListener("resize", setHeight);
+    setTimeout(setHeight, 100);
+    window.addEventListener("load", setHeight);
+
+    banner.querySelector(".flu-header-close").addEventListener("click", () => {
+      store.setItem(DISMISS_KEY, "1"); // session-only
+      banner.remove();
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h", "0px");
+    });
+  });
+})();
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, input, button {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+
+
+<!-- Fix banner close button glyph -->
+<style>.flu-header-banner .flu-header-close{font-size:0 !important;}.flu-header-banner .flu-header-close::before{content:"\00D7";font-size:20px;}</style>
+
+<!-- ===== RBH SHARED MENU START - Gordon Short Chemist ===== -->
+<!-- Built from weebly-menu/menu-core.html. To remove: delete from START to END; the old Weebly menu returns. -->
+<style>
+html.rbhm-on .edison-header,html.rbhm-on .nav.mobile-nav,html.rbhm-on .hamburger{display:none!important}
+html.rbhm-on body{padding-top:0!important}
+html.rbhm-on body .banner-wrap.banner-wrap.banner-wrap.banner-wrap{padding-top:0!important}
+html.rbhm-on body.flu-banner-active .content-wrap{margin-top:0!important}
+#rbhm,#rbhm *{box-sizing:border-box;letter-spacing:normal}
+#rbhm{position:sticky;top:var(--flu-h,0px);z-index:9998;background:#fff;box-shadow:0 2px 10px rgba(11,46,79,.10);text-align:left;line-height:1.4;color:#1d2b3a}
+body.flu-banner-active #rbhm{margin-top:var(--flu-h,0px)}
+#rbhm a,#rbhm a:visited{text-decoration:none;color:#1d2b3a;border:0}
+#rbhm button{font:inherit;color:#1d2b3a;background:none;border:0;cursor:pointer;margin:0;box-shadow:none;text-transform:none}
+#rbhm ul{list-style:none;margin:0;padding:0}
+#rbhm li{margin:0;padding:0;list-style:none}
+#rbhm .rbhm-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+#rbhm .rbhm-strip{background:#0b2e4f;font-size:13px}
+#rbhm .rbhm-strip a,#rbhm .rbhm-strip a:visited{color:#fff}
+#rbhm .rbhm-strip .rbhm-wrap{display:flex;gap:22px;justify-content:flex-end;align-items:center;min-height:42px}
+#rbhm .rbhm-phones{margin-right:auto;display:flex;gap:18px}
+#rbhm .rbhm-strip a:hover{text-decoration:underline}
+#rbhm .rbhm-btn{border-radius:6px;padding:6px 16px;font-weight:600;white-space:nowrap;font-size:13px}
+#rbhm .rbhm-strip .rbhm-switch{background:#f08a00;color:#fff}
+#rbhm .rbhm-strip .rbhm-book{background:#00a499;color:#fff}
+#rbhm .rbhm-choose{position:relative}
+#rbhm .rbhm-choose ul{position:absolute;right:0;top:calc(100% + 6px);z-index:60;padding:6px 0;background:#fff;border-radius:8px;box-shadow:0 10px 24px rgba(11,46,79,.25);min-width:210px}
+#rbhm .rbhm-choose ul[hidden]{display:none}
+#rbhm .rbhm-choose ul a,#rbhm .rbhm-choose ul a:visited{display:block;padding:9px 16px;font-size:14px;color:#1d2b3a}
+#rbhm .rbhm-main .rbhm-wrap{display:flex;align-items:center;gap:28px;min-height:74px}
+#rbhm .rbhm-logo img{height:46px;width:auto;display:block}
+#rbhm .rbhm-nav{display:flex;margin-left:auto;align-self:stretch}
+#rbhm .rbhm-nav>li{display:flex}
+#rbhm .rbhm-top{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+#rbhm .rbhm-top:hover,#rbhm .rbhm-top[aria-expanded="true"]{color:#005eb8;border-bottom-color:#005eb8}
+#rbhm .rbhm-panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #e3e9ef;box-shadow:0 18px 30px rgba(11,46,79,.14);max-height:70vh;overflow:auto}
+#rbhm .rbhm-panel[hidden]{display:none}
+#rbhm .rbhm-inner{max-width:1180px;margin:0 auto;padding:22px 20px 28px}
+#rbhm .rbhm-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;font-weight:600}
+#rbhm .rbhm-branch button{border:2px solid #005eb8;border-radius:20px;padding:4px 16px;color:#005eb8;font-weight:600;font-size:14px}
+#rbhm .rbhm-branch button[aria-pressed="true"]{background:#005eb8;color:#fff}
+#rbhm .rbhm-cols{display:flex;gap:56px;flex-wrap:wrap}
+#rbhm .rbhm-col{min-width:220px}
+#rbhm .rbhm-col h3{margin:0 0 8px;padding:0;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#007f7a;text-align:left}
+#rbhm .rbhm-col a{display:block;padding:6px 0;font-size:15px}
+#rbhm .rbhm-col a:hover{color:#005eb8;text-decoration:underline}
+#rbhm .rbhm-col small{display:block;color:#66788a;font-size:12px}
+#rbhm .rbhm-burger{display:none;margin-left:auto;font-weight:600;border:2px solid #0b2e4f;border-radius:6px;padding:6px 12px}
+#rbhm :focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+@media (max-width:1020px){
+ #rbhm{position:relative;top:0}
+ #rbhm .rbhm-strip .rbhm-wrap{flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px}
+ #rbhm .rbhm-phones{margin:0;width:100%;justify-content:center;flex-wrap:wrap}
+ #rbhm .rbhm-main .rbhm-wrap{flex-wrap:wrap;gap:0;padding:0 16px}
+ #rbhm .rbhm-logo{padding:12px 0}
+ #rbhm .rbhm-burger{display:block}
+ #rbhm .rbhm-nav{display:none;width:100%;flex-direction:column;margin:0}
+ #rbhm .rbhm-nav.open{display:flex}
+ #rbhm .rbhm-nav>li{flex-direction:column;border-top:1px solid #e3e9ef}
+ #rbhm .rbhm-top{justify-content:space-between;width:100%;padding:14px 0;border-bottom:0}
+ #rbhm .rbhm-panel{position:static;box-shadow:none;border-top:0;max-height:none}
+ #rbhm .rbhm-inner{padding:4px 0 16px}
+ #rbhm .rbhm-cols{gap:14px;flex-direction:column}
+}
+</style>
+<script>
+(function () {
+  // Never run inside the Weebly editor frame, so the real pages stay editable there.
+  if (window.self !== window.top) { return; }
+  var SITE = {"name":"Gordon Short Chemist","branches":[{"key":"crosby","name":"Crosby","tel":"0151 924 3449"}],"switchUrl":"/switch-prescriptions-gordon-short-{b}.html","bookUrl":"/book-now.html","contactUrl":"/contact-us.html","footer":[["For care homes (eMAR)","/emar.html"],["Reviews","/reviews.html"],["Contact us","/contact-us.html"]],"menu":[{"label":"Prescriptions","cols":[{"title":"Your prescriptions","links":[["Switch to Gordon Short","/switch-prescriptions-gordon-short-{b}.html"],["Ordering prescriptions","/prescriptions.html"]]}]},{"label":"NHS services","cols":[{"title":"Pharmacy First","links":[["Pharmacy First overview","/pharmacy-first-gordon-short-{b}.html"]]},{"title":"Conditions we can help with","links":[["Urine infection (UTI)","/uti-treatment-gordon-short-{b}.html"],["Sore throat","/sore-throat-treatment-gordon-short-{b}.html"],["Sinusitis","/sinusitis-treatment-gordon-short-{b}.html"],["Earache","/earache-treatment-gordon-short-{b}.html"],["Impetigo","/impetigo-treatment-gordon-short-{b}.html"],["Shingles","/shingles-treatment-gordon-short-{b}.html"],["Infected insect bite","/insect-bite-treatment-gordon-short-{b}.html"]]},{"title":"Other NHS services","links":[["Contraception","/contraception-gordon-short-{b}.html"],["Free blood pressure check","/nhs-free-blood-pressure-check-crosby-l23.html"]]}]},{"label":"Vaccines & travel","cols":[{"title":"Travel","links":[["Travel clinic","/travel-clinic-gordon-short-{b}.html"]]},{"title":"Vaccines","links":[["Flu jab","/flu.html"],["All vaccinations","/vaccinations.html"]]}]},{"label":"Private clinics","cols":[{"title":"Private services","links":[["Blood testing","/blood-testing.html"],["Medical cannabis","/medical-cannabis.html"]]},{"title":"More","links":[["All clinic services","/our-services.html"],["Price list","/service-price-list.html"]]}]},{"label":"Weight loss","url":"/weight-loss-clinic-gordon-short-{b}.html"},{"label":"Health advice","url":"/health-advice.html"},{"label":"Contact","url":"/contact-us.html"}]};
+  var html = document.documentElement;
+  html.className += " rbhm-on"; // hides the old menu before it paints
+
+  function build() {
+    var old = document.querySelector(".edison-header");
+    if (!old) { throw new Error("theme header not found"); }
+    var logo = old.querySelector(".wsite-logo img");
+    var many = SITE.branches.length > 1;
+    var branch = SITE.branches[0].key;
+    var path = location.pathname.toLowerCase();
+    try {
+      var saved = localStorage.getItem("rbhm-branch");
+      SITE.branches.forEach(function (b) { if (b.key === saved) { branch = saved; } });
+    } catch (e) {}
+    // A patient already on a branch page is shown that branch.
+    SITE.branches.forEach(function (b) { if (path.indexOf("-" + b.key + ".html") > -1) { branch = b.key; } });
+
+    function url(p) { return p.replace("{b}", branch); }
+    function branchName() { return SITE.branches.filter(function (b) { return b.key === branch; })[0].name; }
+    function link(text, p, cls) {
+      return '<a class="' + (cls || "") + '" href="' + url(p) + '"' + (p.indexOf("{b}") > -1 ? ' data-path="' + p + '"' : "") + ">" + text + "</a>";
+    }
+    function panel(item, i) {
+      var perBranch = many && JSON.stringify(item.cols).indexOf("{b}") > -1;
+      var pick = !perBranch ? "" : '<div class="rbhm-branch">Choose your branch: ' + SITE.branches.map(function (b) {
+        return '<button type="button" data-branch="' + b.key + '">' + b.name + "</button>";
+      }).join("") + "</div>";
+      var cols = item.cols.map(function (c) {
+        return '<div class="rbhm-col"><h3>' + c.title + "</h3><ul>" + c.links.map(function (l) {
+          var tag = many && l[1].indexOf("{b}") > -1 ? "<small data-tag></small>" : "";
+          return "<li>" + link(l[0] + tag, l[1]) + "</li>";
+        }).join("") + "</ul></div>";
+      }).join("");
+      return '<div class="rbhm-panel" id="rbhm-p' + i + '" hidden><div class="rbhm-inner">' + pick + '<div class="rbhm-cols">' + cols + "</div></div></div>";
+    }
+
+    // With more than one branch the patient must say which one; never assume it.
+    var switcher = !many ? link("Switch prescriptions", url(SITE.switchUrl), "rbhm-btn rbhm-switch") :
+      '<span class="rbhm-choose"><button type="button" class="rbhm-btn rbhm-switch" aria-expanded="false">Switch prescriptions &#9662;</button><ul hidden>' +
+      SITE.branches.map(function (b) {
+        return '<li><a href="' + SITE.switchUrl.replace("{b}", b.key) + '">Switch to ' + b.name + "</a></li>";
+      }).join("") + "</ul></span>";
+
+    var root = document.createElement("header");
+    root.id = "rbhm";
+    root.innerHTML =
+      '<div class="rbhm-strip"><div class="rbhm-wrap"><span class="rbhm-phones">' +
+      SITE.branches.map(function (b) { return '<a href="tel:' + b.tel.replace(/ /g, "") + '">' + b.name + " " + b.tel + "</a>"; }).join("") +
+      "</span>" + link("Find us", SITE.contactUrl) + switcher + link("Book now", SITE.bookUrl, "rbhm-btn rbhm-book") +
+      '</div></div><nav class="rbhm-main" aria-label="Main"><div class="rbhm-wrap">' +
+      '<a class="rbhm-logo" href="/">' + (logo ? '<img src="' + logo.getAttribute("src") + '" alt="' + SITE.name + '">' : SITE.name) + "</a>" +
+      '<button type="button" class="rbhm-burger" aria-expanded="false">Menu</button><ul class="rbhm-nav">' +
+      SITE.menu.map(function (item, i) {
+        if (item.url) { return "<li>" + link(item.label, item.url, "rbhm-top") + "</li>"; }
+        return '<li><button type="button" class="rbhm-top" aria-expanded="false" aria-controls="rbhm-p' + i + '">' + item.label + "</button>" + panel(item, i) + "</li>";
+      }).join("") + "</ul></div></nav>";
+    old.parentNode.insertBefore(root, old);
+
+    // Links that do not belong in the top menu go with the other footer details.
+    var foot = document.createElement("div");
+    foot.className = "rbhm-foot";
+    foot.style.cssText = "text-align:center;padding:10px 16px;font-size:13px";
+    foot.innerHTML = SITE.footer.map(function (f) { return '<a style="margin:0 10px;text-decoration:underline" href="' + f[1] + '">' + f[0] + "</a>"; }).join("");
+    var seo = document.querySelector(".rbh-seo-footer");
+    (seo || document.body).appendChild(foot);
+
+    var tops = root.querySelectorAll("button.rbhm-top");
+    var nav = root.querySelector(".rbhm-nav");
+    var burger = root.querySelector(".rbhm-burger");
+    var choose = root.querySelector(".rbhm-choose button");
+    var wide = window.matchMedia("(min-width:1021px)");
+    var openTimer, closeTimer;
+
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+    function show(button) {
+      each(tops, function (t) {
+        var on = t === button;
+        t.setAttribute("aria-expanded", on);
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    function setChooser(open) {
+      if (!choose) { return; }
+      choose.setAttribute("aria-expanded", open);
+      choose.nextSibling.hidden = !open;
+    }
+    function paintBranch() {
+      each(root.querySelectorAll("[data-branch]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-branch") === branch); });
+      each(root.querySelectorAll("a[data-path]"), function (a) { a.setAttribute("href", url(a.getAttribute("data-path"))); });
+      each(root.querySelectorAll("[data-tag]"), function (s) { s.textContent = branchName(); });
+    }
+
+    each(tops, function (button) {
+      var li = button.parentNode;
+      button.addEventListener("click", function (e) {
+        // With a mouse, hover has already opened the panel, so a click must not close it again.
+        var open = button.getAttribute("aria-expanded") === "true";
+        show(open && (!wide.matches || e.detail === 0) ? null : button);
+      });
+      li.addEventListener("mouseenter", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(closeTimer);
+        openTimer = setTimeout(function () { show(button); }, 120);
+      });
+      li.addEventListener("mouseleave", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(function () { show(null); }, 250);
+      });
+    });
+    root.addEventListener("click", function (e) {
+      var key = e.target.getAttribute && e.target.getAttribute("data-branch");
+      if (!key) { return; }
+      branch = key;
+      try { localStorage.setItem("rbhm-branch", key); } catch (err) {}
+      paintBranch();
+    });
+    if (choose) {
+      choose.addEventListener("click", function () { setChooser(choose.getAttribute("aria-expanded") !== "true"); });
+    }
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+      if (!open) { show(null); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { show(null); setChooser(false); } });
+    document.addEventListener("click", function (e) {
+      if (!root.contains(e.target)) { show(null); }
+      if (choose && !choose.parentNode.contains(e.target)) { setChooser(false); }
+    });
+    root.addEventListener("focusout", function (e) {
+      if (wide.matches && e.relatedTarget && !root.contains(e.relatedTarget)) { show(null); }
+    });
+    paintBranch();
+  }
+
+  function start() {
+    try { build(); }
+    catch (err) {
+      // Anything goes wrong: put the old Weebly menu back.
+      html.className = html.className.replace(" rbhm-on", "");
+      if (window.console) { console.error("RBH menu not loaded:", err); }
+    }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
+})();
+</script>
+<!-- ===== RBH SHARED MENU END ===== -->
+
+```
+
+### 2026-12-18 BEFORE: Smartts - SEO Header Code before adding RBH booking and phone tracking
+Account rishi@rishibhatia.co.uk (playwright-weebly-b). Full header code as it was:
+
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-JPDPT8EE1M"></script>
+
+<!-- Header CTAs by URL -->
+<style>
+/* Book Now (NHS Blue) */
+.edison-header a[href*="/book-now"],
+.edison-header a[href*="/book"],
+.mobile-nav a[href*="/book-now"],
+.mobile-nav a[href*="/book"],
+.wsite-mobile-menu a[href*="/book-now"],
+.wsite-mobile-menu a[href*="/book"]{
+  background:#005EB8 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/book-now"]:hover,
+.edison-header a[href*="/book"]:hover{ background:#003f7f !important; }
+
+/* Weight Loss Clinic (Green) */
+.edison-header a[href*="/weight-loss"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  background:#00A499 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/weight-loss"]:hover{ background:#007f7a !important; }
+
+/* Full-width in mobile menus */
+.mobile-nav a[href*="/book"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/book"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  display:block !important; margin:8px 0 !important; text-align:center !important;
+}
+</style>
+
+<!-- Switch banner CSS (simple, robust offsets) -->
+<style>
+  :root { --flu-h: 0px; }
+
+  /* Banner */
+  .flu-header-banner{
+    display:none; position:fixed; top:0; left:0; right:0; z-index:10000;
+    background:#ED8B00; color:#fff; text-align:center; width:100%;
+    box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    font-size:16px; padding:10px 15px;
+  }
+  .flu-header-banner span{ margin-right:12px; font-weight:500; display:inline-block; }
+  .flu-header-banner .flu-header-btn{
+    display:inline-block; background:#fff; color:#ED8B00;
+    padding:6px 12px; border-radius:4px; font-weight:600;
+    text-decoration:none; transition:background .2s,color .2s; white-space:nowrap;
+  }
+  .flu-header-banner .flu-header-btn:hover{ background:#333; color:#fff; }
+  .flu-header-banner .flu-header-close{
+    background:none; border:none; color:#fff; font-size:20px; font-weight:bold; line-height:1;
+    position:absolute; right:12px; top:6px; cursor:pointer;
+  }
+
+  /* 1) Move fixed things down by banner height */
+  body.flu-banner-active .edison-header,
+  body.flu-banner-active .nav.mobile-nav,
+  body.flu-banner-active .wsite-menu-default,
+  body.flu-banner-active .site-nav,
+  body.flu-banner-active .wsite-com-header-cart{
+    top: var(--flu-h) !important;
+  }
+
+  /* 2a) HEADER PAGES: push hero/content using padding on .banner-wrap */
+  body.flu-banner-active.flu-has-banner .banner-wrap{
+    padding-top: var(--flu-h) !important;
+  }
+  /* If your theme overlays header on hero, keep a little extra breathing room */
+  body.flu-banner-active.flu-has-banner.banner-overlay-on .banner-wrap{
+    padding-top: calc(var(--flu-h) + 16px) !important;
+  }
+
+  /* 2b) NOHEADER PAGES: push content using margin on .content-wrap (no black strip) */
+  body.flu-banner-active.flu-noheader .content-wrap{
+    margin-top: var(--flu-h) !important;
+  }
+
+  /* Better in-page anchor scroll */
+  body.flu-banner-active{ scroll-padding-top: calc(var(--flu-h) + 10px); }
+
+  @media (max-width:767px){
+    .flu-header-banner{ font-size:14px; padding:8px 12px; }
+  }
+</style>
+
+<!-- Switch banner injector (skips /flu and the switch page; remembers dismissal per session) -->
+<script>
+(function(){
+  const DISMISS_KEY = "fluBannerClosed_final";
+  const store = window.sessionStorage; // per-session memory
+
+  const SKIP = [/^\/flu(\/|$)/i, /^\/switch-prescriptions/i];
+
+  function onReady(fn){
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn, { once:true });
+    } else { fn(); }
+  }
+
+  onReady(function(){
+    // Skip certain paths
+    if (SKIP.some(rx => rx.test((location.pathname||"").toLowerCase()))) {
+      document.body.classList.remove("flu-banner-active","flu-noheader","flu-has-banner");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      const stray = document.getElementById("fluBanner"); if (stray) stray.remove();
+      return;
+    }
+
+    // Remove any earlier hard-coded banner to avoid duplicates
+    const existing = document.getElementById("fluBanner"); if (existing) existing.remove();
+
+    // Decide which layout we're on
+    const hasBannerWrap = !!document.querySelector(".banner-wrap");
+    document.body.classList.toggle("flu-has-banner", hasBannerWrap);
+    document.body.classList.toggle("flu-noheader", !hasBannerWrap);
+
+    // Respect dismissal (session-based)
+    if (store.getItem(DISMISS_KEY) === "1") {
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      return;
+    }
+
+    // Build banner
+    const banner = document.createElement("div");
+    banner.className = "flu-header-banner";
+    banner.id = "fluBanner";
+    banner.innerHTML = `
+      <span>Change to Smartts Chemist in 30 seconds.</span>
+      <a class="flu-header-btn" href="/switch-prescriptions-smartts-bootle.html">Switch now</a>
+      <button class="flu-header-close" aria-label="Close">├ù</button>
+    `;
+
+    // Insert and activate
+    document.body.prepend(banner);
+    banner.style.display = "block";
+    document.body.classList.add("flu-banner-active");
+
+    const setHeight = () => {
+      const h = Math.ceil(banner.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--flu-h", h + "px");
+    };
+
+    setHeight();
+    window.addEventListener("resize", setHeight);
+    setTimeout(setHeight, 100);
+    window.addEventListener("load", setHeight);
+
+    banner.querySelector(".flu-header-close").addEventListener("click", () => {
+      store.setItem(DISMISS_KEY, "1"); // session-only
+      banner.remove();
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h", "0px");
+    });
+  });
+})();
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, input, button {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+
+
+<!-- Fix banner close button glyph -->
+<style>.flu-header-banner .flu-header-close{font-size:0 !important;}.flu-header-banner .flu-header-close::before{content:"\00D7";font-size:20px;}</style>
+<script>(function(){var l=document.createElement('link');l.rel='canonical';l.href=location.origin+location.pathname.replace(/index\.html$/,'');document.head.appendChild(l);})();</script>
+<!-- RBH booking widget sync (15 Dec 2026): pages on the old pinned service.js show the widget from branches.json -->
+<script src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@652c22c/modules/service/widget-sync.js" defer></script>
+
+<!-- ===== RBH SHARED MENU START - Smartts Chemist ===== -->
+<!-- Built from weebly-menu/menu-core.html. To remove: delete from START to END; the old Weebly menu returns. -->
+<style>
+html.rbhm-on .edison-header,html.rbhm-on .nav.mobile-nav,html.rbhm-on .hamburger{display:none!important}
+html.rbhm-on body{padding-top:0!important}
+html.rbhm-on body .banner-wrap.banner-wrap.banner-wrap.banner-wrap{padding-top:0!important}
+html.rbhm-on body.flu-banner-active .content-wrap{margin-top:0!important}
+#rbhm,#rbhm *{box-sizing:border-box;letter-spacing:normal}
+#rbhm{position:sticky;top:var(--flu-h,0px);z-index:9998;background:#fff;box-shadow:0 2px 10px rgba(11,46,79,.10);text-align:left;line-height:1.4;color:#1d2b3a}
+body.flu-banner-active #rbhm{margin-top:var(--flu-h,0px)}
+#rbhm a,#rbhm a:visited{text-decoration:none;color:#1d2b3a;border:0}
+#rbhm button{font:inherit;color:#1d2b3a;background:none;border:0;cursor:pointer;margin:0;box-shadow:none;text-transform:none}
+#rbhm ul{list-style:none;margin:0;padding:0}
+#rbhm li{margin:0;padding:0;list-style:none}
+#rbhm .rbhm-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+#rbhm .rbhm-strip{background:#0b2e4f;font-size:13px}
+#rbhm .rbhm-strip a,#rbhm .rbhm-strip a:visited{color:#fff}
+#rbhm .rbhm-strip .rbhm-wrap{display:flex;gap:22px;justify-content:flex-end;align-items:center;min-height:42px}
+#rbhm .rbhm-phones{margin-right:auto;display:flex;gap:18px}
+#rbhm .rbhm-strip a:hover{text-decoration:underline}
+#rbhm .rbhm-btn{border-radius:6px;padding:6px 16px;font-weight:600;white-space:nowrap;font-size:13px}
+#rbhm .rbhm-strip .rbhm-switch{background:#f08a00;color:#fff}
+#rbhm .rbhm-strip .rbhm-book{background:#00a499;color:#fff}
+#rbhm .rbhm-choose{position:relative}
+#rbhm .rbhm-choose ul{position:absolute;right:0;top:calc(100% + 6px);z-index:60;padding:6px 0;background:#fff;border-radius:8px;box-shadow:0 10px 24px rgba(11,46,79,.25);min-width:210px}
+#rbhm .rbhm-choose ul[hidden]{display:none}
+#rbhm .rbhm-choose ul a,#rbhm .rbhm-choose ul a:visited{display:block;padding:9px 16px;font-size:14px;color:#1d2b3a}
+#rbhm .rbhm-main .rbhm-wrap{display:flex;align-items:center;gap:28px;min-height:74px}
+#rbhm .rbhm-logo img{height:46px;width:auto;display:block}
+#rbhm .rbhm-nav{display:flex;margin-left:auto;align-self:stretch}
+#rbhm .rbhm-nav>li{display:flex}
+#rbhm .rbhm-top{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+#rbhm .rbhm-top:hover,#rbhm .rbhm-top[aria-expanded="true"]{color:#005eb8;border-bottom-color:#005eb8}
+#rbhm .rbhm-panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #e3e9ef;box-shadow:0 18px 30px rgba(11,46,79,.14);max-height:70vh;overflow:auto}
+#rbhm .rbhm-panel[hidden]{display:none}
+#rbhm .rbhm-inner{max-width:1180px;margin:0 auto;padding:22px 20px 28px}
+#rbhm .rbhm-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;font-weight:600}
+#rbhm .rbhm-branch button{border:2px solid #005eb8;border-radius:20px;padding:4px 16px;color:#005eb8;font-weight:600;font-size:14px}
+#rbhm .rbhm-branch button[aria-pressed="true"]{background:#005eb8;color:#fff}
+#rbhm .rbhm-cols{display:flex;gap:56px;flex-wrap:wrap}
+#rbhm .rbhm-col{min-width:220px}
+#rbhm .rbhm-col h3{margin:0 0 8px;padding:0;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#007f7a;text-align:left}
+#rbhm .rbhm-col a{display:block;padding:6px 0;font-size:15px}
+#rbhm .rbhm-col a:hover{color:#005eb8;text-decoration:underline}
+#rbhm .rbhm-col small{display:block;color:#66788a;font-size:12px}
+#rbhm .rbhm-burger{display:none;margin-left:auto;font-weight:600;border:2px solid #0b2e4f;border-radius:6px;padding:6px 12px}
+#rbhm :focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+@media (max-width:1020px){
+ #rbhm{position:relative;top:0}
+ #rbhm .rbhm-strip .rbhm-wrap{flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px}
+ #rbhm .rbhm-phones{margin:0;width:100%;justify-content:center;flex-wrap:wrap}
+ #rbhm .rbhm-main .rbhm-wrap{flex-wrap:wrap;gap:0;padding:0 16px}
+ #rbhm .rbhm-logo{padding:12px 0}
+ #rbhm .rbhm-burger{display:block}
+ #rbhm .rbhm-nav{display:none;width:100%;flex-direction:column;margin:0}
+ #rbhm .rbhm-nav.open{display:flex}
+ #rbhm .rbhm-nav>li{flex-direction:column;border-top:1px solid #e3e9ef}
+ #rbhm .rbhm-top{justify-content:space-between;width:100%;padding:14px 0;border-bottom:0}
+ #rbhm .rbhm-panel{position:static;box-shadow:none;border-top:0;max-height:none}
+ #rbhm .rbhm-inner{padding:4px 0 16px}
+ #rbhm .rbhm-cols{gap:14px;flex-direction:column}
+}
+</style>
+<script>
+(function () {
+  // Never run inside the Weebly editor frame, so the real pages stay editable there.
+  if (window.self !== window.top) { return; }
+  var SITE = {"name":"Smartts Chemist","branches":[{"key":"bootle","name":"Bootle","tel":"0151 922 4984"}],"switchUrl":"/switch-prescriptions-smartts-{b}.html","bookUrl":"/book-now.html","contactUrl":"/contact-us.html","footer":[["For care homes (eMAR)","/emar.html"],["Reviews","/reviews.html"],["Contact us","/contact-us.html"]],"menu":[{"label":"Prescriptions","cols":[{"title":"Your prescriptions","links":[["Switch to Smartts","/switch-prescriptions-smartts-{b}.html"],["Ordering prescriptions","/prescriptions.html"]]}]},{"label":"NHS services","cols":[{"title":"Pharmacy First","links":[["Pharmacy First overview","/pharmacy-first-smartts-{b}.html"]]},{"title":"Conditions we can help with","links":[["Urine infection (UTI)","/uti-treatment-smartts-{b}.html"],["Sore throat","/sore-throat-treatment-smartts-{b}.html"],["Sinusitis","/sinusitis-treatment-smartts-{b}.html"],["Earache","/earache-treatment-smartts-{b}.html"],["Impetigo","/impetigo-treatment-smartts-{b}.html"],["Shingles","/shingles-treatment-smartts-{b}.html"],["Infected insect bite","/insect-bite-treatment-smartts-{b}.html"]]},{"title":"Other NHS services","links":[["Contraception","/contraception-smartts-{b}.html"],["Free blood pressure check","/nhs-free-blood-pressure-check-bootle-l20.html"]]}]},{"label":"Vaccines & travel","cols":[{"title":"Travel","links":[["Travel clinic","/travel-clinic-smartts-{b}.html"]]},{"title":"Vaccines","links":[["Flu jab","/flu.html"],["All vaccinations","/vaccinations.html"]]}]},{"label":"Private clinics","cols":[{"title":"Private services","links":[["Blood testing","/blood-testing.html"],["Medical cannabis","/medical-cannabis.html"]]},{"title":"More","links":[["All clinic services","/our-services.html"],["Price list","/service-price-list.html"]]}]},{"label":"Weight loss","url":"/weight-loss-clinic-smartts-{b}.html"},{"label":"Health advice","url":"/blog.html"},{"label":"Contact","url":"/contact-us.html"}]};
+  var html = document.documentElement;
+  html.className += " rbhm-on"; // hides the old menu before it paints
+
+  function build() {
+    var old = document.querySelector(".edison-header");
+    if (!old) { throw new Error("theme header not found"); }
+    var logo = old.querySelector(".wsite-logo img");
+    var many = SITE.branches.length > 1;
+    var branch = SITE.branches[0].key;
+    var path = location.pathname.toLowerCase();
+    try {
+      var saved = localStorage.getItem("rbhm-branch");
+      SITE.branches.forEach(function (b) { if (b.key === saved) { branch = saved; } });
+    } catch (e) {}
+    // A patient already on a branch page is shown that branch.
+    SITE.branches.forEach(function (b) { if (path.indexOf("-" + b.key + ".html") > -1) { branch = b.key; } });
+
+    function url(p) { return p.replace("{b}", branch); }
+    function branchName() { return SITE.branches.filter(function (b) { return b.key === branch; })[0].name; }
+    function link(text, p, cls) {
+      return '<a class="' + (cls || "") + '" href="' + url(p) + '"' + (p.indexOf("{b}") > -1 ? ' data-path="' + p + '"' : "") + ">" + text + "</a>";
+    }
+    function panel(item, i) {
+      var perBranch = many && JSON.stringify(item.cols).indexOf("{b}") > -1;
+      var pick = !perBranch ? "" : '<div class="rbhm-branch">Choose your branch: ' + SITE.branches.map(function (b) {
+        return '<button type="button" data-branch="' + b.key + '">' + b.name + "</button>";
+      }).join("") + "</div>";
+      var cols = item.cols.map(function (c) {
+        return '<div class="rbhm-col"><h3>' + c.title + "</h3><ul>" + c.links.map(function (l) {
+          var tag = many && l[1].indexOf("{b}") > -1 ? "<small data-tag></small>" : "";
+          return "<li>" + link(l[0] + tag, l[1]) + "</li>";
+        }).join("") + "</ul></div>";
+      }).join("");
+      return '<div class="rbhm-panel" id="rbhm-p' + i + '" hidden><div class="rbhm-inner">' + pick + '<div class="rbhm-cols">' + cols + "</div></div></div>";
+    }
+
+    // With more than one branch the patient must say which one; never assume it.
+    var switcher = !many ? link("Switch prescriptions", url(SITE.switchUrl), "rbhm-btn rbhm-switch") :
+      '<span class="rbhm-choose"><button type="button" class="rbhm-btn rbhm-switch" aria-expanded="false">Switch prescriptions &#9662;</button><ul hidden>' +
+      SITE.branches.map(function (b) {
+        return '<li><a href="' + SITE.switchUrl.replace("{b}", b.key) + '">Switch to ' + b.name + "</a></li>";
+      }).join("") + "</ul></span>";
+
+    var root = document.createElement("header");
+    root.id = "rbhm";
+    root.innerHTML =
+      '<div class="rbhm-strip"><div class="rbhm-wrap"><span class="rbhm-phones">' +
+      SITE.branches.map(function (b) { return '<a href="tel:' + b.tel.replace(/ /g, "") + '">' + b.name + " " + b.tel + "</a>"; }).join("") +
+      "</span>" + link("Find us", SITE.contactUrl) + switcher + link("Book now", SITE.bookUrl, "rbhm-btn rbhm-book") +
+      '</div></div><nav class="rbhm-main" aria-label="Main"><div class="rbhm-wrap">' +
+      '<a class="rbhm-logo" href="/">' + (logo ? '<img src="' + logo.getAttribute("src") + '" alt="' + SITE.name + '">' : SITE.name) + "</a>" +
+      '<button type="button" class="rbhm-burger" aria-expanded="false">Menu</button><ul class="rbhm-nav">' +
+      SITE.menu.map(function (item, i) {
+        if (item.url) { return "<li>" + link(item.label, item.url, "rbhm-top") + "</li>"; }
+        return '<li><button type="button" class="rbhm-top" aria-expanded="false" aria-controls="rbhm-p' + i + '">' + item.label + "</button>" + panel(item, i) + "</li>";
+      }).join("") + "</ul></div></nav>";
+    old.parentNode.insertBefore(root, old);
+
+    // Links that do not belong in the top menu go with the other footer details.
+    var foot = document.createElement("div");
+    foot.className = "rbhm-foot";
+    foot.style.cssText = "text-align:center;padding:10px 16px;font-size:13px";
+    foot.innerHTML = SITE.footer.map(function (f) { return '<a style="margin:0 10px;text-decoration:underline" href="' + f[1] + '">' + f[0] + "</a>"; }).join("");
+    var seo = document.querySelector(".rbh-seo-footer");
+    (seo || document.body).appendChild(foot);
+
+    var tops = root.querySelectorAll("button.rbhm-top");
+    var nav = root.querySelector(".rbhm-nav");
+    var burger = root.querySelector(".rbhm-burger");
+    var choose = root.querySelector(".rbhm-choose button");
+    var wide = window.matchMedia("(min-width:1021px)");
+    var openTimer, closeTimer;
+
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+    function show(button) {
+      each(tops, function (t) {
+        var on = t === button;
+        t.setAttribute("aria-expanded", on);
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    function setChooser(open) {
+      if (!choose) { return; }
+      choose.setAttribute("aria-expanded", open);
+      choose.nextSibling.hidden = !open;
+    }
+    function paintBranch() {
+      each(root.querySelectorAll("[data-branch]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-branch") === branch); });
+      each(root.querySelectorAll("a[data-path]"), function (a) { a.setAttribute("href", url(a.getAttribute("data-path"))); });
+      each(root.querySelectorAll("[data-tag]"), function (s) { s.textContent = branchName(); });
+    }
+
+    each(tops, function (button) {
+      var li = button.parentNode;
+      button.addEventListener("click", function (e) {
+        // With a mouse, hover has already opened the panel, so a click must not close it again.
+        var open = button.getAttribute("aria-expanded") === "true";
+        show(open && (!wide.matches || e.detail === 0) ? null : button);
+      });
+      li.addEventListener("mouseenter", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(closeTimer);
+        openTimer = setTimeout(function () { show(button); }, 120);
+      });
+      li.addEventListener("mouseleave", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(function () { show(null); }, 250);
+      });
+    });
+    root.addEventListener("click", function (e) {
+      var key = e.target.getAttribute && e.target.getAttribute("data-branch");
+      if (!key) { return; }
+      branch = key;
+      try { localStorage.setItem("rbhm-branch", key); } catch (err) {}
+      paintBranch();
+    });
+    if (choose) {
+      choose.addEventListener("click", function () { setChooser(choose.getAttribute("aria-expanded") !== "true"); });
+    }
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+      if (!open) { show(null); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { show(null); setChooser(false); } });
+    document.addEventListener("click", function (e) {
+      if (!root.contains(e.target)) { show(null); }
+      if (choose && !choose.parentNode.contains(e.target)) { setChooser(false); }
+    });
+    root.addEventListener("focusout", function (e) {
+      if (wide.matches && e.relatedTarget && !root.contains(e.relatedTarget)) { show(null); }
+    });
+    paintBranch();
+  }
+
+  function start() {
+    try { build(); }
+    catch (err) {
+      // Anything goes wrong: put the old Weebly menu back.
+      html.className = html.className.replace(" rbhm-on", "");
+      if (window.console) { console.error("RBH menu not loaded:", err); }
+    }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
+})();
+</script>
+<!-- ===== RBH SHARED MENU END ===== -->
+
+```
+
+### 2026-12-18 AFTER: RBH booking and phone tracking added to Coleman and Leighs, Tiffenbergs, Gordon Short, Smartts - published and checked live
+- Block copied exactly from the live Hirshmans home page source (from "<!-- RBH booking and phone tracking" to the end comment). Only change: the word TEST removed from its two comments. The start comment still reads "(Hirshmans only, added 18 Dec 2026, ...)" because the instruction was to change nothing else.
+- Placed on the line straight after the rbh-cookies.js script line in Settings > SEO > Header Code on each site. Nothing else in the header code changed (each site's before copy is logged above).
+- Each site: block set, then click in box, ctrl+End, space, Backspace; Save; editor reloaded and block confirmed still there; Published ("Website Published!").
+- Live home page check (curl, no cache): Coleman and Leighs PASS, Tiffenbergs PASS, Gordon Short PASS, Smartts PASS. Each page has the block once, directly after the rbh-cookies.js line, with no "TEST".
+- To undo on any site: delete the block from the start comment to "<!-- end RBH booking and phone tracking -->" and republish.
+
+### 2026-12-18 15:40 BEFORE: rbhealth.co.uk menu - make 'See all 14, with opening hours' stand out
+Requested by Rishi in chat. Header Code before = 15,583 chars, identical to the copy saved at Code\.playwright-mcp\rbh-header_before-2026-12-18.txt (also the post-change state of the morning menu edit). Planned change: CSS only, two rules inserted after '#rbhm .rbhm-col small{...}' giving a[href="/our-pharmacies.html"] in the menu panel a solid #005eb8 button style. Nothing else in the box changes.
+### 2026-12-18 15:45 AFTER: rbhealth.co.uk menu - 'See all 14' link restyled, published and checked live
+Header Code now 15,932 chars (was 15,583, +349): two CSS rules added after '#rbhm .rbhm-col small{...}', nothing else changed. Live checks: link shows as solid blue (#005eb8) button with white text on desktop and at 390px, goes to /our-pharmacies.html, no sideways scroll on mobile, no console errors. To undo: delete the two lines starting '#rbhm .rbhm-col a[href="/our-pharmacies.html"]' from Header Code and republish.
+
+### 2026-12-18 15:50 BEFORE: rbhealth.co.uk menu lists all 14 pharmacies, each linking to its card
+Requested by Rishi in chat. Before: Our Pharmacies page Embed Code block (element 980947033287821721) = 40,977 chars, identical to Code\.playwright-mcp\our-pharmacies-embed-before-2026-12-18.html. Header Code = 15,932 chars, identical to Code\.playwright-mcp\rbh-header-current.txt. Changes: (1) embed: each card gets an id (cherry-lane ... scorah-hazel-grove), a highlight style, and a script that opens the card named after # (clears filters, scrolls, highlights); (2) Header Code: Our pharmacies panel now lists all 14 pharmacies with address under the page's four area headings, each going to /our-pharmacies.html#<id>; one line added to the menu script so a panel link click closes the menu.
+### 2026-12-18 15:58 AFTER: rbhealth.co.uk menu lists all 14 pharmacies, each linking to its card - published and checked live
+Embed now 42,380 chars (was 40,977), source Code\our-pharmacies-embed.html. Header Code now 16,815 chars (was 15,932), copy at Code\.playwright-mcp\rbh-header-new.txt. Live checks: 14 pharmacy links in the menu, all pointing at a card that exists; from the home page, Scorah Hazel Grove opens the page with that card highlighted and in view; on the page with the Southport filter on, choosing Gordon Short from the menu clears the filter, shows all 14, highlights the card and closes the menu; at 390px Fishlocks Eccleston works the same, no sideways scroll; no console errors. To undo: paste our-pharmacies-embed-before-2026-12-18.html back into the page block and rbh-header-current.txt back into Header Code, then publish.
