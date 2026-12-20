@@ -61,12 +61,13 @@
                   spelling), and a branch sharing a brandLabel has a
                   branchName that is not the bare brandLabel.
     8. OUTBOUND   a review link printed on a page is the owning branch's own
-                  googleReviewUrl or nhsReviewUrl, never another branch's. A
+                  googleReviewUrl, never another branch's. A
                   review link is the one outbound link on a branch page that
                   changes a third-party record: a patient who follows the
-                  wrong one leaves a review on the wrong shop's Google or NHS
-                  profile, and neither can be moved afterwards. A g.page or
-                  NHS leave-a-review link matching no branch is a warning.
+                  wrong one leaves a review on the wrong shop's Google
+                  profile, and it cannot be moved afterwards. A g.page link
+                  matching no branch is a warning. An NHS leave-a-review link
+                  fails: NHS website reviews no longer exist (2026-12-20).
     9. SISTERLINK a link to another branch's landing page
                   (pharmacy-<brandSlug>-<townSlug>.html) points at a branch
                   that shares this branch's website host, and never at the
@@ -225,10 +226,6 @@ branches.forEach(function (b) {
   if (b.googleReviewUrl) {
     reviewOwner[b.googleReviewUrl] = b;
     reviewField[b.googleReviewUrl] = "the Google review link";
-  }
-  if (b.nhsReviewUrl) {
-    reviewOwner[b.nhsReviewUrl] = b;
-    reviewField[b.nhsReviewUrl] = "the NHS review link";
   }
 });
 
@@ -425,11 +422,13 @@ pages.forEach(function (p) {
           "on a third-party profile neither this repo nor a repaste can " +
           "move the review back off");
       }
-    } else if (/^https:\/\/g\.page\/r\//.test(h) ||
-               /^https:\/\/www\.nhs\.uk\/services\/pharmacy\/[^"]*leave-a-review/.test(h)) {
+    } else if (/^https:\/\/www\.nhs\.uk\/services\/pharmacy\/[^"]*leave-a-review/.test(h)) {
+      fail(slug, "outbound", rel(p.path) + ": publishes the NHS review link " +
+        h + ". NHS website reviews no longer exist, so it leads to a dead page");
+    } else if (/^https:\/\/g\.page\/r\//.test(h)) {
       reviewLinksRead++;
       warnings.push(rel(p.path) + ": review link " + h + " matches no " +
-        "googleReviewUrl or nhsReviewUrl in branches.json, so nothing can " +
+        "googleReviewUrl in branches.json, so nothing can " +
         "say which pharmacy it sends a review to");
     }
 

@@ -129,7 +129,7 @@ var NAMESPACE_PREFIXES = [
 
 // Fields of a branches.json entry that hold a URL. pfBooking is a boolean and
 // is not one, which is worth saying because it reads like one.
-var URL_FIELDS = ["website", "googleReviewUrl", "nhsReviewUrl", "pfLink"];
+var URL_FIELDS = ["website", "googleReviewUrl", "pfLink"];
 
 // GBP profile display name (column 1 of the section 5 table) -> branch id.
 // The manual names profiles the way Google shows them, which is not the

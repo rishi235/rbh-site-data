@@ -61761,3 +61761,127 @@ BEFORE: site www.riddingspharmacy.co.uk, page "New Page" (id 197846417968302338)
 AFTER: "Hide this page from search engines" ticked on "New Page" only; read back after an editor reload, every other SEO field and the page list unchanged. Draft text of every page was compared with live before publishing: no other unpublished page edits found. Published once, 2026-12-19 12:43 UTC.
 CHECKED LIVE: /new-page.html 200; robots.txt now has "Disallow: /new-page.html" (no noindex tag, same Weebly behaviour as the Smartts final.html change); /new-page.html gone from sitemap.xml; /service-price-list.html 200; home, blog, book-now and prescriptions1 200.
 NOTE: sitemap.xml also gained the blog post dated 18 Dec ("Offered "reta" at the gym..."). Its text was already on the live blog page in the pre-publish check, so this publish only refreshed the sitemap. If New Page is already in Google's index it may need a Search Console removal request.
+
+## Gordon Short Reviews page, dead NHS review link and QR removed - queue agent via Claude Code, 2026-12-20 (brief Q1-GS, work queue job 1, approved by Rishi 20 Dec)
+BEFORE: /reviews.html had sho-nhs-review.png and "Leave a review on NHS Choices :" linking to https://www.nhs.uk/services/pharmacy/gordon-short-chemist/XFPD45. Full copy: audits\before-2026-12-20-q1\gordonshort-reviews.html
+AFTER: both removed, Google QR and link kept, intro sentence unchanged (new wording waiting in Rishi's approval queue, web-20261220-Q1-GOR). Weebly collapsed the empty left column. Published once, 2026-12-20 10:24 UTC.
+CHECKED LIVE (Claude Code and queue agent): no nhs.uk link, no sho-nhs-review.png, Google QR and link present. Other 37 pages unchanged. Sitemap gained two blog posts that were already live.
+Written to this log by the queue agent: the Claude Code session could not write here (permission file too narrow, see QUEUE_AGENT_RUNBOOK entry 5).
+
+## Gordon Short Reviews page, dead NHS review link and QR removed - live Claude Code session, 2026-12-20 (brief Q1-GS, approved by Rishi 20 Dec)
+BEFORE: /reviews.html had sho-nhs-review.png and "Leave a review on NHS Choices :" linking to https://www.nhs.uk/services/pharmacy/gordon-short-chemist/XFPD45. Full copy: audits\before-2026-12-20-q1\gordonshort-reviews.html
+AFTER: both removed, Google QR and link kept, intro sentence unchanged. Weebly collapsed the empty left column. Published once, 2026-12-20 10:24 UTC.
+CHECKED LIVE: no nhs.uk link, no sho-nhs-review.png, Google QR and link present. Other 37 pages unchanged. Sitemap gained two blog posts that were already live.
+
+## Reviews pages on login A, BEFORE copies - live Claude Code session, 2026-12-20 (brief Q1-A, work queue job 1, approved by Rishi 20 Dec)
+Every block in the page body, in order, recorded before any change. Two-column blocks are shown as [left] and [right]. Full live source of each page: audits\before-2026-12-20-q1\<site>-reviews.html
+
+### BEFORE: www.mccannspharmacy.co.uk/reviews.html
+- HEADING: We value your feedback
+- TEXT: As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / However your visit went, we would be grateful if you could share your experience with others. Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If you would like to raise a concern or make a complaint, you can email us directly at feedback@rbhealth.co.uk and we will do our best to put things right. / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+- DIVIDER
+- HEADING: McCanns - 112 Aigburth Road
+- TWO COLUMNS
+- [left]
+- IMAGE: /uploads/1/5/2/8/15284818/editor/aig-nhs-review.png?1719309609
+- TEXT: Leave a review on NHS Choices: / https://www.nhs.uk/services/pharmacy/mccanns-pharmacy/XFA428/leave-a-review {link: https://www.nhs.uk/services/pharmacy/mccanns-pharmacy/XFA428/leave-a-review}
+- [right]
+- IMAGE: /uploads/1/5/2/8/15284818/editor/aig-ggl-review.png?1719309630
+- TEXT: Leave a review on Google: / https://g.page/r/CdDj9KyelDVyEAE/review {link: https://g.page/r/CdDj9KyelDVyEAE/review} /  /
+- DIVIDER
+- HEADING: McCanns - Sandringham Medical Centre
+- TWO COLUMNS
+- [left]
+- IMAGE: /uploads/1/5/2/8/15284818/published/san-nhs-review.png?1719309696
+- TEXT: Leave a review on NHS Choices: / www.nhs.uk/services/pharmacy/mccanns-pharmacy/XFAP24/leave-a-review {link: https://www.nhs.uk/services/pharmacy/mccanns-pharmacy/XFAP24/leave-a-review}
+- [right]
+- IMAGE: /uploads/1/5/2/8/15284818/published/san-ggl-review.png?1719309718
+- TEXT: Leave a review on Google: / g.page/r/CbMDr1qOLqnrEAE/review {link: https://g.page/r/CbMDr1qOLqnrEAE/review} /  /
+
+### BEFORE: www.fishlockpharmacy.co.uk/reviews.html
+- TEXT: We value your feedback
+- TEXT: As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / If you've had a positive experience, we would be grateful if you could share it with others. Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If your experience didn't meet your expectations, please let us know before leaving a review. We're committed to making it right. Send us a direct email at feedback@rbhealth.co.uk. By giving us the opportunity to address your concerns, you help us ensure that we're offering the best possible service. /  / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+- DIVIDER
+- TEXT: Fishlocks Pharmacy - Eccleston
+- TWO COLUMNS
+- [left]
+- IMAGE: /uploads/1/5/2/8/15284818/published/ecc-nhs-review.png?1721810949
+- TEXT: Leave a review on NHS Choices: /  / https://www.nhs.uk/services/pharmacy/fishlocks-pharmacy/XFKJ81/leave-a-review {link: https://www.nhs.uk/services/pharmacy/fishlocks-pharmacy/XFKJ81/leave-a-review}
+- [right]
+- IMAGE: /uploads/1/5/2/8/15284818/editor/ecc-ggl-review.png?1721808865
+- TEXT: Leave a review on Google: /  / https://g.page/r/CYyjtWbSXqEkEAE/review {link: https://g.page/r/CYyjtWbSXqEkEAE/review}
+- DIVIDER
+- TEXT: Fishlocks Pharmacy - Ainsdale
+- TWO COLUMNS
+- [left]
+- IMAGE: /uploads/1/5/2/8/15284818/published/ain-nhs-review.png?1721810983
+- TEXT: Leave a review on NHS Choices: /  / https://www.nhs.uk/services/pharmacy/fishlock-chemists/XFK848/leave-a-review {link: https://www.nhs.uk/services/pharmacy/fishlock-chemists/XFK848/leave-a-review} /
+- [right]
+- IMAGE: /uploads/1/5/2/8/15284818/published/ain-ggl-review.png?1721810987
+- TEXT: Leave a review on Google: /  / https://g.page/r/Cfl0iMf3cgGaEAE/review {link: https://g.page/r/Cfl0iMf3cgGaEAE/review} /
+
+### BEFORE: www.hirshmanspharmacy.co.uk/reviews.html
+- HEADING: We value your feedback
+- TEXT: As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / However your visit went, we would be grateful if you could share your experience with others. / Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If you would like to raise a concern or make a complaint, you can email us directly at feedback@rbhealth.co.uk and we will do our best to put things right. / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+- DIVIDER
+- TEXT: Hirshmans Chemist - 64 Station Road
+- TWO COLUMNS
+- [left]
+- IMAGE: /uploads/1/5/2/8/15284818/published/hir-nhs-review.png?1721811277
+- TEXT: Leave a review on NHS Choices : /  / https://www.nhs.uk/services/pharmacy/hirshman-s-chemist/XFW378/leave-a-review {link: https://www.nhs.uk/services/pharmacy/hirshman-s-chemist/XFW378/leave-a-review} /
+- [right]
+- IMAGE: /uploads/1/5/2/8/15284818/published/hir-ggl-review.png?1721811280
+- TEXT: Leave a review on Google : /  / https://g.page/r/CUagKTNTXwMYEAE/review {link: https://g.page/r/CUagKTNTXwMYEAE/review} /
+
+### BEFORE: www.skchemist.co.uk/reviews.html
+- TEXT: We value your feedback
+- TEXT: As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / However your visit went, we would be grateful if you could share your experience with others. Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If you would like to raise a concern or make a complaint, you can email us directly at feedback@rbhealth.co.uk and we will do our best to put things right. / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+- DIVIDER
+- TEXT: SK - 516 Stanley Road
+- TWO COLUMNS
+- [left]
+- IMAGE: /uploads/1/5/2/8/15284818/published/sk-nhs-review.png?1721808533
+- TEXT: Leave a review on NHS Choices : /  / https://www.nhs.uk/services/pharmacy/sk-chemists/XFH575/leave-a-review {link: https://www.nhs.uk/services/pharmacy/sk-chemists/XFH575/leave-a-review} /
+- [right]
+- IMAGE: /uploads/1/5/2/8/15284818/published/sk-ggl-review.png?1721808537
+- TEXT: Leave a review on Google: /  / https://g.page/r/CeAIYeqSjIYBEAE/review {link: https://g.page/r/CeAIYeqSjIYBEAE/review} /
+
+### BEFORE: www.riddingspharmacy.co.uk/reviews.html
+- TEXT: We value your feedback /  / As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / If you've had a positive experience, we would be grateful if you could share it with others. /  / Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If your experience didn't meet your expectations, please let us know before leaving a review. We're committed to making it right. Send us a direct email at feedback@rbhealth.co.uk. By giving us the opportunity to address your concerns, you help us ensure that we're offering the best possible service. /  / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+- DIVIDER
+- TEXT: Riddings Pharmacy - 38 Riddings Road
+- TWO COLUMNS
+- [left]
+- IMAGE: /uploads/1/5/2/8/15284818/published/rid-nhs-review.png?1721807225
+- TEXT: Leave a review on NHS Choices : /  / https://www.nhs.uk/services/pharmacy/riddings-pharmacy/XFDW90/leave-a-review {link: https://www.nhs.uk/services/pharmacy/riddings-pharmacy/XFDW90/leave-a-review} /  /
+- [right]
+- IMAGE: /uploads/1/5/2/8/15284818/published/rid-ggl-review.png?1721807444
+- TEXT: Leave a review on Google : /  / https://g.page/r/CRtdZliseNZGEAE/review {link: https://g.page/r/CRtdZliseNZGEAE/review} /
+
+### BEFORE: www.cherrylanepharmacy.co.uk/reviews.html
+- TEXT: We value your feedback /
+- TEXT: As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / However your visit went, we would be grateful if you could share your experience with others. / Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If you would like to raise a concern or make a complaint, you can email us directly at feedback@rbhealth.co.uk and we will do our best to put things right. / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+- DIVIDER
+- TEXT: Cherry Lane - 202 Cherry Lane
+- TWO COLUMNS
+- [left]
+- IMAGE: /uploads/1/5/2/8/15284818/published/che-nhs-review.png?1721811050
+- [right]
+- IMAGE: /uploads/1/5/2/8/15284818/published/che-ggl-review.png?1721811054
+- TWO COLUMNS
+- [left]
+- TEXT: Leave a review on NHS Choices : /  / https://www.nhs.uk/services/pharmacy/cherry-lane-pharmacy/XFA226/leave-a-review {link: https://www.nhs.uk/services/pharmacy/cherry-lane-pharmacy/XFA226/leave-a-review} /
+- [right]
+- TEXT: Leave a review on Google : /  / https://g.page/r/CRF-ODLpmvUAEAE/review {link: https://g.page/r/CRF-ODLpmvUAEAE/review} /  /
+
+## Reviews pages on login A, AFTER - dead NHS review links and QR codes removed, live Claude Code session, 2026-12-20 (brief Q1-A, work queue job 1, approved by Rishi 20 Dec)
+Removed on each page: the NHS review QR image and the "Leave a review on NHS Choices" paragraph with its link. Nothing added or reworded. Google QR image, paragraph and link kept. Weebly closed up the empty left column by itself, so the Google block now sits full width with its QR code centred (same as Gordon Short). BEFORE copies are in the entry above.
+- www.mccannspharmacy.co.uk/reviews.html: aig-nhs-review.png, san-nhs-review.png, links XFA428 and XFAP24. Published once, 13:29 UTC. CHECKED LIVE: yes.
+- www.fishlockpharmacy.co.uk/reviews.html: ecc-nhs-review.png, ain-nhs-review.png, links XFKJ81 and XFK848. Published once, 13:34 UTC. CHECKED LIVE: yes.
+- www.hirshmanspharmacy.co.uk/reviews.html: hir-nhs-review.png, link XFW378. Published once, 13:39 UTC. CHECKED LIVE: yes.
+- www.skchemist.co.uk/reviews.html: sk-nhs-review.png, link XFH575. Published once, 13:43 UTC. CHECKED LIVE: yes.
+- www.cherrylanepharmacy.co.uk/reviews.html: che-nhs-review.png, link XFA226. Published once, 13:47 UTC. CHECKED LIVE: yes.
+- www.riddingspharmacy.co.uk/reviews.html: rid-nhs-review.png, link XFDW90. Published once, 13:48 UTC. CHECKED LIVE: yes.
+REST OF EACH SITE: editor drafts were compared with live before each publish, no unpublished page edits found. After publishing, 256 other live pages across the six sites matched their before-copies. Each sitemap gained one or two blog posts that were already live on the blog page. Copies: audits\before-2026-12-20-q1 and audits\after-2026-12-20-q1 (on this PC, not committed).
+NEEDS WORDING (left exactly as it was on all six pages): "Please leave us a review on Google or NHS Choices - your insights not only help us, ..."
+REPO (step 8): nhsReviewUrl removed from 14 branches in branches.json and from the copy inside tools/branches-editor.html; build-branch-landing-pages.js no longer prints an NHS review line and the six landing pages were rebuilt; check-branch-links.js and check-branch-identity.js now FAIL if the field or an NHS leave-a-review link comes back (both proved by putting one in); check-url-scheme.js no longer reads the field; WEEBLY_FURNITURE_CHECKLIST.md regenerated because it prints the branches.json date. All checks pass except check-cdn-pins.js (service.js at service-module-phase1 differs from origin/main), which failed the same way before this work. Not pushed.

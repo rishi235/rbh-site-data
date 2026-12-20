@@ -240,15 +240,13 @@ function contactCard(b, mapQ) {
   var reviewLine = b.googleReviewUrl
     ? '\n            <div class="contact-line"><p><strong>Google reviews:</strong> <a href="' + b.googleReviewUrl + '" target="_blank" rel="noopener">Review us on Google</a></p></div>'
     : "";
-  var nhsLine = b.nhsReviewUrl
-    ? '\n            <div class="contact-line"><p><strong>NHS website:</strong> <a href="' + b.nhsReviewUrl + '" target="_blank" rel="noopener">Leave a review on the NHS website</a></p></div>'
-    : "";
+  // No NHS review line: NHS website reviews no longer exist (Rishi, 7 Dec 2026).
   return '' +
     '<div class="contact-card pad">\n' +
     '            <h2 class="h2">Find ' + esc(b.branchName) + '</h2>\n' +
     '            <div class="contact-line"><p>' + esc(fullAddr(b)) + '</p></div>\n' +
     '            <div class="contact-line"><p><strong>Phone:</strong> <a href="tel:' + tel(b) + '">' + esc(b.phone) + '</a></p></div>\n' +
-    '            <div class="contact-line"><p><strong>Email:</strong> <a href="mailto:' + esc(b.email) + '">' + esc(b.email) + '</a></p></div>' + reviewLine + nhsLine + '\n' +
+    '            <div class="contact-line"><p><strong>Email:</strong> <a href="mailto:' + esc(b.email) + '">' + esc(b.email) + '</a></p></div>' + reviewLine + '\n' +
     '            <iframe class="map" src="https://www.google.com/maps?q=' + mapQ + '&output=embed" loading="lazy"></iframe>\n' +
     '          </div>';
 }

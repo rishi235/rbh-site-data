@@ -16,7 +16,10 @@
   WHAT IT CHECKS, per branch in branches.json
   - odsCode is unique across the estate.
   - nhsEmail is exactly pharmacy.<odsCode>@nhs.net.
-  - nhsReviewUrl is https://www.nhs.uk/services/pharmacy/<slug>/X<odsCode>/leave-a-review
+  - nhsReviewUrl is ABSENT. NHS website reviews no longer exist (confirmed by
+    Rishi 7 December 2026), so the field was removed from every branch on
+    2026-12-20 and a link put back would send a patient to a dead page. The
+    paragraph above is history.
   - googleReviewUrl is a https://g.page/r/<id>/review link, and no two
     branches share one, or reviews for one shop land on another's listing.
   - website is https, has no trailing slash and no path.
@@ -36,9 +39,7 @@
   wrong pharmacy's booking page. check-branch-identity.js rule 10 does this
   resolution for links printed on pages, but never sees a data field.
 
-  A branch with no odsCode (head office) is skipped for the NHS rules. A
-  trading branch that has an odsCode but no nhsReviewUrl is a WARNING, not a
-  failure, because Clear Chemist Aintree is deliberately different.
+  A branch with no odsCode (head office) is skipped for the NHS rules.
 
   Exceptions go in KNOWN with a reason and a question id, same convention as
   KNOWN_DRIFT in check-cdn-pins.js. A KNOWN key that no longer breaks a rule
@@ -132,23 +133,9 @@ data.branches.forEach(function (b) {
   }
 
   // ---- nhsReviewUrl -------------------------------------------------------
-  if (b.nhsReviewUrl) {
-    if (!b.odsCode) {
-      fail(b.id, "nhsReviewUrl", "nhsReviewUrl is set but odsCode is not.");
-    } else {
-      var re = new RegExp(
-        "^https://www\\.nhs\\.uk/services/pharmacy/[a-z0-9-]+/X" +
-        b.odsCode + "/leave-a-review$");
-      if (!re.test(b.nhsReviewUrl)) {
-        fail(b.id, "nhsReviewUrl", 'is "' + b.nhsReviewUrl + '". Expected ' +
-          "https://www.nhs.uk/services/pharmacy/<slug>/X" + b.odsCode +
-          "/leave-a-review. Anything short of /leave-a-review lands the " +
-          "patient on the profile page instead of the review form.");
-      }
-    }
-  } else if (b.odsCode) {
-    warn(b.id, "nhsReviewUrl", "trading branch with an ODS code but no NHS " +
-      "review link, so nothing can point patients at its NHS reviews.");
+  if ("nhsReviewUrl" in b) {
+    fail(b.id, "nhsReviewUrl", "is set. NHS website reviews no longer exist, " +
+      "so the field was removed from every branch on 2026-12-20. Remove it.");
   }
 
   // ---- googleReviewUrl ----------------------------------------------------
