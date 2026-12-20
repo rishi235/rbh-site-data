@@ -61885,3 +61885,63 @@ Removed on each page: the NHS review QR image and the "Leave a review on NHS Cho
 REST OF EACH SITE: editor drafts were compared with live before each publish, no unpublished page edits found. After publishing, 256 other live pages across the six sites matched their before-copies. Each sitemap gained one or two blog posts that were already live on the blog page. Copies: audits\before-2026-12-20-q1 and audits\after-2026-12-20-q1 (on this PC, not committed).
 NEEDS WORDING (left exactly as it was on all six pages): "Please leave us a review on Google or NHS Choices - your insights not only help us, ..."
 REPO (step 8): nhsReviewUrl removed from 14 branches in branches.json and from the copy inside tools/branches-editor.html; build-branch-landing-pages.js no longer prints an NHS review line and the six landing pages were rebuilt; check-branch-links.js and check-branch-identity.js now FAIL if the field or an NHS leave-a-review link comes back (both proved by putting one in); check-url-scheme.js no longer reads the field; WEEBLY_FURNITURE_CHECKLIST.md regenerated because it prints the branches.json date. All checks pass except check-cdn-pins.js (service.js at service-module-phase1 differs from origin/main), which failed the same way before this work. Not pushed.
+
+## Fishlocks branch pages (Ainsdale and Eccleston), BEFORE - live Claude Code session, 2026-12-20 (brief Q3, work queue job 3, approved by Rishi 20 Dec)
+Site www.fishlockpharmacy.co.uk (Weebly site 420221960200401109). /pharmacy-fishlocks-ainsdale.html and /pharmacy-fishlocks-eccleston.html both 404. Sitemap has 53 addresses, all 200, none of them links to either address. Copies of all 53: audits\q3-2026-12-20\before. Full page settings: audits\q3-2026-12-20\pages-before.json
+Pages list in order, 45 pages (indent = sub-page):
+- HOME | id 534850418299691147 | permalink "" | hidden in menu: no | hidden from search: no | SEO title "Fishlocks Pharmacy in Ainsdale and Eccleston | Personal and Professional Pharmacy Services Since 1960"
+- Services | id 758979034204909172 | permalink "" | hidden in menu: no | hidden from search: no | SEO title ""
+-   Clinic Services | id 291595213447621905 | permalink "services" | hidden in menu: no | hidden from search: no | SEO title "Services"
+-     Flu Vaccine | id 793272605568955329 | permalink "flu" | hidden in menu: no | hidden from search: no | SEO title "Flu Vaccination in Ainsdale | Fishlock Pharmacy"
+-     Vaccinations | id 421975952517501806 | permalink "vaccinations" | hidden in menu: no | hidden from search: no | SEO title "VACCINATIONS"
+-     Blood Testing | id 762668344682012810 | permalink "bloods" | hidden in menu: no | hidden from search: no | SEO title "Blood Tests"
+-     Pharmacy First | id 942354206475323500 | permalink "pharmacy-first-service-eccleston-ainsdale" | hidden in menu: no | hidden from search: no | SEO title "Pharmacy First Service at Fishlocks Pharmacy | Expert Healthcare in Eccleston and Ainsdale"
+-     Service Price List | id 490236654472588492 | permalink "" | hidden in menu: no | hidden from search: no | SEO title ""
+-     Medical Cannabis | id 953469360170139401 | permalink "" | hidden in menu: no | hidden from search: no | SEO title ""
+-     Blood Pressure | id 605499757427577275 | permalink "nhs-free-blood-pressure-check-eccleston-pr7-ainsdale-pr8" | hidden in menu: no | hidden from search: no | SEO title "Free NHS Blood Pressure Check | Fishlocks Pharmacy | Eccleston PR7 & Ainsdale PR8"
+-   Specialist / Support Services | id 113101579830047973 | permalink "" | hidden in menu: no | hidden from search: no | SEO title ""
+-     eMAR | id 909974918286583736 | permalink "" | hidden in menu: no | hidden from search: no | SEO title ""
+- Prescriptions | id 904727851408400785 | permalink "" | hidden in menu: no | hidden from search: no | SEO title ""
+-   Prescriptions | id 840789882739228540 | permalink "" | hidden in menu: no | hidden from search: no | SEO title ""
+-   Repeat Prescriptions | id 637110148675621628 | permalink "prescriptions" | hidden in menu: yes | hidden from search: no | SEO title "Prescriptions"
+-   Nominate Us | id 246918115802950182 | permalink "" | hidden in menu: yes | hidden from search: no | SEO title ""
+- Reviews | id 192714461853567649 | permalink "" | hidden in menu: no | hidden from search: no | SEO title ""
+- Health advice | id 795273320113987636 | permalink "blog" | hidden in menu: no | hidden from search: no | SEO title ""
+- Contact Us | id 244669608723072285 | permalink "contact" | hidden in menu: no | hidden from search: no | SEO title "Contact Us"
+- Book Now | id 568498696304675678 | permalink "book-now" | hidden in menu: no | hidden from search: no | SEO title "Services"
+- Weight Loss Clinic | id 527323843475470482 | permalink "weight-loss-services-eccleston-ainsdale" | hidden in menu: no | hidden from search: no | SEO title "Weight Loss Services at Fishlocks Pharmacy | Ainsdale & Eccleston"
+- Switch Prescriptions Ainsdale | id 633359093575061830 | permalink "switch-prescriptions-fishlocks-ainsdale" | hidden in menu: no | hidden from search: no | SEO title "Switch Your Prescriptions - Fishlocks Chemist Ainsdale"
+- Switch Prescriptions Eccleston | id 890871607630446141 | permalink "switch-prescriptions-fishlocks-eccleston" | hidden in menu: no | hidden from search: no | SEO title "Switch Your Prescriptions - Fishlocks Chemist Eccleston"
+- Pharmacy First (Ainsdale) | id 366719626778923667 | permalink "pharmacy-first-fishlocks-ainsdale" | hidden in menu: no | hidden from search: no | SEO title "Pharmacy First at Fishlocks Chemist, Ainsdale"
+- UTI | id 637478100672598802 | permalink "uti-treatment-fishlocks-ainsdale" | hidden in menu: yes | hidden from search: no | SEO title "UTI treatment in Ainsdale - Fishlocks Chemist"
+- Sore throat | id 209306254417237460 | permalink "sore-throat-treatment-fishlocks-ainsdale" | hidden in menu: yes | hidden from search: no | SEO title "Sore throat treatment in Ainsdale - Fishlocks Chemist"
+- Sinusitis | id 524269709245481164 | permalink "sinusitis-treatment-fishlocks-ainsdale" | hidden in menu: yes | hidden from search: no | SEO title "Sinusitis treatment in Ainsdale - Fishlocks Chemist"
+- Earache | id 848874186629910238 | permalink "earache-treatment-fishlocks-ainsdale" | hidden in menu: yes | hidden from search: no | SEO title "Earache treatment in Ainsdale - Fishlocks Chemist"
+- Impetigo | id 898402968364332473 | permalink "impetigo-treatment-fishlocks-ainsdale" | hidden in menu: yes | hidden from search: no | SEO title "Impetigo treatment in Ainsdale - Fishlocks Chemist"
+- Shingles | id 302069615368496220 | permalink "shingles-treatment-fishlocks-ainsdale" | hidden in menu: yes | hidden from search: no | SEO title "Shingles treatment in Ainsdale - Fishlocks Chemist"
+- Infected insect bite | id 964152223267913464 | permalink "insect-bite-treatment-fishlocks-ainsdale" | hidden in menu: yes | hidden from search: no | SEO title "Infected insect bite treatment in Ainsdale - Fishlocks Chemist"
+- Pharmacy First (Eccleston) | id 252858945217678035 | permalink "pharmacy-first-fishlocks-eccleston" | hidden in menu: no | hidden from search: no | SEO title "Pharmacy First at Fishlocks Chemist, Eccleston"
+- UTI | id 537047458488107710 | permalink "uti-treatment-fishlocks-eccleston" | hidden in menu: yes | hidden from search: no | SEO title "UTI treatment in Eccleston - Fishlocks Chemist"
+- Sore throat | id 907669389564381613 | permalink "sore-throat-treatment-fishlocks-eccleston" | hidden in menu: yes | hidden from search: no | SEO title "Sore throat treatment in Eccleston - Fishlocks Chemist"
+- Sinusitis | id 749926349608035242 | permalink "sinusitis-treatment-fishlocks-eccleston" | hidden in menu: yes | hidden from search: no | SEO title "Sinusitis treatment in Eccleston - Fishlocks Chemist"
+- Earache | id 501166838273082847 | permalink "earache-treatment-fishlocks-eccleston" | hidden in menu: yes | hidden from search: no | SEO title "Earache treatment in Eccleston - Fishlocks Chemist"
+- Impetigo | id 323664722963939040 | permalink "impetigo-treatment-fishlocks-eccleston" | hidden in menu: yes | hidden from search: no | SEO title "Impetigo treatment in Eccleston - Fishlocks Chemist"
+- Shingles | id 166819487212271636 | permalink "shingles-treatment-fishlocks-eccleston" | hidden in menu: yes | hidden from search: no | SEO title "Shingles treatment in Eccleston - Fishlocks Chemist"
+- Infected insect bite | id 231883412540068009 | permalink "insect-bite-treatment-fishlocks-eccleston" | hidden in menu: yes | hidden from search: no | SEO title "Infected insect bite treatment in Eccleston - Fishlocks Chemist"
+- Contraception (Ainsdale) | id 546681701746279524 | permalink "contraception-fishlocks-ainsdale" | hidden in menu: no | hidden from search: no | SEO title "NHS contraception service in Ainsdale - Fishlocks Chemist"
+- Contraception (Eccleston) | id 168893604109931593 | permalink "contraception-fishlocks-eccleston" | hidden in menu: no | hidden from search: no | SEO title "NHS contraception service in Eccleston - Fishlocks Chemist"
+- Weight Loss Clinic (Ainsdale) | id 625386708340329949 | permalink "weight-loss-clinic-fishlocks-ainsdale" | hidden in menu: no | hidden from search: no | SEO title "Weight Loss Clinic at Fishlocks Chemist, Ainsdale"
+- Weight Loss Clinic (Eccleston) | id 538706076287567605 | permalink "weight-loss-clinic-fishlocks-eccleston" | hidden in menu: no | hidden from search: no | SEO title "Weight Loss Clinic at Fishlocks Chemist, Eccleston"
+- Travel Clinic (Ainsdale) | id 491844513840266681 | permalink "travel-clinic-fishlocks-ainsdale" | hidden in menu: no | hidden from search: no | SEO title "Travel Clinic at Fishlocks Chemist, Ainsdale"
+- Travel Clinic (Eccleston) | id 212859972583848643 | permalink "travel-clinic-fishlocks-eccleston" | hidden in menu: no | hidden from search: no | SEO title "Travel Clinic at Fishlocks Chemist, Eccleston"
+
+## Fishlocks branch pages (Ainsdale and Eccleston), AFTER - live Claude Code session, 2026-12-20 (brief Q3, work queue job 3, approved by Rishi 20 Dec)
+Two pages added to www.fishlockpharmacy.co.uk at the end of the Pages list. Both: Standard Page, No Header, one Embed Code block holding the built file from modules\branch\pages word for word, title and description from the built file, Hide in Navigation on, not hidden from search engines. Meta keywords left blank, same as the other Fishlocks generated pages read in the editor.
+- "Ainsdale branch", id 926280515781764876, /pharmacy-fishlocks-ainsdale.html
+- "Eccleston branch", id 401390738133552569, /pharmacy-fishlocks-eccleston.html
+Page names are the ones suggested in modules\branch\pages\INDEX.md.
+Before publishing: settings and content of the 45 existing pages unchanged, and their drafts matched live, so no one else's unpublished edits went out. Published once, 14:14 UTC.
+CHECKED LIVE: both 200 with the right branch name, address, phone, email and hours; body text identical to the built files; no NHS review link; no noindex; every link on both pages loads (200). Sitemap 53 to 55, only these two added. All 53 existing pages 200 and unchanged.
+POINTING AT THESE ADDRESSES: no live Fishlocks page or menu entry. branches.json has no field with either address. gbp-packs\fishlocks-ainsdale.md and fishlocks-eccleston.md give them as the Google profile website. Google profiles not changed. The note in fishlocks-ainsdale.md saying the page still returns 404 is now out of date (not edited, outside the brief), as is the LIVE STATE note in modules\branch\pages\INDEX.md for these two.
+To undo: delete the two pages in Weebly and publish. Evidence: audits\q3-2026-12-20 (on this PC, not committed).
+METHOD NOTE: with Windows scaling at 150% mouse clicks inside the editor canvas can miss. Dispatching mousedown, mouseup and click on .customhtml-blocker inside the preview frame opens the Embed Code box.
