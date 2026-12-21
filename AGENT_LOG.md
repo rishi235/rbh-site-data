@@ -61945,3 +61945,4295 @@ CHECKED LIVE: both 200 with the right branch name, address, phone, email and hou
 POINTING AT THESE ADDRESSES: no live Fishlocks page or menu entry. branches.json has no field with either address. gbp-packs\fishlocks-ainsdale.md and fishlocks-eccleston.md give them as the Google profile website. Google profiles not changed. The note in fishlocks-ainsdale.md saying the page still returns 404 is now out of date (not edited, outside the brief), as is the LIVE STATE note in modules\branch\pages\INDEX.md for these two.
 To undo: delete the two pages in Weebly and publish. Evidence: audits\q3-2026-12-20 (on this PC, not committed).
 METHOD NOTE: with Windows scaling at 150% mouse clicks inside the editor canvas can miss. Dispatching mousedown, mouseup and click on .customhtml-blocker inside the preview frame opens the Embed Code box.
+
+## Fishlocks branch pages into the menu under Contact Us, BEFORE - live Claude Code session, 2026-12-20 (brief Q3b, work queue job 3)
+Site www.fishlockpharmacy.co.uk (Weebly site 420221960200401109). Full page settings: audits\q3b-2026-12-20\pages-before.json. Live copies: audits\q3b-2026-12-20\before.
+Pages list in order, 47 pages (indent = sub-page):
+- HOME | id 534850418299691147 | address (default from name) | parent none | hidden in menu: no
+- Services | id 758979034204909172 | address (default from name) | parent none | hidden in menu: no
+-   Clinic Services | id 291595213447621905 | address /services.html | parent Services | hidden in menu: no
+-     Flu Vaccine | id 793272605568955329 | address /flu.html | parent Clinic Services | hidden in menu: no
+-     Vaccinations | id 421975952517501806 | address /vaccinations.html | parent Clinic Services | hidden in menu: no
+-     Blood Testing | id 762668344682012810 | address /bloods.html | parent Clinic Services | hidden in menu: no
+-     Pharmacy First | id 942354206475323500 | address /pharmacy-first-service-eccleston-ainsdale.html | parent Clinic Services | hidden in menu: no
+-     Service Price List | id 490236654472588492 | address (default from name) | parent Clinic Services | hidden in menu: no
+-     Medical Cannabis | id 953469360170139401 | address (default from name) | parent Clinic Services | hidden in menu: no
+-     Blood Pressure | id 605499757427577275 | address /nhs-free-blood-pressure-check-eccleston-pr7-ainsdale-pr8.html | parent Clinic Services | hidden in menu: no
+-   Specialist / Support Services | id 113101579830047973 | address (default from name) | parent Services | hidden in menu: no
+-     eMAR | id 909974918286583736 | address (default from name) | parent Specialist / Support Services | hidden in menu: no
+- Prescriptions | id 904727851408400785 | address (default from name) | parent none | hidden in menu: no
+-   Prescriptions | id 840789882739228540 | address (default from name) | parent Prescriptions | hidden in menu: no
+-   Repeat Prescriptions | id 637110148675621628 | address /prescriptions.html | parent Prescriptions | hidden in menu: yes
+-   Nominate Us | id 246918115802950182 | address (default from name) | parent Prescriptions | hidden in menu: yes
+- Reviews | id 192714461853567649 | address (default from name) | parent none | hidden in menu: no
+- Health advice | id 795273320113987636 | address /blog.html | parent none | hidden in menu: no
+- Contact Us | id 244669608723072285 | address /contact.html | parent none | hidden in menu: no
+- Book Now | id 568498696304675678 | address /book-now.html | parent none | hidden in menu: no
+- Weight Loss Clinic | id 527323843475470482 | address /weight-loss-services-eccleston-ainsdale.html | parent none | hidden in menu: no
+- Switch Prescriptions Ainsdale | id 633359093575061830 | address /switch-prescriptions-fishlocks-ainsdale.html | parent none | hidden in menu: no
+- Switch Prescriptions Eccleston | id 890871607630446141 | address /switch-prescriptions-fishlocks-eccleston.html | parent none | hidden in menu: no
+- Pharmacy First (Ainsdale) | id 366719626778923667 | address /pharmacy-first-fishlocks-ainsdale.html | parent none | hidden in menu: no
+- UTI | id 637478100672598802 | address /uti-treatment-fishlocks-ainsdale.html | parent none | hidden in menu: yes
+- Sore throat | id 209306254417237460 | address /sore-throat-treatment-fishlocks-ainsdale.html | parent none | hidden in menu: yes
+- Sinusitis | id 524269709245481164 | address /sinusitis-treatment-fishlocks-ainsdale.html | parent none | hidden in menu: yes
+- Earache | id 848874186629910238 | address /earache-treatment-fishlocks-ainsdale.html | parent none | hidden in menu: yes
+- Impetigo | id 898402968364332473 | address /impetigo-treatment-fishlocks-ainsdale.html | parent none | hidden in menu: yes
+- Shingles | id 302069615368496220 | address /shingles-treatment-fishlocks-ainsdale.html | parent none | hidden in menu: yes
+- Infected insect bite | id 964152223267913464 | address /insect-bite-treatment-fishlocks-ainsdale.html | parent none | hidden in menu: yes
+- Pharmacy First (Eccleston) | id 252858945217678035 | address /pharmacy-first-fishlocks-eccleston.html | parent none | hidden in menu: no
+- UTI | id 537047458488107710 | address /uti-treatment-fishlocks-eccleston.html | parent none | hidden in menu: yes
+- Sore throat | id 907669389564381613 | address /sore-throat-treatment-fishlocks-eccleston.html | parent none | hidden in menu: yes
+- Sinusitis | id 749926349608035242 | address /sinusitis-treatment-fishlocks-eccleston.html | parent none | hidden in menu: yes
+- Earache | id 501166838273082847 | address /earache-treatment-fishlocks-eccleston.html | parent none | hidden in menu: yes
+- Impetigo | id 323664722963939040 | address /impetigo-treatment-fishlocks-eccleston.html | parent none | hidden in menu: yes
+- Shingles | id 166819487212271636 | address /shingles-treatment-fishlocks-eccleston.html | parent none | hidden in menu: yes
+- Infected insect bite | id 231883412540068009 | address /insect-bite-treatment-fishlocks-eccleston.html | parent none | hidden in menu: yes
+- Contraception (Ainsdale) | id 546681701746279524 | address /contraception-fishlocks-ainsdale.html | parent none | hidden in menu: no
+- Contraception (Eccleston) | id 168893604109931593 | address /contraception-fishlocks-eccleston.html | parent none | hidden in menu: no
+- Weight Loss Clinic (Ainsdale) | id 625386708340329949 | address /weight-loss-clinic-fishlocks-ainsdale.html | parent none | hidden in menu: no
+- Weight Loss Clinic (Eccleston) | id 538706076287567605 | address /weight-loss-clinic-fishlocks-eccleston.html | parent none | hidden in menu: no
+- Travel Clinic (Ainsdale) | id 491844513840266681 | address /travel-clinic-fishlocks-ainsdale.html | parent none | hidden in menu: no
+- Travel Clinic (Eccleston) | id 212859972583848643 | address /travel-clinic-fishlocks-eccleston.html | parent none | hidden in menu: no
+- Ainsdale branch | id 926280515781764876 | address /pharmacy-fishlocks-ainsdale.html | parent none | hidden in menu: yes
+- Eccleston branch | id 401390738133552569 | address /pharmacy-fishlocks-eccleston.html | parent none | hidden in menu: yes
+
+## Fishlocks branch pages into the menu under Contact Us, AFTER - live Claude Code session, 2026-12-20 (brief Q3b, work queue job 3)
+RESULT: done as briefed in Weebly, but NOT VISIBLE TO VISITORS. See the last paragraph.
+CHANGED in the Pages panel, these two pages only:
+- "Ainsdale branch", id 926280515781764876: parent none -> Contact Us (1st), hidden in menu yes -> no. Address still /pharmacy-fishlocks-ainsdale.html
+- "Eccleston branch", id 401390738133552569: parent none -> Contact Us (2nd), hidden in menu yes -> no. Address still /pharmacy-fishlocks-eccleston.html
+Settings of the other 45 pages unchanged (read back from Weebly before publishing). Published once, about 15:19 UTC.
+CHECKED LIVE: all 55 sitemap addresses 200, including both branch pages and /contact.html. Sitemap unchanged. Home page HTML has Contact Us with the two sub-items linking to the two addresses. Line by line, the new sub-menu is the only difference on all 55 pages.
+NOT VISIBLE: the site shows the RBH SHARED MENU (custom header code, built from weebly-menu/menu-core.html), which hides Weebly's own menu on desktop and phone. Its Contact entry is a plain link, {"label":"Contact","url":"/contact.html"}, with no sub-items, so neither branch page is in the menu visitors see. Adding them means editing the Fishlocks header code in Weebly settings, which brief Q3b does not allow. Not changed. Needs its own brief.
+To undo: move both pages back to the end of the Pages list, tick Hide in Navigation on both, publish. Evidence: audits\q3b-2026-12-20 (on this PC, not committed).
+
+## Fishlocks branch pages into the custom menu (Header Code), BEFORE - live Claude Code session, 2026-12-20 (brief Q3c, work queue job 3)
+Site www.fishlockpharmacy.co.uk (Weebly site 420221960200401109), Settings > SEO > Header Code. Whole box, word for word, 22949 characters, sha256 e772fd1bfb584f32bc379871cac37e30e0a2c7bb0854543ef1ef9a5de49d8b92. Exact file: audits\q3c-2026-12-20\header-code-before.html.
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-J1MXQ52LCE"></script>
+<!-- RBH booking and phone tracking (added 18 Dec 2026, rbh-site-data/modules/tracking). Remove this block to undo. -->
+<script>
+(function(){if(window.__rbhTracking)return;window.__rbhTracking=true;
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+var seen={};
+function br(){var r=document.getElementById("rbhsv-root");var b=r&&r.getAttribute("data-branch");return b||location.hostname.replace(/^www\./,"");}
+function send(n,p){try{window.gtag("event",n,p);}catch(e){}}
+window.addEventListener("message",function(ev){try{
+if(!/(^|\.)appointedd\.com$/.test(new URL(ev.origin).hostname))return;
+var raw=ev.data;if(typeof raw!=="string"||raw.indexOf("APPOINTEDD-BOOKING-TOOL.")!==0)return;
+var m=JSON.parse(raw.substring(raw.indexOf(".")+1));if(!m||m.name!=="BOOKING_CREATED")return;
+var bk=(m.data&&m.data.booking)||{};var k=bk.id||((m.data&&m.data.iFrameId)+"|"+(bk.start_time||""));
+if(seen[k])return;seen[k]=true;
+send("booking_created",{booking_service:bk.service_name||"",booking_branch:br(),page_path:location.pathname});
+}catch(e){}});
+document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="tel:"]'):null;if(!a)return;send("phone_tap",{booking_branch:br(),page_path:location.pathname});}catch(e){}},true);
+})();
+</script>
+<!-- end RBH booking and phone tracking -->
+
+
+<!-- Header CTAs by URL -->
+<style>
+/* Book Now (NHS Blue) */
+.edison-header a[href*="/book-now"],
+.edison-header a[href*="/book"],
+.mobile-nav a[href*="/book-now"],
+.mobile-nav a[href*="/book"],
+.wsite-mobile-menu a[href*="/book-now"],
+.wsite-mobile-menu a[href*="/book"]{
+  background:#005EB8 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/book-now"]:hover,
+.edison-header a[href*="/book"]:hover{ background:#003f7f !important; }
+
+/* Weight Loss Clinic (Green) */
+.edison-header a[href*="/weight-loss"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  background:#00A499 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/weight-loss"]:hover{ background:#007f7a !important; }
+
+/* Full-width in mobile menus */
+.mobile-nav a[href*="/book"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/book"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  display:block !important; margin:8px 0 !important; text-align:center !important;
+}
+</style>
+
+<!-- Switch banner CSS (simple, robust offsets) -->
+<style>
+  :root { --flu-h: 0px; }
+
+  /* Banner */
+  .flu-header-banner{
+    display:none; position:fixed; top:0; left:0; right:0; z-index:10000;
+    background:#ED8B00; color:#fff; text-align:center; width:100%;
+    box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    font-size:16px; padding:10px 15px;
+  }
+  .flu-header-banner span{ margin-right:12px; font-weight:500; display:inline-block; }
+  .flu-header-banner .flu-header-btn{
+    display:inline-block; background:#fff; color:#ED8B00;
+    padding:6px 12px; border-radius:4px; font-weight:600;
+    text-decoration:none; transition:background .2s,color .2s; white-space:nowrap;
+  }
+  .flu-header-banner .flu-header-btn:hover{ background:#333; color:#fff; }
+  .flu-header-banner .flu-header-close{
+    background:none; border:none; color:#fff; font-size:20px; font-weight:bold; line-height:1;
+    position:absolute; right:12px; top:6px; cursor:pointer;
+  }
+
+  /* 1) Move fixed things down by banner height */
+  body.flu-banner-active .edison-header,
+  body.flu-banner-active .nav.mobile-nav,
+  body.flu-banner-active .wsite-menu-default,
+  body.flu-banner-active .site-nav,
+  body.flu-banner-active .wsite-com-header-cart{
+    top: var(--flu-h) !important;
+  }
+
+  /* 2a) HEADER PAGES: push hero/content using padding on .banner-wrap */
+  body.flu-banner-active.flu-has-banner .banner-wrap{
+    padding-top: var(--flu-h) !important;
+  }
+  /* If your theme overlays header on hero, keep a little extra breathing room */
+  body.flu-banner-active.flu-has-banner.banner-overlay-on .banner-wrap{
+    padding-top: calc(var(--flu-h) + 16px) !important;
+  }
+
+  /* 2b) NOHEADER PAGES: push content using margin on .content-wrap (no black strip) */
+  body.flu-banner-active.flu-noheader .content-wrap{
+    margin-top: var(--flu-h) !important;
+  }
+
+  /* Better in-page anchor scroll */
+  body.flu-banner-active{ scroll-padding-top: calc(var(--flu-h) + 10px); }
+
+  @media (max-width:767px){
+    .flu-header-banner{ font-size:14px; padding:8px 12px; }
+  }
+</style>
+
+<!-- Switch banner injector (skips /flu and the switch page; remembers dismissal per session) -->
+<script>
+(function(){
+  const DISMISS_KEY = "fluBannerClosed_final";
+  const store = window.sessionStorage; // per-session memory
+
+  const SKIP = [/^\/flu(\/|$)/i, /^\/switch-prescriptions/i];
+
+  function onReady(fn){
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn, { once:true });
+    } else { fn(); }
+  }
+
+  onReady(function(){
+    // Skip certain paths
+    if (SKIP.some(rx => rx.test((location.pathname||"").toLowerCase()))) {
+      document.body.classList.remove("flu-banner-active","flu-noheader","flu-has-banner");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      const stray = document.getElementById("fluBanner"); if (stray) stray.remove();
+      return;
+    }
+
+    // Remove any earlier hard-coded banner to avoid duplicates
+    const existing = document.getElementById("fluBanner"); if (existing) existing.remove();
+
+    // Decide which layout we're on
+    const hasBannerWrap = !!document.querySelector(".banner-wrap");
+    document.body.classList.toggle("flu-has-banner", hasBannerWrap);
+    document.body.classList.toggle("flu-noheader", !hasBannerWrap);
+
+    // Respect dismissal (session-based)
+    if (store.getItem(DISMISS_KEY) === "1") {
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      return;
+    }
+
+    // Build banner
+    const banner = document.createElement("div");
+    banner.className = "flu-header-banner";
+    banner.id = "fluBanner";
+    banner.innerHTML = `
+      <span>Change to Fishlocks Chemist in 30 seconds.</span>
+      <a class="flu-header-btn" href="/switch-prescriptions-fishlocks-ainsdale.html">Switch now</a>
+      <button class="flu-header-close" aria-label="Close">×</button>
+    `;
+
+    // Insert and activate
+    document.body.prepend(banner);
+    banner.style.display = "block";
+    document.body.classList.add("flu-banner-active");
+
+    const setHeight = () => {
+      const h = Math.ceil(banner.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--flu-h", h + "px");
+    };
+
+    setHeight();
+    window.addEventListener("resize", setHeight);
+    setTimeout(setHeight, 100);
+    window.addEventListener("load", setHeight);
+
+    banner.querySelector(".flu-header-close").addEventListener("click", () => {
+      store.setItem(DISMISS_KEY, "1"); // session-only
+      banner.remove();
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h", "0px");
+    });
+  });
+})();
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, input, button {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+
+<!-- ===== RBH SHARED MENU START - Fishlocks Pharmacy ===== -->
+<!-- Built from weebly-menu/menu-core.html. To remove: delete from START to END; the old Weebly menu returns. -->
+<style>
+html.rbhm-on .edison-header,html.rbhm-on .nav.mobile-nav,html.rbhm-on .hamburger{display:none!important}
+html.rbhm-on body{padding-top:0!important}
+html.rbhm-on body .banner-wrap.banner-wrap.banner-wrap.banner-wrap{padding-top:0!important}
+html.rbhm-on body.flu-banner-active .content-wrap{margin-top:0!important}
+#rbhm,#rbhm *{box-sizing:border-box;letter-spacing:normal}
+#rbhm{position:sticky;top:var(--flu-h,0px);z-index:9998;background:#fff;box-shadow:0 2px 10px rgba(11,46,79,.10);text-align:left;line-height:1.4;color:#1d2b3a}
+body.flu-banner-active #rbhm{margin-top:var(--flu-h,0px)}
+#rbhm a,#rbhm a:visited{text-decoration:none;color:#1d2b3a;border:0}
+#rbhm button{font:inherit;color:#1d2b3a;background:none;border:0;cursor:pointer;margin:0;box-shadow:none;text-transform:none}
+#rbhm ul{list-style:none;margin:0;padding:0}
+#rbhm li{margin:0;padding:0;list-style:none}
+#rbhm .rbhm-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+#rbhm .rbhm-strip{background:#0b2e4f;font-size:13px}
+#rbhm .rbhm-strip a,#rbhm .rbhm-strip a:visited{color:#fff}
+#rbhm .rbhm-strip .rbhm-wrap{display:flex;gap:22px;justify-content:flex-end;align-items:center;min-height:42px}
+#rbhm .rbhm-phones{margin-right:auto;display:flex;gap:18px}
+#rbhm .rbhm-strip a:hover{text-decoration:underline}
+#rbhm .rbhm-btn{border-radius:6px;padding:6px 16px;font-weight:600;white-space:nowrap;font-size:13px}
+#rbhm .rbhm-strip .rbhm-switch{background:#f08a00;color:#fff}
+#rbhm .rbhm-strip .rbhm-book{background:#00a499;color:#fff}
+#rbhm .rbhm-choose{position:relative}
+#rbhm .rbhm-choose ul{position:absolute;right:0;top:calc(100% + 6px);z-index:60;padding:6px 0;background:#fff;border-radius:8px;box-shadow:0 10px 24px rgba(11,46,79,.25);min-width:210px}
+#rbhm .rbhm-choose ul[hidden]{display:none}
+#rbhm .rbhm-choose ul a,#rbhm .rbhm-choose ul a:visited{display:block;padding:9px 16px;font-size:14px;color:#1d2b3a}
+#rbhm .rbhm-main .rbhm-wrap{display:flex;align-items:center;gap:28px;min-height:74px}
+#rbhm .rbhm-logo img{height:46px;width:auto;display:block}
+#rbhm .rbhm-nav{display:flex;margin-left:auto;align-self:stretch}
+#rbhm .rbhm-nav>li{display:flex}
+#rbhm .rbhm-top{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+#rbhm .rbhm-top:hover,#rbhm .rbhm-top[aria-expanded="true"]{color:#005eb8;border-bottom-color:#005eb8}
+#rbhm .rbhm-panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #e3e9ef;box-shadow:0 18px 30px rgba(11,46,79,.14);max-height:70vh;overflow:auto}
+#rbhm .rbhm-panel[hidden]{display:none}
+#rbhm .rbhm-inner{max-width:1180px;margin:0 auto;padding:22px 20px 28px}
+#rbhm .rbhm-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;font-weight:600}
+#rbhm .rbhm-branch button{border:2px solid #005eb8;border-radius:20px;padding:4px 16px;color:#005eb8;font-weight:600;font-size:14px}
+#rbhm .rbhm-branch button[aria-pressed="true"]{background:#005eb8;color:#fff}
+#rbhm .rbhm-cols{display:flex;gap:56px;flex-wrap:wrap}
+#rbhm .rbhm-col{min-width:220px}
+#rbhm .rbhm-col h3{margin:0 0 8px;padding:0;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#007f7a;text-align:left}
+#rbhm .rbhm-col a{display:block;padding:6px 0;font-size:15px}
+#rbhm .rbhm-col a:hover{color:#005eb8;text-decoration:underline}
+#rbhm .rbhm-col small{display:block;color:#66788a;font-size:12px}
+#rbhm .rbhm-burger{display:none;margin-left:auto;font-weight:600;border:2px solid #0b2e4f;border-radius:6px;padding:6px 12px}
+#rbhm :focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+@media (max-width:1020px){
+ #rbhm{position:relative;top:0}
+ #rbhm .rbhm-strip .rbhm-wrap{flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px}
+ #rbhm .rbhm-phones{margin:0;width:100%;justify-content:center;flex-wrap:wrap}
+ #rbhm .rbhm-main .rbhm-wrap{flex-wrap:wrap;gap:0;padding:0 16px}
+ #rbhm .rbhm-logo{padding:12px 0}
+ #rbhm .rbhm-burger{display:block}
+ #rbhm .rbhm-nav{display:none;width:100%;flex-direction:column;margin:0}
+ #rbhm .rbhm-nav.open{display:flex}
+ #rbhm .rbhm-nav>li{flex-direction:column;border-top:1px solid #e3e9ef}
+ #rbhm .rbhm-top{justify-content:space-between;width:100%;padding:14px 0;border-bottom:0}
+ #rbhm .rbhm-panel{position:static;box-shadow:none;border-top:0;max-height:none}
+ #rbhm .rbhm-inner{padding:4px 0 16px}
+ #rbhm .rbhm-cols{gap:14px;flex-direction:column}
+}
+</style>
+<script>
+(function () {
+  // Never run inside the Weebly editor frame, so the real pages stay editable there.
+  if (window.self !== window.top) { return; }
+  var SITE = {"name":"Fishlocks Pharmacy","branches":[{"key":"ainsdale","name":"Ainsdale","tel":"01704 575478"},{"key":"eccleston","name":"Eccleston","tel":"01257 451251"}],"switchUrl":"/switch-prescriptions-fishlocks-{b}.html","bookUrl":"/book-now.html","contactUrl":"/contact.html","footer":[["For care homes (eMAR)","/emar.html"],["Reviews","/reviews.html"],["Contact us","/contact.html"]],"menu":[{"label":"Prescriptions","cols":[{"title":"Your prescriptions","links":[["Switch to Fishlocks","/switch-prescriptions-fishlocks-{b}.html"],["Ordering prescriptions","/prescriptions.html"]]}]},{"label":"NHS services","cols":[{"title":"Pharmacy First","links":[["Pharmacy First overview","/pharmacy-first-fishlocks-{b}.html"]]},{"title":"Conditions we can help with","links":[["Urine infection (UTI)","/uti-treatment-fishlocks-{b}.html"],["Sore throat","/sore-throat-treatment-fishlocks-{b}.html"],["Sinusitis","/sinusitis-treatment-fishlocks-{b}.html"],["Earache","/earache-treatment-fishlocks-{b}.html"],["Impetigo","/impetigo-treatment-fishlocks-{b}.html"],["Shingles","/shingles-treatment-fishlocks-{b}.html"],["Infected insect bite","/insect-bite-treatment-fishlocks-{b}.html"]]},{"title":"Other NHS services","links":[["Contraception","/contraception-fishlocks-{b}.html"],["Free blood pressure check","/nhs-free-blood-pressure-check-eccleston-pr7-ainsdale-pr8.html"]]}]},{"label":"Vaccines & travel","cols":[{"title":"Travel","links":[["Travel clinic","/travel-clinic-fishlocks-{b}.html"]]},{"title":"Vaccines","links":[["Flu jab","/flu.html"],["All vaccinations","/vaccinations.html"]]}]},{"label":"Private clinics","cols":[{"title":"Private services","links":[["Blood testing","/bloods.html"],["Medical cannabis","/medical-cannabis.html"]]},{"title":"More","links":[["All clinic services","/services.html"],["Price list","/service-price-list.html"]]}]},{"label":"Weight loss","url":"/weight-loss-clinic-fishlocks-{b}.html"},{"label":"Health advice","url":"/blog.html"},{"label":"Contact","url":"/contact.html"}]};
+  var html = document.documentElement;
+  html.className += " rbhm-on"; // hides the old menu before it paints
+
+  function build() {
+    var old = document.querySelector(".edison-header");
+    if (!old) { throw new Error("theme header not found"); }
+    var logo = old.querySelector(".wsite-logo img");
+    var many = SITE.branches.length > 1;
+    var branch = SITE.branches[0].key;
+    var path = location.pathname.toLowerCase();
+    try {
+      var saved = localStorage.getItem("rbhm-branch");
+      SITE.branches.forEach(function (b) { if (b.key === saved) { branch = saved; } });
+    } catch (e) {}
+    // A patient already on a branch page is shown that branch.
+    SITE.branches.forEach(function (b) { if (path.indexOf("-" + b.key + ".html") > -1) { branch = b.key; } });
+
+    function url(p) { return p.replace("{b}", branch); }
+    function branchName() { return SITE.branches.filter(function (b) { return b.key === branch; })[0].name; }
+    function link(text, p, cls) {
+      return '<a class="' + (cls || "") + '" href="' + url(p) + '"' + (p.indexOf("{b}") > -1 ? ' data-path="' + p + '"' : "") + ">" + text + "</a>";
+    }
+    function panel(item, i) {
+      var perBranch = many && JSON.stringify(item.cols).indexOf("{b}") > -1;
+      var pick = !perBranch ? "" : '<div class="rbhm-branch">Choose your branch: ' + SITE.branches.map(function (b) {
+        return '<button type="button" data-branch="' + b.key + '">' + b.name + "</button>";
+      }).join("") + "</div>";
+      var cols = item.cols.map(function (c) {
+        return '<div class="rbhm-col"><h3>' + c.title + "</h3><ul>" + c.links.map(function (l) {
+          var tag = many && l[1].indexOf("{b}") > -1 ? "<small data-tag></small>" : "";
+          return "<li>" + link(l[0] + tag, l[1]) + "</li>";
+        }).join("") + "</ul></div>";
+      }).join("");
+      return '<div class="rbhm-panel" id="rbhm-p' + i + '" hidden><div class="rbhm-inner">' + pick + '<div class="rbhm-cols">' + cols + "</div></div></div>";
+    }
+
+    // With more than one branch the patient must say which one; never assume it.
+    var switcher = !many ? link("Switch prescriptions", url(SITE.switchUrl), "rbhm-btn rbhm-switch") :
+      '<span class="rbhm-choose"><button type="button" class="rbhm-btn rbhm-switch" aria-expanded="false">Switch prescriptions &#9662;</button><ul hidden>' +
+      SITE.branches.map(function (b) {
+        return '<li><a href="' + SITE.switchUrl.replace("{b}", b.key) + '">Switch to ' + b.name + "</a></li>";
+      }).join("") + "</ul></span>";
+
+    var root = document.createElement("header");
+    root.id = "rbhm";
+    root.innerHTML =
+      '<div class="rbhm-strip"><div class="rbhm-wrap"><span class="rbhm-phones">' +
+      SITE.branches.map(function (b) { return '<a href="tel:' + b.tel.replace(/ /g, "") + '">' + b.name + " " + b.tel + "</a>"; }).join("") +
+      "</span>" + link("Find us", SITE.contactUrl) + switcher + link("Book now", SITE.bookUrl, "rbhm-btn rbhm-book") +
+      '</div></div><nav class="rbhm-main" aria-label="Main"><div class="rbhm-wrap">' +
+      '<a class="rbhm-logo" href="/">' + (logo ? '<img src="' + logo.getAttribute("src") + '" alt="' + SITE.name + '">' : SITE.name) + "</a>" +
+      '<button type="button" class="rbhm-burger" aria-expanded="false">Menu</button><ul class="rbhm-nav">' +
+      SITE.menu.map(function (item, i) {
+        if (item.url) { return "<li>" + link(item.label, item.url, "rbhm-top") + "</li>"; }
+        return '<li><button type="button" class="rbhm-top" aria-expanded="false" aria-controls="rbhm-p' + i + '">' + item.label + "</button>" + panel(item, i) + "</li>";
+      }).join("") + "</ul></div></nav>";
+    old.parentNode.insertBefore(root, old);
+
+    // Links that do not belong in the top menu go with the other footer details.
+    var foot = document.createElement("div");
+    foot.className = "rbhm-foot";
+    foot.style.cssText = "text-align:center;padding:10px 16px;font-size:13px";
+    foot.innerHTML = SITE.footer.map(function (f) { return '<a style="margin:0 10px;text-decoration:underline" href="' + f[1] + '">' + f[0] + "</a>"; }).join("");
+    var seo = document.querySelector(".rbh-seo-footer");
+    (seo || document.body).appendChild(foot);
+
+    var tops = root.querySelectorAll("button.rbhm-top");
+    var nav = root.querySelector(".rbhm-nav");
+    var burger = root.querySelector(".rbhm-burger");
+    var choose = root.querySelector(".rbhm-choose button");
+    var wide = window.matchMedia("(min-width:1021px)");
+    var openTimer, closeTimer;
+
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+    function show(button) {
+      each(tops, function (t) {
+        var on = t === button;
+        t.setAttribute("aria-expanded", on);
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    function setChooser(open) {
+      if (!choose) { return; }
+      choose.setAttribute("aria-expanded", open);
+      choose.nextSibling.hidden = !open;
+    }
+    function paintBranch() {
+      each(root.querySelectorAll("[data-branch]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-branch") === branch); });
+      each(root.querySelectorAll("a[data-path]"), function (a) { a.setAttribute("href", url(a.getAttribute("data-path"))); });
+      each(root.querySelectorAll("[data-tag]"), function (s) { s.textContent = branchName(); });
+    }
+
+    each(tops, function (button) {
+      var li = button.parentNode;
+      button.addEventListener("click", function (e) {
+        // With a mouse, hover has already opened the panel, so a click must not close it again.
+        var open = button.getAttribute("aria-expanded") === "true";
+        show(open && (!wide.matches || e.detail === 0) ? null : button);
+      });
+      li.addEventListener("mouseenter", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(closeTimer);
+        openTimer = setTimeout(function () { show(button); }, 120);
+      });
+      li.addEventListener("mouseleave", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(function () { show(null); }, 250);
+      });
+    });
+    root.addEventListener("click", function (e) {
+      var key = e.target.getAttribute && e.target.getAttribute("data-branch");
+      if (!key) { return; }
+      branch = key;
+      try { localStorage.setItem("rbhm-branch", key); } catch (err) {}
+      paintBranch();
+    });
+    if (choose) {
+      choose.addEventListener("click", function () { setChooser(choose.getAttribute("aria-expanded") !== "true"); });
+    }
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+      if (!open) { show(null); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { show(null); setChooser(false); } });
+    document.addEventListener("click", function (e) {
+      if (!root.contains(e.target)) { show(null); }
+      if (choose && !choose.parentNode.contains(e.target)) { setChooser(false); }
+    });
+    root.addEventListener("focusout", function (e) {
+      if (wide.matches && e.relatedTarget && !root.contains(e.relatedTarget)) { show(null); }
+    });
+    paintBranch();
+  }
+
+  function start() {
+    try { build(); }
+    catch (err) {
+      // Anything goes wrong: put the old Weebly menu back.
+      html.className = html.className.replace(" rbhm-on", "");
+      if (window.console) { console.error("RBH menu not loaded:", err); }
+    }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
+})();
+</script>
+<!-- ===== RBH SHARED MENU END ===== -->
+
+<!-- RBH booking widget sync (15 Dec 2026): pages on the old pinned service.js show the widget from branches.json -->
+<script src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@652c22c/modules/service/widget-sync.js" defer></script>
+```
+
+## Fishlocks branch pages into the custom menu (Header Code), AFTER - live Claude Code session, 2026-12-20 (brief Q3c, work queue job 3)
+RESULT: done and live. Visitors now see "Contact" as a drop-down in the custom menu.
+CHANGED, one menu entry in Settings > SEO > Header Code, in the "var SITE = " line:
+- From: {"label":"Contact","url":"/contact.html"}
+- To: {"label":"Contact","cols":[{"title":"Contact us","links":[["Contact us","/contact.html"],["Ainsdale branch","/pharmacy-fishlocks-ainsdale.html"],["Eccleston branch","/pharmacy-fishlocks-eccleston.html"]]}]}
+Header Code now 23114 characters, sha256 f6c4a1a358c6f413487e7020c5e500f4d165587eea55fd8954f982642fd0066a, read back from Weebly after saving. Published once, about 16:48 UTC.
+CHECKED LIVE in a real browser, 1366px and 390px: Contact opens and holds Contact us, Ainsdale branch, Eccleston branch. All three clicked on desktop, each page 200. Prescriptions, NHS services, Vaccines & travel and Private clinics still open, Weight loss and Health advice still go to their pages. No console errors on the home page. The run that clicked Weight loss and Health advice logged six failed file loads (400 and 404), no script errors; not compared with a run from before the change, but the code of those pages is the same apart from the menu entry.
+All 55 sitemap pages 200 and carry the new entry; nothing else differs from the copies taken just before publishing, apart from Weebly's publish timestamp and Cloudflare's random email scrambling. Sitemap page list unchanged.
+WEEBLY TRAP: the Save button on that screen saves every field on it, and the form shows Site Description with one more layer of "&amp;" than is stored, so each ordinary save adds a layer. This time the stored text was put back in the field before saving, so it did not change. It already reads "Ainsdale &amp;amp;amp; Eccleston" from earlier saves. It was not found on any live Fishlocks page. Left alone, outside the brief.
+To undo: paste the whole before-copy above (or audits\q3c-2026-12-20\header-code-before.html) into Header Code, save, publish. Evidence: audits\q3c-2026-12-20 (on this PC, not committed).
+
+## Reviews pages intro line, BEFORE copies - live Claude Code session, 2026-12-20 (brief Q1-intro, work queue job 1, wording approved by Rishi 20 Dec)
+The whole intro paragraph as it is live now, per site (" / " = line break). Only " or NHS Choices" is to come out. Full live source of each page: audits\before-2026-12-20-q1intro\<site>-reviews.html
+- www.cherrylanepharmacy.co.uk/reviews.html: As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / However your visit went, we would be grateful if you could share your experience with others. / Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If you would like to raise a concern or make a complaint, you can email us directly at feedback@rbhealth.co.uk and we will do our best to put things right. / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+- www.fishlockpharmacy.co.uk/reviews.html: As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / If you've had a positive experience, we would be grateful if you could share it with others. Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If your experience didn't meet your expectations, please let us know before leaving a review. We're committed to making it right. Send us a direct email at feedback@rbhealth.co.uk. By giving us the opportunity to address your concerns, you help us ensure that we're offering the best possible service. / / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+- www.hirshmanspharmacy.co.uk/reviews.html: As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / However your visit went, we would be grateful if you could share your experience with others. / Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If you would like to raise a concern or make a complaint, you can email us directly at feedback@rbhealth.co.uk and we will do our best to put things right. / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+- www.mccannspharmacy.co.uk/reviews.html: As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / However your visit went, we would be grateful if you could share your experience with others. Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If you would like to raise a concern or make a complaint, you can email us directly at feedback@rbhealth.co.uk and we will do our best to put things right. / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+- www.riddingspharmacy.co.uk/reviews.html: We value your feedback / / As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / If you've had a positive experience, we would be grateful if you could share it with others. / / Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If your experience didn't meet your expectations, please let us know before leaving a review. We're committed to making it right. Send us a direct email at feedback@rbhealth.co.uk. By giving us the opportunity to address your concerns, you help us ensure that we're offering the best possible service. / / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+- www.skchemist.co.uk/reviews.html: As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / However your visit went, we would be grateful if you could share your experience with others. Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If you would like to raise a concern or make a complaint, you can email us directly at feedback@rbhealth.co.uk and we will do our best to put things right. / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+- www.gordonshortchemist.co.uk/reviews.html: As a proud family-run business, we strive to provide outstanding service and care to each of our customers. Your feedback is crucial in helping us continue to improve and serve you better. / If you've had a positive experience, we would be grateful if you could share it with others. / / Please leave us a review on Google or NHS Choices - your insights not only help us, but they also assist others in making informed decisions about their healthcare needs. / If your experience didn't meet your expectations, please let us know before leaving a review. We're committed to making it right. Send us a direct email at feedback@rbhealth.co.uk. By giving us the opportunity to address your concerns, you help us ensure that we're offering the best possible service. / / Thank you for choosing us and for taking the time to share your thoughts. Your feedback is invaluable to our family business.
+
+## Reviews pages intro line, AFTER - live Claude Code session, 2026-12-20 (brief Q1-intro, work queue job 1, wording approved by Rishi 20 Dec)
+On each page " or NHS Choices" came out of the intro paragraph, so it now reads "Please leave us a review on Google - your insights not only help us, ...". No other words changed. BEFORE copies are in the entry headed "Reviews pages intro line, BEFORE copies".
+- www.fishlockpharmacy.co.uk/reviews.html: published once, 17:21 UTC. CHECKED LIVE: yes (approved wording present, "NHS Choices" gone, Google review link and QR code still there). Other 54 sitemap pages unchanged.
+- www.cherrylanepharmacy.co.uk/reviews.html: published once, 17:23 UTC. CHECKED LIVE: yes (approved wording present, "NHS Choices" gone, Google review link and QR code still there). Other 40 sitemap pages unchanged.
+- www.hirshmanspharmacy.co.uk/reviews.html: published once, 17:25 UTC. CHECKED LIVE: yes (approved wording present, "NHS Choices" gone, Google review link and QR code still there). Other 40 sitemap pages unchanged.
+- www.mccannspharmacy.co.uk/reviews.html: published once, 17:27 UTC. CHECKED LIVE: yes (approved wording present, "NHS Choices" gone, Google review link and QR code still there). Other 53 sitemap pages unchanged.
+- www.riddingspharmacy.co.uk/reviews.html: published once, 17:30 UTC. CHECKED LIVE: yes (approved wording present, "NHS Choices" gone, Google review link and QR code still there). Other 41 sitemap pages unchanged.
+- www.skchemist.co.uk/reviews.html: published once, 17:34 UTC. CHECKED LIVE: yes (approved wording present, "NHS Choices" gone, Google review link and QR code still there). Other 41 sitemap pages unchanged.
+- www.gordonshortchemist.co.uk/reviews.html: published once, 17:34 UTC. CHECKED LIVE: yes (approved wording present, "NHS Choices" gone, Google review link and QR code still there). Other 39 sitemap pages unchanged.
+LAYOUT: on Cherry Lane, Hirshmans, Riddings and Gordon Short there was already a line break between the two sentences. It was left as it was. Weebly also tidied hidden code in the paragraph when it saved (an empty link title on Fishlocks, Riddings and Gordon Short; on Riddings a line break moved just outside the heading's font tag).
+REST OF EACH SITE: every editor draft was compared with live before each publish, no unpublished page edits found. Sitemaps gained and lost nothing.
+NOTICED, NOT CHANGED: the old Riddings page /pharmacy-first-service-timperley.html has a leftover copy of its text in Weebly's data, in a deleted section, naming Scorah Chemists. It shows neither in the editor nor live.
+To undo: put " or NHS Choices" back after "on Google" and publish. Copies: audits\before-2026-12-20-q1intro, audits\after-2026-12-20-q1intro, audits\q1intro-2026-12-20 (on this PC, not committed).
+METHOD NOTE: the store sites answer 429 if pages are fetched too fast; about one a second works.
+
+## Pharmacy First wording, Fishlocks and Scorah, BEFORE copies - live Claude Code session, 2026-12-20 (brief Q6, work queue job 6, wording approved by Rishi 20 Dec)
+Full live source of both pages: audits\before-2026-12-20-q6 (on this PC, not committed). Lines below are the live HTML, word for word.
+
+### www.fishlockpharmacy.co.uk/pharmacy-first-service-eccleston-ainsdale.html
+- Page title (not changing): Pharmacy First Service at Fishlocks Pharmacy | Expert Healthcare in Eccleston and Ainsdale
+- Google description (changing; the Weebly page setting reads the same): Explore the newly launched Pharmacy First Service at Fishlocks Pharmacy in Eccleston and Ainsdale. Get NHS-funded treatment for common conditions like sinusitis, sore throat, and more from our expert pharmacists. Quick and effective healthcare advice avai
+- Body line 1: Welcome to Fishlock Pharmacy, your trusted local pharmacy offering the newly launched Pharmacy First Service. This service is designed to enhance your access to healthcare advice and NHS-funded treatments for common conditions, making us your first port of call for health concerns in Eccleston and Ainsdale.
+- Body line 2: This service allows our pharmacists to offer professional advice and NHS-funded treatment for seven common conditions, ensuring quick and effective care.
+- Body line 3: <strong>NHS-Funded Treatment</strong>: Receive treatment at no cost for seven common conditions.
+- Body line 4: <strong>Treatment</strong>: Receive advice and, if necessary, NHS-funded medication.
+- Whole text block, HTML:
+```html
+<div class="paragraph"><span>Welcome to Fishlock Pharmacy, your trusted local pharmacy offering the newly launched Pharmacy First Service. This service is designed to enhance your access to healthcare advice and NHS-funded treatments for common conditions, making us your first port of call for health concerns in Eccleston and Ainsdale.</span><br /><br /><strong><font size="4">What is the Pharmacy First Service?</font></strong><br /><br /><span>The Pharmacy First Service is a significant advancement in community healthcare, aimed at recognizing and funding the vital healthcare advice provided by community pharmacies daily. This service allows our pharmacists to offer professional advice and NHS-funded treatment for seven common conditions, ensuring quick and effective care.</span><br /><br /><strong><font size="4">Key Features of the Pharmacy First Service</font></strong><ul><li><strong>NHS-Funded Treatment</strong>: Receive treatment at no cost for seven common conditions.</li><li><strong>Expert Pharmacists</strong>: Consultations provided by trained pharmacists.</li><li><strong>Electronic Referrals</strong>: Seamless integration with NHS 111, GP practices, and other healthcare providers.</li></ul><br /><strong><font size="4">Conditions Covered</font></strong><br /><br /><span>Our Pharmacy First Service includes consultations and treatments for the following conditions:</span><ol><li><strong><font size="4">Acute Otitis Media (1 to 17 years)</font></strong>&nbsp;Acute otitis media is a middle ear infection common in children and teenagers, characterized by ear pain and possible fever. Our pharmacists provide effective treatment to relieve symptoms and prevent complications.</li><li><font size="4"><strong>Impetigo (1 year and over)</strong>&nbsp;</font>Impetigo is a highly contagious skin infection that causes red sores, primarily in young children. We offer targeted treatments to manage and clear the infection quickly.</li><li><strong><font size="4">Infected Insect Bites (1 year and over)</font></strong>&nbsp;Infected insect bites can cause redness, swelling, and pain. Our pharmacy provides advice and treatment to reduce inflammation and prevent further infection.</li><li><font size="4"><strong>Shingles (18 years and over)</strong>&nbsp;</font>Shingles is a viral infection that causes a painful rash and can have long-lasting effects. Our pharmacists can offer antiviral treatments to manage symptoms and speed up recovery.</li><li><strong><font size="4">Sinusitis (12 years and over)</font></strong>&nbsp;Sinusitis, characterized by sinus inflammation and pain, often follows a cold or allergy. We provide treatments to relieve congestion and alleviate discomfort.</li><li><strong><font size="4">Sore Throat (5 years and over)&nbsp;</font></strong>Sore throats are commonly caused by infections and can be quite painful. Our pharmacy offers effective remedies to ease throat pain and speed up recovery.</li><li><strong><font size="4">Uncomplicated Urinary Tract Infections (Women 16-64 years)</font></strong>&nbsp;Urinary tract infections can cause discomfort and frequent urination. We provide appropriate antibiotic treatments to resolve the infection quickly and effectively.</li></ol><br /><span>These consultations can be provided to patients visiting our pharmacy directly or those referred electronically by NHS 111, GP practices, and other authorized healthcare providers.</span><br /><br /><strong><font size="4">How the Service Works: Step-by-Step Process</font></strong><ol><li><strong>Visit or Referral</strong>: Come to our pharmacy&nbsp; ie&nbsp;<strong>Self Refer&nbsp;</strong>or be referred electronically by your GP practice.</li><li><strong>Consultation</strong>: Speak with our pharmacist about your symptoms.</li><li><strong>Treatment</strong>: Receive advice and, if necessary, NHS-funded medication.</li></ol><br /><span>Book Your Appointment Online: GP&nbsp;electronic referrals are not required, you can&nbsp; book a consultation for convenience.</span></div>
+```
+
+### www.scorah-chemists.co.uk/pharmacy-first-service-hazel-grove-bramhall.html
+- Page title (not changing): Pharmacy First, Bramhall &amp; Hazel Grove - Scorah Chemists
+- Google description (not changing): NHS Pharmacy First at Scorah Chemists in Bramhall and Hazel Grove. A pharmacist can help with seven common conditions, with no GP appointment needed.
+- Body line 1: This service is designed to enhance your access to healthcare advice and NHS-funded treatments for common conditions, making us your first port of call for health concerns in Bramhall and Hazel Grove.
+- Body line 2: This service allows our pharmacists to offer professional advice and NHS-funded treatment for seven common conditions, ensuring quick and effective care.
+- Body line 3: <strong>NHS-Funded Treatment</strong>: Free NHS consultation for seven common conditions. If the pharmacist supplies a medicine, the usual NHS prescription charge applies unless you are exempt.
+- Body line 4: <strong>Treatment</strong>: Receive advice and, if necessary, NHS-funded medication.
+- Whole text block, HTML:
+```html
+<div class="paragraph">Welcome to Scorah Chemists, your trusted local pharmacy offering the NHS Pharmacy First Service. This service is designed to enhance your access to healthcare advice and NHS-funded treatments for common conditions, making us your first port of call for health concerns in Bramhall and Hazel Grove.<br /><br /><strong><font size="4">What is the Pharmacy First Service?</font></strong><br /><br />The Pharmacy First Service is a significant advancement in community healthcare, aimed at recognizing and funding the vital healthcare advice provided by community pharmacies daily. This service allows our pharmacists to offer professional advice and NHS-funded treatment for seven common conditions, ensuring quick and effective care.<br /><br /><strong><font size="4">Key Features of the Pharmacy First Service</font></strong><ul><li><strong>NHS-Funded Treatment</strong>: Free NHS consultation for seven common conditions. If the pharmacist supplies a medicine, the usual NHS prescription charge applies unless you are exempt.</li><li><strong>Expert Pharmacists</strong>: Consultations provided by trained pharmacists.</li><li><strong>Electronic Referrals</strong>: Seamless integration with NHS 111, GP practices, and other healthcare providers.</li></ul><br /><strong><font size="4">Conditions Covered</font></strong><br /><br />Our Pharmacy First Service includes consultations and treatments for the following conditions:<ol><li><strong><font size="4">Acute Otitis Media (1 to 17 years)</font></strong> Acute otitis media is a middle ear infection common in children and teenagers, characterized by ear pain and possible fever. Our pharmacists provide effective treatment to relieve symptoms and prevent complications.</li><li><font size="4"><strong>Impetigo (1 year and over)</strong> </font>Impetigo is a highly contagious skin infection that causes red sores, primarily in young children. We offer targeted treatments to manage and clear the infection quickly.</li><li><strong><font size="4">Infected Insect Bites (1 year and over)</font></strong> Infected insect bites can cause redness, swelling, and pain. Our pharmacy provides advice and treatment to reduce inflammation and prevent further infection.</li><li><font size="4"><strong>Shingles (18 years and over)</strong> </font>Shingles is a viral infection that causes a painful rash and can have long-lasting effects. Our pharmacists can offer antiviral treatments to manage symptoms and speed up recovery.</li><li><strong><font size="4">Sinusitis (12 years and over)</font></strong> Sinusitis, characterized by sinus inflammation and pain, often follows a cold or allergy. We provide treatments to relieve congestion and alleviate discomfort.</li><li><strong><font size="4">Sore Throat (5 years and over) </font></strong>Sore throats are commonly caused by infections and can be quite painful. Our pharmacy offers effective remedies to ease throat pain and speed up recovery.</li><li><strong><font size="4">Uncomplicated Urinary Tract Infections (Women 16-64 years)</font></strong> Urinary tract infections can cause discomfort and frequent urination. We provide appropriate antibiotic treatments to resolve the infection quickly and effectively.</li></ol><br />These consultations can be provided to patients visiting our pharmacy directly or those referred electronically by NHS 111, GP practices, and other authorized healthcare providers.<br /><br /><strong><font size="4">How the Service Works: Step-by-Step Process</font></strong><ol><li><strong>Visit or Referral</strong>: Come to our pharmacy&nbsp; ie <strong>Self Refer </strong>or be referred electronically by your GP practice.</li><li><strong>Consultation</strong>: Speak with our pharmacist about your symptoms.</li><li><strong>Treatment</strong>: Receive advice and, if necessary, NHS-funded medication.</li></ol><br />Book Your Appointment Online: GP&nbsp;electronic referrals are not required, you can&nbsp; book a consultation for convenience.</div>
+```
+
+## Pharmacy First wording, Fishlocks and Scorah, AFTER - live Claude Code session, 2026-12-20 (brief Q6, work queue job 6, wording approved by Rishi 20 Dec)
+BEFORE copies are in the entry headed "Pharmacy First wording, Fishlocks and Scorah, BEFORE copies".
+
+### www.fishlockpharmacy.co.uk/pharmacy-first-service-eccleston-ainsdale.html
+Published once, 17:52 UTC. CHECKED LIVE with curl: yes, all five new lines present, all five old lines gone, menu, links, booking buttons and embeds unchanged.
+1. Google description (page setting): NHS Pharmacy First at Fishlocks Pharmacy in Eccleston and Ainsdale. A pharmacist can help with seven common conditions, with no GP appointment needed.
+2. Opening paragraph: "offering the NHS Pharmacy First Service" and "designed to make it easier to get healthcare advice and treatment for common conditions".
+3. "This service allows our pharmacists to offer professional advice and, where needed, treatment for seven common conditions."
+4. "Free NHS consultation : Free NHS consultation for seven common conditions. If the pharmacist supplies a medicine, the usual NHS prescription charge applies unless you are exempt."
+5. "Treatment : Receive advice and, if needed, a medicine. The usual NHS prescription charge applies unless you are exempt."
+Other 54 sitemap pages unchanged.
+
+### www.scorah-chemists.co.uk/pharmacy-first-service-hazel-grove-bramhall.html
+Published once, 17:55 UTC. CHECKED LIVE with curl: yes, all four new lines present, all four old lines gone, menu, links, booking buttons and embeds unchanged. Page not redirected or hidden. Page settings not touched.
+1. Opening paragraph: "designed to make it easier to get healthcare advice and treatment for common conditions".
+2. "This service allows our pharmacists to offer professional advice and, where needed, treatment for seven common conditions."
+3. Label now "Free NHS consultation :", text after it unchanged.
+4. "Treatment : Receive advice and, if needed, a medicine. The usual NHS prescription charge applies unless you are exempt."
+Other 54 sitemap pages unchanged. The sitemap gained two blog posts (dated 18 and 19 Dec) that were already live on the blog page.
+
+BOTH SITES: editor drafts were compared with live before publishing, no unpublished page edits found. Draft compared again after editing: only the approved items differed.
+LABEL SPACING: the changed labels have a space before the colon, as approved. The unchanged labels beside them ("Expert Pharmacists:", "Electronic Referrals:", "Visit or Referral:", "Consultation:") do not.
+NOTICED, NOT CHANGED (outside the brief): the Meta Keywords setting on both pages still contains "NHS-funded treatment". It does not show on the page.
+To undo: put the old text block (HTML in the BEFORE entry) back in the page, put the old Google description back on Fishlocks, publish. Copies: audits\before-2026-12-20-q6, audits\after-2026-12-20-q6, audits\q6-2026-12-20 (on this PC, not committed).
+METHOD NOTE: typing over text straight after a bold label makes the new text bold in the Weebly editor. The script caught this and put the plain style back before saving.
+
+## Simple Weight Loss, Weight Loss Injections and Mounjaro pages, BEFORE copies - live Claude Code session, 2026-12-20 (brief Q4b, work queue job 4, wording approved by Rishi 20 Dec)
+Login B. Full live source of both pages: audits\before-2026-12-20-q4b (on this PC, not committed). Every text block that holds a changing line, as live HTML.
+
+### www.simpleweightloss.co.uk/weight-loss-injections.html
+Page settings (not changing): title "Weight Loss Injections | Simple Weight Loss".
+```html
+<div class="paragraph"><font color="#d5d5d5">&#8203;1. Guarantee - if its not suitable you do not pay a penny</font></div>
+<h2 class="wsite-content-title" style="text-align:center;"><font size="6">Mounjaro &amp; Wyegovy (Ozempic Alternative)</font></h2>
+<h2 class="wsite-content-title" style="text-align:center;"><font size="4">Mounjaro (Tirepatide) - Injectable Pen</font></h2>
+<div class="paragraph" style="text-align:left;"><strong>Effective GLP-1 weight loss treatment</strong><ul style="color:rgb(0, 63, 130)"><li><span style="font-weight:bolder">Lose up to 20% body weight</span></li><li>Weekly self-injection pens</li><li>Supports healthy weight loss by reducing appetite and making your feel fuller</li><li>The most effective GLP-1</li><br /></ul></div>
+<h2 class="wsite-content-title" style="text-align:center;"><strong><font size="4">Wyegovy (Semglutide)</font></strong></h2>
+<div class="paragraph" style="text-align:left;"><strong style="color:rgb(129, 129, 129)">Effective GLP-1 weight loss treatment - well known Ozempic alternative</strong><ul><li><span style="font-weight:bolder">Lose up to 15% body weight</span></li><li>Weekly self-injection pens</li><li>Supports healthy weight loss by reducing appetite and making your feel fuller</li><br /></ul></div>
+<div class="paragraph"><strong><font size="7">Weight loss thats 6 x more effective</font></strong></div>
+<div class="paragraph"><strong>Weight Loss Injections by Simple Weight Loss</strong><br />At Simple Weight Loss, we believe that achieving your health and fitness goals should be straightforward and stress-free. That&rsquo;s why we offer medically supervised weight loss injection services designed to support you every step of the way. Whether you&rsquo;re looking to jumpstart your weight loss journey or need support to maintain your progress, we&rsquo;re here to help.<br />Why Choose Simple Weight Loss?<ol><li><strong>Personalised Care</strong>: Our trained pharmacists provide one-on-one consultations to tailor a weight loss plan specifically for your needs. We don&rsquo;t believe in one-size-fits-all solutions.</li><li><strong>Convenient Locations</strong>: With services available both online and at our local pharmacy locations, including Wilmslow, Timperley, and Clear Chemist in Liverpool, we make it easy for you to access care wherever you are.</li><li><strong>Professional Guidance</strong>: Not confident about administering injections yourself? No problem! Our experts are available to demonstrate proper techniques or even provide weekly injections at no additional cost.</li><li><strong>Ethical and Patient-Centred Approach</strong>: As part of RB Healthcare Ltd, a trusted name in healthcare, our services are rooted in ethics and a commitment to patient care.</li><br /><br /><br /></ol> How Weight Loss Injections WorkOur weight loss injections feature medications like <strong>Mounjaro</strong> and <strong>Wegovy</strong>, which are clinically proven to help with weight management by:<ul><li>Suppressing appetite</li><li>Improving blood sugar regulation</li><li>Enhancing your body's ability to burn fat</li><br /><br /><br /></ul> These medications are prescribed based on a comprehensive health assessment to ensure they&rsquo;re safe and effective for you.<br />The Benefits of Weight Loss Injections<ul><li><strong>Effective Results</strong>: Clinical studies show significant weight loss results in patients who use these medications in conjunction with a healthy diet and exercise.</li><li><strong>Support for Healthy Living</strong>: Our team provides practical advice and resources to help you adopt and maintain healthier habits.</li><li><strong>Boosted Confidence</strong>: Feel better, look better, and regain the confidence you deserve.<br /><br /></li></ul> What to Expect<ol><li><strong>Initial Consultation</strong>: Book an appointment online or visit one of our locations to discuss your goals with a trained pharmacist.</li><li><strong>Health Assessment</strong>: We&rsquo;ll review your medical history to ensure this is the right solution for you.</li><li><strong>Prescription and Guidance</strong>: Once approved, we&rsquo;ll guide you through the process of using the injections safely and effectively.</li><li><strong>Ongoing Support</strong>: Regular check-ins to track progress and adjust your plan as needed.</li></ol><br /><br /><strong><font size="4">Ready to take the next step?<br />Booking an appointment is easy with our online scheduling tool</font></strong>.<br /><br />Simply select your preferred location and time, and we&rsquo;ll take care of the rest.<br /><br /><br /><br />Exclusive Referral Scheme<br />Partnering with local clinics and gyms, we offer an exclusive referral scheme. Refer a friend or family member and both of you can enjoy special discounts on our services. Ask your pharmacist for more details during your visit.<br /><br />Why Wait?<br />Transform your weight loss journey with Simple Weight Loss.<br /><br />&#8203;Contact us today to learn more or book your initial consultation. Let us help you achieve your goals with simplicity, professionalism, and care.</div>
+<h2 class="wsite-content-title"><strong><font size="2">Simple Weight Loss<br />Email Address<br />Phone Number</font></strong></h2>
+<div class="paragraph">About Us<br />Services<br />Blog<br />FAQ<br />Privacy Policy<br />Terms &amp; Conditions<br />&#8203;</div>
+<h2 class="wsite-content-title">Enter your email address to receive the latest updates from Simple Weight Loss.</h2>
+<h2 class="wsite-content-title" style="text-align:center;"><strong><font size="3">Start Your Weight Loss Journey Today!</font></strong></h2>
+<a class="wsite-button wsite-button-small wsite-button-normal" href="javascript:;" >
+<span class="wsite-button-inner">2. Start free consultaion</span>
+</a>
+<a class="wsite-button wsite-button-small wsite-button-normal" href="/book-an-appointment.html" target="_blank">
+<span class="wsite-button-inner">BOOK NOW - not sure waht you need book a free consulation now online or face to face in one of our nhs Pharmacies</span>
+</a>
+<a class="wsite-button wsite-button-small wsite-button-normal" href="javascript:;" >
+<span class="wsite-button-inner">Start your free consulation</span>
+</a>
+<a class="wsite-button wsite-button-small wsite-button-normal" href="javascript:;" >
+<span class="wsite-button-inner">Start your free consulation</span>
+</a>
+<a class="wsite-button">
+				<span class="wsite-button-inner">Subscribe to Newsletter</span>
+			</a>
+```
+Compare table rows (inside the embedded HTML block 698441766373342508):
+```html
+<tbody>
+            <tr>
+                <td>Average Weight Loss</td>
+                <td>~15%</td>
+                <td>~22%</td>
+            </tr>
+            <tr>
+                <td>Mechanism of Action</td>
+                <td>GLP-1 receptor agonist</td>
+                <td>Dual GLP-1 and GIP receptor agonist</td>
+            </tr>
+            <tr>
+                <td>Administration</td>
+                <td>Weekly injection</td>
+                <td>Weekly injection</td>
+            </tr>
+            <tr>
+                <td>NHS Availability</td>
+                <td>Available now</td>
+                <td>From April 2025</td>
+            </tr>
+     <tr>
+        <td>Appetite Suppression</td>
+        <td>High</td>
+        <td>Very High</td>
+    </tr>
+    <tr>
+        <td>Common Side Effects</td>
+        <td>Nausea, diarrhea, constipation</td>
+        <td>Nausea, vomiting, reduced appetite</td>
+    </tr>
+        </tbody>
+```
+
+### www.simpleweightloss.co.uk/mounjaro-weight-lossuk.html
+- Page Title setting: Mounjaro (Tirzepatide) Weight Loss Treatment | Simple Weight Loss
+- Page Description setting: Expert Mounjaro weight loss treatment across Liverpool & Cheshire. Professional pharmacy service, in-person or online consultations. Book your assessment today.
+```html
+<div class="paragraph"><u>What is Mounjaro?</u></div>
+<div class="paragraph">&#8203;Mounjaro is a once-weekly injectable medication approved for managing weight in adults. It works by mimicking the effects of natural hormones to regulate appetite, improve insulin sensitivity, and<strong> promote fat loss. Its unique formulation makes it a leading choice for sustainable weight management.</strong></div>
+<div class="paragraph"><strong><u>Benefits of Mounjaro</u></strong><ul><li>Clinically proven to reduce body weight by up to <strong>22.5%</strong>.</li><li>Improves insulin sensitivity and blood sugar control.</li><li>Once-weekly injections for convenience.</li><li>Reduces appetite and cravings effectively.</li></ul></div>
+<div class="paragraph"><u><strong>How It Works</strong></u><br />&#8203;Mounjaro is a dual-acting medication that targets <strong>GLP-1</strong> and <strong>GIP receptors</strong>. These hormones help regulate appetite, slow digestion, and lower blood sugar, resulting in sustainable weight loss.</div>
+<div class="paragraph"><u>Eligibility and Consultation<br /></u>Is Mounjaro Right for You?<br />Mounjaro is suitable for:<br /><span></span><ul><li>Indivduals with a <strong>BMI over 30</strong>.</li><li>People with a <strong>BMI over 27</strong> and weight-related conditions such as <strong>type 2 diabetes</strong>.</li><li>Patients committed to a healthy lifestyle plan.</li></ul><br />&#8203;<br /></div>
+<div class="paragraph">About Us<br />Services<br />Blog<br />FAQ<br />Privacy Policy<br />Terms &amp; Conditions<br />&#8203;</div>
+```
+
+## Simple Weight Loss, Weight Loss Injections and Mounjaro pages, AFTER - live Claude Code session, 2026-12-20 (brief Q4b, work queue job 4, wording approved by Rishi 20 Dec)
+BEFORE copies are in the entry headed "Simple Weight Loss, Weight Loss Injections and Mounjaro pages, BEFORE copies". Both pages went live in one publish.
+
+### www.simpleweightloss.co.uk/weight-loss-injections.html
+Published once, 18:12 UTC. CHECKED LIVE with curl: yes, every new line present, every old line gone, menu, links and button targets unchanged.
+Changed, all 13 items: 1 "you do not pay" line; 2 booking button text; 3 heading; 4 Mounjaro card; 5 Wegovy card; 6 compare table (three rows out, "diarrhoea"); 7 "6 x more effective" text box deleted; 8 Convenient Locations; 9 how the medicines work; 10 "What our service includes" (two bullets out); 11 Prescription and Guidance; 12 referral scheme section out; 13 closing lines.
+LAYOUT: item 9 now starts on its own line; before, it ran straight on from "How Weight Loss Injections Work". Blank lines that sat inside three lists now sit just after them, because Weebly kept adding more.
+PROBLEM: the new booking button text (item 2) is longer than the old and this theme keeps buttons on one line. The button is 1461px wide, so its end is cut off at 1366px and 390px screen widths and the page scrolls sideways. It still links to /book-an-appointment.html. Not changed: needs Rishi's decision.
+NOTICED, NOT CHANGED (outside the brief): the picture that was beside the deleted "6 x" line (mounj_orig.png) still shows "Using Mounjaro KwikPen 6x" against "Diet and exercise only". The button "2. Start free consultaion" is misspelt, and it and both "Start your free consultation" buttons go nowhere (href javascript:;). The page's hidden search data still lists Wilmslow and describes the injections as "safe, effective".
+
+### www.simpleweightloss.co.uk/mounjaro-weight-lossuk.html
+Published once, 18:12 UTC. CHECKED LIVE with curl: yes, every new line present, every old line gone, menu and links unchanged.
+Changed, all 6 items: page title, Google description, opening paragraph, "About Mounjaro" list, How It Works, "may be suitable for" list. The last sentence of item 6 sits on its own line under the list.
+TITLE: Weebly still adds " - SIMPLE WEIGHT LOSS" after the page title. Left alone, as the brief says.
+
+REST OF THE SITE: other 48 sitemap pages unchanged, sitemap unchanged. Draft compared with live before editing, no unpublished page edits found.
+To undo: put the old text blocks, table rows and two page settings (BEFORE entry) back, publish. The deleted "6 x" text box would need a new text box to the left of the picture. Copies: audits\before-2026-12-20-q4b, audits\after-2026-12-20-q4b, audits\q4b-2026-12-20 (on this PC, not committed).
+METHOD NOTE: emptying a Weebly text box stores "Click here to edit."; delete the box instead.
+
+## Simple Weight Loss home page, Weight Loss Injections page and menu, BEFORE copies - live Claude Code session, 2026-12-20 (brief Q4c, work queue job 4, wording and menu approved by Rishi 20 Dec)
+Everything as it is now, before any change. Full live source of the pages: audits\before-2026-12-20-q4c\ (on this PC, not committed). Links shown as on the live page.
+
+### www.simpleweightloss.co.uk/ (home page)
+- Page Title setting: Simple Weight Loss | NHS Weight Loss Injections at 16 UK Pharmacies
+- Page Description setting: Professional NHS weight loss service at 16 trusted pharmacies across Liverpool & Cheshire. Expert pharmacist consultations for Wegovy, Mounjaro & weight loss injections
+- Meta Keywords setting (not to change): weight loss clinic, NHS weight loss, weight loss injections Liverpool
+```html
+<div class="paragraph" style="text-align:center;">At Simple Weight Loss, we provide safe, effective weight loss injections like Mounjaro and Wegovy. Run by NHS-registered pharmacists, we&rsquo;re here to guide you every step of the way, offering hands-on support, including weekly injections at no extra cost for those who need it. Start your journey today by booking an appointment or visiting one of our <a href="/find-a-pharmacy-near-you.html">16 trusted pharmacy locations.</a></div>
+<div class="paragraph" style="text-align:left;">Simple Weight Loss is available nationwide, but if you prefer in-person support, we&rsquo;re here for you at trusted locations like <strong>Bramhall, Hazel Grove, Liverpool</strong>, and <strong>Wilmslow</strong>. Our <strong>NHS-registered pharmacists</strong> offer personalised consultations and free weekly injection assistance.<br /><a href="/find-a-pharmacy-near-you.html" target="_blank">Find a Pharmacy Near You</a><br />&#8203;</div>
+<div class="paragraph"><span></span><ul><li>Run by trained <strong>NHS-registered pharmacists</strong>.</li><li>Personalised consultations to guide your journey.</li><li>Weekly injection support at no extra cost.</li></ul><span></span>&#8203;</div>
+<div class="paragraph">"Get started today--<a href="/book-an-appointment.html" target="_blank">Book your consultation now</a> and let us help you achieve your goals safely and effectively."&#8203;&#8203;</div>
+```
+
+### www.simpleweightloss.co.uk/weight-loss-injections.html
+Button, centred, opens in a new tab, in the first section under the three steps. There is no text line above it now. Picture: right-hand column of the two-column block after the two medicine cards; left column is an empty 50px spacer; no link, no caption, alt text "Picture".
+```html
+<div style="text-align:center;"><div style="height: 10px; overflow: hidden;"></div>
+<a class="wsite-button wsite-button-small wsite-button-normal" href="/book-an-appointment.html" target="_blank">
+<span class="wsite-button-inner">Book a free consultation online or face to face at one of our pharmacies. The pharmacist will talk you through the options and whether treatment is suitable for you.</span>
+</a>
+<div style="height: 10px; overflow: hidden;"></div></div>
+
+<div><div class="wsite-image wsite-image-border-none " style="padding-top:10px;padding-bottom:10px;margin-left:0;margin-right:0;text-align:center">
+<a>
+<img src="/uploads/1/5/9/0/15909954/mounj_orig.png" alt="Picture" style="width:auto;max-width:100%" />
+</a>
+<div style="display:block;font-size:90%"></div>
+</div></div>
+```
+
+### Menu: Weebly Pages list settings
+- Mounjaro: page id 305783039537870395, under Weight Loss Injections (first), permalink mounjaro-weight-lossuk, "Hide in navigation" OFF, "hide from search engines" OFF, published.
+- Wegovy: page id 759555884169272930, under Weight Loss Injections (second), permalink blank (live as /wegovy.html), "Hide in navigation" OFF, published. Page title, description and keywords settings blank.
+
+## Simple Weight Loss home page, Weight Loss Injections page and menu, AFTER - live Claude Code session, 2026-12-20 (brief Q4c, work queue job 4, wording and menu approved by Rishi 20 Dec)
+BEFORE copies are in the entry headed "Simple Weight Loss home page, Weight Loss Injections page and menu, BEFORE copies". Everything went live in one publish at 19:26 UTC.
+
+### www.simpleweightloss.co.uk/ (home page) - 3 of 6 lines changed
+Published 19:26 UTC. CHECKED LIVE with curl: yes.
+- Changed: 1 page title; 2 Google description; 3 main paragraph (link to /find-a-pharmacy-near-you.html kept, now on "one of our pharmacies").
+- NOT CHANGED, live line has words the brief's "Now" text does not, so the brief's own rule stops the edit. Needs Rishi's wording:
+  - 4 local paragraph. Live: "Our NHS-registered pharmacists offer personalised consultations and free weekly injection assistance." ("Our" is extra.)
+  - 5 list item. Live: "Run by trained NHS-registered pharmacists." ("Run by trained" is extra.)
+  - 6 closing line. Live: "Get started today--Book your consultation now and let us help you achieve your goals safely and effectively." (the "Get started today--" lead-in and the quote marks round the line are extra.)
+- TITLE: Weebly still adds "SIMPLE WEIGHT LOSS - " in front. Left alone.
+- STILL THERE, not touched as told: the hidden business data block names Mounjaro and Wegovy (and lists Wilmslow). No medicine name in the visible text.
+To undo: put the two settings and the main paragraph back from the BEFORE entry, publish.
+
+### www.simpleweightloss.co.uk/weight-loss-injections.html - both items changed
+Published 19:26 UTC. CHECKED LIVE with curl: yes. Button checked at 375px wide: not cut off (63px to 337px).
+- 1: new text line directly above the button (new text box 181443408816457581, light grey like the other text on that blue panel, left aligned); button text now "Book a free consultation"; link /book-an-appointment.html, new tab and style unchanged.
+- 2: the "Using Mounjaro KwikPen 6x" picture is off the page. The image file itself was not deleted. Weebly removed the empty two-column holder with it.
+- LAYOUT: the page still scrolls sideways by about 40px on a phone (about 25px at 1366px). The button is no longer the cause. Cause not traced, not changed.
+To undo: put the old button text back, delete the new text box, add an image element with /uploads/1/5/9/0/15909954/mounj_orig.png in the right half of a two-column block after the two medicine cards, publish.
+
+### Menu
+Published 19:26 UTC. CHECKED LIVE: yes, "Mounjaro" and "Wegovy" gone from the menu on all 50 sitemap pages.
+- "Hide in navigation" is now ON for Mounjaro (305783039537870395) and Wegovy (759555884169272930). Both pages still load (200), still in the sitemap, no noindex, no redirect.
+- PROBLEM: the brief said the Weight Loss Injections page links to both pages in its content. It does not, and did not before this change: the links found at 19:22 were the menu entries in the page code. With the menu entries hidden, nothing on that page leads to the two pages. Their only links left are in the blog post /blog/mounjaro-vs-wegovy (also shown on /blog). Adding links is not in the brief, so not done. Needs Rishi's decision.
+To undo: Pages > Mounjaro and Pages > Wegovy, untick "Hide in Navigation", publish.
+
+REST OF THE SITE: the other 48 sitemap pages changed only by losing the two menu entries. Draft compared with live before editing, no unpublished edits found. Copies: audits\before-2026-12-20-q4c, audits\after-2026-12-20-q4c, audits\q4c-2026-12-20 (on this PC, not committed).
+METHOD NOTE: before hiding a menu entry, check the page has links in its content, not just in the page code; Weebly writes the menu into every page twice.
+
+## Simple Weight Loss home page and Weight Loss Injections page, BEFORE copies - live Claude Code session, 2026-12-20 (brief Q4d, work queue job 4, finish of Q4c, wording approved by Rishi 20 Dec)
+Exact live HTML as it is now, before any change. Full live source of both pages: audits\before-2026-12-20-q4d\ (on this PC, not committed).
+
+### www.simpleweightloss.co.uk/weight-loss-injections.html - the two card headings (neither is a link now)
+```html
+<h2 class="wsite-content-title" style="text-align:center;"><font size="4">Mounjaro (tirzepatide) - injectable pen</font></h2>
+<h2 class="wsite-content-title" style="text-align:center;"><strong><font size="4">Wegovy (semaglutide) - injectable pen</font></strong></h2>
+```
+
+### www.simpleweightloss.co.uk/ (home page) - the text blocks holding lines 4, 5 and 6
+```html
+<div class="paragraph" style="text-align:left;">Simple Weight Loss is available nationwide, but if you prefer in-person support, we&rsquo;re here for you at trusted locations like <strong>Bramhall, Hazel Grove, Liverpool</strong>, and <strong>Wilmslow</strong>. Our <strong>NHS-registered pharmacists</strong> offer personalised consultations and free weekly injection assistance.<br /><a href="/find-a-pharmacy-near-you.html" target="_blank">Find a Pharmacy Near You</a><br />&#8203;</div>
+<div class="paragraph"><span></span><ul><li>Run by trained <strong>NHS-registered pharmacists</strong>.</li><li>Personalised consultations to guide your journey.</li><li>Weekly injection support at no extra cost.</li></ul><span></span>&#8203;</div>
+<div class="paragraph">"Get started today--<a href="/book-an-appointment.html" target="_blank">Book your consultation now</a> and let us help you achieve your goals safely and effectively."&#8203;&#8203;</div>
+```
+
+## Simple Weight Loss home page and Weight Loss Injections page, AFTER - live Claude Code session, 2026-12-20 (brief Q4d, work queue job 4, finish of Q4c, wording approved by Rishi 20 Dec)
+BEFORE copies are in the entry headed "Simple Weight Loss home page and Weight Loss Injections page, BEFORE copies". Both pages went live in one publish at 19:35 UTC.
+
+### www.simpleweightloss.co.uk/weight-loss-injections.html - both headings changed
+Published 19:35 UTC. CHECKED LIVE with curl: yes. Both links also clicked through on the live page.
+- "Mounjaro (tirzepatide) - injectable pen" now links to /mounjaro-weight-lossuk.html, same tab.
+- "Wegovy (semaglutide) - injectable pen" now links to /wegovy.html, same tab.
+- Words, size and colour unchanged. The site theme gives heading links no underline, so they look like plain headings. Not changed, as the brief says no style changes.
+To undo: remove the link from each heading, publish.
+
+### www.simpleweightloss.co.uk/ (home page) - lines 4, 5 and 6 changed
+Published 19:35 UTC. CHECKED LIVE with curl: yes, new text there, old text gone.
+- 4: "Pharmacists at our NHS-registered pharmacies offer personalised consultations and free weekly injection assistance." Bold kept, now on "NHS-registered pharmacies". Rest of the paragraph untouched (it still names Wilmslow).
+- 5: "NHS-registered pharmacies, GPhC-registered pharmacists". Bold kept, now on "NHS-registered pharmacies".
+- 6: "Book your consultation now and talk to a pharmacist about whether treatment is right for you." Link to /book-an-appointment.html kept on "Book your consultation now", new tab as before. The quote marks round the old line went with it.
+- Weebly added an empty title attribute (title="") to the links in blocks 4 and 6 when saving. No visible effect.
+To undo: put the three text blocks back from the BEFORE entry, publish.
+
+REST OF THE SITE: Weebly draft matched the last Q4c draft before editing, so no one else's unpublished edits went out. Draft before v after shows only these five blocks changed, across all 35 pages. All 50 sitemap pages load (200), including both inner pages. The other 48 live pages were not compared word for word, except the Mounjaro and Wegovy pages, which are identical to the Q4c copies. Copies: audits\before-2026-12-20-q4d, audits\after-2026-12-20-q4d, audits\q4d-2026-12-20 (on this PC, not committed).
+
+## Simple Weight Loss home page and Weight Loss Injections page, BEFORE copies - live Claude Code session, 2026-12-20 (brief Q4e, work queue job 4, phone layout fix and Wilmslow out of the hidden Google data)
+Copied with curl before any change. Full pages saved in audits\before-2026-12-20-q4e\ (home.html, injections.html). No visible words change in this job.
+
+### www.simpleweightloss.co.uk/weight-loss-injections.html - "Compare Our Treatments" embed (block 698441766373342508), style block
+```
+<style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+        }
+        .table-container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #484782;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        thead {
+            background-color: #484782;
+            color: white;
+        }
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 2px solid #484782;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:nth-child(even) {
+            background-color: #16c5db;
+            color: white;
+        }
+        tr:hover {
+            background-color: #0fa3bb; /* Slightly darker hover effect */
+            color: white;
+        }
+        td:first-child {
+            font-weight: bold;
+            color: #484782;
+        }
+        @media (max-width: 600px) {
+            th, td {
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+    </style>
+```
+
+### www.simpleweightloss.co.uk/weight-loss-injections.html - JSON-LD block in the page head
+```
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "name": "Simple Weight Loss",
+  "description": "Discover safe, effective weight loss injections, including Mounjaro and Wegovy. Our NHS-registered pharmacists provide personalised guidance to help you achieve your health goals.",
+  "url": "https://www.simpleweightloss.co.uk/weight-loss-injections",
+  "telephone": "+441515218879",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "61 North Park Road",
+    "addressLocality": "Bramhall",
+    "addressRegion": "Cheshire",
+    "postalCode": "SK7 3LQ",
+    "addressCountry": "UK"
+  },
+  "branchOf": [
+    {
+      "@type": "MedicalBusiness",
+      "name": "Scorah Chemists - Bramhall",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "61 North Park Road",
+        "addressLocality": "Bramhall",
+        "addressRegion": "Cheshire",
+        "postalCode": "SK7 3LQ",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441614393744",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-bramhall"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Scorah Chemists - Hazel Grove",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "87 Macclesfield Road",
+        "addressLocality": "Hazel Grove",
+        "addressRegion": "Cheshire",
+        "postalCode": "SK7 6BG",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441625872267",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-hazel-grove"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Tiffenbergs Chemist - Longmoor Lane",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "388 Longmoor Lane",
+        "addressLocality": "Liverpool",
+        "addressRegion": "Merseyside",
+        "postalCode": "L9 9DB",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441515253462",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-longmoor-lane"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Smartts Chemist - Bootle",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "42 Fernhill Road",
+        "addressLocality": "Bootle",
+        "addressRegion": "Merseyside",
+        "postalCode": "L20 9HH",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441519224984",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-bootle"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Hirshmans Chemist - Ainsdale",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "56-62 Sherwood House, Station Road",
+        "addressLocality": "Ainsdale, Southport",
+        "addressRegion": "Merseyside",
+        "postalCode": "PR8 3HW",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441704577376",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-ainsdale"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "McCanns Chemist - Aigburth",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "112 Aigburth Road",
+        "addressLocality": "Liverpool",
+        "addressRegion": "Merseyside",
+        "postalCode": "L17 7BP",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441517273185",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-aigburth"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "McCanns Chemist - Sandringham",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1b Aigburth Road",
+        "addressLocality": "Liverpool",
+        "addressRegion": "Merseyside",
+        "postalCode": "L17 4JP",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441517273076",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-sandringham"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "SK Chemists - Bootle",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "516 Stanley Road",
+        "addressLocality": "Bootle",
+        "addressRegion": "Merseyside",
+        "postalCode": "L20 5DW",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441519441013",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-stanley-road"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Coleman & Leigh Pharmacy - Walton Village",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "241 Walton Village",
+        "addressLocality": "Liverpool",
+        "addressRegion": "Merseyside",
+        "postalCode": "L4 6TH",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441515253522",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-walton-village"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Riddings Pharmacy - Timperley",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "38 Riddings Road",
+        "addressLocality": "Timperley, Altrincham",
+        "addressRegion": "Cheshire",
+        "postalCode": "WA15 6BP",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441619732951",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-timperley"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Gordon Shorts Chemist - Crosby",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "159 College Road",
+        "addressLocality": "Liverpool",
+        "addressRegion": "Merseyside",
+        "postalCode": "L23 3AT",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441519243449",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-crosby"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Fishlocks Chemist - Eccleston",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Unit 3 The Carrington Centre, New Mill Street",
+        "addressLocality": "Eccleston, Chorley",
+        "addressRegion": "Lancashire",
+        "postalCode": "PR7 5SZ",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441257451251",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-eccleston"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Fishlocks Chemist - Ainsdale",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "17 Station Road",
+        "addressLocality": "Ainsdale, Southport",
+        "addressRegion": "Merseyside",
+        "postalCode": "PR8 3HN",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441704575478",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-fishlocks-ainsdale"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Wilmslow Pharmacy - Wilmslow",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Unit 2 Summerfields Village, Summerfields Village Centre",
+        "addressLocality": "Wilmslow",
+        "addressRegion": "Cheshire",
+        "postalCode": "SK9 2TA",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441625523414",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-wilmslow"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Cherry Lane Pharmacy - Cherry Lane",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "202 Cherry Lane",
+        "addressLocality": "Liverpool",
+        "addressRegion": "Merseyside",
+        "postalCode": "L4 8SG",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441512262051",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-cherry-lane"
+    },
+    {
+      "@type": "MedicalBusiness",
+      "name": "Clear Chemist - Online & Face-to-Face Services",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Clear Chemist HQ, L9 7AS",
+        "addressLocality": "Liverpool",
+        "addressRegion": "Merseyside",
+        "postalCode": "L9 7AS",
+        "addressCountry": "UK"
+      },
+      "telephone": "+441515257878",
+      "url": "https://www.simpleweightloss.co.uk/weight-loss-clear-chemist"
+    }
+  ]
+}
+</script>
+```
+
+### www.simpleweightloss.co.uk/ (home page) - JSON-LD block in the page head
+```
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Pharmacy",
+  "name": "Simple Weight Loss",
+  "url": "https://www.simpleweightloss.co.uk",
+  "description": "Simple Weight Loss offers weight loss services, including Mounjaro and Wegovy injections, with personalised pharmacist support across multiple locations in the UK.",
+  "telephone": "+44 151 521 8879",
+  "address": [
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "241 Walton Village",
+      "addressLocality": "Liverpool",
+      "postalCode": "L4 6TH",
+      "addressCountry": "GB",
+      "name": "Colemans And Leigh",
+      "telephone": "+44 151 525 3522"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "17 Station Rd, Ainsdale",
+      "addressLocality": "Southport",
+      "postalCode": "PR8 3HN",
+      "addressCountry": "GB",
+      "name": "Fishlocks Ainsdale",
+      "telephone": "+44 1704 575478"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "Unit 3, Carrington Centre, New Mill St",
+      "addressLocality": "Eccleston",
+      "postalCode": "PR7 5SZ",
+      "addressCountry": "GB",
+      "name": "Fishlocks - Eccleston",
+      "telephone": "+44 1257 451251"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "159 College Rd",
+      "addressLocality": "Great Crosby",
+      "postalCode": "L23 3AT",
+      "addressCountry": "GB",
+      "name": "Shorts",
+      "telephone": "+44 151 924 3449"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "64 Station Rd",
+      "addressLocality": "Ainsdale, Southport",
+      "postalCode": "PR8 3HW",
+      "addressCountry": "GB",
+      "name": "Hirshmans",
+      "telephone": "+44 1704 577376"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "Sandringham MC, 1b Aigburth Rd",
+      "addressLocality": "Liverpool",
+      "postalCode": "L17 4JP",
+      "addressCountry": "GB",
+      "name": "McCanns - Sandringham",
+      "telephone": "+44 151 727 3076"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "112 Aigburth Rd",
+      "addressLocality": "Liverpool",
+      "postalCode": "L17 7BP",
+      "addressCountry": "GB",
+      "name": "McCanns - Aigburth",
+      "telephone": "+44 151 727 3185"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "38 Riddings Rd",
+      "addressLocality": "Timperley, Cheshire",
+      "postalCode": "WA15 6BP",
+      "addressCountry": "GB",
+      "name": "Riddings",
+      "telephone": "+44 161 973 2951"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "516 Stanley Rd",
+      "addressLocality": "Bootle",
+      "postalCode": "L20 5DW",
+      "addressCountry": "GB",
+      "name": "SK",
+      "telephone": "+44 151 944 1013"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "42 Fernhill Rd",
+      "addressLocality": "Bootle",
+      "postalCode": "L20 9HH",
+      "addressCountry": "GB",
+      "name": "Smartts",
+      "telephone": "+44 151 922 4984"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "388 Longmoor Ln",
+      "addressLocality": "Liverpool",
+      "postalCode": "L9 9DB",
+      "addressCountry": "GB",
+      "name": "Tiffenberg",
+      "telephone": "+44 151 525 3462"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "61-63 North Park Road",
+      "addressLocality": "Bramhall, Cheshire",
+      "postalCode": "SK7 3LQ",
+      "addressCountry": "GB",
+      "name": "Scorah Bramhall",
+      "telephone": "+44 161 439 3744"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "87 Macclesfield Road",
+      "addressLocality": "Hazel Grove, Cheshire",
+      "postalCode": "SK7 6BG",
+      "addressCountry": "GB",
+      "name": "Scorah Hazel Grove",
+      "telephone": "+44 1625 872267"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "Unit 20 Brookfield Trade Centre, Brookfield Drive",
+      "addressLocality": "Aintree",
+      "postalCode": "L9 7AS",
+      "addressCountry": "GB",
+      "name": "Clear Chemist",
+      "telephone": "+44 151 203 8365"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "Unit 2 Summerfields Village Centre",
+      "addressLocality": "Wilmslow",
+      "postalCode": "SK9 2TA",
+      "addressCountry": "GB",
+      "name": "Wilmslow",
+      "telephone": "+44 1625 523414"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "202 Cherry Lane",
+      "addressLocality": "Liverpool",
+      "postalCode": "L4 8SG",
+      "addressCountry": "GB",
+      "name": "Cherry Lane",
+      "telephone": "+44 151 226 2051"
+    }
+  ]
+}
+</script>
+```
+
+## Simple Weight Loss home page and Weight Loss Injections page, AFTER - live Claude Code session, 2026-12-20 (brief Q4e, work queue job 4, phone layout fix and Wilmslow out of the hidden Google data)
+BEFORE copies are in the entry headed "Simple Weight Loss home page and Weight Loss Injections page, BEFORE copies ... (brief Q4e ...)". Login B (playwright-weebly-b), signed in, no password entered. All three changes went live in one publish at 19:50 UTC. Live copies after: audits\after-2026-12-20-q4e\. Editor draft of all 35 pages compared before and after publishing: only the two page header codes differed (audits\q4e-2026-12-20\diff.js).
+
+### Change 1 - www.simpleweightloss.co.uk/weight-loss-injections.html - "Compare Our Treatments" embed
+Changed: yes. Published 19:50 UTC. CHECKED LIVE: yes.
+- Deleted the one line "padding: 20px;" inside the "body {" rule. Every other line of the embed unchanged; the .table-container rule keeps its own "padding: 20px;". Live page compared with the before copy: the only difference outside the JSON-LD is that one line.
+- Phone check on the live page (390px wide tab): page scroll width now equals the screen width (375 = 375, scrollbar excluded); before it was 430 on 390.
+To undo: Edit Custom HTML on that block, put "padding: 20px;" back between "background-color: #f8f9fa;" and "text-align: center;" in the body rule, publish.
+
+### Change 2a - www.simpleweightloss.co.uk/ (home page) - JSON-LD in the page's SEO Settings header code
+Changed: yes. Published 19:50 UTC. CHECKED LIVE: yes.
+- Deleted the one "address" object for Wilmslow (Unit 2 Summerfields Village Centre, SK9 2TA, +44 1625 523414) and its comma. 16 addresses now 15. Nothing else in the block changed (checked by parsing both and comparing); "description" line untouched.
+- Live: the block parses with JSON.parse; no "Wilmslow" or "SK9 2TA" inside it. Page Description box was the same before and after the save (no "&amp;" added). The visible home page paragraph naming Wilmslow is unchanged, as the brief says (it goes to Rishi's approval). The rest of the page is the same as before.
+To undo: Pages > Home > SEO Settings > Header Code, put the object back from the BEFORE entry after the Clear Chemist object, publish.
+
+### Change 2b - www.simpleweightloss.co.uk/weight-loss-injections.html - JSON-LD in the page's SEO Settings header code
+Changed: yes. Published 19:50 UTC. CHECKED LIVE: yes.
+- Deleted the one "branchOf" object "Wilmslow Pharmacy - Wilmslow" (Summerfields Village, SK9 2TA, +441625523414) and its comma. 16 entries now 15. Nothing else in the block changed; "description" line untouched.
+- Live: the block parses with JSON.parse; no "Wilmslow" or "SK9 2TA" inside it. Page Description box unchanged by the save. Both pages load (200).
+To undo: Pages > Weight Loss Injections > SEO Settings > Header Code, put the object back from the BEFORE entry after the Fishlocks Chemist - Ainsdale object, publish.
+
+Nothing else changed: no menu, site settings, site Header Code, other page, Google profile, Appointedd, DNS or Clear Chemist.
+
+## Q9b - RBH booking and phone tracking block on 3 sites - live Claude Code session, 2026-12-20 (brief briefs\2026-12-20-Q9b.md, work queue job 9)
+Block pasted is audits\q9b-2026-12-20\block.html, checked byte-identical to the brief and to the live Fishlocks copy (.playwright-mcp\fish-home-after.html) before use.
+
+### simpleweightloss.co.uk Header Code - BEFORE (Q9b 20 Dec)
+Login B (playwright-weebly-b, rishi@rishibhatia.co.uk), signed in, no password entered. Read from Weebly editor > Settings > SEO at 20:23 UTC. Tracking block (window.__rbhTracking) NOT present.
+
+Header Code (227 characters, exact):
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-VWNMW79YDB"></script>
+
+```
+Site Description box: empty (0 characters).
+Meta Keywords box: empty. Footer Code box: empty.
+
+### simpleweightloss.co.uk - AFTER (Q9b 20 Dec)
+Block added directly after the rbh-cookies.js line's closing </script>. Header Code 227 -> 1611 characters (227 + 1384-character block, nothing else changed). Saved ("Updated"); Site Description still empty after save (no "&amp;" possible). Published 20:24 UTC; dashboard reads "Published on 20 Dec 2026".
+CHECKED LIVE: yes. https://www.simpleweightloss.co.uk/ returns 200, page complete to </html>; window.__rbhTracking appears once, after the one rbh-cookies.js line, and the live block is byte-identical to audits\q9b-2026-12-20\block.html. Live copy: audits\q9b-2026-12-20\swl-home-after.html.
+To undo: Settings > SEO > Header Code, delete from "<!-- RBH booking and phone tracking" to "<!-- end RBH booking and phone tracking -->", save, publish.
+
+### pharmacyfirstliverpool.co.uk Header Code - BEFORE (Q9b 20 Dec)
+Login B (playwright-weebly-b, rishi@rishibhatia.co.uk), site id 206199312809835462, signed in, no password entered. Read from Weebly editor > Settings > SEO at 20:26 UTC. Tracking block (window.__rbhTracking) NOT present.
+
+Header Code (exact; no line break after the final </script>):
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-XC40TZQT0S"></script>
+```
+Site Description box (exact):
+```
+Welcome to Pharmacy First Service in Liverpool, your trusted healthcare provider offering fast and efficient access to expert care for common health conditions. Our network of experienced pharmacists across Liverpool is dedicated to delivering high-q
+```
+Meta Keywords box (exact):
+```
+Pharmacy First Service Liverpool, Liverpool healthcare pharmacy, Urinary tract infection treatment, UTI treatment Liverpool, Sinusitis treatment Liverpool, Common cold treatment Liverpool, Sinusitis relief Liverpool, Antibiotics for infections
+```
+Footer Code box: empty.
+
+### pharmacyfirstliverpool.co.uk - AFTER (Q9b 20 Dec)
+Block added directly after the rbh-cookies.js line's closing </script>, on a new line (the old Header Code had no line break after it). Header Code 226 -> 1611 characters (226 + 1 line break + 1384-character block, nothing else changed). Saved ("Updated"). Site Description identical before and after the save, re-read after reloading the editor: no "&amp;" added, nothing to put back. Meta Keywords (243 characters) and Footer Code (empty) untouched. Published 20:27 UTC ("Website Published!").
+CHECKED LIVE: yes. https://www.pharmacyfirstliverpool.co.uk/ returns 200, page complete to </html>; window.__rbhTracking appears once, after the one rbh-cookies.js line (data-ga G-XC40TZQT0S), and the live block is byte-identical to audits\q9b-2026-12-20\block.html. Live copy: audits\q9b-2026-12-20\pfl-home-after.html.
+To undo: Settings > SEO > Header Code, delete from "<!-- RBH booking and phone tracking" to "<!-- end RBH booking and phone tracking -->" and the line break before it, save, publish.
+
+### rbhealth.co.uk Header Code - BEFORE (Q9b 20 Dec)
+Login A (playwright-weebly-a, rishi@rbhealth.co.uk), site "RB Healthcare Ltd", editor preview https://15284818-560376524447032316.preview.editmysite.com, signed in, no password entered. Read from Weebly editor > Settings > SEO at 20:28 UTC and saved straight from the editor to audits\q9b-2026-12-20\rbh-before.json. Tracking block (window.__rbhTracking) NOT present.
+
+Header Code (16815 characters, exact):
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-R3VGQ0CS8S"></script>
+
+<meta name="msvalidate.01" content="5656736C6C93AFAF0834E6CAD0775801" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body, p, div, li, a, span, input, textarea, button, .paragraph,
+  h1, h2, h3, h4, h5, h6, .wsite-content-title {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+
+<!-- ===== RBH SHARED MENU START - RB Healthcare ===== -->
+<!-- Built from weebly-menu/menu-core.html. To remove: delete from START to END; the old Weebly menu returns. -->
+<style>
+html.rbhm-on .unite-header,html.rbhm-on .nav.mobile-nav,html.rbhm-on .hamburger{display:none!important}
+html.rbhm-on body{padding-top:0!important}
+html.rbhm-on body .banner-wrap.banner-wrap.banner-wrap.banner-wrap{padding-top:0!important}
+html.rbhm-on body.flu-banner-active .content-wrap{margin-top:0!important}
+#rbhm,#rbhm *{box-sizing:border-box;letter-spacing:normal}
+#rbhm{position:sticky;top:var(--flu-h,0px);z-index:9998;background:#fff;box-shadow:0 2px 10px rgba(11,46,79,.10);text-align:left;line-height:1.4;color:#1d2b3a}
+body.flu-banner-active #rbhm{margin-top:var(--flu-h,0px)}
+#rbhm a,#rbhm a:visited{text-decoration:none;color:#1d2b3a;border:0}
+#rbhm button{font:inherit;color:#1d2b3a;background:none;border:0;cursor:pointer;margin:0;box-shadow:none;text-transform:none}
+#rbhm ul{list-style:none;margin:0;padding:0}
+#rbhm li{margin:0;padding:0;list-style:none}
+#rbhm .rbhm-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+#rbhm .rbhm-strip{background:#0b2e4f;font-size:13px}
+#rbhm .rbhm-strip a,#rbhm .rbhm-strip a:visited{color:#fff}
+#rbhm .rbhm-strip .rbhm-wrap{display:flex;gap:22px;justify-content:flex-end;align-items:center;min-height:42px}
+#rbhm .rbhm-phones{margin-right:auto;display:flex;gap:18px}
+#rbhm .rbhm-strip a:hover{text-decoration:underline}
+#rbhm .rbhm-btn{border-radius:6px;padding:6px 16px;font-weight:600;white-space:nowrap;font-size:13px}
+#rbhm .rbhm-strip .rbhm-switch{background:#f08a00;color:#fff}
+#rbhm .rbhm-strip .rbhm-book{background:#00a499;color:#fff}
+#rbhm .rbhm-choose{position:relative}
+#rbhm .rbhm-choose ul{position:absolute;right:0;top:calc(100% + 6px);z-index:60;padding:6px 0;background:#fff;border-radius:8px;box-shadow:0 10px 24px rgba(11,46,79,.25);min-width:210px}
+#rbhm .rbhm-choose ul[hidden]{display:none}
+#rbhm .rbhm-choose ul a,#rbhm .rbhm-choose ul a:visited{display:block;padding:9px 16px;font-size:14px;color:#1d2b3a}
+#rbhm .rbhm-main .rbhm-wrap{display:flex;align-items:center;gap:28px;min-height:74px}
+#rbhm .rbhm-logo img{height:46px;width:auto;display:block}
+#rbhm .rbhm-nav{display:flex;margin-left:auto;align-self:stretch}
+#rbhm .rbhm-nav>li{display:flex}
+#rbhm .rbhm-top{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+#rbhm .rbhm-top:hover,#rbhm .rbhm-top[aria-expanded="true"]{color:#005eb8;border-bottom-color:#005eb8}
+#rbhm .rbhm-panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #e3e9ef;box-shadow:0 18px 30px rgba(11,46,79,.14);max-height:70vh;overflow:auto}
+#rbhm .rbhm-panel[hidden]{display:none}
+#rbhm .rbhm-inner{max-width:1180px;margin:0 auto;padding:22px 20px 28px}
+#rbhm .rbhm-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;font-weight:600}
+#rbhm .rbhm-branch button{border:2px solid #005eb8;border-radius:20px;padding:4px 16px;color:#005eb8;font-weight:600;font-size:14px}
+#rbhm .rbhm-branch button[aria-pressed="true"]{background:#005eb8;color:#fff}
+#rbhm .rbhm-cols{display:flex;gap:56px;flex-wrap:wrap}
+#rbhm .rbhm-col{min-width:220px}
+#rbhm .rbhm-col h3{margin:0 0 8px;padding:0;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#007f7a;text-align:left}
+#rbhm .rbhm-col a{display:block;padding:6px 0;font-size:15px}
+#rbhm .rbhm-col a:hover{color:#005eb8;text-decoration:underline}
+#rbhm .rbhm-col small{display:block;color:#66788a;font-size:12px}
+#rbhm .rbhm-col a[href="/our-pharmacies.html"],#rbhm .rbhm-col a[href="/our-pharmacies.html"]:visited{display:inline-block;margin:2px 0 8px;padding:10px 18px;border-radius:6px;background:#005eb8;color:#fff;font-weight:600;text-decoration:none}
+#rbhm .rbhm-col a[href="/our-pharmacies.html"]:hover{background:#003d78;color:#fff;text-decoration:none}
+#rbhm .rbhm-burger{display:none;margin-left:auto;font-weight:600;border:2px solid #0b2e4f;border-radius:6px;padding:6px 12px}
+#rbhm :focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+@media (max-width:1020px){
+ #rbhm{position:relative;top:0}
+ #rbhm .rbhm-strip .rbhm-wrap{flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px}
+ #rbhm .rbhm-phones{margin:0;width:100%;justify-content:center;flex-wrap:wrap}
+ #rbhm .rbhm-main .rbhm-wrap{flex-wrap:wrap;gap:0;padding:0 16px}
+ #rbhm .rbhm-logo{padding:12px 0}
+ #rbhm .rbhm-burger{display:block}
+ #rbhm .rbhm-nav{display:none;width:100%;flex-direction:column;margin:0}
+ #rbhm .rbhm-nav.open{display:flex}
+ #rbhm .rbhm-nav>li{flex-direction:column;border-top:1px solid #e3e9ef}
+ #rbhm .rbhm-top{justify-content:space-between;width:100%;padding:14px 0;border-bottom:0}
+ #rbhm .rbhm-panel{position:static;box-shadow:none;border-top:0;max-height:none}
+ #rbhm .rbhm-inner{padding:4px 0 16px}
+ #rbhm .rbhm-cols{gap:14px;flex-direction:column}
+}
+</style>
+<script>
+(function () {
+  // Never run inside the Weebly editor frame, so the real pages stay editable there.
+  if (window.self !== window.top) { return; }
+  var SITE = {"name":"RB Healthcare","header":".unite-header","findLabel":"Find a pharmacy","branches":[{"key":"all","name":"RB Healthcare","tel":""}],"bookUrl":"/clinic-appointments.html","contactUrl":"/our-pharmacies.html","footer":[["Contact us","/contact-us.html"],["Privacy and cookies","/privacy.html"]],"menu":[{"label":"Our pharmacies","cols":[{"title":"All our pharmacies","links":[["See all 14, with opening hours","/our-pharmacies.html"],["Clear Chemist (online)","https://www.clearchemist.co.uk/"]]},{"title":"Liverpool","links":[["Cherry Lane<small>202 Cherry Lane, L4 8SG</small>","/our-pharmacies.html#cherry-lane"],["Coleman and Leighs<small>241 Walton Village, L4 6TH</small>","/our-pharmacies.html#coleman-and-leighs"],["McCanns Aigburth<small>112 Aigburth Road, L17 7BP</small>","/our-pharmacies.html#mccanns-aigburth"],["McCanns Sandringham<small>1b Aigburth Road, L17 4JP</small>","/our-pharmacies.html#mccanns-sandringham"],["Tiffenbergs<small>388 Longmoor Lane, L9 9DB</small>","/our-pharmacies.html#tiffenbergs"]]},{"title":"Bootle and Crosby","links":[["Gordon Short<small>Crosby, L23 3AT</small>","/our-pharmacies.html#gordon-short"],["SK Chemists<small>Bootle, L20 5DW</small>","/our-pharmacies.html#sk-chemists"],["Smartts<small>Bootle, L20 9HH</small>","/our-pharmacies.html#smartts"]]},{"title":"Southport and Lancashire","links":[["Fishlocks Ainsdale<small>Ainsdale, PR8 3HN</small>","/our-pharmacies.html#fishlocks-ainsdale"],["Fishlocks Eccleston<small>Eccleston, PR7 5SZ</small>","/our-pharmacies.html#fishlocks-eccleston"],["Hirshmans<small>Ainsdale, PR8 3HW</small>","/our-pharmacies.html#hirshmans"]]},{"title":"Greater Manchester and Cheshire","links":[["Riddings<small>Timperley, WA15 6BP</small>","/our-pharmacies.html#riddings"],["Scorah Bramhall<small>Bramhall, SK7 3LQ</small>","/our-pharmacies.html#scorah-bramhall"],["Scorah Hazel Grove<small>Hazel Grove, SK7 6BG</small>","/our-pharmacies.html#scorah-hazel-grove"]]}]},{"label":"Flu vaccination","url":"/flu-vaccination.html"},{"label":"eMAR","url":"/emar.html"},{"label":"Jobs","url":"/jobs.html"},{"label":"Locums","url":"/locums.html"},{"label":"Contact","url":"/contact-us.html"}],"poppins":true};
+  var html = document.documentElement;
+  html.className += " rbhm-on"; // hides the old menu before it paints
+
+  function build() {
+    var old = document.querySelector(".unite-header");
+    if (!old) { throw new Error("theme header not found"); }
+    var logo = old.querySelector(".wsite-logo img");
+    var many = SITE.branches.length > 1;
+    var branch = SITE.branches[0].key;
+    var path = location.pathname.toLowerCase();
+    try {
+      var saved = localStorage.getItem("rbhm-branch");
+      SITE.branches.forEach(function (b) { if (b.key === saved) { branch = saved; } });
+    } catch (e) {}
+    // A patient already on a branch page is shown that branch.
+    SITE.branches.forEach(function (b) { if (path.indexOf("-" + b.key + ".html") > -1) { branch = b.key; } });
+
+    function url(p) { return p.replace("{b}", branch); }
+    function branchName() { return SITE.branches.filter(function (b) { return b.key === branch; })[0].name; }
+    function link(text, p, cls) {
+      return '<a class="' + (cls || "") + '" href="' + url(p) + '"' + (p.indexOf("{b}") > -1 ? ' data-path="' + p + '"' : "") + ">" + text + "</a>";
+    }
+    function panel(item, i) {
+      var perBranch = many && JSON.stringify(item.cols).indexOf("{b}") > -1;
+      var pick = !perBranch ? "" : '<div class="rbhm-branch">Choose your branch: ' + SITE.branches.map(function (b) {
+        return '<button type="button" data-branch="' + b.key + '">' + b.name + "</button>";
+      }).join("") + "</div>";
+      var cols = item.cols.map(function (c) {
+        return '<div class="rbhm-col"><h3>' + c.title + "</h3><ul>" + c.links.map(function (l) {
+          var tag = many && l[1].indexOf("{b}") > -1 ? "<small data-tag></small>" : "";
+          return "<li>" + link(l[0] + tag, l[1]) + "</li>";
+        }).join("") + "</ul></div>";
+      }).join("");
+      return '<div class="rbhm-panel" id="rbhm-p' + i + '" hidden><div class="rbhm-inner">' + pick + '<div class="rbhm-cols">' + cols + "</div></div></div>";
+    }
+
+    // With more than one branch the patient must say which one; never assume it.
+    var switcher = !SITE.switchUrl ? "" : !many ? link("Switch prescriptions", url(SITE.switchUrl), "rbhm-btn rbhm-switch") :
+      '<span class="rbhm-choose"><button type="button" class="rbhm-btn rbhm-switch" aria-expanded="false">Switch prescriptions &#9662;</button><ul hidden>' +
+      SITE.branches.map(function (b) {
+        return '<li><a href="' + SITE.switchUrl.replace("{b}", b.key) + '">Switch to ' + b.name + "</a></li>";
+      }).join("") + "</ul></span>";
+
+    var root = document.createElement("header");
+    root.id = "rbhm";
+    root.innerHTML =
+      '<div class="rbhm-strip"><div class="rbhm-wrap"><span class="rbhm-phones">' +
+      SITE.branches.filter(function (b) { return b.tel; }).map(function (b) { return '<a href="tel:' + b.tel.replace(/ /g, "") + '">' + b.name + " " + b.tel + "</a>"; }).join("") +
+      "</span>" + link(SITE.findLabel || "Find us", SITE.contactUrl) + switcher + link("Book now", SITE.bookUrl, "rbhm-btn rbhm-book") +
+      '</div></div><nav class="rbhm-main" aria-label="Main"><div class="rbhm-wrap">' +
+      '<a class="rbhm-logo" href="/">' + (logo ? '<img src="' + logo.getAttribute("src") + '" alt="' + SITE.name + '">' : SITE.name) + "</a>" +
+      '<button type="button" class="rbhm-burger" aria-expanded="false">Menu</button><ul class="rbhm-nav">' +
+      SITE.menu.map(function (item, i) {
+        if (item.url) { return "<li>" + link(item.label, item.url, "rbhm-top") + "</li>"; }
+        return '<li><button type="button" class="rbhm-top" aria-expanded="false" aria-controls="rbhm-p' + i + '">' + item.label + "</button>" + panel(item, i) + "</li>";
+      }).join("") + "</ul></div></nav>";
+    old.parentNode.insertBefore(root, old);
+
+    // Links that do not belong in the top menu go with the other footer details.
+    var foot = document.createElement("div");
+    foot.className = "rbhm-foot";
+    foot.style.cssText = "text-align:center;padding:10px 16px;font-size:13px";
+    foot.innerHTML = SITE.footer.map(function (f) { return '<a style="margin:0 10px;text-decoration:underline" href="' + f[1] + '">' + f[0] + "</a>"; }).join("");
+    var seo = document.querySelector(".rbh-seo-footer");
+    (seo || document.body).appendChild(foot);
+
+    var tops = root.querySelectorAll("button.rbhm-top");
+    var nav = root.querySelector(".rbhm-nav");
+    var burger = root.querySelector(".rbhm-burger");
+    var choose = root.querySelector(".rbhm-choose button");
+    var wide = window.matchMedia("(min-width:1021px)");
+    var openTimer, closeTimer;
+
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+    function show(button) {
+      each(tops, function (t) {
+        var on = t === button;
+        t.setAttribute("aria-expanded", on);
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    function setChooser(open) {
+      if (!choose) { return; }
+      choose.setAttribute("aria-expanded", open);
+      choose.nextSibling.hidden = !open;
+    }
+    function paintBranch() {
+      each(root.querySelectorAll("[data-branch]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-branch") === branch); });
+      each(root.querySelectorAll("a[data-path]"), function (a) { a.setAttribute("href", url(a.getAttribute("data-path"))); });
+      each(root.querySelectorAll("[data-tag]"), function (s) { s.textContent = branchName(); });
+    }
+
+    each(tops, function (button) {
+      var li = button.parentNode;
+      button.addEventListener("click", function (e) {
+        // With a mouse, hover has already opened the panel, so a click must not close it again.
+        var open = button.getAttribute("aria-expanded") === "true";
+        show(open && (!wide.matches || e.detail === 0) ? null : button);
+      });
+      li.addEventListener("mouseenter", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(closeTimer);
+        openTimer = setTimeout(function () { show(button); }, 120);
+      });
+      li.addEventListener("mouseleave", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(function () { show(null); }, 250);
+      });
+    });
+    root.addEventListener("click", function (e) {
+      // A link in a panel may stay on this page (a pharmacy card), so close the menu.
+      if (e.target.closest && e.target.closest(".rbhm-col a")) { show(null); nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); }
+      var key = e.target.getAttribute && e.target.getAttribute("data-branch");
+      if (!key) { return; }
+      branch = key;
+      try { localStorage.setItem("rbhm-branch", key); } catch (err) {}
+      paintBranch();
+    });
+    if (choose) {
+      choose.addEventListener("click", function () { setChooser(choose.getAttribute("aria-expanded") !== "true"); });
+    }
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+      if (!open) { show(null); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { show(null); setChooser(false); } });
+    document.addEventListener("click", function (e) {
+      if (!root.contains(e.target)) { show(null); }
+      if (choose && !choose.parentNode.contains(e.target)) { setChooser(false); }
+    });
+    root.addEventListener("focusout", function (e) {
+      if (wide.matches && e.relatedTarget && !root.contains(e.relatedTarget)) { show(null); }
+    });
+    paintBranch();
+  }
+
+  function start() {
+    try { build(); }
+    catch (err) {
+      // Anything goes wrong: put the old Weebly menu back.
+      html.className = html.className.replace(" rbhm-on", "");
+      if (window.console) { console.error("RBH menu not loaded:", err); }
+    }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
+})();
+</script>
+<!-- ===== RBH SHARED MENU END ===== -->
+
+<!-- ===== RBH POPPINS FONT START - same as the pharmacy sites ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, input, button {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+<!-- ===== RBH POPPINS FONT END ===== -->
+<!-- ===== RBH POPPINS THEME OVERRIDE START - beats the theme's own font rules ===== -->
+<style>
+  html body:not(#a):not(#b):not(#c) .wrapper *:not(i):not([class*="icon"]), html body:not(#a):not(#b):not(#c) .rbh-job * {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+<!-- ===== RBH POPPINS THEME OVERRIDE END ===== -->
+
+```
+Site Description box (exact): `RB Healthcare Ltd`
+Meta Keywords box (exact): `Retail Pharmacy, Wholesale Pharmacy, Cheshire, Lancashire, Stockport, Clear Chemist`
+Footer Code box: 2202 characters, not touched (full copy in rbh-before.json).
+
+### rbhealth.co.uk - AFTER (Q9b 20 Dec)
+Block added directly after the rbh-cookies.js line's closing </script> (before the existing blank line and the msvalidate.01 tag). Header Code 16815 -> 18199 characters. Saved ("Updated"), editor reloaded and the stored copy saved to audits\q9b-2026-12-20\rbh-after-save.json: stored Header Code with the block removed is identical to the BEFORE copy; Site Description ("RB Healthcare Ltd"), Meta Keywords and Footer Code identical before and after. No "&amp;" added, nothing to put back. Published 20:30 UTC ("Website Published!").
+CHECKED LIVE: yes. https://www.rbhealth.co.uk/ returns 200, page complete to </html>; window.__rbhTracking appears once, after the one rbh-cookies.js line (data-ga G-R3VGQ0CS8S), live block byte-identical to audits\q9b-2026-12-20\block.html, shared menu still present. Live copy: audits\q9b-2026-12-20\rbh-home-after.html.
+To undo: Settings > SEO > Header Code, delete from "<!-- RBH booking and phone tracking" to "<!-- end RBH booking and phone tracking -->", save, publish.
+
+Nothing else changed on any of the three sites: no page content, menu, Footer Code, page SEO, or other setting. Not tested: an actual booking or phone tap event reaching Google Analytics (runbook entry 13: needs the cookie banner accepted and a GA4 report; not part of this brief).
+
+## Q15 - opening hours in the site-wide Google business block, Fishlocks and McCanns - live Claude Code session, 2026-12-20 (brief briefs\2026-12-20-Q15.md, work queue job 15)
+Login A (playwright-weebly-a, rishi@rbhealth.co.uk), signed in on arrival, no password entered. Machine-readable copies of every box below: audits\q15-2026-12-20\<site>-before.json.
+
+### www.fishlockpharmacy.co.uk Footer Code - BEFORE (Q15 20 Dec)
+Read from Weebly editor > Settings > SEO at 2026-12-20T22:20:42.007Z (UTC). Footer Code 5285 characters, Header Code 23114 characters, Meta Keywords 249 characters, Hide from search engines: off.
+
+Footer Code (5285 characters, exact):
+```html
+<!-- Global sticky 'Book an Appointment' CTA (orange, safe for header) -->
+<style>
+  .rb-global-sticky-cta{
+    position:fixed; left:12px; right:12px;
+    bottom:calc(12px + env(safe-area-inset-bottom));
+    text-align:center; text-decoration:none;
+    color:#fff; font-weight:700; padding:14px 16px;
+    border-radius:999px; box-shadow:0 10px 24px rgba(0,0,0,.15);
+    background:#ED8B00; z-index:9999;
+  }
+  .rb-global-sticky-cta:hover{ background:#c97400; }
+  @media (min-width:992px){
+    .rb-global-sticky-cta{ right:24px; left:auto; bottom:24px; padding-bottom:14px; }
+  }
+
+  /* Recolour ONLY a native sticky CTA that is the floating bar (direct child of <body>) */
+  body > .sticky-cta{ background:#ED8B00 !important; color:#fff !important; }
+  body > .sticky-cta:hover{ background:#c97400 !important; }
+
+  /* Add bottom padding only when our global CTA exists */
+  body.has-global-sticky-cta{ padding-bottom:72px; }
+  @media (min-width:992px){ body.has-global-sticky-cta{ padding-bottom:0; } }
+
+  /* Optional: lift our CTA if a cookie/chat widget sits at the bottom */
+  body.rb-lift-cta .rb-global-sticky-cta{ bottom:72px; }
+</style>
+
+<script>
+(function(){
+  // Pages to skip (adjust slugs if needed)
+  var EXCLUDE = ["/book-now","/bookings","flu","covid","vaccination"];
+  var path = (location.pathname||"").toLowerCase();
+  if (EXCLUDE.some(function(s){ return path.indexOf(s)!==-1; })) return;
+  if (document.querySelector('meta[name="rb:no-global-cta"][content="true"]')) return;
+
+  function hasNativeCTA(){
+    return !!document.querySelector('.sticky-cta:not(.rb-global-sticky-cta)');
+  }
+
+  function inject(){
+    if (hasNativeCTA()) return;
+    if (document.querySelector('.rb-global-sticky-cta')) return;
+
+    var a = document.createElement('a');
+    a.className = 'rb-global-sticky-cta';
+    a.href = '/book-now.html';
+    a.setAttribute('aria-label','Book an Appointment');
+    a.textContent = 'Book an Appointment';
+    document.body.appendChild(a);
+    document.body.classList.add('has-global-sticky-cta');
+
+    var killTimer = setTimeout(function(){ obs && obs.disconnect(); }, 3000);
+    var obs = new MutationObserver(function(){
+      if (hasNativeCTA()){
+        var ours = document.querySelector('.rb-global-sticky-cta');
+        if (ours) ours.remove();
+        document.body.classList.remove('has-global-sticky-cta');
+        obs.disconnect(); clearTimeout(killTimer);
+      }
+    });
+    obs.observe(document.body, {childList:true, subtree:true});
+
+    if (document.querySelector(".gdpr-cookie-message, .cookie-banner, .tidio-chat, .intercom-launcher, .chat-widget")){
+      document.body.classList.add("rb-lift-cta");
+    }
+  }
+
+  function start(){
+    if (hasNativeCTA()) return;
+    var mo = new MutationObserver(function(){
+      if (hasNativeCTA()){ clearTimeout(t); mo.disconnect(); }
+    });
+    mo.observe(document.body, {childList:true, subtree:true});
+    var t = setTimeout(function(){ mo.disconnect(); inject(); }, 1200);
+  }
+
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start);
+})();
+</script>
+
+
+<!-- RBH SEO footer (Fishlocks - 2 branches) -->
+<style>
+.rbh-seo-footer{background:#0b2e4f;color:#dfe8f1;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:13px;line-height:1.7;text-align:center;padding:18px 16px;box-sizing:border-box;}
+.rbh-seo-footer a{color:#9ec9ff;text-decoration:none;}
+.rbh-seo-footer a:hover{text-decoration:underline;}
+.rbh-seo-footer .rbh-name{font-weight:600;color:#fff;}
+.rbh-seo-footer .rbh-line2{display:block;margin-top:6px;opacity:.9;}
+</style>
+<div class="rbh-seo-footer">
+  <span class="rbh-name">Fishlocks Chemist</span> &middot; two local NHS pharmacies in Ainsdale &amp; Eccleston
+  <span class="rbh-line2"><strong>Ainsdale:</strong> 17 Station Road, Ainsdale, PR8 3HN &middot; <a href="tel:01704575478">01704 575478</a> &middot; <a href="/switch-prescriptions-fishlocks-ainsdale.html">Switch your prescriptions</a></span>
+  <span class="rbh-line2"><strong>Eccleston:</strong> Unit 3 The Carrington Centre, New Mill Street, Eccleston, PR7 5SZ &middot; <a href="tel:01257451251">01257 451251</a> &middot; <a href="/switch-prescriptions-fishlocks-eccleston.html">Switch your prescriptions</a></span>
+  <span class="rbh-line2" style="opacity:.8">Superintendent Pharmacist: Dr S K Kochhar (GPhC <a href="https://www.pharmacyregulation.org/registers/pharmacist/2039034" rel="nofollow">2039034</a>) &middot; Owned and operated by RB Healthcare Ltd &middot; Company No 06223421</span>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Pharmacy","name":"Fishlocks Chemist Ainsdale","url":"https://www.fishlockpharmacy.co.uk/","telephone":"01704 575478","email":"Ainsdale@rbhealth.co.uk","address":{"@type":"PostalAddress","streetAddress":"17 Station Road","addressLocality":"Ainsdale","postalCode":"PR8 3HN","addressCountry":"GB"}},
+{"@type":"Pharmacy","name":"Fishlocks Chemist Eccleston","url":"https://www.fishlockpharmacy.co.uk/","telephone":"01257 451251","email":"Eccleston@rbhealth.co.uk","address":{"@type":"PostalAddress","streetAddress":"Unit 3 The Carrington Centre, New Mill Street","addressLocality":"Eccleston","postalCode":"PR7 5SZ","addressCountry":"GB"}}
+]}
+</script>
+```
+
+Header Code (23114 characters, exact):
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-J1MXQ52LCE"></script>
+<!-- RBH booking and phone tracking (added 18 Dec 2026, rbh-site-data/modules/tracking). Remove this block to undo. -->
+<script>
+(function(){if(window.__rbhTracking)return;window.__rbhTracking=true;
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+var seen={};
+function br(){var r=document.getElementById("rbhsv-root");var b=r&&r.getAttribute("data-branch");return b||location.hostname.replace(/^www\./,"");}
+function send(n,p){try{window.gtag("event",n,p);}catch(e){}}
+window.addEventListener("message",function(ev){try{
+if(!/(^|\.)appointedd\.com$/.test(new URL(ev.origin).hostname))return;
+var raw=ev.data;if(typeof raw!=="string"||raw.indexOf("APPOINTEDD-BOOKING-TOOL.")!==0)return;
+var m=JSON.parse(raw.substring(raw.indexOf(".")+1));if(!m||m.name!=="BOOKING_CREATED")return;
+var bk=(m.data&&m.data.booking)||{};var k=bk.id||((m.data&&m.data.iFrameId)+"|"+(bk.start_time||""));
+if(seen[k])return;seen[k]=true;
+send("booking_created",{booking_service:bk.service_name||"",booking_branch:br(),page_path:location.pathname});
+}catch(e){}});
+document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="tel:"]'):null;if(!a)return;send("phone_tap",{booking_branch:br(),page_path:location.pathname});}catch(e){}},true);
+})();
+</script>
+<!-- end RBH booking and phone tracking -->
+
+
+<!-- Header CTAs by URL -->
+<style>
+/* Book Now (NHS Blue) */
+.edison-header a[href*="/book-now"],
+.edison-header a[href*="/book"],
+.mobile-nav a[href*="/book-now"],
+.mobile-nav a[href*="/book"],
+.wsite-mobile-menu a[href*="/book-now"],
+.wsite-mobile-menu a[href*="/book"]{
+  background:#005EB8 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/book-now"]:hover,
+.edison-header a[href*="/book"]:hover{ background:#003f7f !important; }
+
+/* Weight Loss Clinic (Green) */
+.edison-header a[href*="/weight-loss"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  background:#00A499 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/weight-loss"]:hover{ background:#007f7a !important; }
+
+/* Full-width in mobile menus */
+.mobile-nav a[href*="/book"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/book"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  display:block !important; margin:8px 0 !important; text-align:center !important;
+}
+</style>
+
+<!-- Switch banner CSS (simple, robust offsets) -->
+<style>
+  :root { --flu-h: 0px; }
+
+  /* Banner */
+  .flu-header-banner{
+    display:none; position:fixed; top:0; left:0; right:0; z-index:10000;
+    background:#ED8B00; color:#fff; text-align:center; width:100%;
+    box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    font-size:16px; padding:10px 15px;
+  }
+  .flu-header-banner span{ margin-right:12px; font-weight:500; display:inline-block; }
+  .flu-header-banner .flu-header-btn{
+    display:inline-block; background:#fff; color:#ED8B00;
+    padding:6px 12px; border-radius:4px; font-weight:600;
+    text-decoration:none; transition:background .2s,color .2s; white-space:nowrap;
+  }
+  .flu-header-banner .flu-header-btn:hover{ background:#333; color:#fff; }
+  .flu-header-banner .flu-header-close{
+    background:none; border:none; color:#fff; font-size:20px; font-weight:bold; line-height:1;
+    position:absolute; right:12px; top:6px; cursor:pointer;
+  }
+
+  /* 1) Move fixed things down by banner height */
+  body.flu-banner-active .edison-header,
+  body.flu-banner-active .nav.mobile-nav,
+  body.flu-banner-active .wsite-menu-default,
+  body.flu-banner-active .site-nav,
+  body.flu-banner-active .wsite-com-header-cart{
+    top: var(--flu-h) !important;
+  }
+
+  /* 2a) HEADER PAGES: push hero/content using padding on .banner-wrap */
+  body.flu-banner-active.flu-has-banner .banner-wrap{
+    padding-top: var(--flu-h) !important;
+  }
+  /* If your theme overlays header on hero, keep a little extra breathing room */
+  body.flu-banner-active.flu-has-banner.banner-overlay-on .banner-wrap{
+    padding-top: calc(var(--flu-h) + 16px) !important;
+  }
+
+  /* 2b) NOHEADER PAGES: push content using margin on .content-wrap (no black strip) */
+  body.flu-banner-active.flu-noheader .content-wrap{
+    margin-top: var(--flu-h) !important;
+  }
+
+  /* Better in-page anchor scroll */
+  body.flu-banner-active{ scroll-padding-top: calc(var(--flu-h) + 10px); }
+
+  @media (max-width:767px){
+    .flu-header-banner{ font-size:14px; padding:8px 12px; }
+  }
+</style>
+
+<!-- Switch banner injector (skips /flu and the switch page; remembers dismissal per session) -->
+<script>
+(function(){
+  const DISMISS_KEY = "fluBannerClosed_final";
+  const store = window.sessionStorage; // per-session memory
+
+  const SKIP = [/^\/flu(\/|$)/i, /^\/switch-prescriptions/i];
+
+  function onReady(fn){
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn, { once:true });
+    } else { fn(); }
+  }
+
+  onReady(function(){
+    // Skip certain paths
+    if (SKIP.some(rx => rx.test((location.pathname||"").toLowerCase()))) {
+      document.body.classList.remove("flu-banner-active","flu-noheader","flu-has-banner");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      const stray = document.getElementById("fluBanner"); if (stray) stray.remove();
+      return;
+    }
+
+    // Remove any earlier hard-coded banner to avoid duplicates
+    const existing = document.getElementById("fluBanner"); if (existing) existing.remove();
+
+    // Decide which layout we're on
+    const hasBannerWrap = !!document.querySelector(".banner-wrap");
+    document.body.classList.toggle("flu-has-banner", hasBannerWrap);
+    document.body.classList.toggle("flu-noheader", !hasBannerWrap);
+
+    // Respect dismissal (session-based)
+    if (store.getItem(DISMISS_KEY) === "1") {
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      return;
+    }
+
+    // Build banner
+    const banner = document.createElement("div");
+    banner.className = "flu-header-banner";
+    banner.id = "fluBanner";
+    banner.innerHTML = `
+      <span>Change to Fishlocks Chemist in 30 seconds.</span>
+      <a class="flu-header-btn" href="/switch-prescriptions-fishlocks-ainsdale.html">Switch now</a>
+      <button class="flu-header-close" aria-label="Close">×</button>
+    `;
+
+    // Insert and activate
+    document.body.prepend(banner);
+    banner.style.display = "block";
+    document.body.classList.add("flu-banner-active");
+
+    const setHeight = () => {
+      const h = Math.ceil(banner.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--flu-h", h + "px");
+    };
+
+    setHeight();
+    window.addEventListener("resize", setHeight);
+    setTimeout(setHeight, 100);
+    window.addEventListener("load", setHeight);
+
+    banner.querySelector(".flu-header-close").addEventListener("click", () => {
+      store.setItem(DISMISS_KEY, "1"); // session-only
+      banner.remove();
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h", "0px");
+    });
+  });
+})();
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, input, button {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+
+<!-- ===== RBH SHARED MENU START - Fishlocks Pharmacy ===== -->
+<!-- Built from weebly-menu/menu-core.html. To remove: delete from START to END; the old Weebly menu returns. -->
+<style>
+html.rbhm-on .edison-header,html.rbhm-on .nav.mobile-nav,html.rbhm-on .hamburger{display:none!important}
+html.rbhm-on body{padding-top:0!important}
+html.rbhm-on body .banner-wrap.banner-wrap.banner-wrap.banner-wrap{padding-top:0!important}
+html.rbhm-on body.flu-banner-active .content-wrap{margin-top:0!important}
+#rbhm,#rbhm *{box-sizing:border-box;letter-spacing:normal}
+#rbhm{position:sticky;top:var(--flu-h,0px);z-index:9998;background:#fff;box-shadow:0 2px 10px rgba(11,46,79,.10);text-align:left;line-height:1.4;color:#1d2b3a}
+body.flu-banner-active #rbhm{margin-top:var(--flu-h,0px)}
+#rbhm a,#rbhm a:visited{text-decoration:none;color:#1d2b3a;border:0}
+#rbhm button{font:inherit;color:#1d2b3a;background:none;border:0;cursor:pointer;margin:0;box-shadow:none;text-transform:none}
+#rbhm ul{list-style:none;margin:0;padding:0}
+#rbhm li{margin:0;padding:0;list-style:none}
+#rbhm .rbhm-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+#rbhm .rbhm-strip{background:#0b2e4f;font-size:13px}
+#rbhm .rbhm-strip a,#rbhm .rbhm-strip a:visited{color:#fff}
+#rbhm .rbhm-strip .rbhm-wrap{display:flex;gap:22px;justify-content:flex-end;align-items:center;min-height:42px}
+#rbhm .rbhm-phones{margin-right:auto;display:flex;gap:18px}
+#rbhm .rbhm-strip a:hover{text-decoration:underline}
+#rbhm .rbhm-btn{border-radius:6px;padding:6px 16px;font-weight:600;white-space:nowrap;font-size:13px}
+#rbhm .rbhm-strip .rbhm-switch{background:#f08a00;color:#fff}
+#rbhm .rbhm-strip .rbhm-book{background:#00a499;color:#fff}
+#rbhm .rbhm-choose{position:relative}
+#rbhm .rbhm-choose ul{position:absolute;right:0;top:calc(100% + 6px);z-index:60;padding:6px 0;background:#fff;border-radius:8px;box-shadow:0 10px 24px rgba(11,46,79,.25);min-width:210px}
+#rbhm .rbhm-choose ul[hidden]{display:none}
+#rbhm .rbhm-choose ul a,#rbhm .rbhm-choose ul a:visited{display:block;padding:9px 16px;font-size:14px;color:#1d2b3a}
+#rbhm .rbhm-main .rbhm-wrap{display:flex;align-items:center;gap:28px;min-height:74px}
+#rbhm .rbhm-logo img{height:46px;width:auto;display:block}
+#rbhm .rbhm-nav{display:flex;margin-left:auto;align-self:stretch}
+#rbhm .rbhm-nav>li{display:flex}
+#rbhm .rbhm-top{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+#rbhm .rbhm-top:hover,#rbhm .rbhm-top[aria-expanded="true"]{color:#005eb8;border-bottom-color:#005eb8}
+#rbhm .rbhm-panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #e3e9ef;box-shadow:0 18px 30px rgba(11,46,79,.14);max-height:70vh;overflow:auto}
+#rbhm .rbhm-panel[hidden]{display:none}
+#rbhm .rbhm-inner{max-width:1180px;margin:0 auto;padding:22px 20px 28px}
+#rbhm .rbhm-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;font-weight:600}
+#rbhm .rbhm-branch button{border:2px solid #005eb8;border-radius:20px;padding:4px 16px;color:#005eb8;font-weight:600;font-size:14px}
+#rbhm .rbhm-branch button[aria-pressed="true"]{background:#005eb8;color:#fff}
+#rbhm .rbhm-cols{display:flex;gap:56px;flex-wrap:wrap}
+#rbhm .rbhm-col{min-width:220px}
+#rbhm .rbhm-col h3{margin:0 0 8px;padding:0;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#007f7a;text-align:left}
+#rbhm .rbhm-col a{display:block;padding:6px 0;font-size:15px}
+#rbhm .rbhm-col a:hover{color:#005eb8;text-decoration:underline}
+#rbhm .rbhm-col small{display:block;color:#66788a;font-size:12px}
+#rbhm .rbhm-burger{display:none;margin-left:auto;font-weight:600;border:2px solid #0b2e4f;border-radius:6px;padding:6px 12px}
+#rbhm :focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+@media (max-width:1020px){
+ #rbhm{position:relative;top:0}
+ #rbhm .rbhm-strip .rbhm-wrap{flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px}
+ #rbhm .rbhm-phones{margin:0;width:100%;justify-content:center;flex-wrap:wrap}
+ #rbhm .rbhm-main .rbhm-wrap{flex-wrap:wrap;gap:0;padding:0 16px}
+ #rbhm .rbhm-logo{padding:12px 0}
+ #rbhm .rbhm-burger{display:block}
+ #rbhm .rbhm-nav{display:none;width:100%;flex-direction:column;margin:0}
+ #rbhm .rbhm-nav.open{display:flex}
+ #rbhm .rbhm-nav>li{flex-direction:column;border-top:1px solid #e3e9ef}
+ #rbhm .rbhm-top{justify-content:space-between;width:100%;padding:14px 0;border-bottom:0}
+ #rbhm .rbhm-panel{position:static;box-shadow:none;border-top:0;max-height:none}
+ #rbhm .rbhm-inner{padding:4px 0 16px}
+ #rbhm .rbhm-cols{gap:14px;flex-direction:column}
+}
+</style>
+<script>
+(function () {
+  // Never run inside the Weebly editor frame, so the real pages stay editable there.
+  if (window.self !== window.top) { return; }
+  var SITE = {"name":"Fishlocks Pharmacy","branches":[{"key":"ainsdale","name":"Ainsdale","tel":"01704 575478"},{"key":"eccleston","name":"Eccleston","tel":"01257 451251"}],"switchUrl":"/switch-prescriptions-fishlocks-{b}.html","bookUrl":"/book-now.html","contactUrl":"/contact.html","footer":[["For care homes (eMAR)","/emar.html"],["Reviews","/reviews.html"],["Contact us","/contact.html"]],"menu":[{"label":"Prescriptions","cols":[{"title":"Your prescriptions","links":[["Switch to Fishlocks","/switch-prescriptions-fishlocks-{b}.html"],["Ordering prescriptions","/prescriptions.html"]]}]},{"label":"NHS services","cols":[{"title":"Pharmacy First","links":[["Pharmacy First overview","/pharmacy-first-fishlocks-{b}.html"]]},{"title":"Conditions we can help with","links":[["Urine infection (UTI)","/uti-treatment-fishlocks-{b}.html"],["Sore throat","/sore-throat-treatment-fishlocks-{b}.html"],["Sinusitis","/sinusitis-treatment-fishlocks-{b}.html"],["Earache","/earache-treatment-fishlocks-{b}.html"],["Impetigo","/impetigo-treatment-fishlocks-{b}.html"],["Shingles","/shingles-treatment-fishlocks-{b}.html"],["Infected insect bite","/insect-bite-treatment-fishlocks-{b}.html"]]},{"title":"Other NHS services","links":[["Contraception","/contraception-fishlocks-{b}.html"],["Free blood pressure check","/nhs-free-blood-pressure-check-eccleston-pr7-ainsdale-pr8.html"]]}]},{"label":"Vaccines & travel","cols":[{"title":"Travel","links":[["Travel clinic","/travel-clinic-fishlocks-{b}.html"]]},{"title":"Vaccines","links":[["Flu jab","/flu.html"],["All vaccinations","/vaccinations.html"]]}]},{"label":"Private clinics","cols":[{"title":"Private services","links":[["Blood testing","/bloods.html"],["Medical cannabis","/medical-cannabis.html"]]},{"title":"More","links":[["All clinic services","/services.html"],["Price list","/service-price-list.html"]]}]},{"label":"Weight loss","url":"/weight-loss-clinic-fishlocks-{b}.html"},{"label":"Health advice","url":"/blog.html"},{"label":"Contact","cols":[{"title":"Contact us","links":[["Contact us","/contact.html"],["Ainsdale branch","/pharmacy-fishlocks-ainsdale.html"],["Eccleston branch","/pharmacy-fishlocks-eccleston.html"]]}]}]};
+  var html = document.documentElement;
+  html.className += " rbhm-on"; // hides the old menu before it paints
+
+  function build() {
+    var old = document.querySelector(".edison-header");
+    if (!old) { throw new Error("theme header not found"); }
+    var logo = old.querySelector(".wsite-logo img");
+    var many = SITE.branches.length > 1;
+    var branch = SITE.branches[0].key;
+    var path = location.pathname.toLowerCase();
+    try {
+      var saved = localStorage.getItem("rbhm-branch");
+      SITE.branches.forEach(function (b) { if (b.key === saved) { branch = saved; } });
+    } catch (e) {}
+    // A patient already on a branch page is shown that branch.
+    SITE.branches.forEach(function (b) { if (path.indexOf("-" + b.key + ".html") > -1) { branch = b.key; } });
+
+    function url(p) { return p.replace("{b}", branch); }
+    function branchName() { return SITE.branches.filter(function (b) { return b.key === branch; })[0].name; }
+    function link(text, p, cls) {
+      return '<a class="' + (cls || "") + '" href="' + url(p) + '"' + (p.indexOf("{b}") > -1 ? ' data-path="' + p + '"' : "") + ">" + text + "</a>";
+    }
+    function panel(item, i) {
+      var perBranch = many && JSON.stringify(item.cols).indexOf("{b}") > -1;
+      var pick = !perBranch ? "" : '<div class="rbhm-branch">Choose your branch: ' + SITE.branches.map(function (b) {
+        return '<button type="button" data-branch="' + b.key + '">' + b.name + "</button>";
+      }).join("") + "</div>";
+      var cols = item.cols.map(function (c) {
+        return '<div class="rbhm-col"><h3>' + c.title + "</h3><ul>" + c.links.map(function (l) {
+          var tag = many && l[1].indexOf("{b}") > -1 ? "<small data-tag></small>" : "";
+          return "<li>" + link(l[0] + tag, l[1]) + "</li>";
+        }).join("") + "</ul></div>";
+      }).join("");
+      return '<div class="rbhm-panel" id="rbhm-p' + i + '" hidden><div class="rbhm-inner">' + pick + '<div class="rbhm-cols">' + cols + "</div></div></div>";
+    }
+
+    // With more than one branch the patient must say which one; never assume it.
+    var switcher = !many ? link("Switch prescriptions", url(SITE.switchUrl), "rbhm-btn rbhm-switch") :
+      '<span class="rbhm-choose"><button type="button" class="rbhm-btn rbhm-switch" aria-expanded="false">Switch prescriptions &#9662;</button><ul hidden>' +
+      SITE.branches.map(function (b) {
+        return '<li><a href="' + SITE.switchUrl.replace("{b}", b.key) + '">Switch to ' + b.name + "</a></li>";
+      }).join("") + "</ul></span>";
+
+    var root = document.createElement("header");
+    root.id = "rbhm";
+    root.innerHTML =
+      '<div class="rbhm-strip"><div class="rbhm-wrap"><span class="rbhm-phones">' +
+      SITE.branches.map(function (b) { return '<a href="tel:' + b.tel.replace(/ /g, "") + '">' + b.name + " " + b.tel + "</a>"; }).join("") +
+      "</span>" + link("Find us", SITE.contactUrl) + switcher + link("Book now", SITE.bookUrl, "rbhm-btn rbhm-book") +
+      '</div></div><nav class="rbhm-main" aria-label="Main"><div class="rbhm-wrap">' +
+      '<a class="rbhm-logo" href="/">' + (logo ? '<img src="' + logo.getAttribute("src") + '" alt="' + SITE.name + '">' : SITE.name) + "</a>" +
+      '<button type="button" class="rbhm-burger" aria-expanded="false">Menu</button><ul class="rbhm-nav">' +
+      SITE.menu.map(function (item, i) {
+        if (item.url) { return "<li>" + link(item.label, item.url, "rbhm-top") + "</li>"; }
+        return '<li><button type="button" class="rbhm-top" aria-expanded="false" aria-controls="rbhm-p' + i + '">' + item.label + "</button>" + panel(item, i) + "</li>";
+      }).join("") + "</ul></div></nav>";
+    old.parentNode.insertBefore(root, old);
+
+    // Links that do not belong in the top menu go with the other footer details.
+    var foot = document.createElement("div");
+    foot.className = "rbhm-foot";
+    foot.style.cssText = "text-align:center;padding:10px 16px;font-size:13px";
+    foot.innerHTML = SITE.footer.map(function (f) { return '<a style="margin:0 10px;text-decoration:underline" href="' + f[1] + '">' + f[0] + "</a>"; }).join("");
+    var seo = document.querySelector(".rbh-seo-footer");
+    (seo || document.body).appendChild(foot);
+
+    var tops = root.querySelectorAll("button.rbhm-top");
+    var nav = root.querySelector(".rbhm-nav");
+    var burger = root.querySelector(".rbhm-burger");
+    var choose = root.querySelector(".rbhm-choose button");
+    var wide = window.matchMedia("(min-width:1021px)");
+    var openTimer, closeTimer;
+
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+    function show(button) {
+      each(tops, function (t) {
+        var on = t === button;
+        t.setAttribute("aria-expanded", on);
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    function setChooser(open) {
+      if (!choose) { return; }
+      choose.setAttribute("aria-expanded", open);
+      choose.nextSibling.hidden = !open;
+    }
+    function paintBranch() {
+      each(root.querySelectorAll("[data-branch]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-branch") === branch); });
+      each(root.querySelectorAll("a[data-path]"), function (a) { a.setAttribute("href", url(a.getAttribute("data-path"))); });
+      each(root.querySelectorAll("[data-tag]"), function (s) { s.textContent = branchName(); });
+    }
+
+    each(tops, function (button) {
+      var li = button.parentNode;
+      button.addEventListener("click", function (e) {
+        // With a mouse, hover has already opened the panel, so a click must not close it again.
+        var open = button.getAttribute("aria-expanded") === "true";
+        show(open && (!wide.matches || e.detail === 0) ? null : button);
+      });
+      li.addEventListener("mouseenter", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(closeTimer);
+        openTimer = setTimeout(function () { show(button); }, 120);
+      });
+      li.addEventListener("mouseleave", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(function () { show(null); }, 250);
+      });
+    });
+    root.addEventListener("click", function (e) {
+      var key = e.target.getAttribute && e.target.getAttribute("data-branch");
+      if (!key) { return; }
+      branch = key;
+      try { localStorage.setItem("rbhm-branch", key); } catch (err) {}
+      paintBranch();
+    });
+    if (choose) {
+      choose.addEventListener("click", function () { setChooser(choose.getAttribute("aria-expanded") !== "true"); });
+    }
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+      if (!open) { show(null); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { show(null); setChooser(false); } });
+    document.addEventListener("click", function (e) {
+      if (!root.contains(e.target)) { show(null); }
+      if (choose && !choose.parentNode.contains(e.target)) { setChooser(false); }
+    });
+    root.addEventListener("focusout", function (e) {
+      if (wide.matches && e.relatedTarget && !root.contains(e.relatedTarget)) { show(null); }
+    });
+    paintBranch();
+  }
+
+  function start() {
+    try { build(); }
+    catch (err) {
+      // Anything goes wrong: put the old Weebly menu back.
+      html.className = html.className.replace(" rbhm-on", "");
+      if (window.console) { console.error("RBH menu not loaded:", err); }
+    }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
+})();
+</script>
+<!-- ===== RBH SHARED MENU END ===== -->
+
+<!-- RBH booking widget sync (15 Dec 2026): pages on the old pinned service.js show the widget from branches.json -->
+<script src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@652c22c/modules/service/widget-sync.js" defer></script>
+```
+
+Site Description box (254 characters, exact):
+```
+Fishlocks Pharmacy in Ainsdale &amp;amp;amp;amp; Eccleston: Since 1960, offering NHS prescriptions, travel vaccinations, private clinics, blood testing, weight loss solutions, and personalized care. Family-owned, committed to your health. Visit us today!
+```
+
+Meta Keywords box (249 characters, exact):
+```
+Fishlocks Pharmacy, Ainsdale Pharmacy, Eccleston Pharmacy, NHS Prescriptions, Travel Vaccinations, Private Clinics, Blood Testing, Weight Loss, Blister Packs, Pharmacy First, Local Pharmacy, Health Services, Medication Management, Personalized Care.
+```
+
+### www.mccannspharmacy.co.uk Footer Code - BEFORE (Q15 20 Dec)
+Read from Weebly editor > Settings > SEO at 2026-12-20T22:23:11.394Z (UTC). Footer Code 5226 characters, Header Code 22680 characters, Meta Keywords 71 characters, Hide from search engines: off.
+
+Footer Code (5226 characters, exact):
+```html
+<!-- Global sticky 'Book an Appointment' CTA (orange, safe for header) -->
+<style>
+  .rb-global-sticky-cta{
+    position:fixed; left:12px; right:12px;
+    bottom:calc(12px + env(safe-area-inset-bottom));
+    text-align:center; text-decoration:none;
+    color:#fff; font-weight:700; padding:14px 16px;
+    border-radius:999px; box-shadow:0 10px 24px rgba(0,0,0,.15);
+    background:#ED8B00; z-index:9999;
+  }
+  .rb-global-sticky-cta:hover{ background:#c97400; }
+  @media (min-width:992px){
+    .rb-global-sticky-cta{ right:24px; left:auto; bottom:24px; padding-bottom:14px; }
+  }
+
+  /* Recolour ONLY a native sticky CTA that is the floating bar (direct child of <body>) */
+  body > .sticky-cta{ background:#ED8B00 !important; color:#fff !important; }
+  body > .sticky-cta:hover{ background:#c97400 !important; }
+
+  /* Add bottom padding only when our global CTA exists */
+  body.has-global-sticky-cta{ padding-bottom:72px; }
+  @media (min-width:992px){ body.has-global-sticky-cta{ padding-bottom:0; } }
+
+  /* Optional: lift our CTA if a cookie/chat widget sits at the bottom */
+  body.rb-lift-cta .rb-global-sticky-cta{ bottom:72px; }
+</style>
+
+<script>
+(function(){
+  // Pages to skip (adjust slugs if needed)
+  var EXCLUDE = ["/book-now","/bookings","flu","covid","vaccination"];
+  var path = (location.pathname||"").toLowerCase();
+  if (EXCLUDE.some(function(s){ return path.indexOf(s)!==-1; })) return;
+  if (document.querySelector('meta[name="rb:no-global-cta"][content="true"]')) return;
+
+  function hasNativeCTA(){
+    return !!document.querySelector('.sticky-cta:not(.rb-global-sticky-cta)');
+  }
+
+  function inject(){
+    if (hasNativeCTA()) return;
+    if (document.querySelector('.rb-global-sticky-cta')) return;
+
+    var a = document.createElement('a');
+    a.className = 'rb-global-sticky-cta';
+    a.href = '/book-now.html';
+    a.setAttribute('aria-label','Book an Appointment');
+    a.textContent = 'Book an Appointment';
+    document.body.appendChild(a);
+    document.body.classList.add('has-global-sticky-cta');
+
+    var killTimer = setTimeout(function(){ obs && obs.disconnect(); }, 3000);
+    var obs = new MutationObserver(function(){
+      if (hasNativeCTA()){
+        var ours = document.querySelector('.rb-global-sticky-cta');
+        if (ours) ours.remove();
+        document.body.classList.remove('has-global-sticky-cta');
+        obs.disconnect(); clearTimeout(killTimer);
+      }
+    });
+    obs.observe(document.body, {childList:true, subtree:true});
+
+    if (document.querySelector(".gdpr-cookie-message, .cookie-banner, .tidio-chat, .intercom-launcher, .chat-widget")){
+      document.body.classList.add("rb-lift-cta");
+    }
+  }
+
+  function start(){
+    if (hasNativeCTA()) return;
+    var mo = new MutationObserver(function(){
+      if (hasNativeCTA()){ clearTimeout(t); mo.disconnect(); }
+    });
+    mo.observe(document.body, {childList:true, subtree:true});
+    var t = setTimeout(function(){ mo.disconnect(); inject(); }, 1200);
+  }
+
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start);
+})();
+</script>
+
+
+<!-- RBH SEO footer (McCanns - 2 branches) -->
+<style>
+.rbh-seo-footer{background:#0b2e4f;color:#dfe8f1;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:13px;line-height:1.7;text-align:center;padding:18px 16px;box-sizing:border-box;}
+.rbh-seo-footer a{color:#9ec9ff;text-decoration:none;}
+.rbh-seo-footer a:hover{text-decoration:underline;}
+.rbh-seo-footer .rbh-name{font-weight:600;color:#fff;}
+.rbh-seo-footer .rbh-line2{display:block;margin-top:6px;opacity:.9;}
+</style>
+<div class="rbh-seo-footer">
+  <span class="rbh-name">McCanns Chemist</span> &middot; two local NHS pharmacies in Aigburth, Liverpool
+  <span class="rbh-line2"><strong>Aigburth:</strong> 112 Aigburth Road, Liverpool, L17 7BP &middot; <a href="tel:01517273185">0151 727 3185</a> &middot; <a href="/switch-prescriptions-mccanns-aigburth.html">Switch your prescriptions</a></span>
+  <span class="rbh-line2"><strong>Sandringham:</strong> 1b Aigburth Road, Liverpool, L17 4JP &middot; <a href="tel:01517273076">0151 727 3076</a> &middot; <a href="/switch-prescriptions-mccanns-sandringham.html">Switch your prescriptions</a></span>
+  <span class="rbh-line2" style="opacity:.8">Superintendent Pharmacist: Dr S K Kochhar (GPhC <a href="https://www.pharmacyregulation.org/registers/pharmacist/2039034" rel="nofollow">2039034</a>) &middot; Owned and operated by RB Healthcare Ltd &middot; Company No 06223421</span>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Pharmacy","name":"McCanns Chemist Aigburth","url":"https://www.mccannspharmacy.co.uk/","telephone":"0151 727 3185","email":"Aigburth@rbhealth.co.uk","address":{"@type":"PostalAddress","streetAddress":"112 Aigburth Road","addressLocality":"Liverpool","postalCode":"L17 7BP","addressCountry":"GB"}},
+{"@type":"Pharmacy","name":"McCanns Chemist Sandringham","url":"https://www.mccannspharmacy.co.uk/","telephone":"0151 727 3076","email":"Sandringham@rbhealth.co.uk","address":{"@type":"PostalAddress","streetAddress":"1b Aigburth Road","addressLocality":"Liverpool","postalCode":"L17 4JP","addressCountry":"GB"}}
+]}
+</script>
+```
+
+Header Code (22680 characters, exact):
+```html
+<!-- RBH cookie consent: one shared file in GitHub (rbh-site-data/modules/consent) -->
+<script defer src="https://cdn.jsdelivr.net/gh/rishi235/rbh-site-data@main/modules/consent/rbh-cookies.js" data-ga="G-4ZJ3GFD199"></script>
+<!-- RBH booking and phone tracking (added 18 Dec 2026, rbh-site-data/modules/tracking). Remove this block to undo. -->
+<script>
+(function(){if(window.__rbhTracking)return;window.__rbhTracking=true;
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+var seen={};
+function br(){var r=document.getElementById("rbhsv-root");var b=r&&r.getAttribute("data-branch");return b||location.hostname.replace(/^www\./,"");}
+function send(n,p){try{window.gtag("event",n,p);}catch(e){}}
+window.addEventListener("message",function(ev){try{
+if(!/(^|\.)appointedd\.com$/.test(new URL(ev.origin).hostname))return;
+var raw=ev.data;if(typeof raw!=="string"||raw.indexOf("APPOINTEDD-BOOKING-TOOL.")!==0)return;
+var m=JSON.parse(raw.substring(raw.indexOf(".")+1));if(!m||m.name!=="BOOKING_CREATED")return;
+var bk=(m.data&&m.data.booking)||{};var k=bk.id||((m.data&&m.data.iFrameId)+"|"+(bk.start_time||""));
+if(seen[k])return;seen[k]=true;
+send("booking_created",{booking_service:bk.service_name||"",booking_branch:br(),page_path:location.pathname});
+}catch(e){}});
+document.addEventListener("click",function(ev){try{var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="tel:"]'):null;if(!a)return;send("phone_tap",{booking_branch:br(),page_path:location.pathname});}catch(e){}},true);
+})();
+</script>
+<!-- end RBH booking and phone tracking -->
+
+
+<!-- Header CTAs by URL -->
+<style>
+/* Book Now (NHS Blue) */
+.edison-header a[href*="/book-now"],
+.edison-header a[href*="/book"],
+.mobile-nav a[href*="/book-now"],
+.mobile-nav a[href*="/book"],
+.wsite-mobile-menu a[href*="/book-now"],
+.wsite-mobile-menu a[href*="/book"]{
+  background:#005EB8 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/book-now"]:hover,
+.edison-header a[href*="/book"]:hover{ background:#003f7f !important; }
+
+/* Weight Loss Clinic (Green) */
+.edison-header a[href*="/weight-loss"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  background:#00A499 !important; color:#fff !important;
+  border-radius:4px !important; padding:8px 16px !important;
+  font-weight:700 !important; text-transform:uppercase !important;
+  text-decoration:none !important; display:inline-block !important;
+  white-space:nowrap !important; margin-left:12px !important;
+}
+.edison-header a[href*="/weight-loss"]:hover{ background:#007f7a !important; }
+
+/* Full-width in mobile menus */
+.mobile-nav a[href*="/book"],
+.mobile-nav a[href*="/weight-loss"],
+.wsite-mobile-menu a[href*="/book"],
+.wsite-mobile-menu a[href*="/weight-loss"]{
+  display:block !important; margin:8px 0 !important; text-align:center !important;
+}
+</style>
+
+<!-- Switch banner CSS (simple, robust offsets) -->
+<style>
+  :root { --flu-h: 0px; }
+
+  /* Banner */
+  .flu-header-banner{
+    display:none; position:fixed; top:0; left:0; right:0; z-index:10000;
+    background:#ED8B00; color:#fff; text-align:center; width:100%;
+    box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    font-size:16px; padding:10px 15px;
+  }
+  .flu-header-banner span{ margin-right:12px; font-weight:500; display:inline-block; }
+  .flu-header-banner .flu-header-btn{
+    display:inline-block; background:#fff; color:#ED8B00;
+    padding:6px 12px; border-radius:4px; font-weight:600;
+    text-decoration:none; transition:background .2s,color .2s; white-space:nowrap;
+  }
+  .flu-header-banner .flu-header-btn:hover{ background:#333; color:#fff; }
+  .flu-header-banner .flu-header-close{
+    background:none; border:none; color:#fff; font-size:20px; font-weight:bold; line-height:1;
+    position:absolute; right:12px; top:6px; cursor:pointer;
+  }
+
+  /* 1) Move fixed things down by banner height */
+  body.flu-banner-active .edison-header,
+  body.flu-banner-active .nav.mobile-nav,
+  body.flu-banner-active .wsite-menu-default,
+  body.flu-banner-active .site-nav,
+  body.flu-banner-active .wsite-com-header-cart{
+    top: var(--flu-h) !important;
+  }
+
+  /* 2a) HEADER PAGES: push hero/content using padding on .banner-wrap */
+  body.flu-banner-active.flu-has-banner .banner-wrap{
+    padding-top: var(--flu-h) !important;
+  }
+  /* If your theme overlays header on hero, keep a little extra breathing room */
+  body.flu-banner-active.flu-has-banner.banner-overlay-on .banner-wrap{
+    padding-top: calc(var(--flu-h) + 16px) !important;
+  }
+
+  /* 2b) NOHEADER PAGES: push content using margin on .content-wrap (no black strip) */
+  body.flu-banner-active.flu-noheader .content-wrap{
+    margin-top: var(--flu-h) !important;
+  }
+
+  /* Better in-page anchor scroll */
+  body.flu-banner-active{ scroll-padding-top: calc(var(--flu-h) + 10px); }
+
+  @media (max-width:767px){
+    .flu-header-banner{ font-size:14px; padding:8px 12px; }
+  }
+</style>
+
+<!-- Switch banner injector (skips /flu and the switch page; remembers dismissal per session) -->
+<script>
+(function(){
+  const DISMISS_KEY = "fluBannerClosed_final";
+  const store = window.sessionStorage; // per-session memory
+
+  const SKIP = [/^\/flu(\/|$)/i, /^\/switch-prescriptions/i];
+
+  function onReady(fn){
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", fn, { once:true });
+    } else { fn(); }
+  }
+
+  onReady(function(){
+    // Skip certain paths
+    if (SKIP.some(rx => rx.test((location.pathname||"").toLowerCase()))) {
+      document.body.classList.remove("flu-banner-active","flu-noheader","flu-has-banner");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      const stray = document.getElementById("fluBanner"); if (stray) stray.remove();
+      return;
+    }
+
+    // Remove any earlier hard-coded banner to avoid duplicates
+    const existing = document.getElementById("fluBanner"); if (existing) existing.remove();
+
+    // Decide which layout we're on
+    const hasBannerWrap = !!document.querySelector(".banner-wrap");
+    document.body.classList.toggle("flu-has-banner", hasBannerWrap);
+    document.body.classList.toggle("flu-noheader", !hasBannerWrap);
+
+    // Respect dismissal (session-based)
+    if (store.getItem(DISMISS_KEY) === "1") {
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h","0px");
+      return;
+    }
+
+    // Build banner
+    const banner = document.createElement("div");
+    banner.className = "flu-header-banner";
+    banner.id = "fluBanner";
+    banner.innerHTML = `
+      <span>Change to McCanns Chemist in 30 seconds.</span>
+      <a class="flu-header-btn" href="/switch-prescriptions-mccanns-aigburth.html">Switch now</a>
+      <button class="flu-header-close" aria-label="Close">×</button>
+    `;
+
+    // Insert and activate
+    document.body.prepend(banner);
+    banner.style.display = "block";
+    document.body.classList.add("flu-banner-active");
+
+    const setHeight = () => {
+      const h = Math.ceil(banner.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--flu-h", h + "px");
+    };
+
+    setHeight();
+    window.addEventListener("resize", setHeight);
+    setTimeout(setHeight, 100);
+    window.addEventListener("load", setHeight);
+
+    banner.querySelector(".flu-header-close").addEventListener("click", () => {
+      store.setItem(DISMISS_KEY, "1"); // session-only
+      banner.remove();
+      document.body.classList.remove("flu-banner-active");
+      document.documentElement.style.setProperty("--flu-h", "0px");
+    });
+  });
+})();
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body, h1, h2, h3, h4, h5, h6, p, a, li, span, input, button {
+    font-family: 'Poppins', sans-serif !important;
+  }
+</style>
+
+<!-- ===== RBH SHARED MENU START - McCanns Pharmacy ===== -->
+<!-- Built from weebly-menu/menu-core.html. To remove: delete from START to END; the old Weebly menu returns. -->
+<style>
+html.rbhm-on .edison-header,html.rbhm-on .nav.mobile-nav,html.rbhm-on .hamburger{display:none!important}
+html.rbhm-on body{padding-top:0!important}
+html.rbhm-on body .banner-wrap.banner-wrap.banner-wrap.banner-wrap{padding-top:0!important}
+html.rbhm-on body.flu-banner-active .content-wrap{margin-top:0!important}
+#rbhm,#rbhm *{box-sizing:border-box;letter-spacing:normal}
+#rbhm{position:sticky;top:var(--flu-h,0px);z-index:9998;background:#fff;box-shadow:0 2px 10px rgba(11,46,79,.10);text-align:left;line-height:1.4;color:#1d2b3a}
+body.flu-banner-active #rbhm{margin-top:var(--flu-h,0px)}
+#rbhm a,#rbhm a:visited{text-decoration:none;color:#1d2b3a;border:0}
+#rbhm button{font:inherit;color:#1d2b3a;background:none;border:0;cursor:pointer;margin:0;box-shadow:none;text-transform:none}
+#rbhm ul{list-style:none;margin:0;padding:0}
+#rbhm li{margin:0;padding:0;list-style:none}
+#rbhm .rbhm-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+#rbhm .rbhm-strip{background:#0b2e4f;font-size:13px}
+#rbhm .rbhm-strip a,#rbhm .rbhm-strip a:visited{color:#fff}
+#rbhm .rbhm-strip .rbhm-wrap{display:flex;gap:22px;justify-content:flex-end;align-items:center;min-height:42px}
+#rbhm .rbhm-phones{margin-right:auto;display:flex;gap:18px}
+#rbhm .rbhm-strip a:hover{text-decoration:underline}
+#rbhm .rbhm-btn{border-radius:6px;padding:6px 16px;font-weight:600;white-space:nowrap;font-size:13px}
+#rbhm .rbhm-strip .rbhm-switch{background:#f08a00;color:#fff}
+#rbhm .rbhm-strip .rbhm-book{background:#00a499;color:#fff}
+#rbhm .rbhm-choose{position:relative}
+#rbhm .rbhm-choose ul{position:absolute;right:0;top:calc(100% + 6px);z-index:60;padding:6px 0;background:#fff;border-radius:8px;box-shadow:0 10px 24px rgba(11,46,79,.25);min-width:210px}
+#rbhm .rbhm-choose ul[hidden]{display:none}
+#rbhm .rbhm-choose ul a,#rbhm .rbhm-choose ul a:visited{display:block;padding:9px 16px;font-size:14px;color:#1d2b3a}
+#rbhm .rbhm-main .rbhm-wrap{display:flex;align-items:center;gap:28px;min-height:74px}
+#rbhm .rbhm-logo img{height:46px;width:auto;display:block}
+#rbhm .rbhm-nav{display:flex;margin-left:auto;align-self:stretch}
+#rbhm .rbhm-nav>li{display:flex}
+#rbhm .rbhm-top{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+#rbhm .rbhm-top:hover,#rbhm .rbhm-top[aria-expanded="true"]{color:#005eb8;border-bottom-color:#005eb8}
+#rbhm .rbhm-panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid #e3e9ef;box-shadow:0 18px 30px rgba(11,46,79,.14);max-height:70vh;overflow:auto}
+#rbhm .rbhm-panel[hidden]{display:none}
+#rbhm .rbhm-inner{max-width:1180px;margin:0 auto;padding:22px 20px 28px}
+#rbhm .rbhm-branch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;font-weight:600}
+#rbhm .rbhm-branch button{border:2px solid #005eb8;border-radius:20px;padding:4px 16px;color:#005eb8;font-weight:600;font-size:14px}
+#rbhm .rbhm-branch button[aria-pressed="true"]{background:#005eb8;color:#fff}
+#rbhm .rbhm-cols{display:flex;gap:56px;flex-wrap:wrap}
+#rbhm .rbhm-col{min-width:220px}
+#rbhm .rbhm-col h3{margin:0 0 8px;padding:0;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#007f7a;text-align:left}
+#rbhm .rbhm-col a{display:block;padding:6px 0;font-size:15px}
+#rbhm .rbhm-col a:hover{color:#005eb8;text-decoration:underline}
+#rbhm .rbhm-col small{display:block;color:#66788a;font-size:12px}
+#rbhm .rbhm-burger{display:none;margin-left:auto;font-weight:600;border:2px solid #0b2e4f;border-radius:6px;padding:6px 12px}
+#rbhm :focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+@media (max-width:1020px){
+ #rbhm{position:relative;top:0}
+ #rbhm .rbhm-strip .rbhm-wrap{flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px}
+ #rbhm .rbhm-phones{margin:0;width:100%;justify-content:center;flex-wrap:wrap}
+ #rbhm .rbhm-main .rbhm-wrap{flex-wrap:wrap;gap:0;padding:0 16px}
+ #rbhm .rbhm-logo{padding:12px 0}
+ #rbhm .rbhm-burger{display:block}
+ #rbhm .rbhm-nav{display:none;width:100%;flex-direction:column;margin:0}
+ #rbhm .rbhm-nav.open{display:flex}
+ #rbhm .rbhm-nav>li{flex-direction:column;border-top:1px solid #e3e9ef}
+ #rbhm .rbhm-top{justify-content:space-between;width:100%;padding:14px 0;border-bottom:0}
+ #rbhm .rbhm-panel{position:static;box-shadow:none;border-top:0;max-height:none}
+ #rbhm .rbhm-inner{padding:4px 0 16px}
+ #rbhm .rbhm-cols{gap:14px;flex-direction:column}
+}
+</style>
+<script>
+(function () {
+  // Never run inside the Weebly editor frame, so the real pages stay editable there.
+  if (window.self !== window.top) { return; }
+  var SITE = {"name":"McCanns Pharmacy","branches":[{"key":"aigburth","name":"Aigburth","tel":"0151 727 3185"},{"key":"sandringham","name":"Sandringham","tel":"0151 727 3076"}],"switchUrl":"/switch-prescriptions-mccanns-{b}.html","bookUrl":"/book-now.html","contactUrl":"/contactus.html","footer":[["For care homes (eMAR)","/emar.html"],["Reviews","/reviews.html"],["Contact us","/contactus.html"]],"menu":[{"label":"Prescriptions","cols":[{"title":"Your prescriptions","links":[["Switch to McCanns","/switch-prescriptions-mccanns-{b}.html"],["Ordering prescriptions","/prescriptions.html"]]}]},{"label":"NHS services","cols":[{"title":"Pharmacy First","links":[["Pharmacy First overview","/pharmacy-first-mccanns-{b}.html"]]},{"title":"Conditions we can help with","links":[["Urine infection (UTI)","/uti-treatment-mccanns-{b}.html"],["Sore throat","/sore-throat-treatment-mccanns-{b}.html"],["Sinusitis","/sinusitis-treatment-mccanns-{b}.html"],["Earache","/earache-treatment-mccanns-{b}.html"],["Impetigo","/impetigo-treatment-mccanns-{b}.html"],["Shingles","/shingles-treatment-mccanns-{b}.html"],["Infected insect bite","/insect-bite-treatment-mccanns-{b}.html"]]},{"title":"Other NHS services","links":[["Contraception","/contraception-mccanns-{b}.html"],["Free blood pressure check","/nhs-free-blood-pressure-check-aigburth-l17.html"]]}]},{"label":"Vaccines & travel","cols":[{"title":"Travel","links":[["Travel clinic","/travel-clinic-mccanns-{b}.html"]]},{"title":"Vaccines","links":[["Flu jab","/flu.html"],["All vaccinations","/vaccinations.html"]]}]},{"label":"Private clinics","cols":[{"title":"Private services","links":[["Blood testing","/blood-testing.html"],["Medical cannabis","/medical-cannabis.html"]]},{"title":"More","links":[["All clinic services","/services.html"],["Price list","/service-price-list.html"]]}]},{"label":"Weight loss","url":"/weight-loss-clinic-mccanns-{b}.html"},{"label":"Health advice","url":"/blog.html"},{"label":"Contact","url":"/contactus.html"}]};
+  var html = document.documentElement;
+  html.className += " rbhm-on"; // hides the old menu before it paints
+
+  function build() {
+    var old = document.querySelector(".edison-header");
+    if (!old) { throw new Error("theme header not found"); }
+    var logo = old.querySelector(".wsite-logo img");
+    var many = SITE.branches.length > 1;
+    var branch = SITE.branches[0].key;
+    var path = location.pathname.toLowerCase();
+    try {
+      var saved = localStorage.getItem("rbhm-branch");
+      SITE.branches.forEach(function (b) { if (b.key === saved) { branch = saved; } });
+    } catch (e) {}
+    // A patient already on a branch page is shown that branch.
+    SITE.branches.forEach(function (b) { if (path.indexOf("-" + b.key + ".html") > -1) { branch = b.key; } });
+
+    function url(p) { return p.replace("{b}", branch); }
+    function branchName() { return SITE.branches.filter(function (b) { return b.key === branch; })[0].name; }
+    function link(text, p, cls) {
+      return '<a class="' + (cls || "") + '" href="' + url(p) + '"' + (p.indexOf("{b}") > -1 ? ' data-path="' + p + '"' : "") + ">" + text + "</a>";
+    }
+    function panel(item, i) {
+      var perBranch = many && JSON.stringify(item.cols).indexOf("{b}") > -1;
+      var pick = !perBranch ? "" : '<div class="rbhm-branch">Choose your branch: ' + SITE.branches.map(function (b) {
+        return '<button type="button" data-branch="' + b.key + '">' + b.name + "</button>";
+      }).join("") + "</div>";
+      var cols = item.cols.map(function (c) {
+        return '<div class="rbhm-col"><h3>' + c.title + "</h3><ul>" + c.links.map(function (l) {
+          var tag = many && l[1].indexOf("{b}") > -1 ? "<small data-tag></small>" : "";
+          return "<li>" + link(l[0] + tag, l[1]) + "</li>";
+        }).join("") + "</ul></div>";
+      }).join("");
+      return '<div class="rbhm-panel" id="rbhm-p' + i + '" hidden><div class="rbhm-inner">' + pick + '<div class="rbhm-cols">' + cols + "</div></div></div>";
+    }
+
+    // With more than one branch the patient must say which one; never assume it.
+    var switcher = !many ? link("Switch prescriptions", url(SITE.switchUrl), "rbhm-btn rbhm-switch") :
+      '<span class="rbhm-choose"><button type="button" class="rbhm-btn rbhm-switch" aria-expanded="false">Switch prescriptions &#9662;</button><ul hidden>' +
+      SITE.branches.map(function (b) {
+        return '<li><a href="' + SITE.switchUrl.replace("{b}", b.key) + '">Switch to ' + b.name + "</a></li>";
+      }).join("") + "</ul></span>";
+
+    var root = document.createElement("header");
+    root.id = "rbhm";
+    root.innerHTML =
+      '<div class="rbhm-strip"><div class="rbhm-wrap"><span class="rbhm-phones">' +
+      SITE.branches.map(function (b) { return '<a href="tel:' + b.tel.replace(/ /g, "") + '">' + b.name + " " + b.tel + "</a>"; }).join("") +
+      "</span>" + link("Find us", SITE.contactUrl) + switcher + link("Book now", SITE.bookUrl, "rbhm-btn rbhm-book") +
+      '</div></div><nav class="rbhm-main" aria-label="Main"><div class="rbhm-wrap">' +
+      '<a class="rbhm-logo" href="/">' + (logo ? '<img src="' + logo.getAttribute("src") + '" alt="' + SITE.name + '">' : SITE.name) + "</a>" +
+      '<button type="button" class="rbhm-burger" aria-expanded="false">Menu</button><ul class="rbhm-nav">' +
+      SITE.menu.map(function (item, i) {
+        if (item.url) { return "<li>" + link(item.label, item.url, "rbhm-top") + "</li>"; }
+        return '<li><button type="button" class="rbhm-top" aria-expanded="false" aria-controls="rbhm-p' + i + '">' + item.label + "</button>" + panel(item, i) + "</li>";
+      }).join("") + "</ul></div></nav>";
+    old.parentNode.insertBefore(root, old);
+
+    // Links that do not belong in the top menu go with the other footer details.
+    var foot = document.createElement("div");
+    foot.className = "rbhm-foot";
+    foot.style.cssText = "text-align:center;padding:10px 16px;font-size:13px";
+    foot.innerHTML = SITE.footer.map(function (f) { return '<a style="margin:0 10px;text-decoration:underline" href="' + f[1] + '">' + f[0] + "</a>"; }).join("");
+    var seo = document.querySelector(".rbh-seo-footer");
+    (seo || document.body).appendChild(foot);
+
+    var tops = root.querySelectorAll("button.rbhm-top");
+    var nav = root.querySelector(".rbhm-nav");
+    var burger = root.querySelector(".rbhm-burger");
+    var choose = root.querySelector(".rbhm-choose button");
+    var wide = window.matchMedia("(min-width:1021px)");
+    var openTimer, closeTimer;
+
+    function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+    function show(button) {
+      each(tops, function (t) {
+        var on = t === button;
+        t.setAttribute("aria-expanded", on);
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    function setChooser(open) {
+      if (!choose) { return; }
+      choose.setAttribute("aria-expanded", open);
+      choose.nextSibling.hidden = !open;
+    }
+    function paintBranch() {
+      each(root.querySelectorAll("[data-branch]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-branch") === branch); });
+      each(root.querySelectorAll("a[data-path]"), function (a) { a.setAttribute("href", url(a.getAttribute("data-path"))); });
+      each(root.querySelectorAll("[data-tag]"), function (s) { s.textContent = branchName(); });
+    }
+
+    each(tops, function (button) {
+      var li = button.parentNode;
+      button.addEventListener("click", function (e) {
+        // With a mouse, hover has already opened the panel, so a click must not close it again.
+        var open = button.getAttribute("aria-expanded") === "true";
+        show(open && (!wide.matches || e.detail === 0) ? null : button);
+      });
+      li.addEventListener("mouseenter", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(closeTimer);
+        openTimer = setTimeout(function () { show(button); }, 120);
+      });
+      li.addEventListener("mouseleave", function () {
+        if (!wide.matches) { return; }
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(function () { show(null); }, 250);
+      });
+    });
+    root.addEventListener("click", function (e) {
+      var key = e.target.getAttribute && e.target.getAttribute("data-branch");
+      if (!key) { return; }
+      branch = key;
+      try { localStorage.setItem("rbhm-branch", key); } catch (err) {}
+      paintBranch();
+    });
+    if (choose) {
+      choose.addEventListener("click", function () { setChooser(choose.getAttribute("aria-expanded") !== "true"); });
+    }
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+      if (!open) { show(null); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { show(null); setChooser(false); } });
+    document.addEventListener("click", function (e) {
+      if (!root.contains(e.target)) { show(null); }
+      if (choose && !choose.parentNode.contains(e.target)) { setChooser(false); }
+    });
+    root.addEventListener("focusout", function (e) {
+      if (wide.matches && e.relatedTarget && !root.contains(e.relatedTarget)) { show(null); }
+    });
+    paintBranch();
+  }
+
+  function start() {
+    try { build(); }
+    catch (err) {
+      // Anything goes wrong: put the old Weebly menu back.
+      html.className = html.className.replace(" rbhm-on", "");
+      if (window.console) { console.error("RBH menu not loaded:", err); }
+    }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
+})();
+</script>
+<!-- ===== RBH SHARED MENU END ===== -->
+
+```
+
+Site Description box (51 characters, exact):
+```
+Mc Canns Pharmacy | NHS Registered Village Pharmacy
+```
+
+Meta Keywords box (71 characters, exact):
+```
+Chemist, Pharmacy, Aigburth, Prescriptions, Flu Vaccinations, Liverpool
+```
+
+### www.fishlockpharmacy.co.uk - AFTER (Q15 20 Dec)
+Found where the brief said: one ld+json @graph block in Settings > SEO > Footer Code (not in Header Code). Each FIND string occurred exactly once there and nowhere in Header Code.
+- Edit 1 (Fishlocks Chemist Ainsdale, PR8 3HN): openingHoursSpecification added, Monday to Friday 08:45 to 18:00.
+- Edit 2 (Fishlocks Chemist Eccleston, PR7 5SZ): openingHoursSpecification added, Monday to Friday 09:00 to 18:00, Saturday 09:00 to 12:00.
+Footer Code 5285 -> 5713 characters. Saved ("Updated") about 22:21 UTC. Editor reloaded and the stored copy saved to audits\q15-2026-12-20\fish-after-save.json: stored Footer Code with the two REPLACE strings put back to their FIND strings is byte-identical to the BEFORE copy; Header Code, Site Description, Meta Keywords and Hide from search engines all identical before and after. Site Description still reads "Ainsdale &amp;amp;amp;amp; Eccleston" exactly as before (old garble, runbook entry 10): no new "&amp;" added, nothing to put back. Published about 22:22 UTC ("Website Published!").
+CHECKED LIVE: yes. https://www.fishlockpharmacy.co.uk/ and /contact.html both 200; the ld+json block passes JSON.parse on both and both Pharmacy entries carry exactly the hours above. Home page with the ld+json block removed is identical to the copy fetched before the change (after normalising Cloudflare's per-request email obfuscation key). Evidence: audits\q15-2026-12-20\fish-home-after.html, fish-contact-after.html.
+To undo: Weebly login A > FISHLOCK PHARMACY > Edit site > Settings > SEO > Footer Code. Replace each REPLACE string from the brief with its FIND string (or paste back the whole BEFORE Footer Code above), Save, check the Site Description box has not gained "&amp;", Publish.
+
+### www.mccannspharmacy.co.uk - AFTER (Q15 20 Dec)
+Found where the brief said: one ld+json @graph block in Settings > SEO > Footer Code (not in Header Code). Each FIND string occurred exactly once there and nowhere in Header Code.
+- Edit 3 (McCanns Chemist Aigburth, L17 7BP): openingHoursSpecification added, Monday to Friday 09:00 to 13:00 and 14:00 to 18:00, Saturday 09:00 to 13:00 and 14:00 to 17:00.
+- Edit 4 (McCanns Chemist Sandringham, L17 4JP): openingHoursSpecification added, Monday to Friday 09:00 to 13:00 and 14:00 to 18:00.
+Footer Code 5226 -> 6022 characters. Saved ("Updated") about 22:23 UTC. Editor reloaded and the stored copy saved to audits\q15-2026-12-20\mccanns-after-save.json: stored Footer Code with the two REPLACE strings put back is byte-identical to the BEFORE copy; Header Code, Site Description ("Mc Canns Pharmacy | NHS Registered Village Pharmacy"), Meta Keywords and Hide from search engines all identical. No "&amp;" added, nothing to put back. Published about 22:24 UTC ("Website Published!").
+CHECKED LIVE: yes. https://www.mccannspharmacy.co.uk/ and /contactus.html both 200; the ld+json block passes JSON.parse on both and both Pharmacy entries carry exactly the hours above. Home page with the ld+json block removed is identical to the before copy (same Cloudflare normalising). Evidence: audits\q15-2026-12-20\mccanns-home-after.html, mccanns-contactus-after.html.
+To undo: Weebly login A > MCCANNS PHARMACY > Edit site > Settings > SEO > Footer Code. Replace each REPLACE string with its FIND string (or paste back the whole BEFORE Footer Code above), Save, check the Site Description, Publish.
+
+Hours in all four edits were checked against branches.json openingHours (source NHS pharmacy profile, confirmed 2026-06-24) before use and match it exactly. Nothing else changed on either site: no visible text, no menu, no Header Code, no page SEO, no other setting. Not done: Google re-read (Search Console request indexing) is not part of this brief.
+
+## Simple Weight Loss approved wording (brief Q4F, work queue job 4), BEFORE copies - live Claude Code session, 2026-12-20/21
+Brief briefs\2026-12-21-Q4F.md, items web-20261220-Q4-SWL-*. Copied with curl at 2026-12-20 23:22 UTC, before any change. Full live source of all 19 pages: audits\before-2026-12-21-q4f\ (on this PC, not committed). Login B (playwright-weebly-b), signed in, no password entered. Weebly editor draft of all 35 pages read before editing (audits\q4f-2026-12-21\draft-swl.json) and found identical to the last Q4e draft, so no one else's unpublished edits are waiting.
+
+### Item 1 - www.simpleweightloss.co.uk/ (home) - JSON-LD "description" line in Pages > Home > SEO Settings > Header Code
+```html
+"description": "Simple Weight Loss offers weight loss services, including Mounjaro and Wegovy injections, with personalised pharmacist support across multiple locations in the UK.",
+```
+### Item 1 - home page, visible paragraph (block 597808788840191241)
+```html
+<div class="paragraph" style="text-align:left;">Simple Weight Loss is available nationwide, but if you prefer in-person support, we&rsquo;re here for you at trusted locations like <strong>Bramhall, Hazel Grove, Liverpool</strong>, and <strong>Wilmslow</strong>. Pharmacists at our <strong>NHS-registered pharmacies</strong> offer personalised consultations and free weekly injection assistance.<br /><a href="/find-a-pharmacy-near-you.html" target="_blank" title="">Find a Pharmacy Near You</a><br />&#8203;</div>
+```
+### Item 2 - weight-loss-injections.html - JSON-LD "description" line in Pages > Weight Loss Injections > SEO Settings > Header Code
+```html
+"description": "Discover safe, effective weight loss injections, including Mounjaro and Wegovy. Our NHS-registered pharmacists provide personalised guidance to help you achieve your health goals.",
+```
+### Item 2 - weight-loss-injections.html - button
+```html
+<span class="wsite-button-inner">2. Start free consultaion</span>
+```
+### Item 3 - about.html - paragraph 1 (block 112584027948016987)
+```html
+<div class="paragraph"><span></span>RB Healthcare Ltd was established in <strong>2005</strong> and has since grown into a trusted provider of pharmacy services. With nearly two decades of experience, we have built a reputation for delivering safe, effective, and patient-focused healthcare solutions. Our expertise allows us to offer innovative approaches to weight management through both online and in-pharmacy services.<br /><span></span><br /><br /><span></span>&#8203;</div>
+```
+### Item 3 - about.html - paragraph 2 (block 590914048721158326)
+```html
+<div class="paragraph"><span></span>Our online prescription service is provided through our sister company, Clear Chemist, which operates from Unit 20 Brookfield Trade Centre, Brookfield Drive, Aintree, L9 7AS. Clear Chemist offers nationwide delivery, making it easier than ever to access safe and effective weight loss treatments from the comfort of your home.<br /><span></span></div>
+```
+### Item 4 - find-a-pharmacy-near-you.html - the sentence in block 465625377822137350 (excerpt of a long line, from the start of the sentence to the end of the next one)
+```html
+Simple Weight Loss is available nationwide, but if you prefer in-person support, visit one of our <strong>16 pharmacy locations</strong>, including <strong>Bramhall, Hazel Grove, Liverpool</strong>, and <strong>Wilmslow</strong>. Our <strong>NHS-registered pharmacists</strong> provide personalised consultations and free weekly injection assistance to ensure your success.
+```
+### Item 5 - weight-loss-aigburth-liverpool.html - Mounjaro paragraph, end of the sentence
+```html
+sensitivity, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available&#8203;
+```
+### Item 5 - weight-loss-aigburth-liverpool.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote style="text-align:left;"><font size="4">&#8203;"After trying multiple diets, Wegovy helped me lose 20% of my body weight within a year. The team at McCann's Pharmacy was supportive every step of the way." - <em>Sarah, Liverpool</em></font></blockquote>
+
+<blockquote><font size="4">&#8203;"I struggled with weight loss for years, but Mounjaro made a huge difference. I lost 25% of my body weight, and I feel healthier than ever. McCann's Pharmacy provided excellent guidance throughout my journey." - James, Aigburth</font></blockquote>
+
+<blockquote><font size="4">"Wegovy transformed my life! I lost 18% of my body weight in just 10 months, and my confidence has soared. The team at McCann's Pharmacy was always there to support me." - Emma, Speke</font></blockquote>
+
+<blockquote><font size="4">&#8203;"With Mounjaro, I finally achieved my weight loss goals. Losing 22% of my body weight improved my energy and overall well-being. McCann's Pharmacy made the process easy and reassuring." - Jane, Dovecot</font></blockquote>
+```
+### Item 6 - weight-loss-ainsdale-southport.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 6 - weight-loss-ainsdale-southport.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="3"><em>"I've struggled with weight loss for years, trying countless diets and exercise routines with little success. After starting Mounjaro from Hirshman&rsquo;s Pharmacy, I&rsquo;ve lost 35 pounds in just four months! My cravings are under control, my energy levels are up, and I finally feel like myself again. The team at Hirshman&rsquo;s was incredibly supportive, answering all my questions and guiding me through the process. I highly recommend them!"</em><br />&mdash; <strong>Jessica, Birkdale</strong></font></blockquote>
+
+<blockquote><font size="3"><em>"I was hesitant to try Mounjaro, but after consulting with Hirshman&rsquo;s Pharmacy, I decided to give it a shot. In just three months, I&rsquo;ve lost 28 pounds and feel better than ever. My blood sugar levels have improved, and I no longer feel hungry all the time. The personalized care from Hirshman&rsquo;s staff made the process seamless, and I couldn&rsquo;t be happier with my results!"</em><br />&mdash; <strong>Mark, Southport</strong></font></blockquote>
+
+<blockquote><font size="3"><em>"Mounjaro has been a game-changer for me! With the help of Hirshman&rsquo;s Pharmacy, I&rsquo;ve lost 40 pounds over five months and have never felt more confident. The staff was knowledgeable and ensured I was using it safely and effectively. If you&rsquo;re struggling with weight loss, this is the real deal!"</em><br />&mdash; <strong>Sarah, Formby</strong></font></blockquote>
+```
+### Item 7 - weight-loss-ainsdale-southport-fishlocks.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 7 - weight-loss-ainsdale-southport-fishlocks.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="4"><em style="">"I&rsquo;ve struggled with my weight for years, but starting Mounjaro through Fishlocks Pharmacy has completely transformed my journey. The staff were incredibly supportive, providing clear advice and ongoing guidance. In just three months, I&rsquo;ve lost over 25 pounds and feel healthier than ever. I can&rsquo;t thank Fishlocks Pharmacy enough for their care and professionalism!"</em><br />&mdash; <strong style="">Emma, Ainsdale</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"After trying multiple diets with little success, I turned to Wegovy at Fishlocks Pharmacy. The results have been fantastic&mdash;I&rsquo;ve steadily lost weight, and my energy levels have improved. The pharmacy team was so helpful, ensuring I understood how to use the treatment correctly and checking in on my progress. Highly recommended!"</em><br />&mdash; <strong style="">Mark, Southport</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"From my first consultation at Fishlocks Pharmacy, I knew I was in good hands. They provided all the information I needed about Mounjaro, and within weeks, I started seeing real changes. Losing weight has never been easier, and I feel more confident every day. Thank you to the wonderful team for their support!"</em><br />&mdash; <strong style="">Linda, Ainsdale</strong></font></blockquote>
+```
+### Item 8 - weight-loss-bootle.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 8 - weight-loss-bootle.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories<br />&#8203;<br /></h2>
+
+<blockquote><font size="4"><em style="">"I&rsquo;m so impressed with the fast service at Smartts in Bootle. I started Mounjaro a few weeks ago, and not only have I seen great results, but the pharmacy team made the whole process smooth and easy. They were quick to provide all the information I needed and got me started without delay. I&rsquo;ve already lost weight and feel more energetic&mdash;thank you, Smartts!"</em><br />&mdash; <strong style="">Rachel, Bootle</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"Smartts in Bootle offered such an efficient and hassle-free experience. I started my Wegovy treatment and was amazed at how quickly the team got me started and explained everything I needed to know. The service was fast and professional, and I've already noticed positive changes in my weight and health. I highly recommend Smartts for anyone looking for a quick and reliable weight loss solution!"</em><br />&mdash; <strong style="">Chris, Bootle</strong></font></blockquote>
+```
+### Item 9 - weight-loss-bramhall.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 9 - weight-loss-bramhall.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="4"><em style="">"I can&rsquo;t thank Scorah Bramhall enough for their excellent and speedy service. I started Mounjaro after a consultation, and within a few weeks, I began seeing noticeable changes. The team was efficient and really took the time to guide me through the process, ensuring I was comfortable and informed. The results have been amazing, and I feel better than ever!"</em><br />&mdash; <strong style="">Sophia, Bramhall</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"I decided to try Wegovy at Scorah Bramhall, and I&rsquo;m so glad I did! The service was incredibly fast, and the team provided all the information I needed to get started right away. I&rsquo;ve already started losing weight and feeling more energetic. I&rsquo;m impressed with how professional and supportive the staff has been throughout my journey!"</em><br />&mdash; <strong style="">John, Bramhall</strong></font></blockquote>
+```
+### Item 10 - weight-loss-cherry-lane-liverpool.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 10 - weight-loss-cherry-lane-liverpool.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="4"><em>"I&rsquo;ve struggled with weight for years, but after visiting Cherry Lane Anfield for Mounjaro, everything changed. The staff were so welcoming and explained the treatment thoroughly. I was amazed by how quickly I started seeing results, and the service was second to none. They were always available for any questions, making me feel supported throughout. Highly recommend!"</em><br />&mdash; <strong>Amy, Anfield</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"I&rsquo;ve tried numerous weight loss methods, but nothing worked as well as Wegovy from Cherry Lane Anfield. The team provided an outstanding service&mdash;friendly, professional, and thorough. They answered all my questions and ensured I felt comfortable with the treatment. I&rsquo;ve lost a significant amount of weight and feel more confident than ever. Thank you, Cherry Lane Anfield!"</em><br />&mdash; <strong style="">Martin, Liverpool</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"The service I received at Cherry Lane Anfield was amazing! I started Mounjaro with clear guidance from the staff, who made the entire experience smooth and easy. They followed up regularly to track my progress, and I&rsquo;ve already seen impressive results. I feel more energized and healthier than before&mdash;can&rsquo;t recommend them enough!"</em><br />&mdash; <strong style="">Claire, Anfield</strong></font></blockquote>
+```
+### Item 11 - clear-chemist-aintree.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 11 - clear-chemist-aintree.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="4">After struggling with my weight for years, I turned to Mounjaro at Clear Chemist, and it changed my life. The staff were incredibly kind and supportive throughout my journey. In just six months, I lost 3 stone, and I feel healthier and more confident than ever!<br /><strong style="">Sue - Orrell Park</strong></font><br /></blockquote>
+
+<blockquote><font size="4">I was hesitant about trying Mounjaro, but the team at Clear Chemist reassured me every step of the way. Their kindness and expert advice made all the difference. Now, I&rsquo;ve lost 4 stone, my energy levels are higher, and I finally feel like myself again!<br /><strong style="">Marie - Aintree</strong></font><br /></blockquote>
+
+<blockquote><font size="4">The support from the team at Clear Chemist in Aintree has been amazing. They made sure I was comfortable and informed throughout my weight loss journey with Mounjaro. I&rsquo;ve lost 5 stone and can&rsquo;t thank them enough for their kindness and encouragement!<br /><strong style="">Michelle - West Derby</strong></font><br /></blockquote>
+```
+### Item 12 - weight-loss-crosby-liverpool.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 12 - weight-loss-crosby-liverpool.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="4"><em style="">"I had been struggling with weight loss for a while and decided to try Mounjaro at Shorts Chemist in Crosby. I&rsquo;m so glad I did! The service was exceptional. The team explained everything thoroughly, answered all my questions, and made me feel comfortable from day one. In just a few months, I&rsquo;ve lost 15 pounds, and I feel great! I&rsquo;m incredibly thankful for their professional and caring support."</em><br />&mdash; <strong style="">Rebecca, Crosby</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"Shorts Chemist provided such an excellent service when I decided to try Wegovy for weight loss. The staff were so friendly and knowledgeable, making sure I understood everything about the treatment. I&rsquo;ve already lost several pounds, and my energy levels have skyrocketed! The support throughout has been wonderful, and I&rsquo;m so happy with my progress. Highly recommend Shorts Chemist!"</em><br />&mdash; <strong style="">David, Crosby</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"I started my weight loss journey with Mounjaro at Shorts Chemist in Crosby, and I couldn&rsquo;t be happier with the results. The service was quick and professional, and the team was incredibly supportive. They were always available to answer any questions I had. I&rsquo;ve already shed a significant amount of weight and feel more confident than ever. Thank you to the amazing team at Shorts Chemist!"</em><br />&mdash; <strong style="">Laura, Crosby</strong></font></blockquote>
+```
+### Item 13 - weight-loss-eccleston-chorley.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 13 - weight-loss-eccleston-chorley.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="4"><em style="">"I recently started using the new weight loss service at Fishlocks Chemist in Eccleston, and I couldn't be happier with the experience! The staff were welcoming and professional, and they took the time to explain everything about the treatment options available. I&rsquo;ve already lost several pounds and feel so much better about myself. The service was top-notch, and I felt supported every step of the way. Highly recommend!"</em><br />&mdash; <strong style="">Rachel, Eccleston</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"I&rsquo;ve been struggling to lose weight for years, but the new weight loss service at Dishlocks Chemist in Eccleston has been a game-changer. The team was incredibly supportive, giving me all the information I needed and guiding me through the entire process. I&rsquo;ve already noticed positive changes in my weight and overall health. Their customer service is exceptional, and I&rsquo;m so grateful for their help!"</em><br />&mdash; <strong style="">Steven, Eccleston</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"Fishlocks Chemist in Eccleston has truly exceeded my expectations with their new weight loss service. The staff were so helpful, providing tailored advice and continuous support throughout my journey. I&rsquo;ve lost weight steadily, and I feel more energetic than ever. The level of care and professionalism I received was outstanding, and I&rsquo;m thrilled with the results!"</em><br />&mdash; <strong style="">Sarah B., Eccleston</strong></font></blockquote>
+```
+### Item 14 - weight-loss-hazel-grove.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 14 - weight-loss-hazel-grove.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="4"><em style="">"I recently tried the new weight loss service at Hazel Grove Chemist in Stockport, and I&rsquo;m so impressed with how quick and efficient the process was! The staff were extremely professional and made everything so easy to understand. I was able to start the treatment right away, and I&rsquo;ve already seen great results. The swift service and personal attention made a huge difference for me!"</em><br />&mdash; <strong style="">Emma, Stockport</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"The new weight loss service at Hazel Grove Chemist in Stockport is fantastic! The team was incredibly swift in getting me started with the treatment, providing all the information I needed in no time. I&rsquo;ve lost weight steadily and feel so much better. I&rsquo;m so grateful for their quick and professional service, and I highly recommend it to anyone looking to lose weight!"</em><br />&mdash; <strong style="">Mark, Hazel Grove</strong></font></blockquote>
+```
+### Item 15 - weight-loss-longmoor-lane-liverpool.html - Mounjaro paragraph, end of the sentence
+```html
+sensitivity, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available&#8203;
+```
+### Item 15 - weight-loss-longmoor-lane-liverpool.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="4"><em style="">"I started Mounjaro at Tiffenbergs Chemist in Fazakerley, and I couldn&rsquo;t believe how fast I saw results! The service was incredibly swift, and the team explained everything clearly, making sure I understood how to get the most out of the treatment. I&rsquo;ve already lost weight and feel more energetic than ever. Their professional and fast service made this journey so much easier!"</em><br />&mdash; <strong style="">Laura, Fazakerley</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"I decided to try Mounjaro at Tiffenbergs Chemist in Fazakerley after hearing great things, and I&rsquo;m so glad I did. The staff were incredibly efficient and got me started right away. In just a few weeks, I noticed a significant change, and I&rsquo;m thrilled with my progress. The swift service and attention to detail made all the difference!"</em><br />&mdash; <strong style="">John, Fazakerley</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"The new Mounjaro weight loss service at Tiffenbergs Chemist in Fazakerley is amazing! The team was so quick to get me started, and they answered all my questions with patience and care. I&rsquo;ve been using Mounjaro for a few weeks now, and the results are incredible. I&rsquo;ve lost weight faster than I ever expected, and the service was so fast and professional throughout."</em><br />&mdash; <strong style="">Michelle, Fazakerley</strong></font></blockquote>
+```
+### Item 16 - weight-loss-sandringham-liverpool.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 16 - weight-loss-sandringham-liverpool.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="4"><em style="">"I was looking for a quick solution to kickstart my weight loss and decided to try Mounjaro at Sandringham Chemist in Aigburth. The service was so fast, and the team was very knowledgeable, ensuring I was comfortable with the treatment. I&rsquo;m already seeing results after just a few weeks, and the entire process has been quick and seamless. Thank you to the fantastic team for their swift and professional service!"</em><br />&mdash; <strong style="">Chris, Aigburth</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"I started Mounjaro at Sandringham Chemist in Aigburth, and I couldn&rsquo;t be happier with the service! The team was incredibly swift in getting me started and provided clear, helpful information every step of the way. Within a few weeks, I began to notice significant weight loss and feel more energetic than ever. Their efficient service made it easy and stress-free. Highly recommend!"</em><br />&mdash; <strong style="">Sophie, Aigburth</strong></font></blockquote>
+```
+### Item 17 - weight-loss-stanley-road-bootle.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 17 - weight-loss-stanley-road-bootle.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="4"><em style="">"I decided to try Mounjaro for weight loss at SK Chemist in Bootle, and I&rsquo;m so glad I did! The pharmacist was extremely polite and took the time to explain the treatment in detail, making me feel completely comfortable. The service was efficient, and I&rsquo;ve already started seeing great results. I really appreciated how welcoming and patient the team was throughout the process."</em><br />&mdash; <strong style="">Olivia, Bootle</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"The service I received at SK Chemist in Bootle was exceptional. The pharmacist was incredibly polite and answered all my questions about Mounjaro, ensuring I was well-informed and confident in my decision. The entire process was smooth, and I&rsquo;ve already lost weight within just a few weeks. I couldn&rsquo;t be more pleased with both the treatment and the professionalism of the staff!"</em><br />&mdash; <strong style="">Tom, Bootle</strong></font></blockquote>
+```
+### Item 18 - weight-loss-timperley-altrincham.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 18 - weight-loss-timperley-altrincham.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="4"><em style="">"I started Mounjaro at Riddings Chemist in Altrincham, and I am so impressed with the service. The pharmacist was incredibly polite, taking the time to explain everything clearly and answering all my questions. I felt completely comfortable throughout the process. The treatment has already started showing results, and I couldn&rsquo;t be happier. Thank you for the professional and friendly service!"</em><br />&mdash; <strong style="">Emma, Altrincham</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"The experience at Riddings Chemist in Altrincham was fantastic. The pharmacist was so polite and caring, ensuring I understood how to use Mounjaro for weight loss. I felt well-supported and confident in my decision. In just a few weeks, I&rsquo;ve already seen noticeable results. The kindness and professionalism of the staff made all the difference in my journey."</em><br />&mdash; <strong style="">David, Altrincham</strong></font></blockquote>
+```
+### Item 19 - weight-loss-walton-village-liverpool.html - Mounjaro paragraph, end of the sentence
+```html
+sensitively, regulate appetite, and promote significant weight loss. Clinical trials have shown it can help patients lose an average of 22% of their body weight, making it one of the most effective treatments available.
+```
+### Item 19 - weight-loss-walton-village-liverpool.html - whole Success Stories section (its own Weebly section, between the "Start Your Consultation" section and "Book Your Consultation Today"); contents of the section
+```html
+<h2 class="wsite-content-title">Success Stories</h2>
+
+<blockquote><font size="4"><em style="">"Colemans Chemist in Walton has provided fantastic service for my Mounjaro weight loss treatment. The pharmacist was very polite and thorough, answering all my questions with great care. I felt comfortable and well-informed every step of the way. It&rsquo;s been a few weeks, and I&rsquo;m already seeing noticeable weight loss. I&rsquo;m really grateful for their kind and professional service!"</em><br />&mdash; <strong style="">Mark, Walton</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"I&rsquo;ve been using Mounjaro for a few weeks now, and I couldn&rsquo;t be happier with the service at Colemans Chemist in Walton. The pharmacist was extremely polite and made sure I felt comfortable with the treatment. They provided all the information I needed and followed up to check on my progress. I&rsquo;ve already lost weight, and the entire experience has been positive thanks to their excellent customer care!"</em><br />&mdash; <strong style="">Claire, Walton</strong></font></blockquote>
+
+<blockquote><font size="4"><em style="">"I decided to try Mounjaro at Colemans Chemist in Walton, and I&rsquo;m so glad I did! The pharmacist was incredibly polite and took the time to explain the entire process to me. I felt reassured and confident going into the treatment. The results have been great so far&mdash;I&rsquo;ve already started losing weight, and I feel much healthier. The service was professional and friendly, making the whole experience even better!"</em><br />&mdash; <strong style="">Sophie, Walton</strong></font></blockquote>
+```
+
+## Simple Weight Loss approved wording (brief Q4F, work queue job 4), AFTER - live Claude Code session, 2026-12-20/21
+BEFORE copies are in the entry headed "Simple Weight Loss approved wording (brief Q4F, work queue job 4), BEFORE copies". Login B (playwright-weebly-b), signed in, no password entered. Each page published on its own; before every publish the editor draft of all 35 pages was compared with the previous draft (audits\q4f-2026-12-21\draft-*.json) and showed only that page's intended changes. Live copies after: audits\before-2026-12-21-q4f\after\ (this session could not create a new audits folder). Check script: audits\before-2026-12-21-q4f\check.js.
+
+### Item 1 web-20261220-Q4-SWL-home-hidden - www.simpleweightloss.co.uk/ (home)
+Changed: yes. Published 23:25 UTC 20 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone).
+- Pages > Home > SEO Settings > Header Code, JSON-LD "description" now: "Simple Weight Loss offers weight loss services with personalised pharmacist support across multiple locations in the UK." Nothing else in the block changed (parsed and compared); the block parses live. Page Description box identical before and after the save (no "&amp;" added).
+- Visible paragraph (block 597808788840191241): "...at trusted locations like Bramhall, Hazel Grove and Liverpool." Bold kept on the place names. Rest of the paragraph and the Find a Pharmacy link unchanged.
+- Live page compared with the before copy: only these two lines and Weebly's build stamps differ.
+To undo: put the description line and the paragraph back from the BEFORE entry (Header Code via Pages > Home > SEO Settings; paragraph in the editor), publish.
+
+### Item 2 web-20261220-Q4-SWL-injections-hidden - www.simpleweightloss.co.uk/weight-loss-injections.html
+Changed: yes. Published 23:28 UTC 20 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone).
+- Pages > Weight Loss Injections > SEO Settings > Header Code, JSON-LD "description" now: "Discover weight loss injections, including Mounjaro and Wegovy. Our NHS-registered pharmacists provide personalised guidance to help you achieve your health goals." Block parses live; nothing else in it changed. Page Description box identical before and after the save.
+- Button now reads "2. Start free consultation" (theme shows it in capitals). Still links nowhere, as before (separate queue decision).
+- Live page compared with the before copy: only these two lines and Weebly's build stamps differ.
+To undo: put the description line back from the BEFORE entry in the page's Header Code, retype "consultaion" in the button, publish.
+
+### Item 3 web-20261220-Q4-SWL-about - www.simpleweightloss.co.uk/about.html
+Changed: yes. Published 23:30 UTC 20 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone).
+- "...we have built a reputation for delivering patient-focused healthcare solutions." ("safe, effective, and" removed.)
+- "...making it easier than ever to access weight loss treatments from the comfort of your home." ("safe and effective" removed.)
+- Live page compared with the before copy: only those two paragraph lines differ.
+- Not changed (not in the brief): the privacy notice on the same page still says "Provide safe and effective weight loss treatments and consultations." Flagged to Rishi.
+To undo: put the two paragraphs back from the BEFORE entry, publish.
+
+### Item 4 web-20261220-Q4-SWL-find-a-pharmacy - www.simpleweightloss.co.uk/find-a-pharmacy-near-you.html
+Changed: yes. Published 23:32 UTC 20 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone).
+- "...visit one of our 15 pharmacy locations, including Bramhall, Hazel Grove and Liverpool." Bold kept on "15 pharmacy locations" and on the place names.
+- Side effect of saving the block, no visible change: Weebly added an empty title="" to the 15 "Book at ..." links in the same block and dropped an empty <strong></strong><font></font> pair after the Fishlocks Ainsdale link (same as the Q4d run). Visible text of the page: only the sentence changed.
+- Not changed (not in the brief, flagged to Rishi): the page's SEO description still says "16 pharmacy locations"; the map's location list still has a Wilmslow pin linking to weight-loss-wilmslow.html; the page's JSON-LD still lists "Wilmslow Pharmacy".
+To undo: put the sentence back from the BEFORE entry, publish.
+
+### Item 5 web-20261220-Q4-SWL-aigburth-liverpool - www.simpleweightloss.co.uk/weight-loss-aigburth-liverpool.html (McCanns)
+Changed: yes. Published 23:36 UTC 20 Dec. CHECKED LIVE with curl: yes (200, "Success Stories" and "most effective" gone, new sentence end there).
+- Success Stories section deleted whole (section toolbar > Delete > confirm): the heading and all four quotes. Page now goes from the "Start Your Consultation" section straight to "Book Your Consultation Today".
+- Mounjaro paragraph now ends "...lose an average of 22% of their body weight." The live sentence had no full stop after "available" (it ended in a zero-width space), so the approved full stop was put after "weight".
+- Draft before v after: only that paragraph changed and the five section blocks went; live visible text: only those. The other source difference is Cloudflare's per-request email-protection code.
+To undo: add a section between "Start Your Consultation" and "Book Your Consultation Today", rebuild the heading and quotes from the BEFORE entry; put ", making it one of the most effective treatments available" back; publish.
+
+### Items 6 to 15 - Simple Weight Loss branch pages
+Same two changes on each page, nothing else: (1) the whole Success Stories section deleted (section toolbar > Delete > "Everything inside this section will be deleted" > Delete), heading and every quote under it, so the page goes from the "Start Your Consultation" section straight to "Book Your Consultation Today"; (2) ", making it one of the most effective treatments available" removed, so the Mounjaro paragraph ends "...lose an average of 22% of their body weight." Each page: editor draft before v after showed only that paragraph and that section's blocks; published on its own; CHECKED LIVE with curl (200, "Success Stories" gone, "most effective" gone, new sentence end there, JSON-LD still parses where the page has one). Live visible text compared with the before copy: only those two cuts. Other source differences are Weebly build stamps, Weebly's own platform script line, and Cloudflare's per-request email-protection code.
+
+| Item | Page | Branch | Published (UTC, 20 Dec) | Checked live |
+|---|---|---|---|---|
+| 6 web-20261220-Q4-SWL-ainsdale-southport | weight-loss-ainsdale-southport.html | Hirshmans | 23:39 | yes |
+| 7 web-20261220-Q4-SWL-ainsdale-southport-fishlocks | weight-loss-ainsdale-southport-fishlocks.html | Fishlocks Ainsdale | 23:41 | yes |
+| 8 web-20261220-Q4-SWL-bootle | weight-loss-bootle.html | Smartts | 23:43 | yes |
+| 9 web-20261220-Q4-SWL-bramhall | weight-loss-bramhall.html | Scorah Bramhall | 23:45 | yes |
+| 10 web-20261220-Q4-SWL-cherry-lane-liverpool | weight-loss-cherry-lane-liverpool.html | Cherry Lane | 23:47 | yes |
+| 11 web-20261220-Q4-SWL-clear-chemist-aintree | clear-chemist-aintree.html | Clear Chemist Aintree (page has no JSON-LD) | 23:49 | yes |
+| 12 web-20261220-Q4-SWL-crosby-liverpool | weight-loss-crosby-liverpool.html | Gordon Short | 23:51 | yes |
+| 13 web-20261220-Q4-SWL-eccleston-chorley | weight-loss-eccleston-chorley.html | Fishlocks Eccleston | 23:52 | yes |
+| 14 web-20261220-Q4-SWL-hazel-grove | weight-loss-hazel-grove.html | Scorah Hazel Grove | 23:54 | yes |
+| 15 web-20261220-Q4-SWL-longmoor-lane-liverpool | weight-loss-longmoor-lane-liverpool.html | Tiffenbergs | 23:56 | yes |
+
+Notes:
+- Longmoor Lane (item 15), like Aigburth (item 5), had no full stop after "available" (it ended in a zero-width space); the approved full stop was put after "weight".
+- On Smartts, Bramhall, Crosby and Eccleston, saving the Mounjaro paragraph also made Weebly drop empty formatting tags (<font size="3"></font>, an empty <u></u>). No visible effect.
+- On Hirshmans, the Success Stories heading itself was deleted on a second pass: the first run removed the sentence and then missed the section (click landed on the editor top bar); nothing was deleted by the miss.
+To undo any of these: add a section between "Start Your Consultation" and "Book Your Consultation Today" on that page and rebuild the heading and quotes from the BEFORE entry; put ", making it one of the most effective treatments available" back before the full stop; publish.
+
+### STOPPED at the 40-minute limit (brief rule) - items 16 to 19 NOT done
+Work started 23:19 UTC; item 15 published and checked 23:56. Not changed, still live as in the BEFORE entry (before copies saved, BEFORE entries written):
+- 16 web-20261220-Q4-SWL-sandringham-liverpool (McCanns Sandringham): Success Stories block 805046284452282773 section, sentence block 274153457114015161
+- 17 web-20261220-Q4-SWL-stanley-road-bootle (SK Chemists): section of block 168778332379809007, sentence block 530807626661749393
+- 18 web-20261220-Q4-SWL-timperley-altrincham (Riddings): section of block 794903449413197981, sentence block 101373200578134515
+- 19 web-20261220-Q4-SWL-walton-village-liverpool (Coleman and Leighs): section of block 653427142559906963, sentence block 907661788491620417
+All four have the same layout as items 5 to 15 and the sentence ends "available." so the same method applies (audits\before-2026-12-21-q4f\branch-page.js, Pages list titles "Sandringham, Liverpool", "Stanley Road, Bootle", "Timperley, Altrincham", "Walton Village, Liverpool").
+
+Nothing else changed: no menu, site settings, site Header or Footer Code, other page, Google profile, Appointedd, DNS or Clear Chemist. Editor draft after the last publish matches the published state (audits\q4f-2026-12-21\draft-15.json).
+
+## Five branch weight loss pages, approved wording (brief Q5B, work queue job 5), BEFORE copies - live Claude Code session, 2026-12-21 00:05 UTC
+Full live pages saved with curl at 23:58 UTC 20 Dec, all 200: audits\before-2026-12-21-q5b\sma.html, rid.html, gor.html, tif.html, col.html. On all five pages everything being changed sits inside the page's ONE Embed Code block (Weebly element ids: Smartts 256293475142472678, Riddings 699596383242861511, Gordon Short 128326817199691063, Tiffenbergs 750595688751654283, Coleman and Leighs 115379629232671658). Town and price are filled in by the block's own script from CSS variables (--site-town, --start-price "£39.99"). The changed lines are byte-identical on all five pages (checked by audits\q5b-2026-12-21\make-q5b.js: every old string below found exactly once in each before copy).
+
+Current code being changed, identical on all five:
+```html
+      <h1>Access medicated weight loss treatment</h1>
+      <p>Simple online assessment, UK regulated medicines, and support from trained pharmacists in <span id="wl-town"></span>.</p>
+...
+      <p class="muted" style="margin-top:10px">From <strong id="wl-price"></strong> including your consultation.</p>
+...
+  <!-- WEIGHT LOSS CALCULATOR -->
+  <section class="wrap">
+    <div class="wl-calc">
+      <h2>How much weight could you lose?</h2>
+      <div class="calc-container">
+        <div class="calc-slider">
+          (slider: "Drag the slider to your start weight", 116kg default, range 50 to 200,
+           "You could lose up to:" 26kg "(22.5% of your body weight)", button "Switch to pounds")
+        </div>
+        <div class="calc-info">
+          <h3>Real Results with Mounjaro</h3>
+          <p>Mounjaro (tirzepatide) is one of the most effective weight loss treatments available. Clinical studies show it can help you lose up to <strong>22.5% of your body weight</strong> over 72 weeks.</p>
+          <p>Your actual results will depend on factors like your starting weight, diet, and how consistently you follow your treatment plan.</p>
+          <p><strong>Ready to start your transformation?</strong> Book a consultation to discuss if Mounjaro is right for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+...
+    <h2>Explore treatments</h2>
+...
+      <div class="card step"><h3>2. Choose a treatment</h3><p>Your answers are checked by a prescriber and a plan is agreed.</p></div>
+...
+      <p>Prices start at <strong id="wl-price-2"></strong>. The full cost depends on the medicine and dose agreed with the prescriber.</p>
+```
+The full calculator section (1,906 characters, from "<!-- WEIGHT LOSS CALCULATOR -->" to just before "<!-- BOOKING -->") is verbatim in each before copy, e.g. sma.html lines 1749 to 1795. The calculator's script (1,810 characters, from "    /* Weight Loss Calculator */" to "    updateDisplay();", sma.html lines 2060 to 2114) drives only the slider and comes out with it, because with the slider gone its last line would throw an error on every page load.
+
+Hidden title, description and keywords at the top of the Embed Code block, coming out on Smartts, Gordon Short and Tiffenbergs only (identical on all three):
+```html
+<title>Medicated Weight Loss Treatment in Wilmslow | Wilmslow Pharmacy</title>
+<meta name="description" content="Access medicated weight loss treatment in Wilmslow. Simple online assessment, UK regulated medicines, and support from trained pharmacists. Book in-store or start online consultation.">
+<meta name="keywords" content="weight loss, medicated weight loss, Wilmslow, pharmacy, consultation, Wegovy, Mounjaro, Orlistat">
+```
+The line between them, <meta name="rb:no-global-cta" content="true">, stays (it is a switch, not a title or description).
+
+Not in the brief, so NOT changed (flagged to Rishi):
+- Riddings Embed Code block also carries a hidden title, description and keywords: "<title>Medicated Weight Loss Treatment in Timperley | Riddings Pharmacy</title>", description "Access medicated weight loss treatment in Timperley. Simple online assessment, ...", keywords "... Stockport, pharmacy, consultation, Wegovy, Mounjaro, Orlistat".
+- Coleman and Leighs Embed Code block carries an already-cleaned hidden title and description ("A consultation may or may not lead to a prescription.").
+- The Weebly SEO descriptions on four pages (Riddings, Gordon Short, Tiffenbergs, Coleman and Leighs) still read "Discover effective weight loss services ... Offering options like Wegovy, Mounjaro weekly injections ..." and their keywords name Wegovy and Mounjaro injections and "metabolism boost". The brief says these stay as they are.
+- The "Explore treatments" cards (Wegovy, Mounjaro, Orlistat with product images) stay as the brief says.
+
+## Five branch weight loss pages, approved wording (brief Q5B, work queue job 5), AFTER - live Claude Code session, 2026-12-21
+BEFORE copies are in the entry above. Login B (playwright-weebly-b) for Smartts, Gordon Short, Tiffenbergs and Coleman and Leighs; login A (playwright-weebly-a) for Riddings. Both signed in, no password entered. Method on every page: open the page "Weight Loss Clinic" from the Pages list (NOT the newer "Weight Loss Clinic (<town>)" landing page), confirm the editor body class is wsite-page-weight-loss-clinic-<town> and there is exactly one Embed Code block, then run audits\q5b-2026-12-21\set-<key>-write.js, which reads the block from the editor, refuses to change anything unless every old string is found exactly once, puts the new text in and saves (Weebly saveProperties call seen each time). Published on its own, then fetched live with curl (audits\q5b-2026-12-21\after-<key>.html) and checked with audits\q5b-2026-12-21\check.js: page 200, every new line there, every old line gone, JSON-LD parses, and the live page is IDENTICAL to the before copy with the approved replacements applied, apart from lines that change on every publish (Weebly build stamps, Cloudflare email protection). No other change on any page.
+
+Changes, same on all five pages (inside the Embed Code block only):
+- Top: "Weight loss consultations with a pharmacist" / "A pharmacist consultation in store in <town>, or online. Treatment is only prescribed if it is suitable for you." (town still filled in by the page's own setting).
+- Lead price line "From £39.99 including your consultation." removed.
+- Weight slider removed whole (heading "How much weight could you lose?", slider, "You could lose up to", "Switch to pounds"), and the slider's own script with it.
+- "Real Results with Mounjaro" section replaced by "About the treatment options" with the two approved paragraphs, in the same blue panel. "Your actual results will depend ..." and "Ready to start your transformation? ..." gone.
+- "Explore treatments" now "Treatment options we can discuss"; the three cards under it unchanged.
+- How it works step 2: "2. Prescriber review" / "A prescriber checks your answers and decides whether treatment is suitable. If it is, a plan is agreed with you."
+- FAQ "What does it cost?": "The cost depends on the medicine and dose, if treatment is prescribed. Our service price list shows the current prices." with "service price list" linking to /service-price-list.html (200 on all five sites).
+- Smartts, Gordon Short and Tiffenbergs only: the hidden Wilmslow <title>, description and keywords lines at the top of the block removed. The Weebly page title and Google description (SEO Settings) untouched.
+
+| Item | Page | Login | Published (UTC, 21 Dec) | Checked live |
+|---|---|---|---|---|
+| web-20261220-Q5-SMA | smarttschemist.co.uk/weight-loss-clinic-bootle.html | B | 00:03 | yes |
+| web-20261220-Q5-RID | riddingspharmacy.co.uk/weight-loss-clinic-timperley.html | A | 00:05 | yes |
+| web-20261220-Q5-GOR | gordonshortchemist.co.uk/weight-loss-clinic-crosby.html | B | 00:06 | yes |
+| web-20261220-Q5-TIF | tiffenbergschemist.co.uk/weight-loss-clinic-aintree.html | B | 00:08 | yes |
+| web-20261220-Q5-COL | colemanandleighspharmacy.co.uk/weight-loss-clinic-walton.html | B | 00:09 | yes |
+
+Riddings note: the phrase "Simple online assessment, UK regulated medicines" is still in Riddings' hidden meta description inside the block (not in the brief for Riddings, see BEFORE entry). It does not show on the page.
+
+To undo any page: open the page "Weight Loss Clinic" in the editor, Edit Custom HTML on its one Embed Code block, and put back the embed block from the before copy (audits\before-2026-12-21-q5b\<key>.html, the content of the div with the element id listed in the BEFORE entry, from "<!-- Weight Loss - dual Appointedd" to the closing </script> of the block), then publish.
+
+Nothing else changed: no menu, site settings, Header or Footer Code, page SEO settings, other page, Google profile, Appointedd, DNS or Clear Chemist. Publishing publishes the whole site draft; this session did not check each site's draft for other people's unpublished edits beforehand, but on all five pages the live result matched the expected text exactly.
+
+## Cheshire Travel Clinic, three pages (brief Q10B, work queue job 10), BEFORE copies - live Claude Code session, 2026-12-21
+Site 100929258768998541, login A (playwright-weebly-a). Wording approved by Rishi in the approval queue. Full live source of each page saved with curl before any change: audits\before-2026-12-21-q10b\<page>.html (all 200). The live text matches the brief's "Now" text on all three pages.
+
+### /rabies.html (web-20261220-Q10-CTC-rabies) - Embed Code block 937159110183051180, only the second answer changes
+```html
+<div id="937159110183051180" align="left" style="width: 100%; overflow-y: hidden;" class="wcustomhtml"><h2 class="wsite-content-title">How long after a bite do rabies symptoms appear?</h2>
+<div class="paragraph">Usually 20 to 60 days, but it can be anywhere from 5 days to a year. Don't wait for symptoms: wash the wound and get medical help straight away.</div>
+<h2 class="wsite-content-title">How soon do you need a rabies vaccine after a bite?</h2>
+<div class="paragraph">As soon as possible, ideally within 24 hours. If you had the full course before travelling you need 2 more doses 3 days apart; if not, you need 4 doses over 21 to 28 days plus immunoglobulin.</div>
+</div>
+```
+
+### /malaria-tablets.html (web-20261220-Q10-CTC-malaria-tablets) - (1) Embed Code block 706479756843299185, only the second answer changes
+```html
+<div id="706479756843299185" align="left" style="width: 100%; overflow-y: hidden;" class="wcustomhtml"><h2 class="wsite-content-title">Can you buy malaria tablets over the counter in the UK?</h2>
+<div class="paragraph">Some, yes. Some types can be bought from a pharmacy after a pharmacist checks they suit you and your trip, and others need a prescription. Our pharmacist will tell you which suits your trip.</div>
+<h2 class="wsite-content-title">Do you need a prescription for malaria tablets?</h2>
+<div class="paragraph">Not at Cheshire Travel Clinic. You don't need a GP appointment: our pharmacist assesses your trip and supplies the right tablets from our own pharmacy.</div>
+</div>
+```
+(2) Top heading:
+```html
+<h2 class="wsite-content-title" style="text-align:left;">No need to visit your GP...No prescription required....</h2>
+```
+
+### /yellow-fever-replacement-certificate.html (web-20261220-Q10-CTC-yellow-fever) - nothing replaced; new question and answer to go in under this top heading
+```html
+<h2 class="wsite-content-title"><font color="#2a2a2a" style="font-weight:bold">Yellow Fever Replacement Certificate&nbsp;</font><font color="#da4444"><strong>- proof of original administration&nbsp;<u>MUST</u>&nbsp;be provided in advance<br /><br />&#8203;</strong></font><a href="/prices.html" target="_blank">Click here to see current pricing</a><font color="#da4444"></font><br /></h2>
+```
+(Next on the page: the "book me" picture linking to /book-now.html, then the heading "Yellow fever vaccination certificate".)
+
+## Cheshire Travel Clinic, three pages (brief Q10B, work queue job 10), AFTER - live Claude Code session, 2026-12-21
+BEFORE copies are in the entry with the same name above. Login A (playwright-weebly-a), already signed in, no password entered. Before the first publish, the editor draft of all 30 pages was compared with live: no unpublished text edits were waiting. Scripts and after copies: audits\q10b-2026-12-21\.
+
+### /rabies.html (web-20261220-Q10-CTC-rabies)
+- Changed: the answer under "How soon do you need a rabies vaccine after a bite?" (Embed Code block 937159110183051180) now has the approved wording, word for word.
+- Published 21 Dec 00:15 UTC. Checked live with curl: 200, new wording there once, old wording gone.
+- Undo: Pages > Rabies, Edit Custom HTML on the one Embed Code block, put the old answer back from the BEFORE entry, publish.
+
+### /malaria-tablets.html (web-20261220-Q10-CTC-malaria-tablets)
+- Changed: (1) the answer under "Do you need a prescription for malaria tablets?" (Embed Code block 706479756843299185) now has the approved wording, word for word; (2) "...No prescription required...." taken out of the top heading (element 717060786918151604), which now reads "No need to visit your GP".
+- Published 21 Dec 00:16 UTC. Checked live with curl: 200, both new wordings there once, both old wordings gone.
+- Undo: Pages > Malaria Tablets, put the old answer and old heading back from the BEFORE entry, publish.
+
+### /yellow-fever-replacement-certificate.html (web-20261220-Q10-CTC-yellow-fever)
+- Changed: new Embed Code block 859269106497791156 with the approved question heading (h2) and answer, straight under the top heading and above the "book me" picture. Nothing existing replaced.
+- Published 21 Dec 00:17 UTC. Checked live with curl: 200, question and answer there, in the right place.
+- Side effect: Weebly fills the social sharing description (og:description) from the first paragraph on the page, so it now shows the new answer instead of "Some countries require a certificate ...". Not set by hand.
+- Undo: Pages > Yellow fever replacement certificate, delete that Embed Code block, publish.
+
+Site check after the last publish: all 32 sitemap pages 200; 29 unchanged in visible text, links, title and description; only the three pages above changed. No SEO settings, Header or Footer Code, menu, Google profile, Appointedd, DNS or Clear Chemist touched. Google re-indexing not requested (not in the brief).
+
+## Simple Weight Loss, last 4 branch pages, Wilmslow cut and 15 blog posts (brief Q4G, work queue job 4), BEFORE copies - live Claude Code session, 2026-12-21
+Copied with curl at 01:17 UTC 21 Dec, before any change, all 20 pages 200. Full live source: audits\before-2026-12-21-q4f\q4g\01.html to 20.html (number = item number in the brief; on this PC, not committed). Login B (playwright-weebly-b), already signed in, no password entered.
+
+### Items 1 to 4 - Sandringham, Stanley Road, Timperley, Walton Village
+Visible text identical to the copies taken for brief Q4F. The exact current text (Success Stories sections and Mounjaro sentence) is in the Q4F BEFORE entry above, there numbered Item 16 to Item 19.
+
+### Item 5 - find-a-pharmacy-near-you.html - Embed Code block 794518063503903381, map list entry (between Fishlocks Ainsdale and Cherry Lane)
+```html
+{ "postcode": "SK9 2TA", "lat": 53.3362, "lng": -2.2289, "name": "Wilmslow", "url": "https://www.simpleweightloss.co.uk/weight-loss-wilmslow.html" },
+```
+### Item 5 - same page, JSON-LD entry (between Fishlocks Ainsdale - Southport and Cherry Lane Pharmacy - Liverpool)
+```html
+{
+    "@context": "https://schema.org",
+    "@type": "Pharmacy",
+    "name": "Wilmslow Pharmacy",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Unit 2 Summerfields Village, Summerfields Village Centre",
+      "addressLocality": "Wilmslow",
+      "postalCode": "SK9 2TA",
+      "addressCountry": "UK"
+    },
+    "telephone": "+441625523414"
+  },
+```
+### Item 6 - /blog/the-benefits-of-weight-loss-injections-a-safe-effective-option-with-local-pharmacist-support - post title: The Benefits of Weight Loss Injections - published 2/7/2025 - whole post content
+```html
+<div class="blog-content">
+				<h2 class="wsite-content-title"><a href="https://15909954-807266185768766022.preview.editmysite.com/editor/main.php?language=en&amp;sitelanguage=en&amp;preview_token=REMOVED#"><font size="5">The Benefits of Weight Loss Injections: A Safe, Effective Option with Local Pharmacist Support</font></a></h2>  <div class="paragraph"><span style="color:rgb(36, 36, 36)">In today's health-conscious world, more people are seeking effective solutions for weight management. Weight loss injections have emerged as a ground-breaking option, offering hope to those who have struggled with traditional weight loss methods. At Simple Weight Loss, across our 16 pharmacy locations throughout Liverpool, Southport, Bootle, and Cheshire, we're proud to offer this innovative treatment with comprehensive pharmacist support.</span><br /><br /><strong><span style="color:rgb(36, 36, 36)">Understanding Weight Loss Injections</span></strong><br /><br /><span style="color:rgb(36, 36, 36)">Weight loss injections work by mimicking natural hormones in your body that regulate hunger and satiety. These medications help you feel fuller for longer and reduce cravings, making it easier to maintain a healthy diet and lifestyle.</span><br /><br /><strong><span style="color:rgb(36, 36, 36)">Key Benefits:</span></strong><br /><span style="color:rgb(36, 36, 36)">&bull; Scientifically proven effectiveness</span><br /><span style="color:rgb(36, 36, 36)">&bull; Supervised by qualified pharmacists</span><br /><span style="color:rgb(36, 36, 36)">&bull; Personalised support throughout your journey</span><br /><span style="color:rgb(36, 36, 36)">&bull; Regular face-to-face consultations</span><br /><span style="color:rgb(36, 36, 36)">&bull; Convenient local access across 16 locations</span><br /><br /><strong><span style="color:rgb(36, 36, 36)">The Safety-First Approach</span></strong><br /><br /><strong><span style="color:rgb(36, 36, 36)">What sets our service apart is our unwavering commitment to safety:</span></strong><br /><span style="color:rgb(36, 36, 36)">1. Initial consultation with a qualified pharmacist</span><br /><span style="color:rgb(36, 36, 36)">2. Thorough medical history review</span><br /><span style="color:rgb(36, 36, 36)">3. Regular monitoring and support</span><br /><span style="color:rgb(36, 36, 36)">4. Immediate access to professional advice</span><br /><span style="color:rgb(36, 36, 36)">5. Face-to-face support when you need it</span><br /><br /><strong><span style="color:rgb(36, 36, 36)">Local Expert Support</span></strong><br /><br /><strong><span style="color:rgb(36, 36, 36)">Unlike online-only providers, we offer:</span></strong><br /><span style="color:rgb(36, 36, 36)">&bull; In-person consultations at your convenience</span><br /><span style="color:rgb(36, 36, 36)">&bull; Direct access to healthcare professionals</span><br /><span style="color:rgb(36, 36, 36)">&bull; Immediate support for any concerns</span><br /><span style="color:rgb(36, 36, 36)">&bull; Regular progress monitoring</span><br /><span style="color:rgb(36, 36, 36)">&bull; Personalised advice and adjustments</span><br /><br /><strong><span style="color:rgb(36, 36, 36)">Your Journey Starts Here</span></strong><br /><br /><span style="color:rgb(36, 36, 36)">Our team of experienced pharmacists is ready to guide you through your weight loss journey. With locations across Liverpool, Southport, Bootle, and Cheshire, professional support is always nearby.</span><br /><br /><strong><span style="color:rgb(36, 36, 36)">Book Your Consultation</span></strong><br /><br /><span style="color:rgb(36, 36, 36)">Ready to start your weight loss journey? Visit simpleweightloss.co.uk to book your initial consultation at your nearest pharmacy location or click the button below.</span></div>  <div style="text-align:center;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/book-an-appointment.html" target="_blank"> <span class="wsite-button-inner">Book Your Consultation</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 7 - /blog/weight-loss-support-at-coleman-leigh-pharmacy - post title: Weight Loss Support at Coleman & Leigh Pharmacy - published 3/27/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph"><font color="#2a2a2a">At&nbsp;</font><strong style="color: rgb(42, 42, 42);">Coleman &amp; Leigh Pharmacy</strong><font color="#2a2a2a">, we provide&nbsp;</font><strong style="color: rgb(42, 42, 42);">pharmacist-led weight loss services</strong><font color="#2a2a2a">, ensuring safe and effective use of&nbsp;</font><strong style="color: rgb(42, 42, 42);">Mounjaro</strong><font color="#2a2a2a">&nbsp;and&nbsp;</font><strong style="color: rgb(42, 42, 42);">Wegovy</strong><font color="#2a2a2a">&nbsp;injections.</font><br /><br /><strong style="color: rgb(42, 42, 42);">Why Choose Coleman &amp; Leigh Pharmacy?</strong><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Pharmacist Consultations</strong><font color="#2a2a2a">&nbsp;&ndash; Discuss your weight loss journey with an expert.</font><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Injection Technique Assistance</strong><font color="#2a2a2a">&nbsp;&ndash; Learn the safest way to administer your treatment.</font><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Ongoing Monitoring &amp; Advice</strong><font color="#2a2a2a">&nbsp;&ndash; We support you throughout your progress.</font><br /><font color="#6cb83a">&#10004;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Genuine, NHS-Approved Treatments</strong><font color="#2a2a2a">&nbsp;&ndash; Medications dispensed from a trusted pharmacy.</font><br /><br /><font color="#2a2a2a">&#128205;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Find us at:</strong><font color="#2a2a2a">&nbsp;241 Walton Village, Liverpool L4 6TH</font><br /><font color="#2a2a2a">&#128222;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Call to book an appointment - 0151 525 3522</strong></div>  <div style="text-align:left;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/weight-loss-walton-village-liverpool.html" target="_blank"> <span class="wsite-button-inner">book your consultation here</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 8 - /blog/pharmacist-led-weight-loss-support-at-fishlocks-eccleston - post title: Pharmacist-Led Weight Loss Support at Fishlocks Eccleston - published 4/16/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph"><strong><font color="#2a2a2a">Struggling with weight loss? </font><br /></strong><br /><font color="#2a2a2a">At&nbsp;</font><strong style="color:rgb(42, 42, 42)">Fishlocks Eccleston</strong><font color="#2a2a2a">, we provide&nbsp;</font><strong style="color:rgb(42, 42, 42)">expert pharmacist consultations</strong><font color="#2a2a2a">&nbsp;to help patients safely and effectively use&nbsp;</font><strong style="color:rgb(42, 42, 42)">weight loss injections</strong><font color="#2a2a2a">&nbsp;like Mounjaro and Wegovy.</font><br /><br /><strong style="color:rgb(42, 42, 42)">Why Choose Fishlocks Eccleston?</strong><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color:rgb(42, 42, 42)">One-to-One Consultation</strong><font color="#2a2a2a">&nbsp;&ndash; A pharmacist will guide you through your weight loss plan.</font><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color:rgb(42, 42, 42)">Injection Support</strong><font color="#2a2a2a">&nbsp;&ndash; Receive guidance on administration or pharmacist assistance.</font><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color:rgb(42, 42, 42)">Ongoing Care &amp; Monitoring</strong><font color="#2a2a2a">&nbsp;&ndash; We track your progress and address concerns.</font><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color:rgb(42, 42, 42)">Trusted, NHS-Approved Treatments</strong><font color="#2a2a2a">&nbsp;&ndash; Safe and effective medications.</font><br /><br /><font color="#2a2a2a">&#128205;&nbsp;</font><strong style="color:rgb(42, 42, 42)">Find us at:</strong><font color="#2a2a2a">&nbsp;Unit 3 The Carrington Centre, New Mill Street, Eccleston, Chorley, PR7 5SZ</font><br /><font color="#2a2a2a">&#128222;&nbsp;</font><strong style="color:rgb(42, 42, 42)">Call to book an appointment - 01257 451251</strong></div>  <div style="text-align:left;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/weight-loss-eccleston-chorley.html" > <span class="wsite-button-inner">Book your consultation here</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 9 - /blog/weight-loss-support-at-gordon-shorts-chemist - post title: Weight Loss Support at Gordon Shorts Chemist - published 4/1/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph"><font color="#2a2a2a">Losing weight is easier with&nbsp;</font><strong style="color:rgb(42, 42, 42)">professional support</strong><font color="#2a2a2a">.<br />At&nbsp;</font><strong style="color:rgb(42, 42, 42)">Gordon Shorts Chemist</strong><font color="#2a2a2a">, we offer a&nbsp;</font><strong style="color:rgb(42, 42, 42)">pharmacist-led weight loss service</strong><font color="#2a2a2a">&nbsp;to ensure patients receive&nbsp;</font><strong style="color:rgb(42, 42, 42)">safe and effective guidance</strong><font color="#2a2a2a">&nbsp;for their treatment.</font><br /><br /><strong style="color:rgb(42, 42, 42)">Why Choose Gordon Shorts Chemist?</strong><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color:rgb(42, 42, 42)">Professional Consultation</strong><font color="#2a2a2a">&nbsp;&ndash; Speak to a pharmacist in a registered pharmacy.</font><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color:rgb(42, 42, 42)">Help with Injection Technique</strong><font color="#2a2a2a">&nbsp;&ndash; Get a full demonstration or assistance if needed.</font><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color:rgb(42, 42, 42)">Ongoing Support &amp; Advice</strong><font color="#2a2a2a">&nbsp;&ndash; Regular follow-ups and monitoring.</font><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color:rgb(42, 42, 42)">Trusted NHS-Approved Treatments</strong><font color="#2a2a2a">&nbsp;&ndash; We dispense only genuine medication.</font><br /><br /><font color="#2a2a2a">&#128205;&nbsp;</font><strong style="color:rgb(42, 42, 42)">Find us at:</strong><font color="#2a2a2a">&nbsp;159 College Road, Liverpool L23 3AT</font><br /><font color="#2a2a2a">&#128222;&nbsp;</font><strong style="color:rgb(42, 42, 42)">Call to book an appointment - 0151 924 3449</strong></div>  <div style="text-align:left;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/weight-loss-crosby-liverpool.html" target="_blank"> <span class="wsite-button-inner">book your consultation here</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 10 - /blog/pharmacist-supported-weight-loss-at-hirshmans-chemist - post title: Pharmacist-Supported Weight Loss at Hirshmans Chemist - published 3/18/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph"><font color="#2a2a2a">Are you considering&nbsp;<strong>Mounjaro</strong>&nbsp;or&nbsp;<strong>Wegovy</strong>&nbsp;for weight loss? At&nbsp;<strong>Hirshmans Chemist</strong>, we offer a&nbsp;<strong>safe and effective pharmacist-led service</strong>&nbsp;to ensure you get the best results.<br /><br /><strong>Why Patients Choose Us</strong><br />&#9989;&nbsp;<strong>Consult with a Registered Pharmacist</strong>&nbsp;&ndash; Get expert guidance in a safe setting.<br />&#9989;&nbsp;<strong>Injection Technique Support</strong>&nbsp;&ndash; We show you how to inject properly and safely.<br />&#9989;&nbsp;<strong>Ongoing Care</strong>&nbsp;&ndash; Ask questions and receive ongoing monitoring throughout your journey.<br />&#9989;&nbsp;<strong>Trusted, NHS-Approved Treatments</strong>&nbsp;&ndash; Authentic medication from a professional pharmacy.<br /><br /><strong>Book Your Appointment</strong><br />&#128205;&nbsp;<strong>Find us at:</strong>&nbsp;56-62 Sherwood House, Station Road, Ainsdale, Southport, PR8 3HW<br />&#128222;&nbsp;<strong>Call to book an appointment - 01704 577376</strong></font></div>  <div style="text-align:left;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/weight-loss-ainsdale-southport.html" target="_blank"> <span class="wsite-button-inner">book your consultation here</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 11 - /blog/safe-effective-weight-loss-at-mccanns-aigburth - post title: Safe & Effective Weight Loss at McCanns Aigburth - published 3/19/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph"><font color="#2a2a2a">Losing weight safely requires the right guidance. At&nbsp;</font><strong style="color:rgb(42, 42, 42)">McCanns Aigburth</strong><font color="#2a2a2a">, we provide expert pharmacist-led consultations, ensuring that weight loss injections such as&nbsp;</font><strong style="color:rgb(42, 42, 42)">Mounjaro</strong><font color="#2a2a2a">&nbsp;and&nbsp;</font><strong style="color:rgb(42, 42, 42)">Wegovy</strong><font color="#2a2a2a">&nbsp;are administered correctly and safely.</font><br /><br /><strong style="color:rgb(42, 42, 42)">Why Choose McCanns Aigburth?</strong><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color:rgb(42, 42, 42)">Consult with a Pharmacist</strong><font color="#2a2a2a">&nbsp;&ndash; Receive expert advice tailored to your health.</font><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color:rgb(42, 42, 42)">Injection Support</strong><font color="#2a2a2a">&nbsp;&ndash; We provide full guidance on administration or can assist with the injection.</font><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color:rgb(42, 42, 42)">Ongoing Monitoring</strong><font color="#2a2a2a">&nbsp;&ndash; Track progress and receive professional follow-up care.</font><br /><font color="#6cb83a">&#10004;</font><font color="#91e05c">&nbsp;</font><strong style="color:rgb(42, 42, 42)">Genuine, NHS-Approved Treatments</strong><font color="#2a2a2a">&nbsp;&ndash; Safety and effectiveness assured.</font><br /><font color="#2a2a2a">&#8203;</font><br /><font color="#2a2a2a">&#128205;&nbsp;</font><strong style="color:rgb(42, 42, 42)">Find us at:</strong><font color="#2a2a2a">&nbsp;112 Aigburth Road, Liverpool L17 7BP</font><br /><font color="#2a2a2a">&#128222;&nbsp;</font><strong style="color:rgb(42, 42, 42)">Call us to book an appointment - 0151 727 3185</strong></div>  <div style="text-align:left;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/weight-loss-aigburth-liverpool.html" target="_blank"> <span class="wsite-button-inner">Book your consultation here</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 12 - /blog/trusted-weight-loss-guidance-at-mccanns-sandringham - post title: Trusted Weight Loss Guidance at McCanns Sandringham - published 3/21/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph"><font color="#2a2a2a">Struggling to lose weight? At&nbsp;</font><strong style="color: rgb(42, 42, 42);">McCanns Sandringham</strong><font color="#2a2a2a">, our pharmacist-led weight loss service provides&nbsp;</font><strong style="color: rgb(42, 42, 42);">safe, NHS-approved treatments</strong><font color="#2a2a2a">&nbsp;like&nbsp;</font><strong style="color: rgb(42, 42, 42);">Mounjaro</strong><font color="#2a2a2a">&nbsp;and&nbsp;</font><strong style="color: rgb(42, 42, 42);">Wegovy</strong><font color="#2a2a2a">, with expert support for every step of your journey.</font><br /><br /><strong style="color: rgb(42, 42, 42);">Why Choose Us?</strong><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Pharmacist Consultations</strong><font color="#2a2a2a">&nbsp;&ndash; Get expert advice in a registered pharmacy.</font><br /><font color="#6cb83a">&#10004;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Injection Technique Assistance</strong><font color="#2a2a2a">&nbsp;&ndash; Learn the safest and easiest way to administer your injection.</font><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Ongoing Care</strong><font color="#2a2a2a">&nbsp;&ndash; Receive continued support for the best weight loss outcomes.</font><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Safe &amp; Approved Medications</strong><font color="#2a2a2a">&nbsp;&ndash; Genuine, NHS-regulated treatments.</font><br /><br /><font color="#2a2a2a">&#128205;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Find us at:</strong><font color="#2a2a2a">&nbsp;1b Aigburth Road, Liverpool, L17 4JP</font><br /><font color="#2a2a2a">&#128222;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Call to book an appointment - 0151 727 3076</strong></div>  <div style="text-align:left;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/weight-loss-sandringham-liverpool.html" target="_blank"> <span class="wsite-button-inner">book your consultation here</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 13 - /blog/mounjaro-vs-wegovy - post title: Mounjaro vs. Wegovy - published 2/7/2025 - whole post content
+```html
+<div class="blog-content">
+				<h2 class="wsite-content-title"><span style="color:rgb(36, 36, 36); font-weight:400"><font size="5"><strong>Mounjaro vs. Wegovy: Which Weight Loss Injection is Right for You?</strong></font></span><br />&#8203;</h2>  <div class="paragraph">&#8203;<span style="color:rgb(36, 36, 36)">When considering weight loss injections, two leading medications often come up in discussion: Mounjaro and Wegovy. At Simple Weight Loss, across our 16 pharmacy locations throughout Liverpool, Southport, Bootle, and Cheshire, we're here to help you understand the key differences and guide you toward the best choice for your unique needs.</span><br /><br /><strong><span style="color:rgb(36, 36, 36)">Understanding the Basics</span></strong><br /><br /><a href="/mounjaro-weight-lossuk.html" target="_blank"><span style="color:rgb(36, 36, 36)"><strong>Mounjaro </strong>(Tirzepatide):</span><br /></a><span style="color:rgb(36, 36, 36)">&bull; Works as a dual GIP/GLP-1 receptor agonist</span><br /><span style="color:rgb(36, 36, 36)">&bull; Weekly injection</span><br /><span style="color:rgb(36, 36, 36)">&bull; Shown significant effectiveness in clinical trials</span><br /><span style="color:rgb(36, 36, 36)">&bull; May help with blood sugar management</span><br /><br /><a href="/wegovy.html"><span style="color:rgb(36, 36, 36)"><strong>Wegovy </strong>(Semaglutide):</span><br /></a><span style="color:rgb(36, 36, 36)">&bull; Works as a GLP-1 receptor agonist</span><br /><span style="color:rgb(36, 36, 36)">&bull; Weekly injection</span><br /><span style="color:rgb(36, 36, 36)">&bull; Proven track record of weight loss success</span><br /><span style="color:rgb(36, 36, 36)">&bull; Well-established safety profile</span><br /><br /><strong><span style="color:rgb(36, 36, 36)">Key Differences</span></strong><br /><br /><em><strong><span style="color:rgb(36, 36, 36)">1. Mechanism of Action</span></strong></em><br /><span style="color:rgb(36, 36, 36)">- Mounjaro targets two hormone receptors</span><br /><span style="color:rgb(36, 36, 36)">- Wegovy targets one hormone receptor</span><br /><span style="color:rgb(36, 36, 36)">- Both effectively reduce appetite and food intake</span><br /><br /><em><strong><span style="color:rgb(36, 36, 36)">2. Clinical Results</span></strong></em><br /><span style="color:rgb(36, 36, 36)">- Both medications show impressive results</span><br /><span style="color:rgb(36, 36, 36)">- Individual responses may vary</span><br /><span style="color:rgb(36, 36, 36)">- Your pharmacist can discuss specific statistics</span><br /><br /><em><strong><span style="color:rgb(36, 36, 36)">3. Side Effect Profiles</span></strong></em><br /><span style="color:rgb(36, 36, 36)">- Similar common side effects</span><br /><span style="color:rgb(36, 36, 36)">- Individual tolerance varies</span><br /><span style="color:rgb(36, 36, 36)">- Professional monitoring is essential</span><br /><br /><strong><span style="color:rgb(36, 36, 36)">Making Your Choice</span></strong><br /><br /><span style="color:rgb(36, 36, 36)">The best medication for you depends on several factors:</span><br /><span style="color:rgb(36, 36, 36)">&bull; Medical history</span><br /><span style="color:rgb(36, 36, 36)">&bull; Weight loss goals</span><br /><span style="color:rgb(36, 36, 36)">&bull; Lifestyle factors</span><br /><span style="color:rgb(36, 36, 36)">&bull; Previous weight loss attempts</span><br /><span style="color:rgb(36, 36, 36)">&bull; Other medications</span><br /><br /><strong><span style="color:rgb(36, 36, 36)">Why Choose Our Pharmacy Service?</span></strong><br /><br /><em><strong><span style="color:rgb(36, 36, 36)">1. Expert Guidance</span></strong></em><br /><span style="color:rgb(36, 36, 36)">- Face-to-face consultations</span><br /><span style="color:rgb(36, 36, 36)">- Personalised advice</span><br /><span style="color:rgb(36, 36, 36)">- Regular monitoring</span><br /><br /><em><strong><span style="color:rgb(36, 36, 36)">2. Local Support</span></strong></em><br /><a href="/find-a-pharmacy-near-you.html" target="_blank"><span style="color:rgb(36, 36, 36)">- 16 convenient locations</span><br /></a><span style="color:rgb(36, 36, 36)">- Accessible healthcare professionals</span><br /><span style="color:rgb(36, 36, 36)">- Immediate assistance when needed</span><br /><br /><em><strong><span style="color:rgb(36, 36, 36)">3. Comprehensive Care</span></strong></em><br /><span style="color:rgb(36, 36, 36)">- Initial assessment</span><br /><span style="color:rgb(36, 36, 36)">- Ongoing support</span><br /><span style="color:rgb(36, 36, 36)">- Progress tracking</span><br /><span style="color:rgb(36, 36, 36)">- Side effect management</span><br /><br /><strong><span style="color:rgb(36, 36, 36)">Your Next Steps</span></strong><br /><br /><span style="color:rgb(36, 36, 36)">Book a consultation at your nearest Simple Weight Loss pharmacy location to discuss:</span><br /><span style="color:rgb(36, 36, 36)">&bull; Your weight loss goals</span><br /><span style="color:rgb(36, 36, 36)">&bull; Medical history review</span><br /><span style="color:rgb(36, 36, 36)">&bull; Medication options</span><br /><span style="color:rgb(36, 36, 36)">&bull; Support plan</span><br /><span style="color:rgb(36, 36, 36)">&bull; Monitoring schedule</span><br /><br /><span style="color:rgb(36, 36, 36)">Visit simpleweightloss.co.uk to book your initial consultation at any of our 16 locations across Liverpool, Southport, Bootle, and Cheshire or click the button below.</span><br /><br /><span style="color:rgb(36, 36, 36)">Remember: The best weight loss medication is the one that works safely and effectively for you, with proper medical supervision and support.</span></div>  <div style="text-align:center;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/book-an-appointment.html" target="_blank"> <span class="wsite-button-inner">Book Your Consultation</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 14 - /blog/march-31st-2025 - post title: Safe & Effective Weight Loss at Riddings Pharmacy - published 3/31/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph"><font color="#2a2a2a">Looking for a&nbsp;</font><strong style="color: rgb(42, 42, 42);">pharmacist-led weight loss service</strong><font color="#2a2a2a">? At&nbsp;</font><strong style="color: rgb(42, 42, 42);">Riddings Pharmacy</strong><font color="#2a2a2a">, we provide&nbsp;</font><strong style="color: rgb(42, 42, 42);">trusted support for Mounjaro and Wegovy injections</strong><font color="#2a2a2a">, ensuring safe and effective use.</font><br /><br /><strong style="color: rgb(42, 42, 42);">Why Choose Riddings Pharmacy?</strong><br /><font color="#81c94c">&#10004;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Expert Consultations</strong><font color="#2a2a2a">&nbsp;&ndash; Discuss your weight loss plan with a pharmacist.</font><br /><font color="#91e05c">&#10004;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Injection Support</strong><font color="#2a2a2a">&nbsp;&ndash; We show you how to inject safely or administer it for you.</font><br /><font color="#91e05c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Ongoing Support &amp; Monitoring</strong><font color="#2a2a2a">&nbsp;&ndash; We track your progress and answer any concerns.</font><br /><font color="#91e05c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Genuine NHS-Approved Medications</strong><font color="#2a2a2a">&nbsp;&ndash; Trust in safe, regulated treatments.</font><br /><br /><font color="#2a2a2a">&#128205;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Find us at:</strong><font color="#2a2a2a">&nbsp;38 Riddings Road, Timperley, Altrincham, WA15 6BP</font><br /><font color="#2a2a2a">&#128222;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Call to book an appointment - 0161 973 2951</strong></div>  <div style="text-align:left;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/weight-loss-timperley-altrincham.html" target="_blank"> <span class="wsite-button-inner">book your consultation here</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 15 - /blog/expert-weight-loss-support-at-scorah-chemists-bramhall - post title: Expert Weight Loss Support at Scorah Chemists Bramhall - published 3/5/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph"><font color="#2a2a2a">Are you looking for a safe, effective, and pharmacist-supported way to lose weight? At&nbsp;<strong>Scorah Chemists Bramhall</strong>, we provide a professional weight loss service, helping you achieve your goals with personalised guidance and in-pharmacy consultations.<br /><br /><u><strong>Why Choose Our Pharmacy for Weight Loss Injections?</strong></u><br />Losing weight isn&rsquo;t just about medication &ndash; it&rsquo;s about the right support. That&rsquo;s where we stand out. At Scorah Chemists Bramhall, our trained pharmacists offer:<br />&#8203;<br />&#9989;&nbsp;<strong>Personal Consultations</strong>&nbsp;&ndash; Discuss your weight loss goals and concerns in a registered pharmacy.<br />&#9989;&nbsp;<strong>Injection Support</strong>&nbsp;&ndash; Whether you need help with technique or are nervous about self-injecting, we guide you every step of the way.<br />&#9989;&nbsp;<strong>Ongoing Monitoring</strong>&nbsp;&ndash; We ensure you stay on track, answering any questions about side effects, dosing, or progress.<br />&#9989;&nbsp;<strong>Safe &amp; Trusted Medications</strong>&nbsp;&ndash; Supplied directly from our NHS-registered pharmacy for your peace of mind.<br /><br /><u><strong>How It Works</strong></u></font><ol><li><font color="#2a2a2a"><strong>Book an Appointment</strong>&nbsp;&ndash; Visit us for an in-store consultation.</font></li><li><font color="#2a2a2a"><strong>Receive Your Prescription</strong>&nbsp;&ndash; We dispense your weight loss injection with expert advice.</font></li><li><font color="#2a2a2a"><strong>Get Support</strong>&nbsp;&ndash; Our pharmacist will demonstrate the injection technique or even administer it for you.</font></li></ol><br /><font color="#2a2a2a"><u><strong>Book Your Consultation Today</strong></u><br />Scorah Chemists Bramhall is your local expert for weight loss solutions. If you&rsquo;re looking for&nbsp;<strong>Mounjaro</strong>&nbsp;or&nbsp;<strong>Wegovy</strong>, let our team support you with a personalised plan that works.<br /><br />&#128205;&nbsp;<strong>Find us at:</strong>&nbsp;61 North Park Road, Bramhall, SK7 3LQ<br />&#128222;&nbsp;<strong>Call us to book an appointment - 0161 439 3744</strong><br />Let us help you lose weight safely and confidently with pharmacist-led care.</font></div>  <div style="text-align:left;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/weight-loss-bramhall.html" target="_blank"> <span class="wsite-button-inner">Book Your Consultation Here</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 16 - /blog/personalised-weight-loss-support-at-scorah-chemists-hazel-grove - post title: Personalised Weight Loss Support at Scorah Chemists Hazel Grove - published 3/7/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph"><font color="#2a2a2a">Struggling with weight loss? At&nbsp;<strong>Scorah Chemists Hazel Grove</strong>, we provide a professional, pharmacist-led service offering safe and effective weight loss injections.<br /><br /><u><strong>Why Choose Us?</strong></u></font><br /><span><font color="#81c94c">&#10004;</font></span><font color="#2a2a2a">&nbsp;<strong>Expert Advice in a Registered Pharmacy</strong>&nbsp;&ndash; A consultation with our trained pharmacists ensures you get safe and personalised support.</font><br /><span><font color="#81c94c">&#10004;</font></span><font color="#2a2a2a">&nbsp;<strong>Injection Technique Support</strong>&nbsp;&ndash; We demonstrate the correct technique or even administer the injection if needed.</font><br /><font color="#81c94c"><span>&#10004;</span>&nbsp;</font><strong style="color:rgb(42, 42, 42)">Ongoing Monitoring &amp; Guidance</strong><font color="#2a2a2a">&nbsp;&ndash; We help you track progress and answer any concerns.</font><br /><span><font color="#81c94c">&#10004;</font></span><font color="#2a2a2a">&nbsp;<strong>Trusted Medications</strong>&nbsp;&ndash; We dispense only genuine, NHS-registered weight loss treatments.<br /><br /><u><strong>How It Works</strong></u></font><ol><li><font color="#2a2a2a"><strong>Book an Appointment</strong>&nbsp;&ndash; Visit us for an expert consultation.</font></li><li><font color="#2a2a2a"><strong>Receive Your Medication</strong>&nbsp;&ndash; Your weight loss injection is dispensed with full guidance.</font></li><li><font color="#2a2a2a"><strong>Get Ongoing Support</strong>&nbsp;&ndash; Our pharmacists ensure you&rsquo;re comfortable with the process.</font></li></ol><br /><font color="#2a2a2a">&#128205;&nbsp;<strong>Find us at:</strong>&nbsp;87 Macclesfield Road, Hazel Grove, SK7 6BG<br />&#128222;&nbsp;<strong>Call us to book an appointment - 01625 872267</strong></font><br /><span style="color:rgb(42, 42, 42)">Let us help you lose weight safely and confidently with pharmacist-led care.</span><br /></div>  <div style="text-align:left;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/weight-loss-hazel-grove.html" target="_blank"> <span class="wsite-button-inner">Book Your Consultation Here</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 17 - /blog/achieve-your-weight-loss-goals-at-sk-chemists - post title: Achieve Your Weight Loss Goals at SK Chemists - published 3/24/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph"><font color="#2a2a2a">At&nbsp;</font><strong style="color: rgb(42, 42, 42);">SK Chemists</strong><font color="#2a2a2a">, we offer a trusted weight loss service, ensuring that patients receive expert&nbsp;</font><strong style="color: rgb(42, 42, 42);">pharmacist-led support</strong><font color="#2a2a2a">&nbsp;with weight loss injections such as&nbsp;</font><strong style="color: rgb(42, 42, 42);">Mounjaro</strong><font color="#2a2a2a">&nbsp;and&nbsp;</font><strong style="color: rgb(42, 42, 42);">Wegovy</strong><font color="#2a2a2a">.</font><br /><br /><strong style="color: rgb(42, 42, 42);">Why Choose SK Chemists?</strong><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Personalised Consultations</strong><font color="#2a2a2a">&nbsp;&ndash; Speak to a pharmacist about your weight loss goals.</font><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Injection Technique Guidance</strong><font color="#2a2a2a">&nbsp;&ndash; Learn how to safely and correctly administer your medication.</font><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Continued Support</strong><font color="#2a2a2a">&nbsp;&ndash; We help you stay on track and answer any concerns.</font><br /><font color="#6cb83a">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Safe, NHS-Approved Treatments</strong><font color="#2a2a2a">&nbsp;&ndash; Genuine medications dispensed from a registered pharmacy.</font><br /><br /><font color="#2a2a2a">&#128205;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Find us at:</strong><font color="#2a2a2a">&nbsp;516 Stanley Road, Bootle L20 5DW</font><br /><font color="#2a2a2a">&#128222;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Call to book an appointment - 0151 944 1013</strong></div>  <div style="text-align:left;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/weight-loss-stanley-road-bootle.html" target="_blank"> <span class="wsite-button-inner">Book your consultation here</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 18 - /blog/achieve-your-weight-loss-goals-at-smartts-chemist - post title: Achieve Your Weight Loss Goals at Smartts Chemist - published 3/13/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph"><font color="#2a2a2a">Losing weight can be challenging, but with&nbsp;</font><strong style="color: rgb(42, 42, 42);">Smartts Chemist</strong><font color="#2a2a2a">, you don&rsquo;t have to do it alone. Our&nbsp;</font><strong style="color: rgb(42, 42, 42);">pharmacist-led weight loss service</strong><font color="#2a2a2a">&nbsp;provides safe and effective&nbsp;</font><strong style="color: rgb(42, 42, 42);">Mounjaro</strong><font color="#2a2a2a">&nbsp;and&nbsp;</font><strong style="color: rgb(42, 42, 42);">Wegovy</strong><font color="#2a2a2a">&nbsp;injections with full support and guidance.</font><br /><br /><u><strong style="color: rgb(42, 42, 42);">Why Choose Our Service?</strong></u><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Expert Advice from a Pharmacist</strong><font color="#2a2a2a">&nbsp;&ndash; A trusted healthcare professional ensures your safety.</font><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Help with Injections</strong><font color="#2a2a2a">&nbsp;&ndash; Unsure how to self-administer? We&rsquo;ll demonstrate the correct technique.</font><br /><font color="#81c94c">&#10004;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Ongoing Monitoring</strong><font color="#2a2a2a">&nbsp;&ndash; We&rsquo;re here to help with progress tracking and side effect management.</font><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Safe, NHS-Approved Medication</strong><font color="#2a2a2a">&nbsp;&ndash; Only authentic treatments dispensed.</font><br /><br /><u><strong style="color: rgb(42, 42, 42);">How to Get Started<br /></strong></u><font color="#2a2a2a">&#128205;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Visit us at:</strong><font color="#2a2a2a">&nbsp;42 Fernhill Road, Bootle, L20 9HH</font><br /><font color="#2a2a2a">&#128222;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Call to book an appointment - 0151 922 4984</strong><br /></div>  <div style="text-align:left;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/weight-loss-bootle.html" target="_blank"> <span class="wsite-button-inner">Book your consultation here</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 19 - /blog/trusted-weight-loss-support-at-tiffenbergs-chemist - post title: Trusted Weight Loss Support at Tiffenbergs Chemist - published 3/10/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph"><font color="#2a2a2a">Looking for a reliable and pharmacist-supported way to lose weight? At&nbsp;</font><strong style="color: rgb(42, 42, 42);">Tiffenbergs Chemist</strong><font color="#2a2a2a">, we offer in-store weight loss consultations, ensuring safe and effective use of&nbsp;</font><strong style="color: rgb(42, 42, 42);">Mounjaro</strong><font color="#2a2a2a">&nbsp;and&nbsp;</font><strong style="color: rgb(42, 42, 42);">Wegovy</strong><font color="#2a2a2a">&nbsp;injections.</font><br /><br /><u style="color: rgb(42, 42, 42);"><strong>Why Choose Our Service?</strong></u><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">One-to-One Consultations</strong><font color="#2a2a2a">&nbsp;&ndash; Meet with a trained pharmacist in a registered pharmacy.</font><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Help with Injection Technique</strong><font color="#2a2a2a">&nbsp;&ndash; Unsure how to inject? We guide you every step of the way.</font><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Ongoing Monitoring</strong><font color="#2a2a2a">&nbsp;&ndash; Get professional support on your journey.</font><br /><font color="#81c94c">&#10004;</font><font color="#2a2a2a">&nbsp;</font><strong style="color: rgb(42, 42, 42);">Safe &amp; Effective Treatment</strong><font color="#2a2a2a">&nbsp;&ndash; Only NHS-approved medications dispensed.<br /></font><br /><u><strong style="color: rgb(42, 42, 42);">Getting Started</strong></u><br /><font color="#2a2a2a">1&#65039;&#8419;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Book an Appointment</strong><font color="#2a2a2a">&nbsp;&ndash; Consultation with a pharmacist.</font><br /><font color="#2a2a2a">2&#65039;&#8419;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Receive Your Prescription</strong><font color="#2a2a2a">&nbsp;&ndash; Medication dispensed safely.</font><br /><font color="#2a2a2a">3&#65039;&#8419;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Injection Support</strong><font color="#2a2a2a">&nbsp;&ndash; We demonstrate the technique or administer the injection for you.<br />&#8203;</font><br /><font color="#2a2a2a">&#128205;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Find us at:</strong><font color="#2a2a2a">&nbsp;388 Longmoor Lane, Liverpool L9 9DB</font><br /><font color="#2a2a2a">&#128222;&nbsp;</font><strong style="color: rgb(42, 42, 42);">Call us to book an appointment - 0151 525 3462</strong></div>  <div style="text-align:left;"><div style="height: 10px; overflow: hidden;"></div> <a class="wsite-button wsite-button-small wsite-button-highlight" href="/weight-loss-longmoor-lane-liverpool.html" target="_blank"> <span class="wsite-button-inner">Book Your consultation here</span> </a> <div style="height: 10px; overflow: hidden;"></div></div>
+
+		</div>
+```
+### Item 20 - /blog/why-choose-simple-weight-loss-a-trusted-in-person-pharmacy-service - post title: Why Choose Simple Weight Loss? A Trusted, In-Person Pharmacy Service - published 3/5/2025 - whole post content
+```html
+<div class="blog-content">
+				<div class="paragraph">When it comes to weight loss injections like <strong>Mounjaro, Wegovy, and Ozempic</strong>, you deserve more than just an online service. At <strong>Simple Weight Loss</strong>, we are not a faceless provider&mdash;we offer an <strong>in-person, pharmacist-led experience</strong> at our GPhC-registered pharmacies across the UK.<br /><br /><strong>Why Does This Matter?</strong><br /><strong>1. You Get Face-to-Face Support, Not Just an Online Order</strong><br />Unlike online-only services, we provide real pharmacist consultations in NHS environments. You&rsquo;ll speak to an experienced healthcare professional who understands your needs, ensuring a personalised approach to weight loss.<br /><br /><strong>2. Additional Safety Checks for Your Health</strong><br />Before dispensing any weight loss medication, we conduct thorough <strong>health assessments</strong>, checking for contraindications and making sure that treatment is safe and effective for you. Online services may rely solely on digital forms&mdash;our in-store pharmacists go further, asking the right questions and providing immediate answers.<br /><br /><strong>3. Injection Technique Assistance</strong><br />Many patients feel nervous about self-injecting. At Simple Weight Loss, we provide <strong>hands-on training</strong> in-store, demonstrating the correct technique and ensuring you feel confident.<br /><br /><strong>4. Unlimited In-Store Support at No Extra Cost</strong><br />Unlike other services that ship your medication with a leaflet, we offer <strong>ongoing face-to-face support</strong>. Need a refresher on how to inject? No problem&mdash;return as often as needed without extra charges.<br /><br /><strong>5. Guaranteed Safety &amp; Authenticity</strong><br />Our weight loss injections are dispensed in <strong>fully GPhC-registered pharmacies</strong>, ensuring you receive only genuine, NHS-approved treatments from licensed suppliers.<br /><br /><strong>Book Your Consultation Today</strong><br />We operate from multiple NHS pharmacy locations across the UK. Take the first step towards safe, pharmacist-supported weight loss.<br />&#128279; <a href="/book-an-appointment.html" target="_blank"><strong>Book your consultation here</strong></a><br /><br /></div>
+
+		</div>
+```
+
+## Simple Weight Loss, last 4 branch pages, Wilmslow cut and 15 blog posts (brief Q4G, work queue job 4), AFTER - live Claude Code session, 2026-12-21
+BEFORE copies are in the entry with the same name above. Login B (playwright-weebly-b), already signed in, no password entered. All 20 items done, 01:16 to 01:43 UTC. Before the first edit the editor draft of all 35 pages matched the last published state (no one else's edits waiting); at the end it differed only by the four branch-page changes below. Live copies after: audits\before-2026-12-21-q4f\q4g\after-<item>.html. Check script: audits\before-2026-12-21-q4f\q4g-check.js (branch pages and posts compared line by line with the before copy; for posts the live text must equal the before text with only the approved edits applied, same title rule, date and address).
+
+### Item 1 web-20261220-Q4-SWL-sandringham-liverpool - www.simpleweightloss.co.uk/weight-loss-sandringham-liverpool.html (McCanns Sandringham)
+Changed: yes. Published 01:20 UTC 21 Dec. CHECKED LIVE with curl: yes (200, "Success Stories" and "most effective" gone, new sentence end there, links unchanged, JSON-LD parses).
+- Whole Success Stories section deleted; the page goes from "Start Your Consultation" straight to "Book Your Consultation Today". ", making it one of the most effective treatments available" removed from the Mounjaro paragraph (block 274153457114015161).
+To undo: add a section between those two, rebuild heading and quotes from the BEFORE entry (Q4F Item 16); put the words back before the full stop; publish.
+
+### Item 2 web-20261220-Q4-SWL-stanley-road-bootle - www.simpleweightloss.co.uk/weight-loss-stanley-road-bootle.html (SK Chemists)
+Changed: yes. Published 01:21 UTC 21 Dec. CHECKED LIVE with curl: yes (200, "Success Stories" and "most effective" gone, new sentence end there, links unchanged, JSON-LD parses).
+- Whole Success Stories section deleted; the page goes from "Start Your Consultation" straight to "Book Your Consultation Today". ", making it one of the most effective treatments available" removed from the Mounjaro paragraph (block 530807626661749393).
+To undo: add a section between those two, rebuild heading and quotes from the BEFORE entry (Q4F Item 17); put the words back before the full stop; publish.
+
+### Item 3 web-20261220-Q4-SWL-timperley-altrincham - www.simpleweightloss.co.uk/weight-loss-timperley-altrincham.html (Riddings)
+Changed: yes. Published 01:22 UTC 21 Dec. CHECKED LIVE with curl: yes (200, "Success Stories" and "most effective" gone, new sentence end there, links unchanged, JSON-LD parses).
+- Whole Success Stories section deleted; the page goes from "Start Your Consultation" straight to "Book Your Consultation Today". ", making it one of the most effective treatments available" removed from the Mounjaro paragraph (block 101373200578134515).
+To undo: add a section between those two, rebuild heading and quotes from the BEFORE entry (Q4F Item 18); put the words back before the full stop; publish.
+
+### Item 4 web-20261220-Q4-SWL-walton-village-liverpool - www.simpleweightloss.co.uk/weight-loss-walton-village-liverpool.html (Coleman and Leighs)
+Changed: yes. Published 01:23 UTC 21 Dec. CHECKED LIVE with curl: yes (200, "Success Stories" and "most effective" gone, new sentence end there, links unchanged, JSON-LD parses).
+- Whole Success Stories section deleted; the page goes from "Start Your Consultation" straight to "Book Your Consultation Today". ", making it one of the most effective treatments available" removed from the Mounjaro paragraph (block 907661788491620417).
+To undo: add a section between those two, rebuild heading and quotes from the BEFORE entry (Q4F Item 19); put the words back before the full stop; publish.
+
+### Item 5 CUT-Q4-FAP - www.simpleweightloss.co.uk/find-a-pharmacy-near-you.html
+Changed: yes. Published 01:24 UTC (hidden Google data) and 01:25 UTC (map list) 21 Dec. CHECKED LIVE with curl and in the browser: yes (200, 15 list entries, 15 pins on the map, 15 pharmacies in the JSON-LD, it parses, no "Wilmslow" and no "SK9 2TA" anywhere in the page, clicking the Scorah Bramhall pin still opens weight-loss-bramhall.html).
+- Hidden data was in the page's Footer Code box (Pages > Find a Pharmacy Near You > SEO Settings), not Header Code. All other SEO boxes identical before and after the save, no "&amp;" added.
+- The brief's check "enter SK7 3LQ" could not be done: the page has no postcode box and had none before this change. It is a map with clickable pins only.
+- Not changed (not in the brief): the page's Google description still says "one of our 16 pharmacy locations".
+To undo: put both entries back from the BEFORE entry, between Fishlocks Ainsdale and Cherry Lane, publish.
+
+### Items 6 to 20 - blog posts, method
+Blog page in the editor > Build > click the post > edit > Update. Update publishes that post by itself ("Post Published!"); no site Publish needed. Address, published date, comments setting, SEO title and SEO description compared before Update and unchanged on every post; links and pictures unchanged live. Nothing shared to Facebook or Twitter.
+
+### Item 6 web-20261220-Q4-SWL-blog-BEN - www.simpleweightloss.co.uk/blog/the-benefits-of-weight-loss-injections-a-safe-effective-option-with-local-pharmacist-support
+Changed: yes, every line in the brief's item, word for word. Published 01:30 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+- Not changed (not in the brief): the post's own SEO description still says "across 16 pharmacy locations" and "Safe, effective, and pharmacist-supervised", and ends with a stray quote mark.
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 6), Update.
+
+### Item 7 web-20261220-Q4-SWL-blog-COL - www.simpleweightloss.co.uk/blog/weight-loss-support-at-coleman-leigh-pharmacy
+Changed: yes, every line in the brief's item, word for word. Published 01:31 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 7), Update.
+
+### Item 8 web-20261220-Q4-SWL-blog-FIS - www.simpleweightloss.co.uk/blog/pharmacist-led-weight-loss-support-at-fishlocks-eccleston
+Changed: yes, every line in the brief's item, word for word. Published 01:31 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 8), Update.
+
+### Item 9 web-20261220-Q4-SWL-blog-GOR - www.simpleweightloss.co.uk/blog/weight-loss-support-at-gordon-shorts-chemist
+Changed: yes, every line in the brief's item, word for word. Published 01:32 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 9), Update.
+
+### Item 10 web-20261220-Q4-SWL-blog-HIR - www.simpleweightloss.co.uk/blog/pharmacist-supported-weight-loss-at-hirshmans-chemist
+Changed: yes, every line in the brief's item, word for word. Published 01:33 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 10), Update.
+
+### Item 11 web-20261220-Q4-SWL-blog-MCC-AIG - www.simpleweightloss.co.uk/blog/safe-effective-weight-loss-at-mccanns-aigburth
+Changed: yes, every line in the brief's item, word for word. Post title now "Weight Loss at McCanns Aigburth"; web address kept as it was. Published 01:34 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 11), Update.
+
+### Item 12 web-20261220-Q4-SWL-blog-MCC-SAN - www.simpleweightloss.co.uk/blog/trusted-weight-loss-guidance-at-mccanns-sandringham
+Changed: yes, every line in the brief's item, word for word. Published 01:35 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 12), Update.
+
+### Item 13 web-20261220-Q4-SWL-blog-MVW - www.simpleweightloss.co.uk/blog/mounjaro-vs-wegovy
+Changed: yes, every line in the brief's item, word for word. Published 01:35 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+- Not changed (not in the brief): the post's SEO description still says "Learn about their effectiveness, safety, and key differences".
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 13), Update.
+
+### Item 14 web-20261220-Q4-SWL-blog-RID - www.simpleweightloss.co.uk/blog/march-31st-2025
+Changed: yes, every line in the brief's item, word for word. Post title now "Weight Loss at Riddings Pharmacy"; web address kept as it was. Published 01:36 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 14), Update.
+
+### Item 15 web-20261220-Q4-SWL-blog-SCO-BRA - www.simpleweightloss.co.uk/blog/expert-weight-loss-support-at-scorah-chemists-bramhall
+Changed: yes, every line in the brief's item, word for word. Published 01:38 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 15), Update.
+
+### Item 16 web-20261220-Q4-SWL-blog-SCO-HAZ - www.simpleweightloss.co.uk/blog/personalised-weight-loss-support-at-scorah-chemists-hazel-grove
+Changed: yes, every line in the brief's item, word for word. Published 01:38 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 16), Update.
+
+### Item 17 web-20261220-Q4-SWL-blog-SK - www.simpleweightloss.co.uk/blog/achieve-your-weight-loss-goals-at-sk-chemists
+Changed: yes, every line in the brief's item, word for word. Published 01:39 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 17), Update.
+
+### Item 18 web-20261220-Q4-SWL-blog-SMA - www.simpleweightloss.co.uk/blog/achieve-your-weight-loss-goals-at-smartts-chemist
+Changed: yes, every line in the brief's item, word for word. Published 01:40 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 18), Update.
+
+### Item 19 web-20261220-Q4-SWL-blog-TIF - www.simpleweightloss.co.uk/blog/trusted-weight-loss-support-at-tiffenbergs-chemist
+Changed: yes, every line in the brief's item, word for word. Published 01:41 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 19), Update.
+
+### Item 20 web-20261220-Q4-SWL-blog-WHY - www.simpleweightloss.co.uk/blog/why-choose-simple-weight-loss-a-trusted-in-person-pharmacy-service
+Changed: yes, every line in the brief's item, word for word. Published 01:41 UTC 21 Dec. CHECKED LIVE with curl: yes (200, new wording there, old wording gone, rest of the post unchanged).
+To undo: open the post in the blog editor, put the lines back from the BEFORE entry (Item 20), Update.
+
+Notes: on posts without their own SEO description, Weebly builds the social sharing description from the first lines, so it now shows the new wording. The blog index page (/blog.html, all 15 posts in full) was also fetched: none of the old wording left. On items 6 and 15 the first pass stopped before Update because the script's own text comparison tripped on white space; the wording was right and Update was pressed on a second pass.
+Nothing else changed: no other words, pages, menu, site Header or Footer Code, settings, Google profile, Appointedd, DNS or Clear Chemist.
+
+## Scorah Services page, BEFORE copies - live Claude Code session, 2026-12-21 (brief 2026-12-21-Q11, work queue job 11, item web-20261220-Q11-SCO, approved by Rishi 20 Dec)
+Page: https://www.scorah-chemists.co.uk/services.html (Weebly login A, site 191220310104407128, page 263099793540452090, menu entry "Clinic"). Full live source: audits\before-2026-12-21-q11\services.html
+SEO settings before:
+- Page title (Weebly page name "Clinic", SEO title "Services"); live title "Services - Scorah Chemists"
+- Google description: Travel Clinic & Blood Testing
+- Meta Keywords (not changing): sk chemist, pharmacy, travel clinic, typhoid, bloods, hepatitis a, hepatitis b, chorley, eccleston, north west, ainsdale, southport, knutsford, wigan, travel clinic, chorley travel clinic, blood testing, blood results, private health, blood health, hepat
+Staying: banner title "Services", Appointedd embed 315560047500157170 (widget 66b9d4565781154cd1315e0b), footer with both address blocks.
+Elements to be deleted, full live HTML, in page order:
+
+### 1. COVID-19 Tests price table (559921391502125232)
+```html
+<div id="559921391502125232"><div><style type="text/css">
+	#element-16263eb4-c52d-41bf-a078-c8c39515f9ab .simple-table-wrapper {
+  padding: 20px 0;
+}
+#element-16263eb4-c52d-41bf-a078-c8c39515f9ab .simple-table {
+  width: 100%;
+  border: 1px solid #C9CDCF;
+  border-spacing: 0;
+}
+#element-16263eb4-c52d-41bf-a078-c8c39515f9ab .simple-table td.cell {
+  border-right: 1px solid #C9CDCF;
+  border-bottom: 1px solid #C9CDCF;
+  word-break: break-word;
+  background-color: #FFFFFF;
+  width: 50%;
+}
+#element-16263eb4-c52d-41bf-a078-c8c39515f9ab .simple-table td.cell .paragraph {
+  width: 90%;
+  margin: 0 5%;
+  padding-bottom: 10px;
+  padding-top: 10px;
+  text-align: center;
+}
+#element-16263eb4-c52d-41bf-a078-c8c39515f9ab .simple-table.style-top tr:first-child td,
+#element-16263eb4-c52d-41bf-a078-c8c39515f9ab .simple-table.style-side td:first-of-type {
+  background-color: #F8F8F8;
+}
+#element-16263eb4-c52d-41bf-a078-c8c39515f9ab .simple-table.style-top tr:first-child td .paragraph,
+#element-16263eb4-c52d-41bf-a078-c8c39515f9ab .simple-table.style-side td:first-of-type .paragraph {
+  font-weight: 700;
+}
+#element-16263eb4-c52d-41bf-a078-c8c39515f9ab .simple-table tr:last-child td {
+  border-bottom: none;
+}
+#element-16263eb4-c52d-41bf-a078-c8c39515f9ab .simple-table td:last-of-type {
+  border-right: none;
+}
+#element-16263eb4-c52d-41bf-a078-c8c39515f9ab .simple-table .empty-content-area-element {
+  padding-left: 0px !important;
+}
+
+</style><div id="element-16263eb4-c52d-41bf-a078-c8c39515f9ab" data-platform-element-id="702688850553606843-1.4.3" class="platform-element-contents">
+	<div class="simple-table-wrapper">
+  <table class="simple-table style-top">
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63); font-weight:700">COVID-19 Tests</span></div></td>
+          <td class="cell"><div class="paragraph">Price</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">COVID19 - Antibody Test&#8203;</span></div></td>
+          <td class="cell"><div class="paragraph">&pound;39</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)"></span><span>COVID19 - Fit To Fly&nbsp;</span><span style="color:rgb(63, 63, 63)">&nbsp;(</span><strong style="color:rgb(63, 63, 63)">PCR</strong><span style="color:rgb(63, 63, 63)">)<br />&#8203;(With Certificate)</span></div></td>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&pound;59</span></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">COVID19 - Fit to Fly&nbsp;</span><strong style="color:rgb(63, 63, 63)">Lateral Flow&nbsp;</strong><span style="color:rgb(63, 63, 63)">Test (<strong>Antigen</strong>)<br />&#8203;(With Certificate)</span></div></td>
+          <td class="cell"><div class="paragraph">&pound;19</div></td>
+      </tr>
+  </table>
+</div>
+</div>
+<div style="clear:both;"></div><script type="text/javascript" class="element-script">function setupElement559921391502125232() {
+	var requireFunc = window.platformElementRequire || window.require;
+
+	// Relies on a global require, specific to platform elements
+	requireFunc([
+		'w-global',
+		'underscore',
+		'jquery',
+		'backbone',
+		'util/platform/elements/PlatformElement',
+		'util/platform/elements/PlatformElementSettings'
+	], function(
+		_W,
+		_,
+		$,
+		Backbone,
+		PlatformElement,
+		PlatformElementSettings
+	) {
+		var dependencies = null || [];
+		var platform_element_id = "702688850553606843-1.4.3";
+
+		if (typeof _W.loadedPlatformDependencies === 'undefined') {
+			_W.loadedPlatformDependencies = [];
+		}
+
+		if (typeof _W.platformElements === 'undefined') {
+			_W.platformElements = [];
+		}
+
+		if (typeof _W.platformElements[platform_element_id] === 'undefined') {
+			_W.platformElements[platform_element_id] = {};
+			_W.platformElements[platform_element_id].deferredObject = new $.Deferred();
+			_W.platformElements[platform_element_id].deferredPromise = _W.platformElements[platform_element_id].deferredObject.promise();
+		}
+
+		if(_.intersection(_W.loadedPlatformDependencies, dependencies).length !== dependencies.length){
+			_.reduce(dependencies, function(promise, nextScript){
+				_W.loadedPlatformDependencies.push(nextScript);
+				return promise.then(function(){
+					return $.getScript(nextScript);
+				});
+			}, $().promise()).then(function(){
+				_W.platformElements[platform_element_id].deferredObject.resolve();
+			});
+		}
+
+		if (dependencies.length === 0){
+			_W.platformElements[platform_element_id].deferredObject.resolve();
+		}
+
+		_W.platformElements[platform_element_id].deferredPromise.done(function(){
+			var _ElementDefinition = /**
+ * This is required for element rendering to be possible
+ * @type {PlatformElement}
+ */
+(function() {
+    var SimpleTable = PlatformElement.extend({
+        initialize: function() {
+            this.setSizes();
+        },
+
+        setSizes: function() {
+            var sizes = this.settings.get('tableSizes');
+            // if the # of columns isn't the size of the array of lengths, ignore it.
+            if (sizes && sizes != "default" && this.settings.get('columns') == sizes.length) {
+                var columns = this.$('tr').each(function(index, value) {
+                    var cells = $(value).find('td').each(function(index2, value2) {
+                        $(value2).css('width', sizes[index2] + '%');   
+                    });
+                });
+            }
+        }
+    });
+
+    return SimpleTable;
+})();;
+
+			if (typeof _ElementDefinition == 'undefined' || typeof _ElementDefinition == 'null') {
+				var _ElementDefinition = PlatformElement.extend({});
+			}
+
+			var _Element = _ElementDefinition.extend({
+				initialize: function() {
+					// we still want to call the initialize function defined by the developer
+					// however, we don't want to call it until placeholders have been replaced
+					this.placeholderInterval = setInterval(function() {
+						// so use setInterval to check for placeholders.
+						if (this.$('.platform-element-child-placeholder').length == 0) {
+							clearInterval(this.placeholderInterval);
+							this.constructor.__super__.initialize.apply(this);
+						}
+					}.bind(this), 100);
+				}
+			});
+
+			_Element.prototype.settings = new PlatformElementSettings({"columns_each":[{"columns_index":0},{"columns_index":1}],"rows_each":[{"rows_index":0},{"rows_index":1},{"rows_index":2},{"rows_index":3}],"columns":2,"rows":4,"style":"top","alignment":"center","titleColor":"#F8F8F8","backgroundColor":"#FFFFFF","borderColor":"#C9CDCF","tableSizes":[38,61]});
+			_Element.prototype.settings.page_element_id = "559921391502125232";
+
+			_Element.prototype.element_id = "16263eb4-c52d-41bf-a078-c8c39515f9ab";
+			_Element.prototype.user_id = "15284818";
+			_Element.prototype.site_id = "191220310104407128";
+			_Element.prototype.assets_path = "//marketplace.editmysite.com/uploads/b/marketplace-elements-702688850553606843-1.4.3/assets/";
+			new _Element({
+				el: '#element-16263eb4-c52d-41bf-a078-c8c39515f9ab'
+			});
+		});
+	});
+
+}
+
+if (typeof document.documentElement.appReady == 'undefined') {
+	document.documentElement.appReady = 0;
+}
+
+if (document.documentElement.appReady || (window.inEditor && window.inEditor())) {
+	setupElement559921391502125232();
+} else if (document.createEvent && document.addEventListener) {
+	document.addEventListener('appReady', setupElement559921391502125232, false);
+} else {
+	document.documentElement.attachEvent('onpropertychange', function(event){
+		if (event.propertyName == 'appReady') {
+			setupElement559921391502125232();
+		}
+	});
+}
+
+</script></div></div>
+```
+
+### 2. Vaccination & Travel Service price table (780660924592079720)
+```html
+<div id="780660924592079720"><div><style type="text/css">
+	#element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f .simple-table-wrapper {
+  padding: 20px 0;
+}
+#element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f .simple-table {
+  width: 100%;
+  border: 1px solid #C9CDCF;
+  border-spacing: 0;
+}
+#element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f .simple-table td.cell {
+  border-right: 1px solid #C9CDCF;
+  border-bottom: 1px solid #C9CDCF;
+  word-break: break-word;
+  background-color: #FFFFFF;
+  width: 50%;
+}
+#element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f .simple-table td.cell .paragraph {
+  width: 90%;
+  margin: 0 5%;
+  padding-bottom: 10px;
+  padding-top: 10px;
+  text-align: center;
+}
+#element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f .simple-table.style-top tr:first-child td,
+#element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f .simple-table.style-side td:first-of-type {
+  background-color: #F8F8F8;
+}
+#element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f .simple-table.style-top tr:first-child td .paragraph,
+#element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f .simple-table.style-side td:first-of-type .paragraph {
+  font-weight: 700;
+}
+#element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f .simple-table tr:last-child td {
+  border-bottom: none;
+}
+#element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f .simple-table td:last-of-type {
+  border-right: none;
+}
+#element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f .simple-table .empty-content-area-element {
+  padding-left: 0px !important;
+}
+
+</style><div id="element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f" data-platform-element-id="702688850553606843-1.4.3" class="platform-element-contents">
+	<div class="simple-table-wrapper">
+  <table class="simple-table style-top">
+      <tr>
+          <td class="cell"><div class="paragraph">Vaccination &amp; Travel Service</div></td>
+          <td class="cell"><div class="paragraph">Price</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">&#8203;Chicken Pox Vaccine&nbsp;</div></td>
+          <td class="cell"><div class="paragraph">&pound;75 single or &pound;140 if pay for both doses at first appointment.</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">Cholera Vaccine (Dukoral)</div></td>
+          <td class="cell"><div class="paragraph">&#8203;2 dose course -&nbsp; &pound;35 per dose</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><strong style="color:rgb(63, 63, 63)">Diphtheria/Tetanus/Polio Combined</strong></div></td>
+          <td class="cell"><div class="paragraph">&pound;35</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span>Flu Vaccine (seasonal)</div></td>
+          <td class="cell"><div class="paragraph"><font color="#3f3f3f">&pound;20.99</font></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span><strong style="color:rgb(63, 63, 63)">Hepatitis A</strong></div></td>
+          <td class="cell"><div class="paragraph"><strong style="color:rgb(63, 63, 63)">&pound;50 (adults), &pound;40 (children)</strong></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">Hepatitis A &amp; B Combined</div></td>
+          <td class="cell"><div class="paragraph">&pound;80/dose (adults) - &pound;55/dose (children)</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><strong style="color:rgb(63, 63, 63)">Hepatitis A &amp; Typhoid Combined</strong></div></td>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;&#8203;</span><strong style="color:rgb(63, 63, 63)">&pound;65</strong></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span>Hepatitis B</div></td>
+          <td class="cell"><div class="paragraph"><font color="#3f3f3f">&pound;45/dose (adults), &pound;30/dose (children)</font></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;&#8203;</span><strong style="color:rgb(63, 63, 63)">Japanese Encephalitis</strong></div></td>
+          <td class="cell"><div class="paragraph">2 dose course &pound;99 per dose</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">Measles, Mumps, Rubella (MMR)</div></td>
+          <td class="cell"><div class="paragraph">1 or 2 dose course &pound;45 per dose</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span><strong style="color:rgb(63, 63, 63)">Meningitis (Menveo / Nimenrix)</strong></div></td>
+          <td class="cell"><div class="paragraph"><font color="#3f3f3f">&pound;55</font></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span><strong style="color:rgb(63, 63, 63)">&#8203;Pneumonia</strong></div></td>
+          <td class="cell"><div class="paragraph"><font color="#3f3f3f">&pound;99</font></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">&#8203;&#8203;<span style="color:rgb(63, 63, 63)">&#8203;</span>Rabies</div></td>
+          <td class="cell"><div class="paragraph">From &pound;70 per dose</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><strong>Shingles Vaccine (Shingrix)</strong></div></td>
+          <td class="cell"><div class="paragraph">&pound;219 per dose</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">Tick Borne Encephalitis</div></td>
+          <td class="cell"><div class="paragraph"><font color="#3f3f3f">2 or 3 dose course &pound;65/dose (adults and children)</font></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span><strong style="color:rgb(63, 63, 63)">Typhoid</strong></div></td>
+          <td class="cell"><div class="paragraph">&#8203;&#8203;<strong style="color:rgb(63, 63, 63)">&pound;30</strong></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span>Typhoid (Vivotif - tablets)</div></td>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span>&pound;30</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span><strong style="color:rgb(63, 63, 63)">Yellow Fever (including certificate)</strong></div></td>
+          <td class="cell"><div class="paragraph"><strong style="color:rgb(63, 63, 63)">&pound;75</strong></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">&#8203;Yellow Fever Replacement Certificate</div></td>
+          <td class="cell"><div class="paragraph"><font color="#2a2a2a"><strong>&pound;20 - proof of original administration MUST be provided in advance</strong></font></div></td>
+      </tr>
+  </table>
+</div>
+</div>
+<div style="clear:both;"></div><script type="text/javascript" class="element-script">function setupElement780660924592079720() {
+	var requireFunc = window.platformElementRequire || window.require;
+
+	// Relies on a global require, specific to platform elements
+	requireFunc([
+		'w-global',
+		'underscore',
+		'jquery',
+		'backbone',
+		'util/platform/elements/PlatformElement',
+		'util/platform/elements/PlatformElementSettings'
+	], function(
+		_W,
+		_,
+		$,
+		Backbone,
+		PlatformElement,
+		PlatformElementSettings
+	) {
+		var dependencies = null || [];
+		var platform_element_id = "702688850553606843-1.4.3";
+
+		if (typeof _W.loadedPlatformDependencies === 'undefined') {
+			_W.loadedPlatformDependencies = [];
+		}
+
+		if (typeof _W.platformElements === 'undefined') {
+			_W.platformElements = [];
+		}
+
+		if (typeof _W.platformElements[platform_element_id] === 'undefined') {
+			_W.platformElements[platform_element_id] = {};
+			_W.platformElements[platform_element_id].deferredObject = new $.Deferred();
+			_W.platformElements[platform_element_id].deferredPromise = _W.platformElements[platform_element_id].deferredObject.promise();
+		}
+
+		if(_.intersection(_W.loadedPlatformDependencies, dependencies).length !== dependencies.length){
+			_.reduce(dependencies, function(promise, nextScript){
+				_W.loadedPlatformDependencies.push(nextScript);
+				return promise.then(function(){
+					return $.getScript(nextScript);
+				});
+			}, $().promise()).then(function(){
+				_W.platformElements[platform_element_id].deferredObject.resolve();
+			});
+		}
+
+		if (dependencies.length === 0){
+			_W.platformElements[platform_element_id].deferredObject.resolve();
+		}
+
+		_W.platformElements[platform_element_id].deferredPromise.done(function(){
+			var _ElementDefinition = /**
+ * This is required for element rendering to be possible
+ * @type {PlatformElement}
+ */
+(function() {
+    var SimpleTable = PlatformElement.extend({
+        initialize: function() {
+            this.setSizes();
+        },
+
+        setSizes: function() {
+            var sizes = this.settings.get('tableSizes');
+            // if the # of columns isn't the size of the array of lengths, ignore it.
+            if (sizes && sizes != "default" && this.settings.get('columns') == sizes.length) {
+                var columns = this.$('tr').each(function(index, value) {
+                    var cells = $(value).find('td').each(function(index2, value2) {
+                        $(value2).css('width', sizes[index2] + '%');   
+                    });
+                });
+            }
+        }
+    });
+
+    return SimpleTable;
+})();;
+
+			if (typeof _ElementDefinition == 'undefined' || typeof _ElementDefinition == 'null') {
+				var _ElementDefinition = PlatformElement.extend({});
+			}
+
+			var _Element = _ElementDefinition.extend({
+				initialize: function() {
+					// we still want to call the initialize function defined by the developer
+					// however, we don't want to call it until placeholders have been replaced
+					this.placeholderInterval = setInterval(function() {
+						// so use setInterval to check for placeholders.
+						if (this.$('.platform-element-child-placeholder').length == 0) {
+							clearInterval(this.placeholderInterval);
+							this.constructor.__super__.initialize.apply(this);
+						}
+					}.bind(this), 100);
+				}
+			});
+
+			_Element.prototype.settings = new PlatformElementSettings({"columns_each":[{"columns_index":0},{"columns_index":1}],"rows_each":[{"rows_index":0},{"rows_index":1},{"rows_index":2},{"rows_index":3},{"rows_index":4},{"rows_index":5},{"rows_index":6},{"rows_index":7},{"rows_index":8},{"rows_index":9},{"rows_index":10},{"rows_index":11},{"rows_index":12},{"rows_index":13},{"rows_index":14},{"rows_index":15},{"rows_index":16},{"rows_index":17},{"rows_index":18},{"rows_index":19}],"columns":2,"rows":20,"style":"top","alignment":"center","titleColor":"#F8F8F8","backgroundColor":"#FFFFFF","borderColor":"#C9CDCF","tableSizes":[38,61]});
+			_Element.prototype.settings.page_element_id = "780660924592079720";
+
+			_Element.prototype.element_id = "ecf1243b-8564-48e2-95ee-ff7cd4a10b2f";
+			_Element.prototype.user_id = "15284818";
+			_Element.prototype.site_id = "191220310104407128";
+			_Element.prototype.assets_path = "//marketplace.editmysite.com/uploads/b/marketplace-elements-702688850553606843-1.4.3/assets/";
+			new _Element({
+				el: '#element-ecf1243b-8564-48e2-95ee-ff7cd4a10b2f'
+			});
+		});
+	});
+
+}
+
+if (typeof document.documentElement.appReady == 'undefined') {
+	document.documentElement.appReady = 0;
+}
+
+if (document.documentElement.appReady || (window.inEditor && window.inEditor())) {
+	setupElement780660924592079720();
+} else if (document.createEvent && document.addEventListener) {
+	document.addEventListener('appReady', setupElement780660924592079720, false);
+} else {
+	document.documentElement.attachEvent('onpropertychange', function(event){
+		if (event.propertyName == 'appReady') {
+			setupElement780660924592079720();
+		}
+	});
+}
+
+</script></div></div>
+```
+
+### 3. Other Services price table (901028580691303143)
+```html
+<div id="901028580691303143"><div><style type="text/css">
+	#element-5263d661-f530-47c7-b2b7-08b79d479de0 .simple-table-wrapper {
+  padding: 20px 0;
+}
+#element-5263d661-f530-47c7-b2b7-08b79d479de0 .simple-table {
+  width: 100%;
+  border: 1px solid #C9CDCF;
+  border-spacing: 0;
+}
+#element-5263d661-f530-47c7-b2b7-08b79d479de0 .simple-table td.cell {
+  border-right: 1px solid #C9CDCF;
+  border-bottom: 1px solid #C9CDCF;
+  word-break: break-word;
+  background-color: #FFFFFF;
+  width: 50%;
+}
+#element-5263d661-f530-47c7-b2b7-08b79d479de0 .simple-table td.cell .paragraph {
+  width: 90%;
+  margin: 0 5%;
+  padding-bottom: 10px;
+  padding-top: 10px;
+  text-align: center;
+}
+#element-5263d661-f530-47c7-b2b7-08b79d479de0 .simple-table.style-top tr:first-child td,
+#element-5263d661-f530-47c7-b2b7-08b79d479de0 .simple-table.style-side td:first-of-type {
+  background-color: #F8F8F8;
+}
+#element-5263d661-f530-47c7-b2b7-08b79d479de0 .simple-table.style-top tr:first-child td .paragraph,
+#element-5263d661-f530-47c7-b2b7-08b79d479de0 .simple-table.style-side td:first-of-type .paragraph {
+  font-weight: 700;
+}
+#element-5263d661-f530-47c7-b2b7-08b79d479de0 .simple-table tr:last-child td {
+  border-bottom: none;
+}
+#element-5263d661-f530-47c7-b2b7-08b79d479de0 .simple-table td:last-of-type {
+  border-right: none;
+}
+#element-5263d661-f530-47c7-b2b7-08b79d479de0 .simple-table .empty-content-area-element {
+  padding-left: 0px !important;
+}
+
+</style><div id="element-5263d661-f530-47c7-b2b7-08b79d479de0" data-platform-element-id="702688850553606843-1.4.3" class="platform-element-contents">
+	<div class="simple-table-wrapper">
+  <table class="simple-table style-top">
+      <tr>
+          <td class="cell"><div class="paragraph">Other Services</div></td>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63); font-weight:700">Price</span></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">&#8203;<span style="color:rgb(63, 63, 63)">&#8203;</span>Jet Lag - Melatonin (Circadin)</div></td>
+          <td class="cell"><div class="paragraph">10 tabs - &pound;20</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">Human Papilloma Virus HPV Vaccination</div></td>
+          <td class="cell"><div class="paragraph">&pound;150/dose.&nbsp; 10% discount if you pay for 3 doses upfront</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span>Travellers Diarrhoea (Azithromycin)</div></td>
+          <td class="cell"><div class="paragraph">3 days treatment - &pound;24.99</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><strong style="color:rgb(63, 63, 63)">Weight Loss - Orlistat</strong></div></td>
+          <td class="cell"><div class="paragraph">From &pound;24.99</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><a href="/weight-loss-clinic-hazel-grove-bramhall.html">Weight loss consultation</a></div></td>
+          <td class="cell"><div class="paragraph"><strong>Free</strong></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><font color="#3f3f3f"><a href="/weight-loss-clinic-hazel-grove-bramhall.html">Weight loss clinic, Bramhall and Hazel Grove</a></font></div></td>
+          <td class="cell"><div class="paragraph"><strong><span style="color:rgb(0, 0, 0)"><a href="/weight-loss-clinic-hazel-grove-bramhall.html">Book online</a></span></strong></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">&#8203;<strong style="color:rgb(63, 63, 63)">Period Delay</strong></div></td>
+          <td class="cell"><div class="paragraph"><strong style="color:rgb(63, 63, 63)">From &pound;18</strong></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">&#8203;<strong style="color:rgb(63, 63, 63)">&#8203;Acne Treatment</strong></div></td>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span><strong style="color:rgb(63, 63, 63)">&pound;19.99</strong></div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">&#8203;<span style="color:rgb(63, 63, 63)">&#8203;</span><strong style="color:rgb(63, 63, 63)"><span style="color:rgb(37, 50, 57)">Altitude Sickness - Acetazolamide/Diamox - 28 tablets</span></strong></div></td>
+          <td class="cell"><div class="paragraph"><strong style="color:rgb(63, 63, 63)">From &pound;10</strong></div></td>
+      </tr>
+  </table>
+</div>
+</div>
+<div style="clear:both;"></div><script type="text/javascript" class="element-script">function setupElement901028580691303143() {
+	var requireFunc = window.platformElementRequire || window.require;
+
+	// Relies on a global require, specific to platform elements
+	requireFunc([
+		'w-global',
+		'underscore',
+		'jquery',
+		'backbone',
+		'util/platform/elements/PlatformElement',
+		'util/platform/elements/PlatformElementSettings'
+	], function(
+		_W,
+		_,
+		$,
+		Backbone,
+		PlatformElement,
+		PlatformElementSettings
+	) {
+		var dependencies = null || [];
+		var platform_element_id = "702688850553606843-1.4.3";
+
+		if (typeof _W.loadedPlatformDependencies === 'undefined') {
+			_W.loadedPlatformDependencies = [];
+		}
+
+		if (typeof _W.platformElements === 'undefined') {
+			_W.platformElements = [];
+		}
+
+		if (typeof _W.platformElements[platform_element_id] === 'undefined') {
+			_W.platformElements[platform_element_id] = {};
+			_W.platformElements[platform_element_id].deferredObject = new $.Deferred();
+			_W.platformElements[platform_element_id].deferredPromise = _W.platformElements[platform_element_id].deferredObject.promise();
+		}
+
+		if(_.intersection(_W.loadedPlatformDependencies, dependencies).length !== dependencies.length){
+			_.reduce(dependencies, function(promise, nextScript){
+				_W.loadedPlatformDependencies.push(nextScript);
+				return promise.then(function(){
+					return $.getScript(nextScript);
+				});
+			}, $().promise()).then(function(){
+				_W.platformElements[platform_element_id].deferredObject.resolve();
+			});
+		}
+
+		if (dependencies.length === 0){
+			_W.platformElements[platform_element_id].deferredObject.resolve();
+		}
+
+		_W.platformElements[platform_element_id].deferredPromise.done(function(){
+			var _ElementDefinition = /**
+ * This is required for element rendering to be possible
+ * @type {PlatformElement}
+ */
+(function() {
+    var SimpleTable = PlatformElement.extend({
+        initialize: function() {
+            this.setSizes();
+        },
+
+        setSizes: function() {
+            var sizes = this.settings.get('tableSizes');
+            // if the # of columns isn't the size of the array of lengths, ignore it.
+            if (sizes && sizes != "default" && this.settings.get('columns') == sizes.length) {
+                var columns = this.$('tr').each(function(index, value) {
+                    var cells = $(value).find('td').each(function(index2, value2) {
+                        $(value2).css('width', sizes[index2] + '%');   
+                    });
+                });
+            }
+        }
+    });
+
+    return SimpleTable;
+})();;
+
+			if (typeof _ElementDefinition == 'undefined' || typeof _ElementDefinition == 'null') {
+				var _ElementDefinition = PlatformElement.extend({});
+			}
+
+			var _Element = _ElementDefinition.extend({
+				initialize: function() {
+					// we still want to call the initialize function defined by the developer
+					// however, we don't want to call it until placeholders have been replaced
+					this.placeholderInterval = setInterval(function() {
+						// so use setInterval to check for placeholders.
+						if (this.$('.platform-element-child-placeholder').length == 0) {
+							clearInterval(this.placeholderInterval);
+							this.constructor.__super__.initialize.apply(this);
+						}
+					}.bind(this), 100);
+				}
+			});
+
+			_Element.prototype.settings = new PlatformElementSettings({"columns_each":[{"columns_index":0},{"columns_index":1}],"rows_each":[{"rows_index":0},{"rows_index":1},{"rows_index":2},{"rows_index":3},{"rows_index":4},{"rows_index":5},{"rows_index":6},{"rows_index":7},{"rows_index":8},{"rows_index":9}],"columns":2,"rows":10,"style":"top","alignment":"center","titleColor":"#F8F8F8","backgroundColor":"#FFFFFF","borderColor":"#C9CDCF","tableSizes":"default"});
+			_Element.prototype.settings.page_element_id = "901028580691303143";
+
+			_Element.prototype.element_id = "5263d661-f530-47c7-b2b7-08b79d479de0";
+			_Element.prototype.user_id = "15284818";
+			_Element.prototype.site_id = "191220310104407128";
+			_Element.prototype.assets_path = "//marketplace.editmysite.com/uploads/b/marketplace-elements-702688850553606843-1.4.3/assets/";
+			new _Element({
+				el: '#element-5263d661-f530-47c7-b2b7-08b79d479de0'
+			});
+		});
+	});
+
+}
+
+if (typeof document.documentElement.appReady == 'undefined') {
+	document.documentElement.appReady = 0;
+}
+
+if (document.documentElement.appReady || (window.inEditor && window.inEditor())) {
+	setupElement901028580691303143();
+} else if (document.createEvent && document.addEventListener) {
+	document.addEventListener('appReady', setupElement901028580691303143, false);
+} else {
+	document.documentElement.attachEvent('onpropertychange', function(event){
+		if (event.propertyName == 'appReady') {
+			setupElement901028580691303143();
+		}
+	});
+}
+
+</script></div></div>
+```
+
+### 4. Heading Malaria tablets and Antibiotics (draft id 732553182294706319)
+```html
+<h2 class="wsite-content-title"><strong style="color:rgb(63, 63, 63)"><font size="4">Malaria tablets and Antibiotics (<font color="#da4444">You can now purchase most malaria tablets over the counter from our stores without appointment)</font></font></strong></h2>
+```
+
+### 5. Malaria tablet price table (889192513187231173)
+```html
+<div id="889192513187231173"><div><style type="text/css">
+	#element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c .simple-table-wrapper {
+  padding: 20px 0;
+}
+#element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c .simple-table {
+  width: 100%;
+  border: 1px solid #C9CDCF;
+  border-spacing: 0;
+}
+#element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c .simple-table td.cell {
+  border-right: 1px solid #C9CDCF;
+  border-bottom: 1px solid #C9CDCF;
+  word-break: break-word;
+  background-color: #FFFFFF;
+  width: 50%;
+}
+#element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c .simple-table td.cell .paragraph {
+  width: 90%;
+  margin: 0 5%;
+  padding-bottom: 10px;
+  padding-top: 10px;
+  text-align: center;
+}
+#element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c .simple-table.style-top tr:first-child td,
+#element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c .simple-table.style-side td:first-of-type {
+  background-color: #F8F8F8;
+}
+#element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c .simple-table.style-top tr:first-child td .paragraph,
+#element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c .simple-table.style-side td:first-of-type .paragraph {
+  font-weight: 700;
+}
+#element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c .simple-table tr:last-child td {
+  border-bottom: none;
+}
+#element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c .simple-table td:last-of-type {
+  border-right: none;
+}
+#element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c .simple-table .empty-content-area-element {
+  padding-left: 0px !important;
+}
+
+</style><div id="element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c" data-platform-element-id="702688850553606843-1.4.3" class="platform-element-contents">
+	<div class="simple-table-wrapper">
+  <table class="simple-table style-top">
+      <tr>
+          <td class="cell"><div class="paragraph">Malaria Tablet</div></td>
+          <td class="cell"><div class="paragraph">Price</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><strong style="color:rgb(63, 63, 63)">Doxycycline (per capsules)&nbsp;&#8203;</strong></div></td>
+          <td class="cell"><div class="paragraph">50p</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span><strong style="color:rgb(63, 63, 63)">Lariam (8 tablets)</strong></div></td>
+          <td class="cell"><div class="paragraph">&pound;28</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><strong style="color:rgb(63, 63, 63)">Lariam (per tablet)</strong></div></td>
+          <td class="cell"><div class="paragraph">&pound;3.50</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><span style="color:rgb(63, 63, 63)">&#8203;</span><strong style="color:rgb(63, 63, 63)">Generic Malarone (per&nbsp;tab)</strong></div></td>
+          <td class="cell"><div class="paragraph">&pound;2.00</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><strong style="color:rgb(63, 63, 63)">&#8203;Malarone (per tablet)</strong></div></td>
+          <td class="cell"><div class="paragraph">&pound;3.50</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph">&#8203;<strong style="color:rgb(63, 63, 63)">Malarone Paediatric (12 tablets)</strong></div></td>
+          <td class="cell"><div class="paragraph">&pound;18</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><strong style="color:rgb(63, 63, 63)">Malarone Paediatric (per tablet)</strong></div></td>
+          <td class="cell"><div class="paragraph">&pound;1.50</div></td>
+      </tr>
+      <tr>
+          <td class="cell"><div class="paragraph"><strong style="color:rgb(63, 63, 63)">Paludrine/Avloclor (Travel Pack)</strong></div></td>
+          <td class="cell"><div class="paragraph">&pound;13.50</div></td>
+      </tr>
+  </table>
+</div>
+</div>
+<div style="clear:both;"></div><script type="text/javascript" class="element-script">function setupElement889192513187231173() {
+	var requireFunc = window.platformElementRequire || window.require;
+
+	// Relies on a global require, specific to platform elements
+	requireFunc([
+		'w-global',
+		'underscore',
+		'jquery',
+		'backbone',
+		'util/platform/elements/PlatformElement',
+		'util/platform/elements/PlatformElementSettings'
+	], function(
+		_W,
+		_,
+		$,
+		Backbone,
+		PlatformElement,
+		PlatformElementSettings
+	) {
+		var dependencies = null || [];
+		var platform_element_id = "702688850553606843-1.4.3";
+
+		if (typeof _W.loadedPlatformDependencies === 'undefined') {
+			_W.loadedPlatformDependencies = [];
+		}
+
+		if (typeof _W.platformElements === 'undefined') {
+			_W.platformElements = [];
+		}
+
+		if (typeof _W.platformElements[platform_element_id] === 'undefined') {
+			_W.platformElements[platform_element_id] = {};
+			_W.platformElements[platform_element_id].deferredObject = new $.Deferred();
+			_W.platformElements[platform_element_id].deferredPromise = _W.platformElements[platform_element_id].deferredObject.promise();
+		}
+
+		if(_.intersection(_W.loadedPlatformDependencies, dependencies).length !== dependencies.length){
+			_.reduce(dependencies, function(promise, nextScript){
+				_W.loadedPlatformDependencies.push(nextScript);
+				return promise.then(function(){
+					return $.getScript(nextScript);
+				});
+			}, $().promise()).then(function(){
+				_W.platformElements[platform_element_id].deferredObject.resolve();
+			});
+		}
+
+		if (dependencies.length === 0){
+			_W.platformElements[platform_element_id].deferredObject.resolve();
+		}
+
+		_W.platformElements[platform_element_id].deferredPromise.done(function(){
+			var _ElementDefinition = /**
+ * This is required for element rendering to be possible
+ * @type {PlatformElement}
+ */
+(function() {
+    var SimpleTable = PlatformElement.extend({
+        initialize: function() {
+            this.setSizes();
+        },
+
+        setSizes: function() {
+            var sizes = this.settings.get('tableSizes');
+            // if the # of columns isn't the size of the array of lengths, ignore it.
+            if (sizes && sizes != "default" && this.settings.get('columns') == sizes.length) {
+                var columns = this.$('tr').each(function(index, value) {
+                    var cells = $(value).find('td').each(function(index2, value2) {
+                        $(value2).css('width', sizes[index2] + '%');   
+                    });
+                });
+            }
+        }
+    });
+
+    return SimpleTable;
+})();;
+
+			if (typeof _ElementDefinition == 'undefined' || typeof _ElementDefinition == 'null') {
+				var _ElementDefinition = PlatformElement.extend({});
+			}
+
+			var _Element = _ElementDefinition.extend({
+				initialize: function() {
+					// we still want to call the initialize function defined by the developer
+					// however, we don't want to call it until placeholders have been replaced
+					this.placeholderInterval = setInterval(function() {
+						// so use setInterval to check for placeholders.
+						if (this.$('.platform-element-child-placeholder').length == 0) {
+							clearInterval(this.placeholderInterval);
+							this.constructor.__super__.initialize.apply(this);
+						}
+					}.bind(this), 100);
+				}
+			});
+
+			_Element.prototype.settings = new PlatformElementSettings({"columns_each":[{"columns_index":0},{"columns_index":1}],"rows_each":[{"rows_index":0},{"rows_index":1},{"rows_index":2},{"rows_index":3},{"rows_index":4},{"rows_index":5},{"rows_index":6},{"rows_index":7},{"rows_index":8}],"columns":2,"rows":9,"style":"top","alignment":"center","titleColor":"#F8F8F8","backgroundColor":"#FFFFFF","borderColor":"#C9CDCF","tableSizes":"default"});
+			_Element.prototype.settings.page_element_id = "889192513187231173";
+
+			_Element.prototype.element_id = "3d0e5c69-1422-42d4-b3ef-bcfc603c897c";
+			_Element.prototype.user_id = "15284818";
+			_Element.prototype.site_id = "191220310104407128";
+			_Element.prototype.assets_path = "//marketplace.editmysite.com/uploads/b/marketplace-elements-702688850553606843-1.4.3/assets/";
+			new _Element({
+				el: '#element-3d0e5c69-1422-42d4-b3ef-bcfc603c897c'
+			});
+		});
+	});
+
+}
+
+if (typeof document.documentElement.appReady == 'undefined') {
+	document.documentElement.appReady = 0;
+}
+
+if (document.documentElement.appReady || (window.inEditor && window.inEditor())) {
+	setupElement889192513187231173();
+} else if (document.createEvent && document.addEventListener) {
+	document.addEventListener('appReady', setupElement889192513187231173, false);
+} else {
+	document.documentElement.attachEvent('onpropertychange', function(event){
+		if (event.propertyName == 'appReady') {
+			setupElement889192513187231173();
+		}
+	});
+}
+
+</script></div></div>
+```
+
+## Scorah Services page, AFTER - live Claude Code session, 2026-12-21 (brief 2026-12-21-Q11, work queue job 11)
+
+### Item web-20261220-Q11-SCO - https://www.scorah-chemists.co.uk/services.html
+Changed: yes. The four price tables and the malaria heading are out; one Embed Code block (editor id inside_445553475867571526) carries the approved wording and 16 links. Google description changed to the approved line; title, permalink and keywords unchanged, no stray "&amp;".
+Published three times: 01:55, 01:57 and 01:58 UTC 21 Dec. The first had the full wording; the second and third only changed heading sizes, because the theme made the group headings bigger than the page heading on desktop. Final sizes: desktop 34px and 22px, phone 26px and 19px.
+CHECKED LIVE: yes. 200; words and links match the brief exactly; old tables, malaria note and old description gone; all 16 links 200; no sideways scroll at 390 or 1366 wide; banner and footer (addresses, GPhC numbers, company and complaints lines) unchanged. All 57 sitemap pages compared with copies saved before the change: 56 unchanged, only services.html differs.
+Left in place and reported: Appointedd booking embed below the list (editor id inside_728549319693180564, widget 66b9d4565781154cd1315e0b) and the blue banner title "Services".
+During the edit an empty Embed Code box was first dropped in the banner by mistake; it was deleted before any publish and never went live.
+To undo: open the page in the editor (menu entry "Clinic"), delete the new Embed Code block, put the old tables and heading back from the BEFORE entry, set the Google description back to "Travel Clinic & Blood Testing", publish. The old tables were a Weebly table app element, so pasting the saved HTML into an Embed Code block is the quickest way back.
+New block as published:
+```html
+<!-- Scorah Services page (web-20261220-Q11-SCO, approved by Rishi 20 Dec 2026) -->
+<style>
+#wsite-content .sco-services h1.wsite-content-title{font-family:Poppins,sans-serif!important;font-size:34px!important;line-height:1.3!important}
+#wsite-content .sco-services h2.wsite-content-title{font-family:Poppins,sans-serif!important;font-size:22px!important;line-height:1.4!important}
+@media (max-width:767px){#wsite-content .sco-services h1.wsite-content-title{font-size:26px!important}#wsite-content .sco-services h2.wsite-content-title{font-size:19px!important}}
+</style>
+<div class="sco-services">
+<h1 class="wsite-content-title">Services at Scorah Chemists, Bramhall and Hazel Grove</h1>
+<div class="paragraph">Our pharmacists in Bramhall and Hazel Grove offer NHS services, private clinics and travel health. Choose a service below to find out more and book.</div>
+<h2 class="wsite-content-title">NHS services</h2>
+<div class="paragraph"><ul>
+<li><a href="/pharmacy-first-scorah-bramhall.html">Pharmacy First (Bramhall)</a></li>
+<li><a href="/pharmacy-first-scorah-hazel-grove.html">Pharmacy First (Hazel Grove)</a></li>
+<li><a href="/contraception-scorah-bramhall.html">Contraception (Bramhall)</a></li>
+<li><a href="/contraception-scorah-hazel-grove.html">Contraception (Hazel Grove)</a></li>
+<li><a href="/nhs-free-blood-pressure-check-stockport-sk7.html">Blood Pressure</a></li>
+<li><a href="/prescriptions.html">Prescriptions</a></li>
+<li><a href="/switch-prescriptions-scorah-bramhall.html">Switch Prescriptions Bramhall</a></li>
+<li><a href="/switch-prescriptions-scorah-hazel-grove.html">Switch Prescriptions Hazel Grove</a></li>
+</ul></div>
+<h2 class="wsite-content-title">Clinics</h2>
+<div class="paragraph"><ul>
+<li><a href="/flu.html">Flu Vaccine</a></li>
+<li><a href="/vaccinations.html">Vaccinations</a></li>
+<li><a href="/blood-testing.html">Blood Testing</a></li>
+<li><a href="/weight-loss-clinic-hazel-grove-bramhall.html">Weight Loss Clinic</a></li>
+</ul></div>
+<h2 class="wsite-content-title">Travel</h2>
+<div class="paragraph"><ul>
+<li><a href="/travel-clinic-scorah-bramhall.html">Travel Clinic (Bramhall)</a></li>
+<li><a href="/travel-clinic-scorah-hazel-grove.html">Travel Clinic (Hazel Grove)</a></li>
+</ul></div>
+<h2 class="wsite-content-title">Care homes</h2>
+<div class="paragraph"><ul>
+<li><a href="/emar.html">eMAR</a></li>
+</ul></div>
+<div class="paragraph">Prices for all our private services are on our <a href="/service-price-list.html">Service Price List</a>.</div>
+</div>
+```
+Nothing else changed: no other pages, menu, Header or Footer Code, settings, Google profile, Appointedd, DNS or Clear Chemist. Not committed or pushed.

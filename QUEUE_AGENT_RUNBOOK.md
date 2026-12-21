@@ -55,3 +55,52 @@ Each entry: what happened, root cause, permanent fix, who applies it, how the ag
 - Root cause: Google no longer opens the inspect page from a typed link; it has to be started from inside the property.
 - Permanent fix (agent applies, done 20 Dec 14:05): open https://search.google.com/search-console?resource_id=sc-domain:<domain>, click the "Inspect any URL" box at the top, type the full page address, press Enter, wait about 10 seconds, press REQUEST INDEXING, wait about 30 seconds, then look for the dialog "Indexing requested". All 11 store sites use sc-domain properties.
 - Pre-run check: none; use this method from the start of step 5a.
+
+## 9. Menu changes made in Weebly's page list do not show to visitors (20 Dec 2026)
+- What happened: job 3 (vote: put the two Fishlocks branch pages under Contact Us). Claude Code moved them under Contact Us in Weebly's Pages list and turned off "Hide in navigation" (C-0423). Live, nothing changed for visitors.
+- Root cause: the store sites show the RBH shared custom menu (built from weebly-menu/menu-core.html, pasted into each site's Settings > SEO > Header Code), which hides Weebly's own menu on desktop and phone. Weebly's Pages list only drives the hidden menu.
+- Permanent fix (agent applies): any brief that adds, moves or renames a menu entry must change the site's custom menu in Header Code (with a full before-copy of the Header Code in AGENT_LOG.md), and may also set the Weebly Pages list to match. Check live that the visible custom menu (#rbhm) shows the change, not just that the link is in the page code.
+- Pre-run check: before writing a menu brief, fetch the site's home page and check for the custom menu (id "rbhm" or the menu-core script). If present, write the brief against Header Code.
+
+## 10. Saving Header Code in Weebly also re-saves the Site Description (20 Dec 2026)
+- What happened: brief Q3c (Fishlocks custom menu) found that the Save button on Settings > SEO saves the Site Description box too, and each save adds a stray "&amp;" to it. The stored Fishlocks description already reads "Ainsdale &amp;amp;amp;amp; Eccleston" from earlier saves (it shows on none of the 55 pages).
+- Root cause: Weebly escapes the description again on every save of that screen.
+- Permanent fix (agent applies): every brief that saves Settings > SEO (Header Code, Footer Code, site title) must say: before saving, copy the Site Description box, and after saving, check it is unchanged; if Weebly has added "&amp;", put the copied text back before publishing. Cleaning the old garbled descriptions is a separate tidy-up, not done by any brief unless a queue row says so.
+- Pre-run check: none; add the line to every Settings > SEO brief.
+
+## 11. Google "Quota exceeded" on Request indexing is for the whole account, not one site (20 Dec 2026)
+- What happened: at 17:45 on 20 Dec, Request indexing worked for Fishlocks, then showed "Quota exceeded ... daily quota" on Cherry Lane and again on Gordon Short. About 15 requests had been made across the store sites that day.
+- Root cause: the daily limit behaves as shared across every property on the signed-in Google account, not about 10 per site as the task text assumes.
+- Permanent fix (agent applies): when "Quota exceeded" shows on two different properties in one run, stop step 5a for the rest of the day, list the remaining addresses under "For you", and on the next day's first run request those addresses first, before any new ones. Not a failure; no fix email.
+- Pre-run check: none; on "Quota exceeded" check one other property, then stop.
+
+## 12. Background Claude Code runs and "links in the page content" checks (20 Dec 2026, 19:15 run)
+- What happened (a): Start-Job inside the Windows PowerShell tool died as soon as the tool call returned, so claude -p never ran. (b) Brief Q4c told Claude Code the SWL Weight Loss Injections page already linked to the Mounjaro and Wegovy pages; the links the agent found were the menu's own (the mobile and desktop menus sit inside "wsite-content" on that theme). After the menu entries were hidden, the two pages had no link left except a blog post. Fixed the same run by brief Q4d (card headings linked, existing words only).
+- Root cause: (a) the tool runs each call in its own short-lived PowerShell, which takes its jobs with it. (b) the check searched the whole page body, menus included.
+- Permanent fix (agent applies): (a) launch long Claude Code runs with Start-Process powershell -File briefs\run-q<n>.ps1 -WindowStyle Hidden -PassThru (the script runs claude -p and writes briefs\run-q<n>-out.txt, ending with "exit <code>"), then poll the process id every minute with Start-Sleep 55 or less (the tool times out on longer sleeps). (b) before stating that a page links to another page, strip every <ul class="wsite-menu..."> and the nav blocks (id "navigation", "nav", "wsite-menu-default", "rbhm") from the HTML first, and count only what is left.
+- Pre-run check: none; follow the method above.
+
+## 13. Google Analytics booking and phone counts look empty in a test (20 Dec 2026)
+- What happened: the 18 Dec check found no booking or phone counts, so job 9 looked broken.
+- Root cause: the shared tracking only sends once the visitor accepts the cookie banner (consent mode). A test that does not press Accept sends nothing. Real visitors who accept are counted: 24 booking_created events from 14 to 20 Dec across Hirshmans, McCanns, Gordon Short, Fishlocks, SK, Scorah and Riddings.
+- Permanent fix (agent applies): any tracking test must press Accept on the cookie banner first; check counts with Composio GOOGLE_ANALYTICS_RUN_REPORT (eventName in phone_tap, booking_created) per GA4 property, not by eye.
+- Pre-run check: none.
+
+## 14. Composio needs the account named (20 Dec 2026, 20:13 run)
+- What happened: OUTLOOK_SEND_EMAIL and GOOGLESHEETS calls failed first time with "Multiple accounts connected".
+- Permanent fix (agent applies): always pass account. Outlook: outlook_oftly-daver (sent the 20 Dec 20:55 run email). Google Sheets change log: googlesheets_hsi-woibe. Gemini: gemini_tonite-abner.
+- Pre-run check: none; use these from the start.
+
+
+## 14. Approval queue filter froze on "Awaiting approval" (20 Dec 2026)
+- What happened: Rishi pressed "Awaiting approval" and still saw Approved items. Two items written by the 19:40 run (web-20261220-Q4-SWL-home-hidden, -injections-hidden) had "checks" as one text string instead of a list. The page called .find on it, threw an error, and the list stayed on whatever filter was showing before.
+- Permanent fix (applied 20 Dec 22:15): both items now store checks as a list; the approval queue page now accepts either a list or text, so one odd item can no longer freeze the list.
+- Rule for the agent: in every "posts" document, write "checks" as a JSON array of strings, one line per item, never one string.
+- Pre-run check: none.
+
+## 15. Google Request indexing quota is still used up on night runs (20 Dec 2026, 23:13 run)
+- What happened: the 23:13 run (UK) pressed Request indexing on the Fishlocks home page (first in line from 20 Dec) and got "Quota exceeded ... try again tomorrow".
+- Root cause: the Search Console daily quota resets at midnight Pacific time, which is 08:00 UK in winter (07:00 in summer), not at UK midnight. Every run between the quota running out and 08:00 UK will hit it.
+- Permanent fix (agent applies): night runs (23:13, 01:13 and any hourly run before 08:00 UK) skip step 5a without trying, and add the changed pages to the waiting list instead. The first run at or after 08:00 UK (normally 10:13) requests the waiting list first, oldest first, then new pages. Not a failure; no fix email.
+- Waiting list file: C:\dev\rbh-site-data\briefs\reindex-waiting.txt, one address per line, oldest first. Remove each line once "Indexing requested" shows.
+- Pre-run check: before step 5a, if UK time is before 08:00, skip it and append the addresses to reindex-waiting.txt.
