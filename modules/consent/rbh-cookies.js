@@ -50,7 +50,7 @@
     d.querySelector('.rbh-cc-no').onclick=function(){choose('rejected');};
     var f=document.createElement('p'); f.className='rbh-cc-foot';
     f.innerHTML='<a href="https://www.rbhealth.co.uk/privacy.html" style="color:#555">Privacy and cookies</a> &nbsp;-&nbsp; <button type="button">Cookie settings</button>';
-    document.body.appendChild(f);
+    if(!document.getElementById('rbh-footer')) document.body.appendChild(f);
     f.querySelector('button').onclick=show;
     if(!get()) show();
   }

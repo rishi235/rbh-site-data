@@ -1,0 +1,10 @@
+/* RB Healthcare website colours. One file for every site: change a colour here and every site follows. */
+:root{
+  --rbh-strip:#0b2e4f;   /* strip above the menu */
+  --rbh-main-1:#10285f;  /* footer, left side */
+  --rbh-main-2:#1d4c9a;  /* footer, right side */
+  --rbh-band:#10285f;    /* footer bottom band */
+  --rbh-text:#eaf1fb;    /* footer text */
+  --rbh-heading:#0f8fc3; /* page headings (used in the later restyle) */
+  --rbh-button:#08b83e;  /* main buttons (used in the later restyle) */
+}
